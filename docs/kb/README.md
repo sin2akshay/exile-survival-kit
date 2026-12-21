@@ -25,3 +25,4 @@ Item cards: generate mod lines with `scripts/kb/mod_line.py` (reads RePoE `mods.
 - **No meta commentary in the body** (Akshay, 2026-12-21): no notes about caption misspellings, "one creator's method", "part of the data is from the previous league", "this stays a draft", "unverified" or "reported" hedges. Use the correct names and state the steps. A draft badge on the guide is fine; the body does not explain it.
 - Keep provenance (single-source flags, caption problems, stale data, what is unconfirmed) in the KB files and in the `## References` section only. Gameplay warnings that change what the reader does (cost, retries, risk) stay as short neutral callouts.
 - Use game wording and the mod lines from `mods/` for cards. Restate in our own words and never copy text.
+- `genesis-tree.md`: Genesis Tree data, branch picks used by the Breach farm, and how the diagrams are made (`data/` and `scripts/kb/tree_svg.py`).

@@ -213,3 +213,9 @@ nav.top .brand{margin-right:.2rem}
 .mlinks a{font:600 .8rem "Barlow Condensed";border:1px solid var(--line);padding:0 .45rem;color:var(--mute);text-decoration:none;background:var(--panel)}
 .mlinks a:hover{color:var(--amber);border-color:var(--amber)}
 @media(max-width:700px){.mpick{grid-template-columns:1fr}}
+.treefig{margin:1rem 0 1.4rem;max-width:560px}
+.treefig img{width:100%;height:auto;display:block;border:1px solid var(--line);background:#080b10}
+.treefig figcaption{font-size:.82rem;color:var(--mute);margin-top:.4rem}
+.treefig figcaption a{color:var(--amber)}
+.nodelist{columns:1;font-size:.95rem}
+.nodelist li{margin:.15rem 0}

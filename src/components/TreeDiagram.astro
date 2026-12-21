@@ -1,0 +1,9 @@
+---
+import { url } from "../lib/site";
+interface Props { src: string; alt: string; credit?: string }
+const { src, alt, credit } = Astro.props;
+---
+<figure class="treefig">
+  <img src={url(src)} alt={alt} loading="lazy" />
+  <figcaption><slot />{credit && <> <a href={credit} rel="noopener">Source sheet</a></>}</figcaption>
+</figure>

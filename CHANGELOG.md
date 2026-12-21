@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.0 (2026-12-21)
+- Breach guide: Genesis Tree picks as named, numbered node lists for the Currency (Divines and Collarbone), Catalyst and Amulet branches, each with our own diagram drawn from poe2db tree data. The Breach Atlas tree is shown as the sheet author's screenshot with a credited caption.
+- KB: `docs/kb/genesis-tree.md`, full Genesis Tree data and the picks as JSON, and `scripts/kb/tree_svg.py` to redraw diagrams.
+- New `TreeDiagram` component (figure with caption and source link).
+
 ## 0.17.0 (2026-12-21)
 - Farming mechanics with several methods are now hubs: a shared "how it works" section, a card per method (cost, speed and risk pills, profit where a source gives one, best drops as icons), then a section per method with its own link, for example `/farming/abyss-and-rogue-exiles/#mid-budget`. Done for Abyss (3 methods), Grand Expedition (2), Breach (2) and Gold farming (4).
 - Add a method with `methods:` in the guide's frontmatter, `<MethodPicker />` and one `<Method id="...">` section per method (see Abyss).
