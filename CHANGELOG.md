@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1 (2026-12-21)
+- Item guides, batch 2 (all draft, general method): one-hand sword and mace, spear, boots, gloves, helmet, shield, ring, belt.
+- Two general guides: Gearing order and pricing, and Mirror-tier crafting principles (principles only; the source's numbers are not used).
+- Budget +2 skill Spirit amulet (SSF), a community guide submitted by Akshay, with poe2db checks: Gnawed Collarbone works up to item level 64. poe2db lists Sanguar Oil as an Upgrading Forgemark, so the "protect mods through a reforge" use is flagged as the guide's own claim.
+- The crafting page now groups guides into item guides, techniques and general guides.
+
 ## 0.4.0 (2026-12-21)
 - Item crafting guides, batch 1: cold-spell ES body armour (Heart of Ice), 4-spell-level Spirit amulet, caster staff, physical bow, campaign bow, crossbow, wand, evasion body armour. The Mobalytics ones are 1.0 sources with specific steps. Crossbow, wand and evasion chest are tagged draft where I had no item-specific 1.0 source.
 - 17 more icons (catalysts, runes, alloys, bones, omens).

@@ -56,6 +56,7 @@ export const collections = {
       ...base,
       difficulty: z.enum(["beginner", "intermediate", "advanced"]),
       itemTypes: z.array(z.string()).default([]),
+      group: z.enum(["technique", "item", "general"]).default("technique"),
       icon: z.string().optional(),
     }),
   }),

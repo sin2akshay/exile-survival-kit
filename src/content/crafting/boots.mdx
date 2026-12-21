@@ -1,0 +1,44 @@
+---
+title: "Boots"
+summary: "A pair of boots: Rare with a guaranteed line, omen Exalts, a Rib for desecration, then quality and runes."
+group: item
+difficulty: intermediate
+itemTypes: [Boots]
+icon: omen-of-greater-exaltation
+validFor: "1.0"
+checked: 2026-12-21
+confidence: draft
+sources:
+  - { title: "ConquestCapped: PoE 2 crafting guide (1.0)", url: "https://conquestcapped.com/guides/path-of-exile-2/crafting/" }
+  - { title: "poe2crafting.com: guides", url: "https://poe2crafting.com/guides", note: "bone types by slot, omens, fracturing rules" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+
+<Callout kind="warn" title="Draft">
+No 1.0 guide I could read walks through a finished boots step by step. This is the general order from the sources I did read, with boots-specific mod choices left to you. Check the mod tiers on poe2db or Craft of Exile before you spend.
+</Callout>
+
+**Target:** the best movement speed and resistances you can afford.
+
+**Base:** item level **82** (ConquestCapped says 82 for martial weapons. Check the level cap for this slot on poe2db).
+
+<CraftFlow>
+<Step title="Magic base to Rare" icon="regal">
+<Currency slug="regal" /> makes it Rare. A Greater Essence does the same and guarantees one line.
+</Step>
+<Step title="Fill prefixes and suffixes" icon="omen-of-greater-exaltation">
+<Currency slug="exalted" /> with <Currency slug="omen-of-sinistral-exaltation" /> (prefix) or <Currency slug="omen-of-dextral-exaltation" /> (suffix). <Currency slug="omen-of-greater-exaltation" /> adds two at once.
+<Branch when="A key mod is missing and you can't lock it">stop or sell. Reforge before you fracture.</Branch>
+</Step>
+<Step title="Desecrate" icon="preserved-rib">
+A Rib bone plus the Well of Souls adds a desecrated mod. Ribs are for armour.
+<Branch when="Bad reveal">use <Currency slug="omen-of-light" /> with an <Currency slug="annul" /> to remove it and try again.</Branch>
+</Step>
+<Step title="Finish" icon="artificers">
+Quality, then sockets with <Currency slug="artificers" /> and runes where the slot has them.
+</Step>
+</CraftFlow>
