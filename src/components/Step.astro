@@ -1,4 +1,5 @@
 ---
-const { title } = Astro.props as { title: string };
+import Tile from "./Tile.astro";
+const { title, icon } = Astro.props as { title: string; icon?: string };
 ---
-<li><h4>{title}</h4><slot /></li>
+<div class="fstep"><Tile slug={icon} /><div class="fbody"><h4>{title}</h4><slot /></div></div>

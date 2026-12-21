@@ -1,8 +1,13 @@
 ---
 import "../styles/global.css";
-import { url } from "../lib/site";
-interface Props { title: string; description?: string; search?: boolean }
-const { title, description = "Farming and crafting guides for Path of Exile 2, built to replace spreadsheets.", search = true } = Astro.props;
+import Ticker from "../components/Ticker.tsx";
+import { currencyIcon, url } from "../lib/site";
+interface Props { title: string; description?: string; search?: boolean; nav?: "farming" | "crafting" | "" }
+const { title, description = "Farming and crafting guides for Path of Exile 2, with live prices.", search = true, nav = "" } = Astro.props;
+const ticker = ["divine", "exalted", "chaos", "perfect-flux", "omen-of-light", "ancient-jawbone", "omen-of-chance"].map((slug) => ({
+  slug, icon: currencyIcon(slug),
+  name: ({ divine: "Divine", exalted: "Exalted", chaos: "Chaos", "perfect-flux": "Perfect Flux", "omen-of-light": "Omen of Light", "ancient-jawbone": "Ancient Jawbone", "omen-of-chance": "Omen of Chance" } as Record<string, string>)[slug],
+}));
 ---
 <!doctype html>
 <html lang="en">
@@ -10,14 +15,19 @@ const { title, description = "Farming and crafting guides for Path of Exile 2, b
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>{title} · Exile Survival Kit</title><meta name="description" content={description} />
   <link rel="icon" href={url("/favicon.svg")} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
 </head>
 <body>
-  <header class="site"><div class="wrap">
-    <a class="brand" href={url("/")}>⚔ Exile Survival Kit</a>
-    <nav><a href={url("/farming/")}>Farming</a><a href={url("/crafting/")}>Crafting</a><a href={url("/search/")}>Search</a><a href={url("/about/")}>About</a></nav>
-  </div></header>
-  <div class="banner"><div class="wrap">Written for Path of Exile 2 patch 1.0 (Conquerors of Wraeclast). Prices are live from poe.ninja data and move daily; tiers are launch-week consensus.</div></div>
+  <Ticker client:load items={ticker} />
+  <nav class="top">
+    <a class="brand" href={url("/")}><img src={currencyIcon("divine")} alt="" />Exile Survival Kit</a>
+    <a class={`l ${nav === "farming" ? "on" : ""}`} href={url("/farming/")}>Farming</a>
+    <a class={`l ${nav === "crafting" ? "on" : ""}`} href={url("/crafting/")}>Crafting</a>
+    <a class="l" href={url("/search/")}>Search</a>
+    <a class="l" href={url("/about/")}>About</a>
+  </nav>
   <main><div class="wrap" data-pagefind-body={search ? "" : undefined}><slot /></div></main>
-  <footer><div class="wrap">Fan-made, not affiliated with Grinding Gear Games. Path of Exile is a trademark of Grinding Gear Games; game art is theirs. <a href={url("/about/")}>Sources and credits</a></div></footer>
+  <footer class="site"><div class="wrap">Written for Path of Exile 2 patch 1.0. Fan-made, not affiliated with Grinding Gear Games. Path of Exile is a trademark of Grinding Gear Games and its art is theirs. <a href={url("/about/")}><u>Sources and credits</u></a></div></footer>
 </body>
 </html>

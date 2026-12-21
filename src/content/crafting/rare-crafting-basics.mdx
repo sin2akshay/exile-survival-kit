@@ -3,17 +3,10 @@ title: Rare crafting basics
 summary: The standard path from a white base to a finished rare in 1.0, which orb does what, and when to stop and buy instead.
 difficulty: beginner
 itemTypes: [Any equipment]
+icon: exalted
 validFor: "1.0"
 checked: 2026-12-21
 confidence: consensus
-currencies:
-  - { slug: transmute }
-  - { slug: aug }
-  - { slug: regal }
-  - { slug: exalted }
-  - { slug: chaos }
-  - { slug: annul }
-  - { slug: divine }
 sources:
   - { title: "ConquestCapped: PoE 2 crafting guide (1.0)", url: "https://conquestcapped.com/guides/path-of-exile-2/crafting/", note: "flow, item levels, Greater and Perfect orb mod levels, desecration, fracturing" }
   - { title: "allthings.how: PoE 2 crafting guide (1.0)", url: "https://allthings.how/path-of-exile-2-crafting-guide/", note: "orb behaviours, essences, omens, affix limits" }
@@ -27,33 +20,30 @@ import Branch from "../../components/Branch.astro";
 
 An item has at most **1 prefix and 1 suffix while it's Magic** and **3 prefixes and 3 suffixes once it's Rare**. Everything below is about filling those slots with the mods you want.
 
-<Callout kind="tip" title="Live prices">
-The list above loads live prices from the market helper. If it can't load, the chips show a dash rather than a guess.
-</Callout>
 
 ## The flow
 
 <CraftFlow>
-<Step title="Pick the base">
+<Step title="Pick the base" icon="scroll-of-wisdom">
 Choose a base with a high enough item level: **82** for the top tiers of armour, boots and martial weapons, and **81** for caster weapons. Before you start from a white base, check what a trade base that already has two good mods would cost.
 <Branch when="The base is below those levels">the top mod tiers can't roll, so buy a better base.</Branch>
 </Step>
-<Step title="Make it Magic">
+<Step title="Make it Magic" icon="transmute">
 Use an <Currency slug="transmute" />, then an <Currency slug="aug" /> to fill the second slot. You get one prefix and one suffix.
 <Branch when="Neither mod is useful">vendor it and start on a new base. Don't spend more on a bad Magic item.</Branch>
 </Step>
-<Step title="Make it Rare">
+<Step title="Make it Rare" icon="regal">
 Pick one: a <Currency slug="regal" /> (keeps both mods and adds a third), an <Currency slug="alch" /> on a Normal item (gives four random mods), or a Greater Essence on a Magic item (adds a guaranteed mod).
 <Branch when="You plan to use a Perfect Essence later">do the Regal first. An item takes only one crafted mod, and a Perfect Essence removes a random mod to add its own.</Branch>
 </Step>
-<Step title="Fill the open slots">
+<Step title="Fill the open slots" icon="exalted">
 An <Currency slug="exalted" /> adds a random mod, up to three prefixes and three suffixes. Omens such as Sinistral or Dextral Exaltation make the next Exalted Orb add to the prefix or suffix side you want.
 </Step>
-<Step title="Clean up">
+<Step title="Clean up" icon="chaos">
 A <Currency slug="chaos" /> swaps one random mod for another. An <Currency slug="annul" /> removes one. A <Currency slug="divine" /> rerolls the numbers on the mods you keep.
 <Branch when="You've landed a mod you must keep">a Fracturing Orb locks one mod on a Rare with at least four fracturable mods. With exactly four, the odds of locking the one you want are one in four.</Branch>
 </Step>
-<Step title="Finish">
+<Step title="Finish" icon="vaal">
 Add sockets and quality, and use a <Currency slug="vaal" /> last, because corrupting an item locks it against normal crafting.
 </Step>
 </CraftFlow>

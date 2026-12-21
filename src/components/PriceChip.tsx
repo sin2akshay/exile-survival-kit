@@ -15,7 +15,7 @@ export default function PriceChip({ slug, qty = 1, fallbackDivine, exPerDivFallb
       }
     });
   }, [slug, qty]);
-  if (state) return <span class="chip" title={state.title}>{state.text}</span>;
-  if (fallbackDivine === undefined) return <span class="chip stale" title="Live price unavailable">–</span>;
-  return <span class="chip stale" title="Price written in the guide; live price unavailable">~{formatPrice(fallbackDivine * qty, exPerDivFallback)}</span>;
+  if (state) return <span class="chip price" title={state.title}>{state.text}</span>;
+  if (fallbackDivine === undefined) return <span class="chip price stale" title="Live price unavailable">–</span>;
+  return <span class="chip price stale" title="Price written in the guide; live price unavailable">~{formatPrice(fallbackDivine * qty, exPerDivFallback)}</span>;
 }

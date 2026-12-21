@@ -13,10 +13,16 @@ const source = z.object({
   note: z.string().optional(),
 });
 
-const priceRef = z.object({
-  slug: z.string(), // currency slug in the market helper data (e.g. "exalted")
-  qty: z.number().default(1),
-  fallbackDivine: z.number().optional(), // used if live prices fail
+// Something a strategy can drop. Shown as an icon on cards and the board, and
+// as a row in the guide's drop panel (with a live price when `priced` is true).
+const drop = z.object({
+  slug: z.string(), // icon and price key
+  label: z.string().optional(), // defaults to the currency name
+  group: z.string().default("Drops"), // heading in the guide's drop panel
+  flag: z.enum(["chase", "unconfirmed"]).optional(), // chase = rare prize; unconfirmed = reported, not verified for 1.0
+  priced: z.boolean().default(true),
+  note: z.string().optional(),
+  fallbackDivine: z.number().optional(),
 });
 
 const base = {
@@ -38,7 +44,10 @@ export const collections = {
       risk: z.enum(["low", "medium", "high"]),
       build: z.string(), // what the character needs to do this
       waystone: z.string().optional(),
-      drops: z.array(priceRef).default([]),
+      featured: z.boolean().default(false), // the home page's "best low-risk pick"
+      icon: z.string().optional(), // tile icon; defaults to the first drop
+      drops: z.array(drop).default([]),
+      boons: z.array(z.object({ title: z.string(), from: z.string() })).default([]),
     }),
   }),
   crafting: defineCollection({
@@ -47,7 +56,7 @@ export const collections = {
       ...base,
       difficulty: z.enum(["beginner", "intermediate", "advanced"]),
       itemTypes: z.array(z.string()).default([]),
-      currencies: z.array(priceRef).default([]),
+      icon: z.string().optional(),
     }),
   }),
 };

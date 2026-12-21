@@ -1,13 +1,21 @@
 ---
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import FarmTable from "../../components/FarmTable.tsx";
-import { url } from "../../lib/site";
-const rows = (await getCollection("farming")).map((e) => ({ ...e.data, title: e.data.title, href: url(`/farming/${e.id}/`) }))
-  .map(({ title, href, tier, investment, speed, risk, build, summary }) => ({ title, href, tier, investment, speed, risk, build, summary }));
+import DropIcons from "../../components/DropIcons.astro";
+import { bySort, dropIcons, farmHref } from "../../lib/guides";
+const farming = (await getCollection("farming")).sort(bySort);
+const dots = (n: number) => "●".repeat(n) + "○".repeat(3 - n);
+const lvl = (v: string) => ({ low: 1, medium: 2, high: 3, slow: 1, fast: 3 } as Record<string, number>)[v] ?? 2;
 ---
-<Base title="Farming strategies">
-  <h1>Farming strategies</h1>
-  <p class="meta">Tiers are launch-week creator consensus, not measured profit. Click a column to sort.</p>
-  <FarmTable client:load rows={rows} />
+<Base title="Farming strategies" nav="farming">
+  <h1>Farming <span>strategies</span></h1>
+  <p class="lead">Each card shows what the strategy can drop. Purple-framed icons are chase items. Tiers are launch-week creator consensus, not measured profit.</p>
+  <div class="grid3" style="margin-top:1.6rem">{farming.map((e) => (
+    <a class={`tcard ${e.data.tier}`} href={farmHref(e)}>
+      <div class="top"><span class={`tier ${e.data.tier}`}>{e.data.tier}</span><h3>{e.data.title}</h3></div>
+      <DropIcons icons={dropIcons(e.data)} />
+      <p>{e.data.summary}</p>
+      <div class="dots">{dots(lvl(e.data.investment))} {dots(e.data.speed === "medium" ? 2 : lvl(e.data.speed))} {dots(lvl(e.data.risk))} <span class="meta" style="letter-spacing:0">invest · speed · risk</span></div>
+    </a>
+  ))}</div>
 </Base>

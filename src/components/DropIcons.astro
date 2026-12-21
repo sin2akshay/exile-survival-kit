@@ -1,0 +1,9 @@
+---
+import type { DropIcon } from "../lib/guides";
+interface Props { icons: DropIcon[]; max?: number }
+const { icons, max = 6 } = Astro.props;
+const shown = icons.slice(0, max);
+const rest = icons.length - shown.length;
+---
+{icons.length === 0 ? <span class="none" title="Drop list still being written">–</span> : (
+<div class="drops">{shown.map((d) => <div class={`dr ${d.flag ?? ""}`} title={d.label}><img src={d.src} alt={d.label} loading="lazy" /></div>)}{rest > 0 && <div class="dr more" title={`${rest} more`}>+{rest}</div>}</div>)}

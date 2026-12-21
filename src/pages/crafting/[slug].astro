@@ -1,20 +1,32 @@
 ---
 import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import GuideMeta from "../../components/GuideMeta.astro";
-import Currency from "../../components/Currency.astro";
+import { url } from "../../lib/site";
 export async function getStaticPaths() {
   return (await getCollection("crafting")).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;
 const d = entry.data;
 const { Content } = await render(entry);
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+const conf = { verified: "Verified in game.", consensus: "Creator consensus. Not yet verified in game.", draft: "Draft. Details are still missing." }[d.confidence];
 ---
-<Base title={d.title} description={d.summary}>
+<Base title={d.title} description={d.summary} nav="crafting">
+  <div class="crumb"><a href={url("/crafting/")}>Crafting</a> / {d.title}</div>
   <h1>{d.title}</h1>
-  <p>{d.summary}</p>
-  <div class="tags"><span class="tag">{d.difficulty}</span>{d.itemTypes.map((t) => <span class="tag">{t}</span>)}</div>
-  {d.currencies.length > 0 && <><h2>Currency you'll use (live prices)</h2><ul>{d.currencies.map((x) => <li><Currency slug={x.slug} qty={x.qty} price fallbackDivine={x.fallbackDivine} /></li>)}</ul></>}
-  <Content />
-  <GuideMeta data={d} />
+  <p class="lead">{d.summary}</p>
+  <div class="strip">
+    <div><small>Difficulty</small><b>{cap(d.difficulty)}</b></div>
+    {d.itemTypes.length > 0 && <div><small>Items</small><b style="font-size:1.1rem">{d.itemTypes.join(", ")}</b></div>}
+    <div><small>Checked</small><b>{d.validFor} · {d.checked.toISOString().slice(0, 10)}</b></div>
+  </div>
+  <div class="cols">
+    <div class="prose"><Content /></div>
+    <aside class="side">
+      <div class={`conf ${d.confidence === "verified" ? "verified" : ""}`} style="margin-top:0">◐ {conf}</div>
+      <h2 class="s2">Sources</h2>
+      <p class="meta">Checked against these pages and restated in our own words.</p>
+      <ul class="src" style="padding-left:1.1rem;margin-top:.5rem">{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}</ul>
+    </aside>
+  </div>
 </Base>

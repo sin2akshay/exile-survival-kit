@@ -10,12 +10,26 @@ waystone: Tier 15, rolled with an Orb of Alchemy (an Exalted Orb if you want ext
 validFor: "1.0"
 checked: 2026-12-21
 confidence: consensus
+featured: true
+icon: perfect-flux
 drops:
-  - { slug: expedition-logbook, qty: 1, fallbackDivine: 0.5 }
-  - { slug: perfect-flux, qty: 1, fallbackDivine: 3 }
+  - { slug: divine, group: Currency, note: "up to 10 at once from Remnants", fallbackDivine: 1 }
+  - { slug: perfect-flux, group: Currency, fallbackDivine: 3 }
+  - { slug: expedition-logbook, group: Currency, fallbackDivine: 0.5 }
+  - { slug: runic-alloy, label: "Alloys (13 kinds)", group: Crafting, priced: false }
+  - { slug: olroths-saga, label: "Sagas", group: Crafting, priced: false }
+  - { slug: emergent-vigour, label: "Emergent Augments", group: Rare, flag: chase, priced: false, note: "the rarest Expedition item" }
+  - { slug: mirror-of-kalandra, group: Rare, flag: unconfirmed, priced: false, note: "reported, but no 1.0 source confirms it" }
+boons:
+  - { title: "+1 passive point", from: "Olroth's boon" }
+  - { title: "+10 maximum Spirit", from: "Uhtred's boon" }
+  - { title: "+5% to all elemental resistances", from: "Vorana's boon" }
+  - { title: "5% increased maximum Life and Mana", from: "Medved's boon" }
 sources:
   - { title: "ConquestCapped: PoE 2 1.0 farming tier list", url: "https://conquestcapped.com/guides/path-of-exile-2/farming-tier-list/", note: "tier, atlas nodes, drop values (updated 13 Dec 2026)" }
   - { title: "MagicFinder: PoE2 1.0 currency farming guide", url: "https://magicfinder.io/poe2-currency-farming-guide", note: "waystone and rarity advice; independent of the first source" }
+  - { title: "ConquestCapped: PoE 2 Expedition rewards (1.0)", url: "https://conquestcapped.com/guides/path-of-exile-2/expedition-rewards/", note: "boons, currency, alloys, uniques" }
+  - { title: "ConquestCapped: PoE 2 Expedition guide (1.0)", url: "https://conquestcapped.com/guides/path-of-exile-2/expedition-league-guide/", note: "Grand Expedition mechanics" }
 ---
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
@@ -43,4 +57,16 @@ Nobody has tracked profit over a full week of 1.0 yet. The tier comes from creat
 
 ## What it pays
 
-The two drops the sources single out are the Expedition Logbook and Perfect Flux. The prices below are live. The figures written in the guide (about 0.5 Divine for a Logbook and about 3 for Perfect Flux, per region as quoted by ConquestCapped) are the fallback if the live data can't load.
+Most of the value is raw currency, permanent character bonuses and crafting materials, not one headline drop.
+
+- **Currency:** Remnant rewards can include Divine Orbs, up to 10 at once, and the chests hold more currency. The Divine total is the main income, but no source gives a reliable average.
+- **Permanent boons:** once per character each, a Remnant reward can give a passive point, Spirit, resistances or life and mana. They are listed on this page.
+- **Crafting items:** Perfect Flux and the other fluxes, 13 kinds of Alloy, Runic runes and Sagas, which force a boss into your next Logbook region.
+- **Rare items:** Emergent Augments from the Aberration are the rarest Expedition drop. Expedition bosses have a low chance to drop Lineage supports, and Olroth drops one of his uniques every kill.
+- **Logbooks** never drop inside a Grand Expedition.
+
+<Callout kind="note" title="Mirror of Kalandra">
+Players report the Mirror as a possible reward, but none of the 1.0 Expedition pages we read mention it. One page says the Mirror has no farmable source. We show it as unconfirmed until someone verifies it.
+</Callout>
+
+The prices in the panel are live. The figures written in the guide (about 0.5 Divine for a Logbook and about 3 for Perfect Flux, per ConquestCapped) are the fallback if the live data can't load.

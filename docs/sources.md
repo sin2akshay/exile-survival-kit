@@ -10,12 +10,19 @@ Used to write and fact-check guides. We link and restate; we never copy text. Da
 | [MMOPixel atlas farming](https://www.mmopixel.com/news/poe-2-1-0-atlas-farming-passive-nodes-for-currency-loot) | Atlas passive nodes | Not yet read; shop-affiliated, cross-check |
 | [Musabots](https://musabots.com/blog/poe2-currency-farming), [Techsngames](https://techsngames.com/path-of-exile-2-currency-farming/), [MMOGAH](https://www.mmogah.com/news/path-of-exile-2/poe-2-10-top-5-currency-farming-methods-how-to-make-100-divines-fast), [AOEAH](https://www.aoeah.com/news/4955--poe-2-10-atlas-tree--map-farming-strategies-conquerors-of-wraeclast) | More 1.0 strategy lists | Not yet read; several are currency-seller blogs, treat income claims sceptically |
 
+| [ConquestCapped Expedition rewards](https://conquestcapped.com/guides/path-of-exile-2/expedition-rewards/), [Expedition guide](https://conquestcapped.com/guides/path-of-exile-2/expedition-league-guide/) | Boons, currency, alloys, Grand Expedition mechanics | Read 2026-12-21; no mention of Mirror of Kalandra |
+| [ConquestCapped Ritual rewards](https://conquestcapped.com/guides/path-of-exile-2/ritual-rewards/) | Favours, Headhunter and Mageblood sources, King and Bodach drops | Chances are community estimates |
+| [Mobalytics currency guide](https://mobalytics.gg/poe-2/profile/paintmaster/guides/how-to-make-currency-as-new-player) | Abyss trick, atlas nodes | **Stale**: dated 24 Jan 2026, pre-1.0 |
+| [Maxroll currency meta](https://maxroll.gg/poe2/meta/currency-meta) | Early Access strategy setups | **Stale**: Early Access (Dec 2024) |
+
 ## Crafting
 | Source | Covers |
 |---|---|
 | [ConquestCapped crafting](https://conquestcapped.com/guides/path-of-exile-2/crafting/) | Flow, item levels, Greater/Perfect orb mod levels, desecration, fracturing |
 | [allthings.how crafting](https://allthings.how/path-of-exile-2-crafting-guide/) | Orb behaviours, essences, omens, affix limits |
 | [pathofexile2wiki crafting](https://www.pathofexile2wiki.wiki/guide/poe2-crafting) | Flowchart, stop-loss rules |
+| [Mobalytics crafting guide](https://mobalytics.gg/poe-2/profile/perra/guides/poe2-crafting-guide) | Fracture, chaos-spam and desecrate sequences for amulets, jewels, weapons | **Stale**: dated 30 Jun 2026, no 1.0 numbers; useful for method only |
+| [outputlag](https://outputlag.com/guides/path-of-exile-2-how-to-craft-1-0-crafting-guide/) | Essence numbers, omens, Crimson Iron, quality | Read 2026-12-21 |
 | Not yet read: [outputlag](https://outputlag.com/guides/path-of-exile-2-how-to-craft-1-0-crafting-guide/), [poe2crafting.com](https://poe2crafting.com/guides), [metabot.gg](https://metabot.gg/en/path-of-exile-2/guides/crafting-guide), [waypost.gg](https://waypost.gg/poe-2/crafting), [pathofexile2guide.com](https://pathofexile2guide.com/crafting-guide/) | |
 
 ## Not reachable from our tooling (check by hand)
@@ -24,4 +31,5 @@ Maxroll PoE2, YouTube creators, Reddit, and creator spreadsheets were not readab
 ## Known gaps
 - Setup details (waystone tier, tablets, Atlas) are missing for most strategies except Grand Expedition.
 - Greater/Perfect orb minimum mod levels come from one source.
+- Mirror of Kalandra from Expedition is reported by players but not confirmed by any 1.0 source we read.
 - Whether Alchemy works on Magic items differs between sources.

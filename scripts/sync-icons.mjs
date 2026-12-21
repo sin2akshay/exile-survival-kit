@@ -7,7 +7,9 @@ import { join, resolve } from "node:path";
 const src = resolve(process.argv[2] ?? "../poe-market-helper/data/assets");
 const manifest = JSON.parse(readFileSync(join(src, "manifest.json"), "utf8"));
 const slugs = JSON.parse(readFileSync("src/data/currency-slugs.json", "utf8"));
-const names = {};
+// Unique-item icons (headhunter.png, mageblood.png) are copied by hand from the market helper's manifest.urls and
+// listed in src/data/currency-names.json; this script keeps any existing names.
+const names = existsSync("src/data/currency-names.json") ? JSON.parse(readFileSync("src/data/currency-names.json", "utf8")) : {};
 let missing = [];
 for (const slug of slugs) {
   const file = manifest.currency[slug];

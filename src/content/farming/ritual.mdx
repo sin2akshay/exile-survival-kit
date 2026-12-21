@@ -9,13 +9,19 @@ build: Fast boss killing
 validFor: "1.0"
 checked: 2026-12-21
 confidence: draft
+icon: omen-of-chance
 drops:
-  - { slug: omen-of-chance, fallbackDivine: 19 }
-  - { slug: head-of-the-king, fallbackDivine: 2.8 }
-  - { slug: omen-of-whittling, fallbackDivine: 2 }
+  - { slug: headhunter, group: Chase uniques, flag: chase, priced: false, note: "a belt; most likely from Tainted Rituals with Spreading Darkness" }
+  - { slug: mageblood, group: Chase uniques, flag: chase, priced: false, note: "a rare offer from the Rite of the Nameless" }
+  - { slug: omen-of-chance, group: Omens, fallbackDivine: 19 }
+  - { slug: omen-of-sinistral-erasure, group: Omens, fallbackDivine: 2.5 }
+  - { slug: omen-of-sanctification, group: Omens, priced: true }
+  - { slug: omen-of-whittling, group: Omens, fallbackDivine: 2 }
+  - { slug: head-of-the-king, group: Boss, fallbackDivine: 2.8 }
 sources:
   - { title: "ConquestCapped: PoE 2 1.0 farming tier list", url: "https://conquestcapped.com/guides/path-of-exile-2/farming-tier-list/", note: "tier, investment, drop values (13 Dec 2026)" }
   - { title: "MagicFinder: PoE2 1.0 currency farming guide", url: "https://magicfinder.io/poe2-currency-farming-guide" }
+  - { title: "ConquestCapped: PoE 2 Ritual rewards (1.0)", url: "https://conquestcapped.com/guides/path-of-exile-2/ritual-rewards/", note: "Favours, chase uniques, boss drops; chances are community estimates (12 Dec 2026)" }
   - { title: "Musabots: PoE2 currency farming at 1.0 launch", url: "https://musabots.com/blog/poe2-currency-farming", note: "currency-seller blog; income claims are player reports" }
 ---
 import Callout from "../../components/Callout.astro";
@@ -35,6 +41,17 @@ Ritual pays out omens and sometimes unique items. Omens are bought with Tribute.
 - **A player report of 10 or more Divine Orbs in a 3 to 4 hour session exists,** but it is unverified.
 - **1.0 change:** four Chaotic omens were removed, including Omen of Chaotic Rarity. Old guides that mention them are out of date.
 
-## Drop values (ConquestCapped)
+## Chase items
 
-The live prices appear above. The guide's fallback figures are about 19 Divine for an Omen of Chance, about 2 to 2.7 each for the Whittling, Annulment and Erasure omens, and about 2.8 for a Head of the King.
+- **Headhunter:** a belt, most likely from Tainted Rituals with the Spreading Darkness Atlas node. Its Strength and Dexterity bonus is 10 to 20 in 1.0.
+- **Mageblood:** a rare offer from the Rite of the Nameless with Hour of the Nameless, and also possible from Tainted Rituals. ConquestCapped advises keeping at least 2,000 Tribute spare so you can defer it.
+- Random uniques can also appear in your Favours. With Spreading Darkness, half match the Ritual's item type.
+
+## Bosses
+
+- **The King in the Mists** always drops a Head of the King (it starts the Rite of the Nameless) and at least one Ritual omen.
+- **The Bodach** always drops a unique from its pool, with Vestige of Darkness the most common (about 56%). Each kill gives 3 Ritual Atlas points. These chances are community estimates from a small sample.
+
+## Prices
+
+Live prices appear on the right. The fallback figures are from ConquestCapped: about 19 Divine for an Omen of Chance and about 2 to 2.7 each for the Whittling, Annulment and Erasure omens.
