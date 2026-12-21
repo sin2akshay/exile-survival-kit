@@ -4,25 +4,60 @@ import Base from "../../layouts/Base.astro";
 import Tile from "../../components/Tile.astro";
 import { url, guideBaseIcon } from "../../lib/site";
 const all = (await getCollection("crafting")).sort((a, b) => a.data.title.localeCompare(b.data.title));
-const groups = [
-  { title: "Item crafting guides", blurb: "A full craft for one kind of item, from base to finished.", list: all.filter((e) => e.data.group === "item") },
-  { title: "Techniques", blurb: "How each crafting tool works, so you can mix them yourself.", list: all.filter((e) => e.data.group === "technique") },
-  { title: "Gearing and pricing", blurb: "What to upgrade first and how to sell what you make.", list: all.filter((e) => e.data.group === "general") },
-];
+const slotSection = (slot: string, title: string, blurb: string) => ({ id: slot, title, blurb, list: all.filter((e) => e.data.group === "item" && e.data.slot === slot) });
+const sections = [
+  slotSection("weapon", "Weapons", "Bows, crossbows, staves, wands, swords, maces and spears."),
+  slotSection("body-armour", "Body armour", "Energy Shield, evasion and armour chests."),
+  slotSection("helmet", "Helmets", "Helmet crafts."),
+  slotSection("gloves-boots", "Gloves and boots", "Gloves, and boots including movement speed."),
+  slotSection("shield", "Shields", "Shields and bucklers."),
+  slotSection("jewellery", "Jewellery", "Amulets, rings and belts."),
+  { id: "techniques", title: "Techniques", blurb: "How each crafting tool works, so you can mix them yourself.", list: all.filter((e) => e.data.group === "technique") },
+  { id: "general", title: "Gearing and pricing", blurb: "What to upgrade first and how to sell what you make.", list: all.filter((e) => e.data.group === "general") },
+].filter((s) => s.list.length > 0);
 ---
 <Base title="Crafting guides" nav="crafting">
   <h1>Crafting <span>guides</span></h1>
   <p class="lead">Step by step, with the orb to use at each step and what to do when a step goes wrong.</p>
-  {groups.map((g) => g.list.length > 0 && (<>
-    <h2 style="margin-top:2rem">{g.title}</h2>
-    <p class="lead" style="font-size:1rem">{g.blurb}</p>
-    <div class="grid3" style="margin-top:1rem">{g.list.map((e) => (
-    <a class="tcard" style="--c:var(--gold)" href={url(`/crafting/${e.id}/`)}>
-      {guideBaseIcon(e.id) && <div class="artbox"><img src={guideBaseIcon(e.id)} alt="" loading="lazy" /></div>}
-      <div class="top">{!guideBaseIcon(e.id) && <Tile slug={e.data.icon} size="sm" />}<h3>{e.data.title}</h3></div>
-      <p>{e.data.summary}</p>
-      <div class="meta">{e.data.difficulty}{e.data.itemTypes.length ? " · " + e.data.itemTypes.join(", ") : ""}{e.data.confidence === "draft" ? " · draft" : ""}</div>
-    </a>
-    ))}</div>
-  </>))}
+  <nav class="jump" aria-label="Sections">
+    {sections.map((s) => <a href={`#${s.id}`}>{s.title} <small>{s.list.length}</small></a>)}
+  </nav>
+  <div class="filters" role="group" aria-label="Filter guides by budget" id="bfilter">
+    <span>Show</span>
+    <button class="chip on" data-b="all" aria-pressed="true">All</button>
+    <button class="chip" data-b="budget" aria-pressed="false">Budget</button>
+    <button class="chip" data-b="endgame" aria-pressed="false">Endgame</button>
+  </div>
+  {sections.map((g) => (
+    <section class="csec" id={g.id}>
+      <h2>{g.title}</h2>
+      <p class="lead" style="font-size:1rem">{g.blurb}</p>
+      <div class="grid3" style="margin-top:1rem">{g.list.map((e) => (
+        <a class="tcard" style="--c:var(--gold)" href={url(`/crafting/${e.id}/`)} data-b={e.data.budget ?? "other"}>
+          {guideBaseIcon(e.id) && <div class="artbox"><img src={guideBaseIcon(e.id)} alt="" loading="lazy" /></div>}
+          <div class="top">{!guideBaseIcon(e.id) && <Tile slug={e.data.icon} size="sm" />}<h3>{e.data.title}</h3></div>
+          <p>{e.data.summary}</p>
+          <div class="meta">{e.data.budget && <b class={`btag ${e.data.budget}`}>{e.data.budget}</b>}{e.data.difficulty}{e.data.itemTypes.length ? " · " + e.data.itemTypes.join(", ") : ""}{e.data.confidence === "draft" ? " · draft" : ""}</div>
+        </a>
+      ))}</div>
+    </section>
+  ))}
 </Base>
+<script is:inline>
+  (function () {
+    var bar = document.getElementById("bfilter"); if (!bar) return;
+    bar.addEventListener("click", function (ev) {
+      var btn = ev.target.closest("button[data-b]"); if (!btn) return;
+      var want = btn.getAttribute("data-b");
+      bar.querySelectorAll("button").forEach(function (b) { var on = b === btn; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+      document.querySelectorAll(".csec").forEach(function (sec) {
+        var any = false;
+        sec.querySelectorAll(".tcard").forEach(function (c) {
+          var show = want === "all" || c.getAttribute("data-b") === want;
+          c.hidden = !show; if (show) any = true;
+        });
+        sec.hidden = !any;
+      });
+    });
+  })();
+</script>

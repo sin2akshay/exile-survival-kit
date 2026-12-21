@@ -58,6 +58,8 @@ export const collections = {
       difficulty: z.enum(["beginner", "intermediate", "advanced"]),
       itemTypes: z.array(z.string()).default([]),
       group: z.enum(["technique", "item", "general"]).default("technique"),
+      slot: z.enum(["weapon", "body-armour", "helmet", "gloves-boots", "shield", "jewellery"]).optional(),
+      budget: z.enum(["budget", "endgame"]).optional(),
       icon: z.string().optional(),
     }),
   }),

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.0 (2026-12-21)
+- The crafting page is split into sections by slot: Weapons, Body armour, Helmets, Gloves and boots, Shields, Jewellery, then Techniques and Gearing and pricing. Jump links with counts at the top, and Budget and Endgame filter chips. Guides have `slot` and optional `budget` fields in their frontmatter.
+
 ## 0.8.0 (2026-12-21)
 - Creator setups folded into Grand Expedition (two fubgun videos), Ritual and the boss rush (ronarray), Abyss (redviles against MisoxShiru) and Breach gifts (SaVeQ), each linked to the video and timestamp. Ritual, boss rush and Abyss move from draft to creator consensus. Breach stays draft because part of its data is from the previous league.
 - New crafting guides: budget physical bow (fubgun) and greatsword (ronarray), with item cards. Belt and Forgemarks guides now carry SaVeQ's and Belton's material and move out of draft.

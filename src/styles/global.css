@@ -175,3 +175,9 @@ nav.top .brand{margin-right:.2rem}
 .ghero2 h1{flex:1 1 280px;min-width:0}.ghero2{flex-wrap:wrap}
 .ic-art{max-height:150px;max-width:130px;filter:drop-shadow(0 6px 8px #000c)}
 @media(max-width:700px){.artpanel{width:130px;height:180px}.artpanel img{max-height:150px}.artbox{height:150px}.artbox img{max-height:128px}}
+.jump{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 .8rem}
+.jump a{font:600 1rem "Barlow Condensed";color:#c9d4e3;background:var(--panel);border:1px solid var(--line);padding:.25rem .8rem}
+.jump a:hover{border-color:var(--amber);color:#fff}.jump small{color:var(--mute);margin-left:.2rem}
+.csec{scroll-margin-top:1rem;margin-top:2rem}.csec[hidden],.tcard[hidden]{display:none}
+.btag{font:700 .75rem "Barlow Condensed";text-transform:uppercase;letter-spacing:.04em;padding:.05rem .4rem;margin-right:.5rem;border:1px solid}
+.btag.budget{color:#58d68d;border-color:#2c6b47}.btag.endgame{color:#ffb23e;border-color:#6b4b1c}
