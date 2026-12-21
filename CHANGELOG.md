@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.0 (2026-12-21)
+- Rewrote every guide as direct steps. Attribution phrasing ("X says", "per the video") is gone from the body.
+- Credits, video links and timestamps now sit in a "References" section at the bottom of each guide. Unverified flags stay as short neutral notes.
+- Farming guide "Sources" list no longer shows per-source commentary.
+- KB README now holds the writing style rules.
+
 ## 0.14.1 (2026-12-21)
 - Base art for every crafting index tile (two-hand sword, maces, dagger, sceptre, quarterstaff, focus, quiver). Axe and Flail tiles removed: the trade site has no stock of either, so no art could be fetched: bases listed in `src/data/tile-bases.json` are fetched by the "Fetch base icons" Action. Guide cards now name a base that has art (Claymore, Leaden Greathammer, Azure Amulet, Gelid Staff, Rawhide Boots).
 

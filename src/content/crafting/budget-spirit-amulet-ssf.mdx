@@ -23,21 +23,21 @@ import Branch from "../../components/Branch.astro";
 import ItemCard from "../../components/ItemCard.astro";
 
 <Callout kind="warn" title="Community guide, partly checked">
-This is a guide Akshay submitted. I restated it and checked what poe2db lists. <strong>Confirmed:</strong> Gnawed Collarbone desecrates a Rare amulet, ring or belt and only works up to item level 64, which fits the level 25 to 35 base. Sanguar Oil exists and applies to amulets and rings. <strong>Not confirmed:</strong> poe2db describes Sanguar Oil as an Upgrading Forgemark that raises a mod's tier at the bench. It doesn't mention fracturing or locking mods, so the "protect these mods through a reforge" use comes from the guide alone. Greater Essence of Opulence does add a guaranteed Rarity suffix, but poe2db doesn't say why that would block Spirit. Test with one item before you commit.
+Community guide, restated and checked against poe2db. <strong>Confirmed:</strong> Gnawed Collarbone desecrates a Rare amulet, ring or belt and only works up to item level 64, which fits the level 25 to 35 base. Sanguar Oil exists and applies to amulets and rings. <strong>Not confirmed:</strong> poe2db describes Sanguar Oil as an Upgrading Forgemark that raises a mod's tier at the bench. It does not mention fracturing or locking mods, so the "protect these mods through a reforge" use comes from the guide alone. Greater Essence of Opulence adds a guaranteed Rarity suffix, but poe2db does not say why that would block Spirit. Test with one item before you commit.
 </Callout>
 
 **Target:** an amulet with **+2 to the skill you want** and **30 or more Spirit**.
 
-**Why it's cheap:** it starts from a low item level base and uses Essences, Oil and Collarbones, with no trading. The guide says the market has moved on to +3 and +4 amulets, so expect only about 2 to 4 Divines of profit.
+**Why it's cheap:** it starts from a low item level base and uses Essences, Oil and Collarbones, with no trading. The market has moved on to +3 and +4 amulets, so expect only about 2 to 4 Divines of profit.
 
 ## Preparation
-- Get any amulet of **item level 25 to 35** that already has the +1 skill you want. The guide gambles for them in Act 2 on a high level character.
+- Get any amulet of **item level 25 to 35** that already has the +1 skill you want. Gamble for them in Act 2 on a high level character.
 - If a gamble misses the +1 skill, reroll it with the 3-for-1 reforge from the Act 3 Molten Vault quest. Expect about **1 hit in 50 to 100 gambles**, sometimes a few if you're lucky.
 
 <CraftFlow>
 <Step title="If you got a Magic base, use an Essence" icon="greater-essence-of-the-body">
 Use one <Currency slug="greater-essence-of-the-body" /> (more Life), <Currency slug="greater-essence-of-the-mind" /> (Mana), <Currency slug="greater-essence-of-ruin" /> (Chaos resistance), <Currency slug="greater-essence-of-insulation" /> (Fire), <Currency slug="greater-essence-of-thawing" /> (Cold) or <Currency slug="greater-essence-of-grounding" /> (Lightning). A normal Essence works if you're just starting.
-<Branch when="You're tempted by Essence of Opulence">don't. The guide says <Currency slug="greater-essence-of-opulence" /> bricks the Spirit step later. poe2db confirms it adds a guaranteed item Rarity suffix but doesn't explain the problem.</Branch>
+<Branch when="You're tempted by Essence of Opulence">don't. <Currency slug="greater-essence-of-opulence" /> reportedly bricks the Spirit step later. poe2db confirms it adds a guaranteed item Rarity suffix but does not explain the problem.</Branch>
 <ItemCard rarity="magic" base="Azure Amulet" ilvl={30} mods={[
  { t: "+1 to Level of all Spell Skills", k: "suffix", range: "(1)" },
  { t: "+50 to maximum Life", k: "prefix", range: "(40–59)" },
@@ -66,7 +66,7 @@ Spirit is a prefix on amulets.
 ]} note="Spirit landed: mark the good mods with Sanguar Oil" />
 </Step>
 <Step title="Chaos and Collarbone loop" icon="chaos">
-Use one <Currency slug="chaos" />. If Spirit appears, stop. If not, use a <Currency slug="gnawed-collarbone" />, reveal and pick. If Spirit still isn't there, go back to the Chaos Orb. The guide says you should hit within **10 to 20 tries**.
+Use one <Currency slug="chaos" />. If Spirit appears, stop. If not, use a <Currency slug="gnawed-collarbone" />, reveal and pick. If Spirit still isn't there, go back to the Chaos Orb. Expect to hit within **10 to 20 tries**.
 <Branch when="Chaos removes the wrong mod">the marked mods are meant to be safe from this. If a good mod is removed, your marking wasn't applied. Stop and check before spending more.</Branch>
 </Step>
 </CraftFlow>
@@ -78,3 +78,7 @@ Use one <Currency slug="chaos" />. If Spirit appears, stop. If not, use a <Curre
  { t: "+31 to maximum Life", k: "prefix" },
  { t: "+21% to Fire Resistance", k: "suffix" },
 ]} note="Spirit range from RePoE tiers up to this item level. Marked mods not shown" />
+
+## References
+- Community guide submitted by Akshay (author not named).
+- poe2db: [Gnawed Collarbone](https://poe2db.tw/us/Gnawed_Collarbone), [Sanguar Oil](https://poe2db.tw/us/Sanguar_Oil), [Greater Essence of Opulence](https://poe2db.tw/us/Greater_Essence_of_Opulence).

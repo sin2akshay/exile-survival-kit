@@ -21,10 +21,10 @@ import Branch from "../../components/Branch.astro";
 import ItemCard from "../../components/ItemCard.astro";
 
 <Callout kind="warn" title="Draft">
-The source is a worked-example guide from a creator video, last updated 7 Dec 2026, and its prices are from 0.5. I kept the method and left out the numbers.
+Method only: the worked example is from a guide last updated 7 Dec 2026, and its prices are from 0.5, so no prices are given.
 </Callout>
 
-**Target:** a cheap evasion base with Tier 1 evasion, Tier 1 resistances and one fractured line. The source's Slipstrike Vest example fractured 110 percent increased evasion.
+**Target:** a cheap evasion base with Tier 1 evasion, Tier 1 resistances and one fractured line. The worked example on a Slipstrike Vest fractured 110 percent increased evasion.
 
 <Callout kind="note" title="Warping rune option">
 <Currency slug="medveds-tending" /> (Body Armour) lets Soul mods roll: life, mana and spirit percent and hybrid defence and spirit lines (RePoE). See <a href="../warping-runes/">Warping runes</a>. Effects other than Katla's Gloom are from game data and unverified.
@@ -46,7 +46,7 @@ Item level 82, ideally with sockets.
 </Step>
 <Step title="Fracture a Tier 1 mod" icon="fracturing-orb">
 <Currency slug="fracturing-orb" /> with four mods.
-<Branch when="It fractured junk">discard the base. The source says a later reroll doesn't save it.</Branch>
+<Branch when="It fractured junk">discard the base. A later reroll does not save it.</Branch>
 <ItemCard rarity="rare" base="Slipstrike Vest" ilvl={82} mods={[
  { t: "106% increased Evasion Rating", k: "fractured", range: "(101–110)" },
  { t: "+238 to maximum Life", k: "prefix", range: "(225–250)" },
@@ -77,3 +77,6 @@ Use <Currency slug="omen-of-dextral-exaltation" /> and <Currency slug="omen-of-g
 ]} note="finished, with quality and runes not shown" />
 </Step>
 </CraftFlow>
+
+## References
+- Guides-Factory, [PoE2 body armour crafting guide](https://guides-factory.com/guides/poe2-body-armour-crafting-guide) (updated 7 Dec 2026).

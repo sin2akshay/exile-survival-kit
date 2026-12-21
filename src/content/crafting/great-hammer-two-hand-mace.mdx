@@ -21,11 +21,11 @@ import Step from "../../components/Step.astro";
 import Branch from "../../components/Branch.astro";
 import ItemCard from "../../components/ItemCard.astro";
 
-<Callout kind="warn" title="One creator">
-Diztoh calls this "predeterministic" once you have the base ([0:07](https://youtu.be/Z3SUGNgGlSk?t=7)). He priced a 780 pDPS result at about 70 Divines, with the base itself worth about 30, so the margin is about 2x. Astri's Creativity is getting pricier as more people use it.
+<Callout kind="warn" title="Unverified">
+Prices are one creator's December estimate: a 780 physical DPS result sells for about 70 Divines against a base worth about 30. Astri's Creativity is getting pricier as more people use it.
 </Callout>
 
-**Base:** a Massive Greathammer, normal rarity, item level 82, with three augmentable sockets, uncorrupted, about 3 Divines ([0:14](https://youtu.be/Z3SUGNgGlSk?t=14)).
+**Base:** a Massive Greathammer, normal rarity, item level 82, with three augmentable sockets, uncorrupted, about 3 Divines. The craft is deterministic once you hold the base.
 
 <Callout kind="note" title="Warping rune option">
 <Currency slug="thruds-might" /> (Weapon) lets Destruction mods roll: physical, elemental, chaos and mana modifier effect (RePoE). See <a href="../warping-runes/">Warping runes</a>. Effects other than Katla's Gloom are from game data and unverified.
@@ -33,14 +33,14 @@ Diztoh calls this "predeterministic" once you have the base ([0:07](https://yout
 
 <CraftFlow>
 <Step title="Transmute for the hybrid prefix" icon="transmute">
-Use <Currency slug="transmute" /> to hit the physical and accuracy hybrid prefix. If it misses, annul and retry. The same mod can carry a useful suffix such as attack speed or +melee ([0:44](https://youtu.be/Z3SUGNgGlSk?t=44)).
+Use <Currency slug="transmute" /> to hit the physical and accuracy hybrid prefix. If it misses, use an <Currency slug="annul" /> and retry. The same mod can carry a useful suffix such as attack speed or +melee.
 <ItemCard rarity="magic" base="Leaden Greathammer" ilvl={82} mods={[
  { t: "77% increased Physical Damage, +188 to Accuracy Rating", k: "prefix", range: "(75–79) / (175–200)" },
  { t: "27% increased Attack Speed", k: "suffix", range: "(26–28)" },
 ]} note="a magic hammer with the hybrid prefix" />
 </Step>
 <Step title="Greater Essence of Abrasion" icon="greater-essence-of-abrasion">
-<Currency slug="greater-essence-of-abrasion" /> for flat physical damage ([1:49](https://youtu.be/Z3SUGNgGlSk?t=109)).
+<Currency slug="greater-essence-of-abrasion" /> for flat physical damage.
 <ItemCard rarity="rare" base="Leaden Greathammer" ilvl={82} mods={[
  { t: "77% increased Physical Damage, +188 to Accuracy Rating", k: "prefix", range: "(75–79) / (175–200)" },
  { t: "Adds 42 to 72 Physical Damage", k: "prefix", range: "(34–51) / (58–86)" },
@@ -48,7 +48,7 @@ Use <Currency slug="transmute" /> to hit the physical and accuracy hybrid prefix
 ]} note="after the Greater Essence of Abrasion" />
 </Step>
 <Step title="Kurgal desecration" icon="omen-of-the-blackblooded">
-<Currency slug="omen-of-the-blackblooded" /> forces the Kurgal desecration, the mace-specific modifier. With <Currency slug="omen-of-sinistral-necromancy" /> and a <Currency slug="preserved-jawbone" /> it gives increased physical damage, but with reduced attack speed. That is the downside of this method ([2:07](https://youtu.be/Z3SUGNgGlSk?t=127)).
+<Currency slug="omen-of-the-blackblooded" /> forces the Kurgal desecration, the mace-specific modifier. Add <Currency slug="omen-of-sinistral-necromancy" /> and a <Currency slug="preserved-jawbone" /> to reveal increased physical damage. It comes with reduced attack speed, which is the cost of this route.
 <ItemCard rarity="rare" base="Leaden Greathammer" ilvl={82} mods={[
  { t: "77% increased Physical Damage, +188 to Accuracy Rating", k: "prefix", range: "(75–79) / (175–200)" },
  { t: "Adds 42 to 72 Physical Damage", k: "prefix", range: "(34–51) / (58–86)" },
@@ -57,8 +57,8 @@ Use <Currency slug="transmute" /> to hit the physical and accuracy hybrid prefix
 ]} note="the revealed desecrated prefix adds increased physical damage" />
 </Step>
 <Step title="Suffixes and +levels" icon="omen-of-greater-exaltation">
-<Currency slug="omen-of-greater-exaltation" /> and a <Currency slug="greater-exalted-orb" /> for suffixes (he got strength and attack speed). To add +levels, use <Currency slug="astrids-creativity" /> and a <Currency slug="perfect-essence-of-battle" />, hoping attack speed isn't the mod it removes ([2:41](https://youtu.be/Z3SUGNgGlSk?t=161)).
-<Branch when="Attack speed gets removed">try the Exalt step again. There is no recovery step in the video.</Branch>
+<Currency slug="omen-of-greater-exaltation" /> and a <Currency slug="greater-exalted-orb" /> for suffixes (aim for strength and attack speed). To add +levels, use <Currency slug="astrids-creativity" /> and a <Currency slug="perfect-essence-of-battle" />. It removes a suffix, so hope attack speed is not the one lost.
+<Branch when="Attack speed gets removed">repeat the Exalt step. No recovery step is known.</Branch>
 <ItemCard rarity="rare" base="Leaden Greathammer" ilvl={82} mods={[
  { t: "77% increased Physical Damage, +188 to Accuracy Rating", k: "prefix", range: "(75–79) / (175–200)" },
  { t: "Adds 42 to 72 Physical Damage", k: "prefix", range: "(34–51) / (58–86)" },
@@ -69,7 +69,7 @@ Use <Currency slug="transmute" /> to hit the physical and accuracy hybrid prefix
 ]} note="the +levels line comes from Perfect Essence of Battle" />
 </Step>
 <Step title="Runes, quality, Divine, fourth socket" icon="masterwork-rune">
-Two <Currency slug="masterwork-rune" /> items and quality to 20, a <Currency slug="divine" />, a Vaal Blacksmith's Infuser for quality, then the Temple of Corruption for a fourth socket. The first run missed the socket but got a 16% increased physical damage enchant ([3:26](https://youtu.be/Z3SUGNgGlSk?t=206)).
+Two <Currency slug="masterwork-rune" /> items and quality to 20, a <Currency slug="divine" />, a Vaal Blacksmith's Infuser for quality, then the Temple of Corruption for a fourth socket. The Temple can also add a 16% increased physical damage enchant instead of the socket.
 <ItemCard rarity="rare" base="Leaden Greathammer" ilvl={82} quality={20} mods={[
  { t: "77% increased Physical Damage, +188 to Accuracy Rating", k: "prefix", range: "(75–79) / (175–200)" },
  { t: "Adds 42 to 72 Physical Damage", k: "prefix", range: "(34–51) / (58–86)" },
@@ -82,7 +82,10 @@ Two <Currency slug="masterwork-rune" /> items and quality to 20, a <Currency slu
 </CraftFlow>
 
 ## A higher-DPS variant
-Avoid sacrificing the socket by starting from a base that already has +levels of all melee. A normal base with no augmentable sockets costs about 2 Chaos, and you risk the fracture. Hitting +levels means you've already won. An exceptional base with levels plus fractured physical damage costs about 250 Divines ([5:29](https://youtu.be/Z3SUGNgGlSk?t=329)). In his second run, +levels came naturally off the Exalt, then three Greater Iron and three Masterwork runes, a Divine for percent physical, and Sanguine Iron on one suffix. The Temple gave the fourth socket ([6:29](https://youtu.be/Z3SUGNgGlSk?t=389)).
+Skip the sacrificed socket by starting from a base that already has +levels of all melee skills. A normal base with no augmentable sockets costs about 2 Chaos, and each fracture attempt is a risk. Hitting +levels means the roll has succeeded. An exceptional base with levels plus fractured physical damage costs about 250 Divines. Finish it with three Greater Iron and three Masterwork runes, a Divine for percent physical, and Sanguine Iron on one suffix. The Temple of Corruption gives the fourth socket.
 
 ## Pricing it
-Shift+Alt on a weapon opens the market panel. Compare by physical DPS, not total DPS, with a count group on +levels and four sockets. Accuracy and light radius mods lower the value ([9:32](https://youtu.be/Z3SUGNgGlSk?t=572)). Buying these needs a lot of gold ([6:22](https://youtu.be/Z3SUGNgGlSk?t=382)).
+Shift+Alt on a weapon opens the market panel. Compare by physical DPS, not total DPS, and filter for +levels and four sockets. Accuracy and light radius mods lower the value. Buying these needs a lot of gold.
+
+## References
+- Diztoh, [great hammer craft](https://youtu.be/Z3SUGNgGlSk): base [0:14](https://youtu.be/Z3SUGNgGlSk?t=14), transmute [0:44](https://youtu.be/Z3SUGNgGlSk?t=44), Abrasion [1:49](https://youtu.be/Z3SUGNgGlSk?t=109), Kurgal desecration [2:07](https://youtu.be/Z3SUGNgGlSk?t=127), suffixes and levels [2:41](https://youtu.be/Z3SUGNgGlSk?t=161), runes and Temple [3:26](https://youtu.be/Z3SUGNgGlSk?t=206), higher-DPS variant [5:29](https://youtu.be/Z3SUGNgGlSk?t=329) and [6:29](https://youtu.be/Z3SUGNgGlSk?t=389), gold cost [6:22](https://youtu.be/Z3SUGNgGlSk?t=382), pricing [9:32](https://youtu.be/Z3SUGNgGlSk?t=572).

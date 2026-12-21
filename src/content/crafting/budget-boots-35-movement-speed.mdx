@@ -24,7 +24,7 @@ import Branch from "../../components/Branch.astro";
 import ItemCard from "../../components/ItemCard.astro";
 
 <Callout kind="warn" title="Draft: one community post">
-This is one Reddit player's method, written at 1.0 launch, and the author says he suspects it will be nerfed. The 35% figure fits the game data (35% is the top Movement Speed tier, from item level 82), and the Essence and Thread behave as described on poe2db. The "protect mods through a reforge" use of Sanguar Thread and the later steps are from the post alone.
+This is one Reddit player's method, written at 1.0 launch. The author expects it to be nerfed. The 35% figure fits the game data (35% is the top Movement Speed tier, from item level 82), and the Essence and Thread behave as described on poe2db. The "protect mods through a reforge" use of Sanguar Thread and the later steps come from the post alone.
 </Callout>
 
 **Target:** boots with **35% increased Movement Speed** and a resistance (the author chose Chaos), all from a cheap base.
@@ -39,7 +39,7 @@ One mod, item level between 33 and 35.
 ]} />
 </Step>
 <Step title="Add the resistance with an Essence" icon="greater-essence-of-ruin">
-Apply a <Currency slug="greater-essence-of-ruin" /> (the author wanted Chaos resistance). It makes the boots Rare and adds the guaranteed mod.
+Apply a <Currency slug="greater-essence-of-ruin" /> (Chaos resistance in this example). It makes the boots Rare and adds the guaranteed mod.
 <ItemCard rarity="rare" base="Rawhide Boots" ilvl={34} mods={[
  { t: "+34 to maximum Life", k: "prefix" },
  { t: "+13% to Chaos Resistance", k: "suffix" },
@@ -53,8 +53,8 @@ Use Sanguar Thread and select the Chaos Resistance mod. The mod becomes marked (
 ]} note="marked mods are covered in game" />
 </Step>
 <Step title="Add Movement Speed with Essence of Hysteria" icon="essence-of-hysteria">
-Apply <Currency slug="essence-of-hysteria" /> (about 30 Chaos Orbs for the author at the time). It removes one random mod and adds an increased Movement Speed prefix. Use <Currency slug="omen-of-sinistral-crystallisation" /> first to make it remove a prefix, or <Currency slug="omen-of-dextral-crystallisation" /> for a suffix. The author used Sinistral.
-<Branch when="Hysteria removed the marked mod">readers report this when no omen was used: the marked Chaos Resistance was replaced. The author added the omen to the post after that. Don't skip it.</Branch>
+Apply <Currency slug="essence-of-hysteria" /> (about 30 Chaos Orbs at the time). It removes one random mod and adds an increased Movement Speed prefix. Use <Currency slug="omen-of-sinistral-crystallisation" /> first to make it remove a prefix, or <Currency slug="omen-of-dextral-crystallisation" /> for a suffix. Sinistral was used in the original craft.
+<Branch when="Hysteria removed the marked mod">without an omen, readers report the marked Chaos Resistance was replaced. Do not skip the omen.</Branch>
 <ItemCard rarity="rare" base="Rawhide Boots" ilvl={34} mods={[
  { t: "25% increased Movement Speed", k: "prefix", range: "(top tier 35)" },
  { t: "+13% to Chaos Resistance", k: "marked" },
@@ -93,4 +93,8 @@ Add quality, then decide whether to <Currency slug="vaal" /> it.
 </Step>
 </CraftFlow>
 
-The author notes this is the generic version. You can tweak it to also get Spirit or increased effect of socketed items, and that part is left to you. He also says it works well for SSF gear, and that he wouldn't sell boots other than his first pair.
+This is the generic version. It can be adapted to also roll Spirit or increased effect of socketed items. It works well for SSF gear. Selling boots from it is not recommended beyond the first pair.
+
+## References
+- Reddit r/Poe2BudgetCraftGuide, [Most budget way to craft 35% MS any boots with resist](https://www.reddit.com/r/Poe2BudgetCraftGuide/comments/1ynsznq/most_budget_way_to_craft_35_ms_any_boots_with/), by u/Exoskeleton78, 18 Dec 2026.
+- poe2db: [Essence of Hysteria](https://poe2db.tw/us/Essence_of_Hysteria), [Sanguar Thread](https://poe2db.tw/us/Sanguar_Thread), [Omen of Sinistral Crystallisation](https://poe2db.tw/us/Omen_of_Sinistral_Crystallisation).

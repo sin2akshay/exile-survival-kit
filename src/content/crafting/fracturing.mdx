@@ -17,7 +17,7 @@ import CraftFlow from "../../components/CraftFlow.astro";
 import Step from "../../components/Step.astro";
 import Branch from "../../components/Branch.astro";
 
-A Fracturing Orb permanently locks **one random mod** on a Rare item with **at least four fracturable mods**. Locked mods survive Chaos Orbs. Desecrated mods can't be fractured.
+A Fracturing Orb permanently locks **one random mod** on a Rare item with **at least four fracturable mods**. Locked mods survive Chaos Orbs. Desecrated mods cannot be fractured.
 
 <CraftFlow>
 <Step title="Get exactly the mods you want to risk" icon="scroll-of-wisdom">
@@ -26,7 +26,7 @@ With four fracturable mods, the Fracturing Orb has a one in four chance to lock 
 <Step title="Use the Fracturing Orb" icon="fracturing-orb">
 One random mod becomes Fractured.
 <Branch when="It locked the mod you wanted">continue to the cleanup step with Chaos and Annulment.</Branch>
-<Branch when="It locked a mod you don't want">the base is much less valuable. Decide whether it's still worth finishing or sell it as a lower tier base.</Branch>
+<Branch when="It locked a mod you don't want">the base is much less valuable. Decide whether it is still worth finishing or sell it as a lower tier base.</Branch>
 </Step>
 <Step title="Clean up around it" icon="chaos">
 Use Chaos Orbs (or an Annulment with a side omen) to improve the other mods. The Fractured mod stays.
@@ -34,5 +34,8 @@ Use Chaos Orbs (or an Annulment with a side omen) to improve the other mods. The
 </CraftFlow>
 
 <Callout kind="warn" title="Prices and odds are volatile">
-ConquestCapped notes that Fracturing Orb prices were volatile in week one. The one-in-four figure is the source's arithmetic for a four-mod item.
+Fracturing Orb prices were volatile in week one. The one-in-four figure is the arithmetic for a four-mod item.
 </Callout>
+
+## References
+- [ConquestCapped: PoE 2 crafting guide (1.0)](https://conquestcapped.com/guides/path-of-exile-2/crafting/), [outputlag](https://outputlag.com/guides/path-of-exile-2-how-to-craft-1-0-crafting-guide/), [allthings.how](https://allthings.how/path-of-exile-2-crafting-guide/).

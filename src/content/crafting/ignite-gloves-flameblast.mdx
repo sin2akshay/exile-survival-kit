@@ -22,25 +22,25 @@ import Step from "../../components/Step.astro";
 import Branch from "../../components/Branch.astro";
 import ItemCard from "../../components/ItemCard.astro";
 
-<Callout kind="warn" title="A 0.5.5 method, partly checked in 1.0">
-The glove mods this craft chases (ignite magnitude, magnitude of ailments, faster ailments) are **Decay modifiers**. They roll on gloves once you socket <Currency slug="katlas-gloom" /> into an empty Augment Socket. They are not in the normal glove table, and they are not desecrated-only. Tiers below come from RePoE's Decay pool. The creator's Putrefaction route, the prices and the Gemling build are from before 1.0 and are unverified. Read the flags at the bottom first.
+<Callout kind="warn" title="Draft: 0.5.5 method, partly checked for 1.0">
+The glove mods this craft chases (ignite magnitude, magnitude of ailments, faster ailments) are **Decay modifiers**. They roll on gloves once you socket <Currency slug="katlas-gloom" /> into an empty Augment Socket. They are not in the normal glove table, and they are not desecrated-only. Tiers below come from RePoE's Decay pool. The Putrefaction route, the prices and the Gemling build are from before 1.0 and are unverified. Read the flags at the bottom first.
 </Callout>
 
-**Target:** ignite-build gloves with **Ignite Magnitude**, **Magnitude of Ailments you inflict** and **Damaging Ailments deal damage faster**. The video says two of these together are roughly 60% more damage (caption timestamps 00:00 to 01:06 and 06:03 to 06:41).
+**Target:** ignite-build gloves with **Ignite Magnitude**, **Magnitude of Ailments you inflict** and **Damaging Ailments deal damage faster**. Two of these together are roughly 60% more damage (creator's figure, unverified).
 
-**Base:** armour-only gloves (no energy shield or evasion), uncorrupted, with two Augment Sockets, item level at least 75 (caption timestamps 01:46 to 03:05). Decay prefixes come in tiers at item level 45 and 75, so level 75 or more lets the top tier roll.
+**Base:** armour-only gloves (no energy shield or evasion), uncorrupted, with two Augment Sockets, item level at least 75. Decay prefixes come in tiers at item level 45 and 75, so level 75 or more lets the top tier roll.
 
 <CraftFlow>
 <Step title="Socket Katla's Gloom first" icon="katlas-gloom">
-Put <Currency slug="katlas-gloom" /> in an empty Augment Socket. Its text is "Gloves: Can roll Decay modifiers". It can't be removed or replaced, and the wiki says it can't go into a Corrupted or Sanctified item. It costs about 1 Divine (poe2db, 17 Dec) and drops at level 65.
+Put <Currency slug="katlas-gloom" /> in an empty Augment Socket. Its text is "Gloves: Can roll Decay modifiers". It can't be removed or replaced, and it cannot go into a Corrupted or Sanctified item. It costs about 1 Divine (poe2db, 17 Dec) and drops at level 65.
 <ItemCard rarity="normal" base="Riveted Mitts" ilvl={78} mods={[]} note="a base with Katla's Gloom socketed. The rune isn't drawn" />
 <Branch when="You corrupted or Sanctified the base">it can't take the rune. Buy a clean base.</Branch>
 </Step>
 <Step title="Optional: a bench step" icon="artificers">
-He ran the gloves through a bench (the captions say "Visium bench", unverified) for free life before the craft. It unlocks through an Act 4 map quest (03:15 to 03:59).
+Run the gloves through a bench for free life before the craft (bench name unverified). It unlocks through an Act 4 map quest.
 </Step>
 <Step title="Route A: get a Decay prefix first" icon="omen-of-sinistral-necromancy">
-<Currency slug="perfect-orb-of-transmutation" /> and <Currency slug="perfect-orb-of-augmentation" /> until a Decay prefix lands, then <Currency slug="omen-of-sinistral-necromancy" /> with a <Currency slug="preserved-rib" /> to desecrate a prefix. <Currency slug="omen-of-abyssal-echoes" /> gives a second look. Fill the last prefix with <Currency slug="omen-of-greater-exaltation" /> and a Greater or Perfect Exalt. Suffixes only need resistances and attributes (03:59 to 06:12).
+<Currency slug="perfect-orb-of-transmutation" /> and <Currency slug="perfect-orb-of-augmentation" /> until a Decay prefix lands, then <Currency slug="omen-of-sinistral-necromancy" /> with a <Currency slug="preserved-rib" /> to desecrate a prefix. <Currency slug="omen-of-abyssal-echoes" /> gives a second look. Fill the last prefix with <Currency slug="omen-of-greater-exaltation" /> and a Greater or Perfect Exalt. Suffixes only need resistances and attributes.
 <ItemCard rarity="magic" base="Riveted Mitts" ilvl={78} mods={[
  { t: "42% increased Magnitude of Ignite you inflict", k: "prefix", range: "(35–50)" },
 ]} note="Magic gloves after the first Decay prefix" />
@@ -48,10 +48,10 @@ He ran the gloves through a bench (the captions say "Visium bench", unverified) 
  { t: "42% increased Magnitude of Ignite you inflict", k: "prefix", range: "(35–50)" },
  { t: "29% increased Magnitude of Ailments you inflict", k: "prefix", range: "(26–32)" },
 ]} note="a second prefix from the Decay pool" />
-<Branch when="The first transmute isn't a Decay prefix">this route is bricked. Start again.</Branch>
+<Branch when="The first transmute is not a Decay prefix">this route is bricked. Start again.</Branch>
 </Step>
 <Step title="Route B: fill every slot with desecrations" icon="omen-of-putrefaction">
-What he actually did: <Currency slug="omen-of-putrefaction" /> with a Rib fills every open slot with unrevealed desecrated mods. It corrupts the item, so the rune has to go in first and no Divine can follow (06:12 to 06:36, 09:50 to 10:06). Reveals go three prefixes, then three suffixes, so spend the Abyssal Echoes on the prefix reveals first. Use about four and stop if the key prefixes don't show (07:04 to 09:21). Whether the reveals draw from the Decay pool isn't confirmed.
+Use <Currency slug="omen-of-putrefaction" /> with a Rib to fill every open slot with unrevealed desecrated mods. It corrupts the item, so the rune has to go in first and no Divine can follow. Reveals go three prefixes, then three suffixes, so spend the Abyssal Echoes on the prefix reveals first. Use about four and stop if the key prefixes do not show. Whether the reveals draw from the Decay pool is not confirmed.
 <ItemCard rarity="rare" base="Riveted Mitts" ilvl={78} mods={[
  { t: "42% increased Magnitude of Ignite you inflict", k: "prefix", range: "(35–50)" },
  { t: "29% increased Magnitude of Ailments you inflict", k: "prefix", range: "(26–32)" },
@@ -62,7 +62,7 @@ What he actually did: <Currency slug="omen-of-putrefaction" /> with a Rib fills 
 ]} note="the last slot waits for the reveal" />
 </Step>
 <Step title="Suffix picks" icon="omen-of-light">
-Good suffixes: rarity, resistances, and exposure effect (he says 25 is good if you aren't using Blackflame) (10:12 to 11:35). Decay also adds an Exposure Effect suffix (35 to 50% at tier 75) and Duration of Damaging Ailments on Enemies (20 to 30%).
+Good suffixes: rarity, resistances, and exposure effect (25 is good if you are not using Blackflame). Decay also adds an Exposure Effect suffix (35 to 50% at tier 75) and Duration of Damaging Ailments on Enemies (20 to 30%).
 <ItemCard rarity="rare" base="Riveted Mitts" ilvl={78} quality={20} mods={[
  { t: "42% increased Magnitude of Ignite you inflict", k: "prefix", range: "(35–50)" },
  { t: "29% increased Magnitude of Ailments you inflict", k: "prefix", range: "(26–32)" },
@@ -81,5 +81,9 @@ RePoE lists 23 Decay mods: 10 prefixes and 13 suffixes, at tiers 45 and 75. Pref
 - **Ignite got stronger in 1.0:** base duration went from 4 to 5 seconds, damage over time got +25% duration, and tree ailment sources were removed. Ignite magnitude and faster-ignite mods on gloves matter more now, but supports also carry "ignites deal 20 to 30% faster" and "50 or 75% more ignite magnitude", so check they stack.
 - **Gloves in 1.0:** crit chance can roll on gloves (10 to 34% increased, per RePoE), and crit damage bonus no longer can.
 - **Exposure was nerfed to minus 30%**, so the exposure effect suffix is probably worth less than in 0.5.5.
-- **Prices are stale.** The video called Abyssal Echoes "pretty cheap", but SaVeQ expects them and Omen of Light to rise to 20 to 30 Divines in 1.0. ronarray paid about 11 Divines for Omen of Light. "Catal's Doom" in the captions is not a confirmed name.
-- **Build risk:** Gemling quality was nerfed in 1.0, and the launch-day check says to avoid it. Treat Gemling Flameblast and Oil Grenade as unverified. redviles has two 1.0 ignite Gemling videos we haven't read.
+- **Prices are stale.** Abyssal Echoes were called "pretty cheap" in 0.5.5, but 1.0 estimates put them and Omen of Light at 20 to 30 Divines. One creator paid about 11 Divines for Omen of Light. "Catal's Doom" in the captions is not a confirmed name.
+- **Build risk:** Gemling quality was nerfed in 1.0, and the launch-day check says to avoid it. Treat Gemling Flameblast and Oil Grenade as unverified.
+
+## References
+- Gemling Flameblast Oil Grenade gloves craft, POE2 0.5.5 (YouTube; video id not recorded): [search link](https://www.youtube.com/results?search_query=Crafting+Gloves+for+Gemling+Flameblast+Oil+Grenade+POE2+0.5.5). Caption times: target 00:00 to 01:06, base 01:46 to 03:05, bench 03:15 to 03:59, route A 03:59 to 06:12, route B 06:12 to 10:06, suffixes 10:12 to 11:35.
+- [poe2db: Katla's Gloom](https://poe2db.tw/us/Katla's_Gloom) and [wiki: Katla's Gloom](https://pathofexile2.wiki.fextralife.com/Katla's_Gloom).

@@ -17,3 +17,10 @@ Not available from our environment: Maxroll, Reddit, YouTube pages, spreadsheets
 When a guide disagrees with this folder, trust the RePoE tiers for numbers and affix type, and trust poe2db for how a currency behaves.
 
 Item cards: generate mod lines with `scripts/kb/mod_line.py` (reads RePoE `mods.json`) so wording, prefix/suffix and ranges match the tables.
+
+## Writing style rules for guides (Akshay, 2026-12-21)
+- Guide bodies are **direct, imperative steps**: "Socket Katla's Gloom", "Use a Perfect Essence of Battle". Never write "X says", "he uses", "per the video", "the source gives", or the creator's name in the body.
+- **Credits, links and video timestamps go in a compact `## References` section at the bottom**, one line per source with the step it backs (for example "Steps 1 to 2: Diztoh, [0:43](url)"). The frontmatter `sources` list stays too.
+- Prices, drop chances and results that only one person reported are written as neutral facts with a short flag, for example "About 10 to 12 Divines in (one creator's estimate, unverified)". Do not narrate who found it.
+- **Unverified flags are short and neutral**: "Unverified: effect text not read on poe2db." Keep them. Do not drop a flag to make a guide read smoother.
+- Use game wording and the mod lines from `mods/` for cards. Restate in our own words and never copy text.

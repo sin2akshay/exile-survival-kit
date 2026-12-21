@@ -19,7 +19,7 @@ import Currency from "../../components/Currency.astro";
 A **Warping rune** goes into an empty **Augment Socket**. Most of them name one item slot, and socketing one lets an extra pool of mods roll on that item. Katla's Gloom reads "Gloves: Can roll Decay modifiers". **Socket the rune before you roll for its mods**, because most of these runes can't be removed or replaced afterward.
 
 <Callout kind="warn" title="Check the rune on poe2db first">
-Only Katla's Gloom's effect text was confirmed on poe2db and the wiki. For the others, the slot and mod pool come from game data (RePoE) and their effect wording wasn't read. Pool weights against normal mods aren't known.
+Only Katla's Gloom's effect text was confirmed on poe2db and the wiki. For the others, the slot and mod pool come from game data (RePoE) and their effect wording is unverified. Pool weights against normal mods are unknown.
 </Callout>
 
 ## Which rune goes where
@@ -36,10 +36,10 @@ Only Katla's Gloom's effect text was confirmed on poe2db and the wiki. For the o
 | <Currency slug="astrids-creativity" /> | Any equipment | An additional crafted mod. Unlike the others, it can be replaced by other Augment items |
 | <Currency slug="aldurs-legacy" /> | A Kalguuran or Ezomyte unique | Destroys the unique to create a new Rune |
 
-Drop level is 65 for all of these in RePoE. Katla's Gloom was about 1 Divine on poe2db on 17 December, and the wiki says it "can be found randomly throughout the world".
+Drop level is 65 for all of these in RePoE. Katla's Gloom was about 1 Divine on poe2db on 17 December, and it can be found randomly throughout the world.
 
 ## Using them in a craft
-1. Pick a base with an empty Augment Socket and check it isn't Corrupted or Sanctified (the wiki says Katla's Gloom can't go into those).
+1. Pick a base with an empty Augment Socket and check it isn't Corrupted or Sanctified (Katla's Gloom cannot go into those).
 2. Socket the rune before you start rolling.
 3. Roll as normal. Tiers of the unlocked mods are 45 and 75 for Decay and Marksman, and 65 for Soul and Destruction. Full lists are in the repo's `docs/kb/mods/rune-pools.md`.
 
@@ -47,3 +47,8 @@ See the <a href="../ignite-gloves-flameblast/">ignite gloves guide</a> for a wor
 
 ## Not confirmed
 Whether Desecration reveals draw from the unlocked pool, the weights of pool mods against normal mods, and how Serle's Triumph and Cadigan's Epiphany behave in game.
+
+## References
+- [poe2db: Katla's Gloom](https://poe2db.tw/us/Katla's_Gloom)
+- [PoE 2 wiki (Fextralife): Katla's Gloom](https://pathofexile2.wiki.fextralife.com/Katla's_Gloom)
+- [RePoE fork: base_items.json and mods.json](https://repoe-fork.github.io/poe2/mods.json)

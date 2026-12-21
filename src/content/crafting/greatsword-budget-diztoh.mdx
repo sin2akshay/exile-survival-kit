@@ -21,13 +21,13 @@ import Step from "../../components/Step.astro";
 import Branch from "../../components/Branch.astro";
 import ItemCard from "../../components/ItemCard.astro";
 
-<Callout kind="warn" title="One creator, two demo runs">
-Diztoh calls great swords the highest-damage weapon right now ([0:00](https://youtu.be/2mrbDno6WT8)). Both demo runs missed attack speed and the third socket, so expect to repeat steps. Item levels are as he states them. We haven't tested it.
+<Callout kind="warn" title="Unverified">
+Great swords are reported as the highest-damage weapon right now. Both demo runs missed attack speed and the third socket, so expect to repeat steps. Item levels are as the creator states them. Not tested in game.
 </Callout>
 
 **Target:** a great sword with flat and percent physical damage, +levels of all melee skills, and attack speed.
 
-**Base:** a magic great sword with a Tier 4 percent physical roll, about 50 Chaos to 3 Divines. A low roll can be improved with a Divine later ([0:11](https://youtu.be/2mrbDno6WT8?t=11)). A second run used a 3 Divine base, or a 1 Divine hybrid Tier 1 base ([6:30](https://youtu.be/2mrbDno6WT8?t=390)).
+**Base:** a magic great sword with a Tier 4 percent physical roll, about 50 Chaos to 3 Divines. A low roll can be improved with a Divine later. A 3 Divine base or a 1 Divine hybrid Tier 1 base also works.
 
 <Callout kind="note" title="Warping rune option">
 <Currency slug="thruds-might" /> (Weapon) lets Destruction mods roll: physical, elemental, chaos and mana modifier effect (RePoE). See <a href="../warping-runes/">Warping runes</a>. Effects other than Katla's Gloom are from game data and unverified.
@@ -35,24 +35,24 @@ Diztoh calls great swords the highest-damage weapon right now ([0:00](https://yo
 
 <CraftFlow>
 <Step title="Greater Essence of Abrasion" icon="greater-essence-of-abrasion">
-Use a <Currency slug="greater-essence-of-abrasion" /> to make it Rare with a flat physical prefix, then add the two augmentable sockets ([0:43](https://youtu.be/2mrbDno6WT8?t=43)).
+Use a <Currency slug="greater-essence-of-abrasion" /> to make it Rare with a flat physical prefix, then add the two augmentable sockets.
 <ItemCard rarity="rare" base="Claymore" ilvl={82} mods={[
  { t: "118% increased Physical Damage", k: "prefix", range: "(110–134)" },
  { t: "Adds 16 to 27 Physical Damage", k: "prefix", range: "(13–20) to (23–34)" },
 ]} note="example roll. The base roll is the buyer's" />
 </Step>
 <Step title="Astri's Creativity, then +levels" icon="astrids-creativity">
-<Currency slug="astrids-creativity" /> (about 20 Chaos on the Expedition tab) adds a second crafted mod ([1:02](https://youtu.be/2mrbDno6WT8?t=62)). Then <Currency slug="omen-of-dextral-crystallisation" /> with a <Currency slug="perfect-essence-of-battle" />: the omen makes the essence remove only a suffix, so a bad suffix goes and you gain +3 levels of all attack skills ([1:20](https://youtu.be/2mrbDno6WT8?t=80), poe2db checked).
+<Currency slug="astrids-creativity" /> (about 20 Chaos on the Expedition tab) adds a second crafted mod. Then <Currency slug="omen-of-dextral-crystallisation" /> with a <Currency slug="perfect-essence-of-battle" />: the omen makes the essence remove only a suffix, so a bad suffix goes and you gain +3 levels of all attack skills.
 </Step>
 <Step title="Desecrate a prefix" icon="omen-of-sinistral-necromancy">
-<Currency slug="omen-of-sinistral-necromancy" /> with a <Currency slug="preserved-jawbone" />, hoping for the hybrid physical and accuracy prefix ([1:46](https://youtu.be/2mrbDno6WT8?t=106)).
-<Branch when="Bad reveal">Sanguine Iron on the bad prefix is the fallback. <Currency slug="omen-of-light" /> works but he called it too expensive.</Branch>
+<Currency slug="omen-of-sinistral-necromancy" /> with a <Currency slug="preserved-jawbone" />, aiming for the hybrid physical and accuracy prefix.
+<Branch when="Bad reveal">Use Sanguine Iron on the bad prefix. <Currency slug="omen-of-light" /> also works but is expensive.</Branch>
 </Step>
 <Step title="Fill the suffixes" icon="omen-of-greater-exaltation">
-<Currency slug="omen-of-greater-exaltation" /> and <Currency slug="omen-of-dextral-exaltation" /> with a <Currency slug="greater-exalted-orb" /> put two mods into the suffix slots, hoping for attack speed ([2:11](https://youtu.be/2mrbDno6WT8?t=131)).
+<Currency slug="omen-of-greater-exaltation" /> and <Currency slug="omen-of-dextral-exaltation" /> with a <Currency slug="greater-exalted-orb" /> put two mods into the suffix slots. Aim for attack speed.
 </Step>
 <Step title="Clean up the last suffix" icon="crimson-iron">
-A Blood Vial of Kamaki puts a Blood Mark on a chosen suffix and fractures it. On 2H swords poe2db lists three or four outcomes. His best were "trigger Impaling Blade on heavy stun" and "Sandstorms are vampiric" ([2:27](https://youtu.be/2mrbDno6WT8?t=147)). A Greater Forgemark or Sanguine Iron at the reforging bench rerolls a bad suffix and can be repeated ([3:47](https://youtu.be/2mrbDno6WT8?t=227)). Reduced attribute requirements is a useful suffix on 2H swords.
+Use a Blood Vial of Kamaki to put a Blood Mark on a chosen suffix and fracture it. On two-hand swords the outcomes include "trigger Impaling Blade on heavy stun" and "Sandstorms are vampiric". To reroll a bad suffix, use a Greater Forgemark or Sanguine Iron at the reforging bench. This can be repeated. Reduced attribute requirements is a useful suffix on two-hand swords.
 <ItemCard rarity="rare" base="Claymore" ilvl={82} mods={[
  { t: "118% increased Physical Damage", k: "prefix" },
  { t: "Adds 16 to 27 Physical Damage", k: "prefix" },
@@ -63,10 +63,14 @@ A Blood Vial of Kamaki puts a Blood Mark on a chosen suffix and fractures it. On
 ]} note="example roll. Blood Mark wording is from the captions and unverified" />
 </Step>
 <Step title="Divine, runes, sockets" icon="divine">
-Two <Currency slug="divine" /> orbs and a <Currency slug="greater-iron-rune" />, then the Temple of Corruption for a third socket. Neither demo run got the socket ([5:25](https://youtu.be/2mrbDno6WT8?t=325)).
+Two <Currency slug="divine" /> orbs and a <Currency slug="greater-iron-rune" />, then the Temple of Corruption for a third socket. Neither demo run got the socket.
 </Step>
 </CraftFlow>
 
-<Callout kind="note" title="What we couldn't confirm">
-The Kamaki Blood Vial page wouldn't load on poe2db, so the outcome names are his. Prices are December snapshots.
+<Callout kind="note" title="Unverified">
+The Kamaki Blood Vial outcome names could not be checked on poe2db. Prices are December snapshots.
 </Callout>
+
+## References
+- Diztoh, [great sword budget craft](https://youtu.be/2mrbDno6WT8): intro [0:00](https://youtu.be/2mrbDno6WT8), base [0:11](https://youtu.be/2mrbDno6WT8?t=11), Abrasion [0:43](https://youtu.be/2mrbDno6WT8?t=43), Astri's and Essence of Battle [1:02](https://youtu.be/2mrbDno6WT8?t=62) and [1:20](https://youtu.be/2mrbDno6WT8?t=80), desecration [1:46](https://youtu.be/2mrbDno6WT8?t=106), suffixes [2:11](https://youtu.be/2mrbDno6WT8?t=131), Blood Vial [2:27](https://youtu.be/2mrbDno6WT8?t=147), Forgemark [3:47](https://youtu.be/2mrbDno6WT8?t=227), runes and Temple [5:25](https://youtu.be/2mrbDno6WT8?t=325), second run [6:30](https://youtu.be/2mrbDno6WT8?t=390).
+- [poe2db: Perfect Essence of Battle](https://poe2db.tw/us/Perfect_Essence_of_Battle).

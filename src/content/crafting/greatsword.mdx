@@ -22,34 +22,34 @@ import Step from "../../components/Step.astro";
 import Branch from "../../components/Branch.astro";
 import ItemCard from "../../components/ItemCard.astro";
 
-<Callout kind="warn" title="One creator">
-ronarray puts this at about 20 Divines in and 30 to 120 out, depending on the final lines. His prices are December snapshots from one video, and I haven't tested it.
+<Callout kind="warn" title="Unverified">
+Cost and sale price are one creator's December estimate: about 20 Divines in, 30 to 120 out depending on the final lines. Not tested in game.
 </Callout>
 
-**Base:** a great sword, item level 81 or higher, with Tier 1 or 2 percent physical damage (about 10 to 17 Divines to buy), with no fractures. A budget route uses any two-hand sword base (about 3 Divines) and rolls the physical damage yourself with Perfect Transmutation and Augmentation orbs, which he says resell for 15 to 18 Chaos on T1 bases ([0:33](https://youtu.be/B-oH1AELjzM?t=33)).
+**Base:** a great sword, item level 81 or higher, with Tier 1 or 2 percent physical damage (about 10 to 17 Divines to buy) and no fractures. A budget route uses any two-hand sword base (about 3 Divines) and rolls the physical damage with Perfect Orbs of Transmutation and Augmentation. Tier 1 physical bases resell for 15 to 18 Chaos.
 
 <Callout kind="note" title="Warping rune option">
-<Currency slug="thruds-might" /> (Weapon) lets Destruction mods roll: physical, elemental, chaos and mana modifier effect (RePoE). See <a href="../warping-runes/">Warping runes</a>. Effects other than Katla's Gloom are from game data and unverified.
+<Currency slug="thruds-might" /> (Weapon) lets Destruction mods roll: physical, elemental, chaos and mana modifier effect. See <a href="../warping-runes/">Warping runes</a>. Unverified: effect text not read.
 </Callout>
 
 <CraftFlow>
-<Step title="Flat physical damage" icon="greater-essence-of-abrasion">
-<Currency slug="greater-essence-of-abrasion" /> for the flat physical prefix. On a two-hand weapon it adds (21–32) to (36–54) Physical Damage, per poe2db ([4:21](https://youtu.be/B-oH1AELjzM?t=261)).
+<Step title="Add flat physical damage" icon="greater-essence-of-abrasion">
+Use a <Currency slug="greater-essence-of-abrasion" /> for the flat physical prefix. On a two-hand weapon it adds (21–32) to (36–54) Physical Damage.
 <ItemCard rarity="rare" base="Claymore" ilvl={82} mods={[
  { t: "174% increased Physical Damage", k: "prefix", range: "(170–179)" },
  { t: "Adds 42 to 72 Physical Damage", k: "prefix", range: "(34–51) / (58–86)" },
 ]} note="after Greater Essence of Abrasion" />
 </Step>
 <Step title="Desecrate a prefix" icon="omen-of-sinistral-necromancy">
-Use <Currency slug="omen-of-sinistral-necromancy" /> (the captions say "Sinister", but poe2db lists the Sinistral omen, which limits the next desecration to prefixes) with a Preserved Jawbone, hoping for physical plus accuracy. An Ancient Jawbone is about 40 Divines, too much here ([4:21](https://youtu.be/B-oH1AELjzM?t=261)).
+Use <Currency slug="omen-of-sinistral-necromancy" /> (limits the next desecration to prefixes) with a Preserved Jawbone, and aim for the physical plus accuracy hybrid. An Ancient Jawbone costs about 40 Divines, which is too much here.
 <ItemCard rarity="rare" base="Claymore" ilvl={82} mods={[
  { t: "174% increased Physical Damage", k: "prefix", range: "(170–179)" },
  { t: "Adds 42 to 72 Physical Damage", k: "prefix", range: "(34–51) / (58–86)" },
  { t: "77% increased Physical Damage, +188 to Accuracy Rating", k: "desecrated", range: "(75–79) / (175–200)" },
 ]} note="the revealed prefix is the hybrid physical and accuracy mod" />
 </Step>
-<Step title="Astri's Creativity, then suffixes" icon="astrids-creativity">
-<Currency slug="astrids-creativity" /> (about 2 Divines), then fill suffixes with a <Currency slug="greater-exalted-orb" /> and <Currency slug="omen-of-greater-exaltation" /> ([5:36](https://youtu.be/B-oH1AELjzM?t=336)).
+<Step title="Socket Astri's Creativity, then add suffixes" icon="astrids-creativity">
+Socket <Currency slug="astrids-creativity" /> (about 2 Divines). Fill the suffixes with a <Currency slug="greater-exalted-orb" /> and <Currency slug="omen-of-greater-exaltation" />.
 <ItemCard rarity="rare" base="Claymore" ilvl={82} mods={[
  { t: "174% increased Physical Damage", k: "prefix", range: "(170–179)" },
  { t: "Adds 42 to 72 Physical Damage", k: "prefix", range: "(34–51) / (58–86)" },
@@ -58,16 +58,20 @@ Use <Currency slug="omen-of-sinistral-necromancy" /> (the captions say "Sinister
  { t: "+32 to Strength", k: "suffix", range: "(31–33)" },
 ]} note="suffixes added with Greater Exaltation" />
 </Step>
-<Step title="+3 attack skills" icon="perfect-essence-of-battle">
-A <Currency slug="perfect-essence-of-battle" /> gives +3 on a two-hand weapon, and removes a suffix. Use <Currency slug="omen-of-dextral-crystallisation" /> to steer which one goes, unless the suffixes aren't full. He warns of about a 30 percent chance to remove attack speed if you have it ([6:15](https://youtu.be/B-oH1AELjzM?t=375), [12:41](https://youtu.be/B-oH1AELjzM?t=761)).
+<Step title="Add +3 attack skills" icon="perfect-essence-of-battle">
+Use a <Currency slug="perfect-essence-of-battle" /> to add +3 on a two-hand weapon. It removes a suffix. Use <Currency slug="omen-of-dextral-crystallisation" /> to steer which suffix goes, unless the suffixes aren't full. There is about a 30 percent chance it removes attack speed if you have it.
 <ItemCard rarity="rare" base="Claymore" ilvl={81} mods={[
  { t: "172% increased Physical Damage", k: "prefix" },
  { t: "Adds 28 to 46 Physical Damage", k: "prefix" },
  { t: "+3 to Level of all Attack Skills", k: "suffix" },
-]} note="example values" />
+]} note="example roll" />
 </Step>
-<Step title="Finish with Sanguine Iron or a Bloodvial" icon="vaal">
-Use Sanguine Iron to change a bad suffix (hoping for attack speed or maximum rage), or a Bloodvial (he uses Kamaki, probably Komaki, the weapon vial) for a Bloodmark suffix such as vampiric sandstorms. About 30 Divines with vampiric, or 80 to 120 with attack speed and 849 pDPS ([6:54](https://youtu.be/B-oH1AELjzM?t=414)).
-<Branch when="The desecration was bad">take anything usable (such as channeling damage), or use Sanguine Iron on the bad prefix, or use <Currency slug="omen-of-light" /> (about 11 Divines, only if attack speed already rolled) ([10:45](https://youtu.be/B-oH1AELjzM?t=645)).</Branch>
+<Step title="Finish with Sanguine Iron or a Blood Vial" icon="vaal">
+Use Sanguine Iron to change a bad suffix (aim for attack speed or maximum rage), or a Blood Vial of Kamaki (name unverified, the weapon vial) for a Blood Mark suffix such as vampiric sandstorms. About 30 Divines with vampiric, or 80 to 120 with attack speed and 849 pDPS.
+<Branch when="The desecration was bad">Take any usable option (such as channeling damage), use Sanguine Iron on the bad prefix, or use <Currency slug="omen-of-light" /> (about 11 Divines, only if attack speed already rolled).</Branch>
 </Step>
 </CraftFlow>
+
+## References
+- ronarray, [greatsword craft](https://youtu.be/B-oH1AELjzM): base and budget route [0:33](https://youtu.be/B-oH1AELjzM?t=33), Abrasion and desecration [4:21](https://youtu.be/B-oH1AELjzM?t=261), Astri's and suffixes [5:36](https://youtu.be/B-oH1AELjzM?t=336), Essence of Battle [6:15](https://youtu.be/B-oH1AELjzM?t=375) and [12:41](https://youtu.be/B-oH1AELjzM?t=761), finish and prices [6:54](https://youtu.be/B-oH1AELjzM?t=414), bad desecration [10:45](https://youtu.be/B-oH1AELjzM?t=645).
+- [poe2db: Perfect Essence of Battle](https://poe2db.tw/us/Perfect_Essence_of_Battle) and [Sanguine Iron](https://poe2db.tw/us/Sanguine_Iron).
