@@ -17,6 +17,7 @@ import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
 import Step from "../../components/Step.astro";
 import Branch from "../../components/Branch.astro";
+import ItemCard from "../../components/ItemCard.astro";
 
 An item has at most **1 prefix and 1 suffix while it's Magic** and **3 prefixes and 3 suffixes once it's Rare**. Everything below is about filling those slots with the mods you want.
 
@@ -31,17 +32,41 @@ Choose a base with a high enough item level: **82** for the top tiers of armour,
 <Step title="Make it Magic" icon="transmute">
 Use an <Currency slug="transmute" />, then an <Currency slug="aug" /> to fill the second slot. You get one prefix and one suffix.
 <Branch when="Neither mod is useful">vendor it and start on a new base. Don't spend more on a bad Magic item.</Branch>
+<ItemCard rarity="magic" base="Riveted Mitts" ilvl={82} mods={[
+ { t: "+150 to maximum Life", k: "prefix", range: "(140–159)" },
+ { t: "+43% to Fire Resistance", k: "suffix", range: "(41–45)" },
+]} note="one prefix and one suffix" />
 </Step>
 <Step title="Make it Rare" icon="regal">
 Pick one: a <Currency slug="regal" /> (keeps both mods and adds a third), an <Currency slug="alch" /> on a Normal item (gives four random mods), or a Greater Essence on a Magic item (adds a guaranteed mod).
 <Branch when="You plan to use a Perfect Essence later">do the Regal first. An item takes only one crafted mod, and a Perfect Essence removes a random mod to add its own.</Branch>
+<ItemCard rarity="rare" base="Riveted Mitts" ilvl={82} mods={[
+ { t: "+150 to maximum Life", k: "prefix", range: "(140–159)" },
+ { t: "+43% to Fire Resistance", k: "suffix", range: "(41–45)" },
+ { t: "15% increased Attack Speed", k: "suffix", range: "(14–16)" },
+]} note="after a Regal Orb adds a third mod" />
 </Step>
 <Step title="Fill the open slots" icon="exalted">
 An <Currency slug="exalted" /> adds a random mod, up to three prefixes and three suffixes. Omens such as Sinistral or Dextral Exaltation make the next Exalted Orb add to the prefix or suffix side you want.
+<ItemCard rarity="rare" base="Riveted Mitts" ilvl={82} mods={[
+ { t: "+150 to maximum Life", k: "prefix", range: "(140–159)" },
+ { t: "Adds 16 to 27 Physical Damage to Attacks", k: "prefix", range: "(12–19) / (22–32)" },
+ { t: "+500 to Accuracy Rating", k: "prefix", range: "(451–550)" },
+ { t: "+43% to Fire Resistance", k: "suffix", range: "(41–45)" },
+ { t: "15% increased Attack Speed", k: "suffix", range: "(14–16)" },
+]} note="prefixes full, one suffix open" />
 </Step>
 <Step title="Clean up" icon="chaos">
 A <Currency slug="chaos" /> swaps one random mod for another. An <Currency slug="annul" /> removes one. A <Currency slug="divine" /> rerolls the numbers on the mods you keep.
 <Branch when="You've landed a mod you must keep">a Fracturing Orb locks one mod on a Rare with at least four fracturable mods. With exactly four, the odds of locking the one you want are one in four.</Branch>
+<ItemCard rarity="rare" base="Riveted Mitts" ilvl={82} mods={[
+ { t: "+150 to maximum Life", k: "fractured", range: "(140–159)" },
+ { t: "Adds 16 to 27 Physical Damage to Attacks", k: "prefix", range: "(12–19) / (22–32)" },
+ { t: "+500 to Accuracy Rating", k: "prefix", range: "(451–550)" },
+ { t: "+43% to Fire Resistance", k: "suffix", range: "(41–45)" },
+ { t: "15% increased Attack Speed", k: "suffix", range: "(14–16)" },
+ { t: "+43% to Cold Resistance", k: "suffix", range: "(41–45)" },
+]} note="one mod locked with a Fracturing Orb" />
 </Step>
 <Step title="Finish" icon="vaal">
 Add sockets and quality, and use a <Currency slug="vaal" /> last, because corrupting an item locks it against normal crafting.

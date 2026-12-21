@@ -14,3 +14,5 @@ Read this first when writing or fixing a guide, so facts don't have to be fetche
 Not available from our environment: Maxroll, Reddit, YouTube pages, spreadsheets, and `www.pathofexile.com` (only the base-icon GitHub Action reaches it). poe2db is readable but some pages fail to load.
 
 When a guide disagrees with this folder, trust the RePoE tiers for numbers and affix type, and trust poe2db for how a currency behaves.
+
+Item cards: generate mod lines with `scripts/kb/mod_line.py` (reads RePoE `mods.json`) so wording, prefix/suffix and ranges match the tables.

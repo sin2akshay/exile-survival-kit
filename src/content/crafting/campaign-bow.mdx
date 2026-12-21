@@ -18,6 +18,7 @@ import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
 import Step from "../../components/Step.astro";
 import Branch from "../../components/Branch.astro";
+import ItemCard from "../../components/ItemCard.astro";
 
 **Target:** a usable Rare bow for the campaign, not an endgame item.
 
@@ -26,16 +27,35 @@ import Branch from "../../components/Branch.astro";
 <CraftFlow>
 <Step title="Magic with a first mod" icon="transmute">
 <Currency slug="transmute" /> on a white bow.
+<ItemCard rarity="magic" base="Zealot Bow" ilvl={45} mods={[
+ { t: "97% increased Physical Damage", k: "prefix", range: "(85–109)" },
+]} note="after the Transmutation Orb" />
 </Step>
 <Step title="Second mod" icon="aug">
 <Currency slug="aug" /> adds the other half (prefix or suffix).
 <Branch when="Neither mod helps">replace the base. At this item level it's cheap.</Branch>
+<ItemCard rarity="magic" base="Zealot Bow" ilvl={45} mods={[
+ { t: "97% increased Physical Damage", k: "prefix", range: "(85–109)" },
+ { t: "21% increased Attack Speed", k: "suffix", range: "(20–22)" },
+]} note="after the Augmentation Orb" />
 </Step>
 <Step title="Rare" icon="regal">
 <Currency slug="regal" /> adds a third mod.
+<ItemCard rarity="rare" base="Zealot Bow" ilvl={45} mods={[
+ { t: "97% increased Physical Damage", k: "prefix", range: "(85–109)" },
+ { t: "21% increased Attack Speed", k: "suffix", range: "(20–22)" },
+ { t: "Adds 10 to 18 Physical Damage", k: "prefix", range: "(8–12) / (14–21)" },
+]} note="after the Regal Orb" />
 </Step>
 <Step title="Two Exalted Orbs" icon="exalted">
 <Currency slug="exalted" /> twice fills more slots.
 <Branch when="You hit a bad mod">don't chase it. The source says to restart or stop on a new base.</Branch>
+<ItemCard rarity="rare" base="Zealot Bow" ilvl={45} mods={[
+ { t: "97% increased Physical Damage", k: "prefix", range: "(85–109)" },
+ { t: "Adds 10 to 18 Physical Damage", k: "prefix", range: "(8–12) / (14–21)" },
+ { t: "21% increased Attack Speed", k: "suffix", range: "(20–22)" },
+ { t: "+2 to Level of all Projectile Skills", k: "suffix", range: "(2)" },
+ { t: "42% increased Critical Hit Chance", k: "suffix", range: "(37–46)" },
+]} note="a finished campaign bow" />
 </Step>
 </CraftFlow>

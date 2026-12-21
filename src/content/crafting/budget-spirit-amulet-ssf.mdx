@@ -38,14 +38,32 @@ This is a guide Akshay submitted. I restated it and checked what poe2db lists. <
 <Step title="If you got a Magic base, use an Essence" icon="greater-essence-of-the-body">
 Use one <Currency slug="greater-essence-of-the-body" /> (more Life), <Currency slug="greater-essence-of-the-mind" /> (Mana), <Currency slug="greater-essence-of-ruin" /> (Chaos resistance), <Currency slug="greater-essence-of-insulation" /> (Fire), <Currency slug="greater-essence-of-thawing" /> (Cold) or <Currency slug="greater-essence-of-grounding" /> (Lightning). A normal Essence works if you're just starting.
 <Branch when="You're tempted by Essence of Opulence">don't. The guide says <Currency slug="greater-essence-of-opulence" /> bricks the Spirit step later. poe2db confirms it adds a guaranteed item Rarity suffix but doesn't explain the problem.</Branch>
+<ItemCard rarity="magic" base="Azure Amulet" ilvl={30} mods={[
+ { t: "+1 to Level of all Spell Skills", k: "suffix", range: "(1)" },
+ { t: "+50 to maximum Life", k: "prefix", range: "(40–59)" },
+]} note="a Magic amulet with the +1 skill you wanted" />
 </Step>
 <Step title="Fill the modifiers" icon="gnawed-collarbone">
 Keep **one prefix free of the Oil** for the unlucky case, and prepare **5 Sanguar Oil**. Either desecrate the open slots with a <Currency slug="gnawed-collarbone" /> and use Oil to upgrade them, which lets you desecrate again for more choices, or just slam <Currency slug="exalted" /> until every slot is filled.
+<ItemCard rarity="rare" base="Azure Amulet" ilvl={30} mods={[
+ { t: "+50 to maximum Life", k: "prefix", range: "(40–59)" },
+ { t: "+36 to Spirit", k: "prefix", range: "(34–37)" },
+ { t: "+1 to Level of all Spell Skills", k: "suffix", range: "(1)" },
+ { t: "+18% to Fire Resistance", k: "suffix", range: "(16–20)" },
+ { t: "+18% to Cold Resistance", k: "suffix", range: "(16–20)" },
+]} note="after the open slots are filled" />
 </Step>
 <Step title="Did you hit Spirit?" icon="chaos">
 Spirit is a prefix on amulets.
 <Branch when="Spirit landed">apply Sanguar Oil to all the good mods, then reforge. The craft is done.</Branch>
 <Branch when="No Spirit on a prefix">apply Oil to the rest of the mods but leave **one bad prefix unmarked**. Make sure **all three suffixes** are marked, then reforge. You should end with the +2 skill and one open prefix.</Branch>
+<ItemCard rarity="rare" base="Azure Amulet" ilvl={30} mods={[
+ { t: "+36 to Spirit", k: "prefix", range: "(34–37)" },
+ { t: "+50 to maximum Life", k: "prefix", range: "(40–59)" },
+ { t: "+1 to Level of all Spell Skills", k: "suffix", range: "(1)" },
+ { t: "+18% to Fire Resistance", k: "suffix", range: "(16–20)" },
+ { t: "+18% to Cold Resistance", k: "suffix", range: "(16–20)" },
+]} note="Spirit landed: mark the good mods with Sanguar Oil" />
 </Step>
 <Step title="Chaos and Collarbone loop" icon="chaos">
 Use one <Currency slug="chaos" />. If Spirit appears, stop. If not, use a <Currency slug="gnawed-collarbone" />, reveal and pick. If Spirit still isn't there, go back to the Chaos Orb. The guide says you should hit within **10 to 20 tries**.

@@ -17,6 +17,7 @@ import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
 import Step from "../../components/Step.astro";
 import Branch from "../../components/Branch.astro";
+import ItemCard from "../../components/ItemCard.astro";
 
 <Callout kind="warn" title="Draft">
 ConquestCapped covers crossbows in the same craft as other martial weapons. I did not read a crossbow-only guide, so the steps below are that general order and the item-specific lines are for you to choose.
@@ -27,12 +28,31 @@ ConquestCapped covers crossbows in the same craft as other martial weapons. I di
 <CraftFlow>
 <Step title="Rare, with a guaranteed line" icon="regal">
 <Currency slug="regal" />, or a Greater Essence on a budget.
+<ItemCard rarity="rare" base="Tense Crossbow" ilvl={82} mods={[
+ { t: "174% increased Physical Damage", k: "prefix", range: "(170–179)" },
+ { t: "27% increased Attack Speed", k: "suffix", range: "(26–28)" },
+ { t: "Loads 2 additional bolts", k: "suffix", range: "(2)" },
+]} note="after the Regal Orb" />
 </Step>
 <Step title="Fill prefixes and suffixes" icon="omen-of-sinistral-exaltation">
 <Currency slug="exalted" /> with <Currency slug="omen-of-sinistral-exaltation" /> (prefix) or <Currency slug="omen-of-dextral-exaltation" /> (suffix).
 <Branch when="No damage prefix and no way to lock it">stop or sell.</Branch>
+<ItemCard rarity="rare" base="Tense Crossbow" ilvl={82} mods={[
+ { t: "174% increased Physical Damage", k: "prefix", range: "(170–179)" },
+ { t: "Adds 42 to 72 Physical Damage", k: "prefix", range: "(34–51) / (58–86)" },
+ { t: "27% increased Attack Speed", k: "suffix", range: "(26–28)" },
+ { t: "Loads 2 additional bolts", k: "suffix", range: "(2)" },
+ { t: "+5 to Level of all Projectile Skills", k: "suffix", range: "(5)" },
+]} note="prefixes and suffixes filled with omens" />
 </Step>
 <Step title="Optional Perfect Essence, then finish" icon="perfect-essence-of-enhancement">
 Quality, then sockets with <Currency slug="artificers" />.
+<ItemCard rarity="rare" base="Tense Crossbow" ilvl={82} quality={20} mods={[
+ { t: "174% increased Physical Damage", k: "prefix", range: "(170–179)" },
+ { t: "Adds 42 to 72 Physical Damage", k: "prefix", range: "(34–51) / (58–86)" },
+ { t: "27% increased Attack Speed", k: "suffix", range: "(26–28)" },
+ { t: "Loads 2 additional bolts", k: "suffix", range: "(2)" },
+ { t: "+5 to Level of all Projectile Skills", k: "suffix", range: "(5)" },
+]} note="finished, with quality" />
 </Step>
 </CraftFlow>

@@ -18,6 +18,7 @@ import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
 import Step from "../../components/Step.astro";
 import Branch from "../../components/Branch.astro";
+import ItemCard from "../../components/ItemCard.astro";
 
 <Callout kind="warn" title="Draft">
 The source is a worked-example guide from a creator video, last updated 7 Dec 2026, and its prices are from 0.5. I kept the method and left out the numbers.
@@ -32,15 +33,43 @@ Item level 82, ideally with sockets.
 <Step title="Build to four mods" icon="aug">
 <Currency slug="aug" /> and <Currency slug="annul" /> until you have two Tier 1 mods, plus a <Currency slug="perfect-regal-orb" /> to make it Rare.
 <Branch when="A resistance is low">repeat with <Currency slug="perfect-flux" />.</Branch>
+<ItemCard rarity="rare" base="Slipstrike Vest" ilvl={82} mods={[
+ { t: "106% increased Evasion Rating", k: "prefix", range: "(101–110)" },
+ { t: "+238 to maximum Life", k: "prefix", range: "(225–250)" },
+ { t: "+43% to Fire Resistance", k: "suffix", range: "(41–45)" },
+ { t: "+43% to Cold Resistance", k: "suffix", range: "(41–45)" },
+]} note="four mods before the Fracturing Orb" />
 </Step>
 <Step title="Fracture a Tier 1 mod" icon="fracturing-orb">
 <Currency slug="fracturing-orb" /> with four mods.
 <Branch when="It fractured junk">discard the base. The source says a later reroll doesn't save it.</Branch>
+<ItemCard rarity="rare" base="Slipstrike Vest" ilvl={82} mods={[
+ { t: "106% increased Evasion Rating", k: "fractured", range: "(101–110)" },
+ { t: "+238 to maximum Life", k: "prefix", range: "(225–250)" },
+ { t: "+43% to Fire Resistance", k: "suffix", range: "(41–45)" },
+ { t: "+43% to Cold Resistance", k: "suffix", range: "(41–45)" },
+]} note="the fractured line is locked" />
 </Step>
 <Step title="Finish the other side" icon="omen-of-greater-exaltation">
 Use <Currency slug="omen-of-dextral-exaltation" /> and <Currency slug="omen-of-greater-exaltation" /> to add the missing mods. Use <Currency slug="omen-of-whittling" /> only at the end, not on an unfinished item.
+<ItemCard rarity="rare" base="Slipstrike Vest" ilvl={82} mods={[
+ { t: "106% increased Evasion Rating", k: "fractured", range: "(101–110)" },
+ { t: "+238 to maximum Life", k: "prefix", range: "(225–250)" },
+ { t: "+59 to Spirit", k: "prefix", range: "(57–61)" },
+ { t: "+43% to Fire Resistance", k: "suffix", range: "(41–45)" },
+ { t: "+43% to Cold Resistance", k: "suffix", range: "(41–45)" },
+ { t: "+43% to Lightning Resistance", k: "suffix", range: "(41–45)" },
+]} note="all slots filled" />
 </Step>
 <Step title="Quality and runes" icon="ancient-infuser">
 <Currency slug="ancient-infuser" /> toward 27 percent quality, then <Currency slug="perfect-iron-rune" />.
+<ItemCard rarity="rare" base="Slipstrike Vest" ilvl={82} quality={27} mods={[
+ { t: "106% increased Evasion Rating", k: "fractured", range: "(101–110)" },
+ { t: "+238 to maximum Life", k: "prefix", range: "(225–250)" },
+ { t: "+59 to Spirit", k: "prefix", range: "(57–61)" },
+ { t: "+43% to Fire Resistance", k: "suffix", range: "(41–45)" },
+ { t: "+43% to Cold Resistance", k: "suffix", range: "(41–45)" },
+ { t: "+43% to Lightning Resistance", k: "suffix", range: "(41–45)" },
+]} note="finished, with quality and runes not shown" />
 </Step>
 </CraftFlow>

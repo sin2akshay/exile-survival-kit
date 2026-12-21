@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.13.0 (2026-12-21)
+- Item cards on every item crafting guide that lacked them (base, mid-craft and finished), plus Rare crafting basics. Mod wording, prefix or suffix side and value ranges come from the RePoE tables in `docs/kb/mods/`. Added `scripts/kb/mod_line.py` to generate card lines from those tables. Item levels left as given, values are example rolls.
+
 ## 0.11.2 (2026-12-21)
 - KB creator notes now include six more transcripts: Diztoh 2H sword and great hammer crafts, the full ElektroPOE 1000-div sword clip, Mattjestic Vaal-socket flips, GhazzyTV's castle mechanic, and a 0.5.5 ignite gloves craft flagged for 1.0 changes. No guide changes.
 
