@@ -22,6 +22,7 @@ const ticker = ["divine", "exalted", "chaos", "perfect-flux", "omen-of-light", "
   <Ticker client:load items={ticker} />
   <nav class="top">
     <a class="brand" href={url("/")}><img src={currencyIcon("divine")} alt="" />Exile Survival Kit</a>
+    <span class="league" title="The game and league these guides are written for">Path of Exile 2 · Conquerors of Wraeclast</span>
     <a class={`l ${nav === "farming" ? "on" : ""}`} href={url("/farming/")}>Farming</a>
     <a class={`l ${nav === "crafting" ? "on" : ""}`} href={url("/crafting/")}>Crafting</a>
     <a class="l" href={url("/search/")}>Search</a>

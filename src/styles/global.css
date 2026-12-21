@@ -114,3 +114,5 @@ tr.row:hover{background:#0f1620}
 .pm{display:inline-flex;gap:.35rem;align-items:baseline;border:1px solid var(--line);border-left:3px solid var(--k);background:var(--panel);padding:.1rem .55rem;font:600 .95rem "Barlow Condensed";color:#fff;white-space:nowrap}
 .pm small{font:500 .8rem "Barlow Condensed";color:var(--mute)}
 .pm.good{--k:var(--A)}.pm.mid{--k:var(--amber)}.pm.bad{--k:var(--dn)}
+nav.top .brand{margin-right:.2rem}
+.league{margin-right:auto;font:600 .9rem "Barlow Condensed";color:var(--amber);border:1px solid #5a4a22;background:#1a1508;padding:.1rem .65rem;white-space:nowrap}
