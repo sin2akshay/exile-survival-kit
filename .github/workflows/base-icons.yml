@@ -1,0 +1,31 @@
+name: Fetch base icons
+on:
+  workflow_dispatch:
+    inputs:
+      league:
+        description: "League name for the trade lookup"
+        default: "Standard"
+permissions:
+  contents: write
+  actions: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/fetch-base-icons.mjs
+        env:
+          LEAGUE: ${{ inputs.league }}
+      - name: Commit icons
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/img/bases
+          if git diff --cached --quiet; then echo "no new icons"; exit 0; fi
+          git commit -m "Add base item icons from the trade API"
+          git push origin HEAD:main
+          gh workflow run deploy.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
