@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.2 (2026-12-21)
+- Mobile pass at 360 and 430 px on every page type: the header wraps cleanly (brand, links, then league badge) and is no longer sticky on phones, the strategy board becomes stacked cards with drop icons and labeled meters, craft flows use a narrower icon column, and long currency names wrap instead of overflowing. No horizontal scrolling on any page.
+
 ## 0.5.1 (2026-12-21)
 - New guide: budget boots with 35% movement speed (community Reddit method by u/Exoskeleton78), restated with item cards, checked against poe2db (Essence of Hysteria, Sanguar Thread, Sinistral Crystallisation) and the game's Movement Speed tiers (35% is the top tier, from item level 82). Tagged draft: one source, and the author expects a nerf.
 - Item cards gained a "Forgemark" tag for marked mods.
