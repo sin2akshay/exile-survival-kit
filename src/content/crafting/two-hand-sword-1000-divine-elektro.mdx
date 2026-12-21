@@ -1,0 +1,60 @@
+---
+title: "Mirror-tier two-hand sword (ElektroPOE, about 1,000 Divines)"
+summary: "How a creator built a triple T1 physical, T1 attack speed, +5 melee sword with fractures, chaos spam, Whittling and Hinekora's Lock. A stream recap, not a recipe."
+group: item
+slot: weapon
+budget: endgame
+difficulty: advanced
+itemTypes: [Two-hand sword]
+icon: omen-of-whittling
+validFor: "1.0"
+checked: 2026-12-21
+confidence: draft
+sources:
+  - { title: "ElektroPOE: 1000 div two-hand sword craft (YouTube, 17 Dec 2026)", url: "https://youtu.be/XC23zLvR8jc", note: "stream commentary, so the steps are partly reconstructed from captions. Not tested by us" }
+  - { title: "poe2db: Omen of Whittling", url: "https://poe2db.tw/us/Omen_of_Whittling", note: "not loaded when checked, name unverified" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+import ItemCard from "../../components/ItemCard.astro";
+
+<Callout kind="warn" title="A stream recap, with an expensive lottery in it">
+This is how one creator built a very high-end sword. It used a Hinekora's Lock worth about 240 to 250 Divines at the time to test outcomes, and the result was listed at about 200 Divines. Most of the cost is luck and capital. It's here to show the approach, not as a budget guide. For a cheaper route see the Great sword budget craft.
+</Callout>
+
+**Target:** triple Tier 1 physical damage (flat, percent and hybrid), Tier 1 attack speed, +5 levels of melee skills, and an explicit physical magnitude line ([0:10](https://youtu.be/XC23zLvR8jc?t=10)).
+
+## The plan
+1. **Fracture** the Tier 1 attack speed so later Chaos Orbs can't remove it.
+2. **Chaos-spam** for Tier 1 percent physical damage.
+3. **Whittle** with <Currency slug="omen-of-whittling" /> (the captions say "whittles") for +5 and the hybrid prefix.
+4. **Desecrate** to block accuracy, then unveil for Tier 1 flat physical damage ([0:24](https://youtu.be/XC23zLvR8jc?t=24)).
+
+Chaos-ing the Tier 1 attack speed on is cheaper than Whittling for it, at about 1 hit in 180 clicks ([2:40](https://youtu.be/XC23zLvR8jc?t=160)).
+
+<CraftFlow>
+<Step title="Control the item level" icon="omen-of-whittling">
+Tier 1 attack speed is item level 77 and Tier 1 accuracy is item level 76. He kept the item at level 65 while Whittling so those tiers stayed off. The Chaos prefix omen then removes only prefixes ([3:27](https://youtu.be/XC23zLvR8jc?t=207), [5:07](https://youtu.be/XC23zLvR8jc?t=307)).
+<Branch when="You want to mix Forgemark and Whittling">he reported they no longer combine after a patch ("they updated it"). Tested on boots, and the fire resistance was removed anyway ([8:05](https://youtu.be/XC23zLvR8jc?t=485)).</Branch>
+</Step>
+<Step title="Risk rules" icon="fracturing-orb">
+With three of four mods fractured, a bad fracture is a 25% risk. The final steps used <Currency slug="omen-of-light" /> with prefix jawbone spam for Tier 1 percent physical damage, which stalled at Tier 3 ([10:56](https://youtu.be/XC23zLvR8jc?t=656)).
+</Step>
+<Step title="Test with Hinekora's Lock" icon="hinekoras-lock">
+<Currency slug="hinekoras-lock" /> previews the next outcome. He used one to test Chaos, Greater Chaos, Dextral and Whittle, and Alloy outcomes. Attack speed got hit every time, and a Sovereign Alloy saved it ([14:20](https://youtu.be/XC23zLvR8jc?t=860)).
+</Step>
+</CraftFlow>
+
+## The finished item
+<ItemCard rarity="rare" base="Greatsword" ilvl={82} implicit={[]} mods={[
+ { t: "175% increased Physical Damage", k: "prefix", range: "(170–179)" },
+ { t: "Adds 40 to 64 Physical Damage", k: "prefix", range: "top tiers" },
+ { t: "78% increased Physical Damage, +160 to Accuracy Rating", k: "prefix", range: "(75–79) / (175–200)" },
+ { t: "+5 to Level of all Melee Skills", k: "suffix" },
+ { t: "27% increased Attack Speed", k: "fractured", range: "(26–28)" },
+]} note="example roll of the target. The video reports about 1,400 pDPS" />
+
+He listed it at about 200 Divines and a buyer accepted ([20:25](https://youtu.be/XC23zLvR8jc?t=1225)). Item names and Omen names come from captions, so confirm them on poe2db before spending.

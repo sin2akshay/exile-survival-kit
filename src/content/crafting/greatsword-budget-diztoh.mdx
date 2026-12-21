@@ -1,0 +1,68 @@
+---
+title: "Great sword budget craft (Diztoh)"
+summary: "A cheap two-hand sword craft with no fractures: Abrasion, Astri's Creativity, Perfect Essence of Battle, a desecrated prefix and a Blood Mark finish. Two runs shown."
+group: item
+slot: weapon
+budget: budget
+difficulty: advanced
+itemTypes: [Two-hand sword]
+icon: perfect-essence-of-battle
+validFor: "1.0"
+checked: 2026-12-21
+confidence: draft
+sources:
+  - { title: "Diztoh: great sword budget craft (YouTube)", url: "https://youtu.be/2mrbDno6WT8", note: "the steps, prices and timestamps are his. Auto captions, so item names are checked where noted. Not tested by us" }
+  - { title: "poe2db: Perfect Essence of Battle", url: "https://poe2db.tw/us/Perfect_Essence_of_Battle", note: "checked: +3 attack skills on two-hand weapons, removes a random modifier" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+import ItemCard from "../../components/ItemCard.astro";
+
+<Callout kind="warn" title="One creator, two demo runs">
+Diztoh calls great swords the highest-damage weapon right now ([0:00](https://youtu.be/2mrbDno6WT8)). Both demo runs missed attack speed and the third socket, so expect to repeat steps. Item levels are as he states them. We haven't tested it.
+</Callout>
+
+**Target:** a great sword with flat and percent physical damage, +levels of all melee skills, and attack speed.
+
+**Base:** a magic great sword with a Tier 4 percent physical roll, about 50 Chaos to 3 Divines. A low roll can be improved with a Divine later ([0:11](https://youtu.be/2mrbDno6WT8?t=11)). A second run used a 3 Divine base, or a 1 Divine hybrid Tier 1 base ([6:30](https://youtu.be/2mrbDno6WT8?t=390)).
+
+<CraftFlow>
+<Step title="Greater Essence of Abrasion" icon="greater-essence-of-abrasion">
+Use a <Currency slug="greater-essence-of-abrasion" /> to make it Rare with a flat physical prefix, then add the two augmentable sockets ([0:43](https://youtu.be/2mrbDno6WT8?t=43)).
+<ItemCard rarity="rare" base="Greatsword" ilvl={82} mods={[
+ { t: "118% increased Physical Damage", k: "prefix", range: "(110–134)" },
+ { t: "Adds 16 to 27 Physical Damage", k: "prefix", range: "(13–20) to (23–34)" },
+]} note="example roll. The base roll is the buyer's" />
+</Step>
+<Step title="Astri's Creativity, then +levels" icon="astrids-creativity">
+<Currency slug="astrids-creativity" /> (about 20 Chaos on the Expedition tab) adds a second crafted mod ([1:02](https://youtu.be/2mrbDno6WT8?t=62)). Then <Currency slug="omen-of-dextral-crystallisation" /> with a <Currency slug="perfect-essence-of-battle" />: the omen makes the essence remove only a suffix, so a bad suffix goes and you gain +3 levels of all attack skills ([1:20](https://youtu.be/2mrbDno6WT8?t=80), poe2db checked).
+</Step>
+<Step title="Desecrate a prefix" icon="omen-of-sinistral-necromancy">
+<Currency slug="omen-of-sinistral-necromancy" /> with a <Currency slug="preserved-jawbone" />, hoping for the hybrid physical and accuracy prefix ([1:46](https://youtu.be/2mrbDno6WT8?t=106)).
+<Branch when="Bad reveal">Sanguine Iron on the bad prefix is the fallback. <Currency slug="omen-of-light" /> works but he called it too expensive.</Branch>
+</Step>
+<Step title="Fill the suffixes" icon="omen-of-greater-exaltation">
+<Currency slug="omen-of-greater-exaltation" /> and <Currency slug="omen-of-dextral-exaltation" /> with a <Currency slug="greater-exalted-orb" /> put two mods into the suffix slots, hoping for attack speed ([2:11](https://youtu.be/2mrbDno6WT8?t=131)).
+</Step>
+<Step title="Clean up the last suffix" icon="crimson-iron">
+A Blood Vial of Kamaki puts a Blood Mark on a chosen suffix and fractures it. On 2H swords poe2db lists three or four outcomes. His best were "trigger Impaling Blade on heavy stun" and "Sandstorms are vampiric" ([2:27](https://youtu.be/2mrbDno6WT8?t=147)). A Greater Forgemark or Sanguine Iron at the reforging bench rerolls a bad suffix and can be repeated ([3:47](https://youtu.be/2mrbDno6WT8?t=227)). Reduced attribute requirements is a useful suffix on 2H swords.
+<ItemCard rarity="rare" base="Greatsword" ilvl={82} mods={[
+ { t: "118% increased Physical Damage", k: "prefix" },
+ { t: "Adds 16 to 27 Physical Damage", k: "prefix" },
+ { t: "50% increased Physical Damage, +110 to Accuracy Rating", k: "desecrated", range: "(45–54) / (98–123)" },
+ { t: "+3 to Level of all Attack Skills", k: "suffix" },
+ { t: "Sandstorms are vampiric", k: "bloodmark" },
+ { t: "17% increased Attack Speed", k: "suffix", range: "(17–19)" },
+]} note="example roll. Blood Mark wording is from the captions and unverified" />
+</Step>
+<Step title="Divine, runes, sockets" icon="divine">
+Two <Currency slug="divine" /> orbs and a <Currency slug="greater-iron-rune" />, then the Temple of Corruption for a third socket. Neither demo run got the socket ([5:25](https://youtu.be/2mrbDno6WT8?t=325)).
+</Step>
+</CraftFlow>
+
+<Callout kind="note" title="What we couldn't confirm">
+The Kamaki Blood Vial page wouldn't load on poe2db, so the outcome names are his. Prices are December snapshots.
+</Callout>

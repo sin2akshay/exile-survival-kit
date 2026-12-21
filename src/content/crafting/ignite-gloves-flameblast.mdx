@@ -1,0 +1,59 @@
+---
+title: "Ignite gloves for Gemling Flameblast (adapted for 1.0)"
+summary: "A desecration-based glove craft for ignite builds, from a 0.5.5 video. Several mods and prices are unverified in 1.0, so treat it as a draft."
+group: item
+slot: gloves-boots
+budget: endgame
+difficulty: advanced
+itemTypes: [Gloves]
+icon: omen-of-putrefaction
+validFor: "1.0"
+checked: 2026-12-21
+confidence: draft
+sources:
+  - { title: "Crafting Gloves for Gemling Flameblast Oil Grenade - POE2 0.5.5 (YouTube, video id not recorded)", url: "https://www.youtube.com/results?search_query=Crafting+Gloves+for+Gemling+Flameblast+Oil+Grenade+POE2+0.5.5", note: "a search link, because we only have the caption file. The method is from 0.5.5, before 1.0" }
+  - { title: "poe2db: Omen of Putrefaction", url: "https://poe2db.tw/us/Omen_of_Putrefaction", note: "name from the KB crafting notes, not re-checked for this guide" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+import ItemCard from "../../components/ItemCard.astro";
+
+<Callout kind="warn" title="A 0.5.5 method, not checked in 1.0">
+This is from a pre-1.0 video. The glove mods it chases (ignite magnitude, faster ailments) don't appear in RePoE's normal glove table, so they are desecrated-only mods that RePoE doesn't tier, and we show no tiers for them. Prices, Gemling quality and the build itself changed in 1.0. Read the flags at the bottom first.
+</Callout>
+
+**Target:** ignite-build gloves with ignite magnitude, magnitude of ailments you inflict, and damaging ailments deal damage faster (a 20% faster-ailment mod was shown), roughly 60% more damage from two mods ([0:00](https://www.youtube.com/results?search_query=Crafting+Gloves+for+Gemling+Flameblast+Oil+Grenade+POE2+0.5.5), caption timestamps 00:00 to 01:06 and 06:03 to 06:41).
+
+**Base:** armour-only gloves (no energy shield or evasion), uncorrupted, two augmentable sockets. Item level at least 75: prefixes cap at 78 and suffixes at 82 (caption timestamps 01:46 to 03:05).
+
+<CraftFlow>
+<Step title="Optional: a bench step first" icon="artificers">
+He ran the gloves through a bench (the captions say "Visium bench", unverified) for free life before the craft. It unlocks through an Act 4 map quest (03:15 to 03:59).
+</Step>
+<Step title="Route A: two looks at the prefix pool" icon="omen-of-sinistral-necromancy">
+<Currency slug="perfect-orb-of-transmutation" /> and <Currency slug="perfect-orb-of-augmentation" />, then <Currency slug="omen-of-sinistral-necromancy" /> with a <Currency slug="preserved-rib" /> to desecrate a prefix. <Currency slug="omen-of-abyssal-echoes" /> gives a second look. Fill the last prefix with <Currency slug="omen-of-greater-exaltation" /> and a Greater or Perfect Exalt. Suffixes only need resistances and attributes (03:59 to 06:12).
+<Branch when="The first transmute isn't a good prefix">this route is bricked. Start again.</Branch>
+</Step>
+<Step title="Route B: fill every slot with desecrations" icon="omen-of-putrefaction">
+What he actually did: <Currency slug="omen-of-putrefaction" /> with a Rib fills every open slot with unrevealed desecrated mods. It corrupts the item, so no Divine afterward (06:12 to 06:36, 09:50 to 10:06). Reveals go three prefixes, then three suffixes, so spend the Abyssal Echoes on the prefix reveals first. Use about four and stop if the key prefixes don't show (07:04 to 09:21).
+</Step>
+<Step title="Suffix picks" icon="omen-of-light">
+Good suffixes: rarity, resistances, and exposure effect (he says 25 is good if you aren't using Blackflame) (10:12 to 11:35).
+</Step>
+</CraftFlow>
+
+<ItemCard rarity="rare" base="Gloves" ilvl={78} mods={[
+ { t: "Ignite magnitude (value unverified)", k: "desecrated" },
+ { t: "Damaging ailments deal damage faster (value unverified)", k: "desecrated" },
+ { t: "Unrevealed Desecrated Modifier", k: "unrevealed" },
+]} note="example. The 0.5.5 mods may not exist or may differ in 1.0" />
+
+## Flags for 1.0
+- **Ignite got stronger in 1.0:** base duration went from 4 to 5 seconds, damage over time got +25% duration, and tree ailment sources were removed. Ignite magnitude and faster-ignite mods on gloves matter more now, but supports also carry "ignites deal 20 to 30% faster" and "50 or 75% more ignite magnitude", so check they stack.
+- **Gloves in 1.0:** crit chance can roll on gloves (10 to 34% increased, item level 5 to 58, per RePoE), and crit damage bonus no longer can. No ignite mods appear in the normal glove table.
+- **Exposure was nerfed to minus 30%**, so the exposure effect suffix is probably worth less than in 0.5.5.
+- **Prices are stale.** The video called Abyssal Echoes "pretty cheap", but SaVeQ expects them and Omen of Light to rise to 20 to 30 Divines in 1.0. ronarray paid about 11 Divines for Omen of Light. "Catal's Doom" in the captions is not a confirmed name.
+- **Build risk:** Gemling quality was nerfed in 1.0, and the launch-day check says to avoid it. Treat Gemling Flameblast and Oil Grenade as unverified. redviles has two 1.0 ignite Gemling videos we haven't read.

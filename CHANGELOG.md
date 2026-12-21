@@ -3,6 +3,9 @@
 ## 0.11.2 (2026-12-21)
 - KB creator notes now include six more transcripts: Diztoh 2H sword and great hammer crafts, the full ElektroPOE 1000-div sword clip, Mattjestic Vaal-socket flips, GhazzyTV's castle mechanic, and a 0.5.5 ignite gloves craft flagged for 1.0 changes. No guide changes.
 
+## 0.12.0 (2026-12-21)
+- New crafting guides from the creator notes: Great sword budget craft (Diztoh), Great hammer (two-hand mace) craft (Diztoh), Mirror-tier two-hand sword (ElektroPOE), Ignite gloves for Gemling Flameblast (draft, adapted from 0.5.5), and Vaal Orb socket flips (Mattjestic). Castle farming gets GhazzyTV's setup and findings. Creator notes in `docs/kb/creator-notes/` refreshed. New Two-hand mace tile on the crafting index.
+
 ## 0.11.1 (2026-12-21)
 - Mod wording fixes from the audit: staff cast speed range (43-48), boots life example. Item-level corrections intentionally not applied (this league's currency can bypass level gates). KB notes this.
 
