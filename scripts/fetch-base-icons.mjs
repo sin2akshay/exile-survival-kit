@@ -26,11 +26,17 @@ for (const name of names) {
   const out = `public/img/bases/${slugify(name)}.png`;
   if (existsSync(out) && !process.env.FORCE) { console.log("have", name); continue; }
   try {
-    const q = { query: { status: { option: "any" }, type: name, filters: { type_filters: { filters: { rarity: { option: "normal" } } } } }, sort: { price: "asc" } };
-    const s = await call(`https://www.pathofexile.com/api/trade2/search/poe2/${encodeURIComponent(LEAGUE)}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(q) });
-    if (!s.ok) throw new Error(`search ${s.status}: ${(await s.text()).slice(0, 120)}`);
-    const sj = await s.json();
-    if (!sj.result?.length) throw new Error("no results");
+    let sj;
+    for (const rarity of ["normal", "nonunique"]) {
+      const q = { query: { status: { option: "any" }, type: name, filters: { type_filters: { filters: { rarity: { option: rarity } } } } }, sort: { price: "asc" } };
+      const s = await call(`https://www.pathofexile.com/api/trade2/search/poe2/${encodeURIComponent(LEAGUE)}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(q) });
+      if (!s.ok) throw new Error(`search ${s.status}: ${(await s.text()).slice(0, 120)}`);
+      sj = await s.json();
+      if (sj.result?.length) break;
+      console.log(`no ${rarity} results for ${name}`);
+      await sleep(GAP);
+    }
+    if (!sj?.result?.length) throw new Error("no results");
     await sleep(GAP);
     const f = await call(`https://www.pathofexile.com/api/trade2/fetch/${sj.result[0]}?query=${sj.id}`);
     if (!f.ok) throw new Error(`fetch ${f.status}`);
