@@ -2,7 +2,7 @@
 
 Farming and crafting guides for Path of Exile 2 1.0, built to replace creator spreadsheets: structured strategy pages, craft flowcharts, filters, search and live prices.
 
-Live site: https://sin2akshay.github.io/exile-survival-kit/ (needs Pages source set to **GitHub Actions** in repo Settings, Pages).
+Live site: https://sin2akshay.github.io/exile-survival-kit/ (Pages source is GitHub Actions).
 
 ## Stack
 Astro 7 (static) + MDX content + Preact islands + Pagefind. Prices load in the browser from [poe-market-helper](https://github.com/sin2akshay/poe-market-helper)'s Pages JSON; if that fails the page shows the guide's own price or a dash.

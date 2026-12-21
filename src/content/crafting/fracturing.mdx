@@ -1,0 +1,41 @@
+---
+title: Fracturing Orbs
+summary: Lock one mod on a Rare so later Chaos Orbs can't remove it. You need four mods first, and the pick is random.
+difficulty: advanced
+itemTypes: [Any equipment]
+validFor: "1.0"
+checked: 2026-12-21
+confidence: consensus
+currencies:
+  - { slug: fracturing-orb }
+  - { slug: chaos }
+  - { slug: annul }
+sources:
+  - { title: "ConquestCapped: PoE 2 crafting guide (1.0)", url: "https://conquestcapped.com/guides/path-of-exile-2/crafting/" }
+  - { title: "outputlag: PoE2 1.0 crafting guide", url: "https://outputlag.com/guides/path-of-exile-2-how-to-craft-1-0-crafting-guide/", note: "essence numbers, omens, desecration, Crimson Iron, quality" }
+  - { title: "allthings.how: PoE 2 crafting guide (1.0)", url: "https://allthings.how/path-of-exile-2-crafting-guide/" }
+---
+import Callout from "../../components/Callout.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+
+A Fracturing Orb permanently locks **one random mod** on a Rare item with **at least four fracturable mods**. Locked mods survive Chaos Orbs. Desecrated mods can't be fractured.
+
+<CraftFlow>
+<Step title="Get exactly the mods you want to risk">
+With four fracturable mods, the Fracturing Orb has a one in four chance to lock any specific mod. Aim to have your best mod among four, and make the other three acceptable or easy to replace.
+</Step>
+<Step title="Use the Fracturing Orb">
+One random mod becomes Fractured.
+<Branch when="It locked the mod you wanted">continue to the cleanup step with Chaos and Annulment.</Branch>
+<Branch when="It locked a mod you don't want">the base is much less valuable. Decide whether it's still worth finishing or sell it as a lower tier base.</Branch>
+</Step>
+<Step title="Clean up around it">
+Use Chaos Orbs (or an Annulment with a side omen) to improve the other mods. The Fractured mod stays.
+</Step>
+</CraftFlow>
+
+<Callout kind="warn" title="Prices and odds are volatile">
+ConquestCapped notes that Fracturing Orb prices were volatile in week one. The one-in-four figure is the source's arithmetic for a four-mod item.
+</Callout>

@@ -1,0 +1,48 @@
+---
+title: Omens
+summary: One-use modifiers that steer the next orb you use. Which omens to use for sides, removal and corruption.
+difficulty: intermediate
+itemTypes: [Any equipment]
+validFor: "1.0"
+checked: 2026-12-21
+confidence: consensus
+currencies:
+  - { slug: omen-of-sinistral-exaltation }
+  - { slug: omen-of-greater-exaltation }
+  - { slug: omen-of-sinistral-annulment }
+  - { slug: omen-of-whittling }
+  - { slug: omen-of-light }
+  - { slug: omen-of-putrefaction }
+sources:
+  - { title: "outputlag: PoE2 1.0 crafting guide", url: "https://outputlag.com/guides/path-of-exile-2-how-to-craft-1-0-crafting-guide/", note: "essence numbers, omens, desecration, Crimson Iron, quality" }
+  - { title: "allthings.how: PoE 2 crafting guide (1.0)", url: "https://allthings.how/path-of-exile-2-crafting-guide/" }
+  - { title: "pathofexile2wiki.wiki: crafting flowchart", url: "https://www.pathofexile2wiki.wiki/guide/poe2-crafting" }
+---
+import Callout from "../../components/Callout.astro";
+
+An omen is right-clicked to arm it. It changes the **next** use of its matching orb or bone and is then used up. **Sinistral means prefix and Dextral means suffix.**
+
+## Common omens
+
+| Omen | What the next orb or bone does |
+|---|---|
+| Sinistral / Dextral Exaltation | An Exalted Orb adds only a prefix or only a suffix |
+| Greater Exaltation | An Exalted Orb adds two random mods |
+| Sinistral / Dextral Annulment | An Annulment removes only a prefix or only a suffix |
+| Sinistral / Dextral Erasure | Limits a Chaos Orb's removal to that side |
+| Sinistral / Dextral Coronation | Limits a Regal Orb to that side |
+| Whittling | A Chaos Orb removes the lowest-level mod |
+| Corruption | A Vaal Orb always changes the item |
+| Abyssal Echoes | One reroll of a Desecration reveal |
+| Light | An Annulment removes only a Desecrated mod |
+| Putrefaction | The next Desecration replaces every mod |
+| Sinistral / Dextral Necromancy | Forces the prefix or suffix side for a bone |
+| Sanctification | Used with a Divine Orb on a Rare item (see source) |
+
+<Callout kind="warn" title="Verify odd ones in game">
+The table merges three sources. The wiki flags that its own Perfect Essence example needs an in-game check, and the sources list 49 omens in total, so this is a partial list. Putrefaction and Vaal steps risk the item.
+</Callout>
+
+## Changes in 1.0
+
+Four Chaotic omens (including Omen of Chaotic Rarity) were removed, and Abyssal omens now scale with quantity but have a lower base chance. See [Abyss and Rogue Exiles](../../farming/abyss-and-rogue-exiles/).
