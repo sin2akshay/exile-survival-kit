@@ -22,3 +22,18 @@ export function dropIcons(d: Farm["data"]): DropIcon[] {
 }
 export const iconSlug = (d: Farm["data"]) => d.icon ?? d.drops[0]?.slug;
 export const farmHref = (e: Farm) => url(`/farming/${e.id}/`);
+
+export interface Meter { label: string; value: string; tone: "good" | "mid" | "bad" }
+const LV = ["Low", "Medium", "High"];
+const SP = ["Slow", "Medium", "Fast"];
+const idx = (v: string) => ["low", "slow", "medium", "high", "fast"].includes(v) ? ({ low: 0, slow: 0, medium: 1, high: 2, fast: 2 } as Record<string, number>)[v] : 1;
+const tone = (i: number, goodHigh: boolean): Meter["tone"] => ((goodHigh ? i : 2 - i) === 2 ? "good" : (goodHigh ? i : 2 - i) === 1 ? "mid" : "bad");
+/** Labeled meters for investment, speed and risk. Low investment, low risk and fast are the good ends. */
+export function meters(d: Farm["data"]): Meter[] {
+  const i = idx(d.investment), sp = idx(d.speed), r = idx(d.risk);
+  return [
+    { label: "Invest", value: LV[i], tone: tone(i, false) },
+    { label: "Speed", value: SP[sp], tone: tone(sp, true) },
+    { label: "Risk", value: LV[r], tone: tone(r, false) },
+  ];
+}

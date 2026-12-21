@@ -2,10 +2,8 @@
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import DropIcons from "../../components/DropIcons.astro";
-import { bySort, dropIcons, farmHref } from "../../lib/guides";
+import { bySort, dropIcons, farmHref, meters } from "../../lib/guides";
 const farming = (await getCollection("farming")).sort(bySort);
-const dots = (n: number) => "●".repeat(n) + "○".repeat(3 - n);
-const lvl = (v: string) => ({ low: 1, medium: 2, high: 3, slow: 1, fast: 3 } as Record<string, number>)[v] ?? 2;
 ---
 <Base title="Farming strategies" nav="farming">
   <h1>Farming <span>strategies</span></h1>
@@ -15,7 +13,7 @@ const lvl = (v: string) => ({ low: 1, medium: 2, high: 3, slow: 1, fast: 3 } as 
       <div class="top"><span class={`tier ${e.data.tier}`}>{e.data.tier}</span><h3>{e.data.title}</h3></div>
       <DropIcons icons={dropIcons(e.data)} />
       <p>{e.data.summary}</p>
-      <div class="dots">{dots(lvl(e.data.investment))} {dots(e.data.speed === "medium" ? 2 : lvl(e.data.speed))} {dots(lvl(e.data.risk))} <span class="meta" style="letter-spacing:0">invest · speed · risk</span></div>
+      <div class="meters">{meters(e.data).map((m) => <span class={`pm ${m.tone}`}><small>{m.label}</small> {m.value}</span>)}</div>
     </a>
   ))}</div>
 </Base>

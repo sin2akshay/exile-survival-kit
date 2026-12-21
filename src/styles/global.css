@@ -110,3 +110,7 @@ tr.row:hover{background:#0f1620}
 @media(max-width:860px){.hero,.cols{grid-template-columns:1fr}.hide{display:none}.fstep{grid-template-columns:64px minmax(0,1fr)}.fstep .tile{width:56px;height:56px}.fstep:not(:last-child)::before{left:31px;top:60px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .tile .ph{font:700 1.4rem "Barlow Condensed";color:var(--mute)}
+.meters{display:flex;gap:6px;flex-wrap:wrap}
+.pm{display:inline-flex;gap:.35rem;align-items:baseline;border:1px solid var(--line);border-left:3px solid var(--k);background:var(--panel);padding:.1rem .55rem;font:600 .95rem "Barlow Condensed";color:#fff;white-space:nowrap}
+.pm small{font:500 .8rem "Barlow Condensed";color:var(--mute)}
+.pm.good{--k:var(--A)}.pm.mid{--k:var(--amber)}.pm.bad{--k:var(--dn)}

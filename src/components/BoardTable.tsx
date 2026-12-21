@@ -1,9 +1,9 @@
 import { useMemo, useState } from "preact/hooks";
 
 export interface Icon { src: string; label: string; flag?: string }
-export interface Row { title: string; href: string; tier: string; blurb: string; invest: number; speed: number; risk: number; build: string; icon: string; drops: Icon[] }
+export interface Meter { label: string; value: string; tone: string }
+export interface Row { title: string; href: string; tier: string; blurb: string; invest: number; speed: number; risk: number; meters: Meter[]; build: string; icon: string; drops: Icon[] }
 
-const dots = (n: number) => <span><b>{"●".repeat(n)}</b>{"○".repeat(3 - n)}</span>;
 const FILTERS: Record<string, [string, (r: Row) => boolean]> = {
   all: ["All", () => true],
   budget: ["Low investment", (r) => r.invest === 1],
@@ -24,7 +24,7 @@ export default function BoardTable({ rows }: { rows: Row[] }) {
       </div>
       <div class="legend"><span><i></i>Chase item, rare</span><span><i class="m"></i>Reported, not confirmed for 1.0</span></div>
       <table>
-        <thead><tr><th>Strategy</th><th>Tier</th><th>What it can drop</th><th class="hide">Invest / speed / risk</th><th class="hide">Needs</th></tr></thead>
+        <thead><tr><th>Strategy</th><th>Tier</th><th>What it can drop</th><th class="hide">Cost, speed and risk</th><th class="hide">Needs</th></tr></thead>
         <tbody>
           {shown.map((r) => (
             <tr class="row">
@@ -35,8 +35,8 @@ export default function BoardTable({ rows }: { rows: Row[] }) {
               <td>{r.drops.length ? (
                 <div class="drops">{r.drops.slice(0, 6).map((d) => <div class={`dr ${d.flag ?? ""}`} title={d.label}><img src={d.src} alt={d.label} /></div>)}
                   {r.drops.length > 6 && <div class="dr more">+{r.drops.length - 6}</div>}</div>
-              ) : <span class="none">–</span>}</td>
-              <td class="hide dots">{dots(r.invest)} {dots(r.speed)} {dots(r.risk)}</td>
+              ) : <span class="none">Drop list not written yet</span>}</td>
+              <td class="hide"><div class="meters">{r.meters.map((m) => <span class={`pm ${m.tone}`}><small>{m.label}</small> {m.value}</span>)}</div></td>
               <td class="hide meta">{r.build}</td>
             </tr>
           ))}

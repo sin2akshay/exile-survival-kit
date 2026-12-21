@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 (2026-12-21)
+- Cost, speed and risk are now labeled colored pills (green is the good end) instead of dot triples.
+- Trial of Chaos and Trial of the Sekhemas are separate guides with their own drops (Fates, Trialmaster drops, Zarokh relics, lineage supports).
+- Tile icons for Castles (Precursor Tablet), Atziri's Temple, Waystone crafting and both Trials. The board says "Drop list not written yet" where no 1.0 drop list is known.
+- Sekhemas relic uniques without art (Sekhema's Resolve, Against the Darkness, Temporalis) are listed under one "Unique relics" row, not as separate icons.
+
 ## 0.3.0 (2026-12-21)
 - New design: live price ticker, ranked strategy board with filters, and item-tile styling.
 - "What it can drop" icon rows replace the single best-drop figure. Chase items get a purple frame; reported-but-unconfirmed drops (Mirror of Kalandra from Expedition) get a dashed frame.
