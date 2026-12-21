@@ -1,0 +1,38 @@
+---
+title: Wand (cast speed and spell damage)
+summary: A caster wand at item level 80, using Exalts with omens, then quality and sockets.
+difficulty: intermediate
+itemTypes: [Wand]
+icon: omen-of-dextral-exaltation
+validFor: "1.0"
+checked: 2026-12-21
+confidence: draft
+sources:
+  - { title: "ConquestCapped: weapon crafting (1.0)", url: "https://conquestcapped.com/guides/path-of-exile-2/weapon-crafting/", note: "per-weapon orb order, mod tiers, stop rules; 21 Dec 2026" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+
+<Callout kind="warn" title="Draft">
+ConquestCapped covers wands and staves together. It lists mod tiers but no wand-only worked example, so the steps are its general order.
+</Callout>
+
+**Base:** a Magic wand at item level **80**. Cast Speed tops out at 28 to 30 percent at that level.
+
+<CraftFlow>
+<Step title="Rare" icon="regal">
+<Currency slug="regal" /> or a Greater Essence for a guaranteed line.
+</Step>
+<Step title="Prefixes and suffixes" icon="omen-of-dextral-exaltation">
+<Currency slug="exalted" /> with <Currency slug="omen-of-sinistral-exaltation" /> or <Currency slug="omen-of-dextral-exaltation" />.
+<Branch when="Missing the key spell prefix">stop or sell.</Branch>
+</Step>
+<Step title="Finish" icon="artificers">
+Quality, then sockets with <Currency slug="artificers" />.
+</Step>
+</CraftFlow>
+
+For a worked +4 spell levels example on a Magic base, see the <a href="../caster-staff/">caster staff guide</a>.

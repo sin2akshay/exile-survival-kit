@@ -1,0 +1,46 @@
+---
+title: Physical bow (endgame route)
+summary: A high item level physical-damage bow built with Perfect orbs and a Greater Exaltation omen, with a clear rule for when to stop.
+difficulty: advanced
+itemTypes: [Bow]
+icon: perfect-exalted-orb
+validFor: "1.0"
+checked: 2026-12-21
+confidence: consensus
+sources:
+  - { title: "RankedBoost: how to craft bows (Patch 1.0)", url: "https://rankedboost.com/path-of-exile-2/crafting/how-to-craft-bows/", note: "routes by item level; published 5 Dec, updated 12 Dec 2026; prices there are snapshots" }
+  - { title: "ConquestCapped: weapon crafting (1.0)", url: "https://conquestcapped.com/guides/path-of-exile-2/weapon-crafting/", note: "per-weapon orb order, mod tiers, stop rules; 21 Dec 2026" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+
+**Target:** a bow with a high **% increased Physical Damage** prefix and the speed and crit lines you build around. ConquestCapped lists physical damage tiers by weapon (170 to 179 percent at item level 82 for martial weapons).
+
+**Base:** item level **82**. RankedBoost lists seven bow bases (Zealot, Artillery, Dualstring, Warmonger, Obliterator, Gemini and Heavy). Pick by your attribute needs and base damage.
+
+<CraftFlow>
+<Step title="Magic base, then Rare" icon="regal">
+Start from an item level 82 Magic bow. A <Currency slug="regal" /> makes it Rare. On a budget, a Greater Essence does the same and guarantees a line.
+</Step>
+<Step title="Fill prefixes and suffixes with omen Exalts" icon="perfect-exalted-orb">
+Use <Currency slug="perfect-exalted-orb" /> with <Currency slug="omen-of-greater-exaltation" /> for two mods at once, and <Currency slug="omen-of-sinistral-exaltation" /> or <Currency slug="omen-of-dextral-exaltation" /> to steer toward prefixes or suffixes.
+<Branch when="The damage prefix is missing and you can't lock it">stop or sell. RankedBoost says restart on a new base, or use a <Currency slug="perfect-chaos-orb" /> with an erasure omen to swap a line.</Branch>
+</Step>
+<Step title="Fix values and add a target line" icon="divine">
+<Currency slug="divine" /> rerolls values. A Perfect Essence can add one specific line late.
+</Step>
+<Step title="Finish" icon="artificers">
+<Currency slug="artificers" /> for sockets and quality as needed. A <Currency slug="vaal" /> is the optional last step, with a risk of ruining the item.
+</Step>
+</CraftFlow>
+
+<Callout kind="note" title="When to stop">
+ConquestCapped's rule of thumb: if the bow is under about 500 physical DPS, or worth less than about 30 Exalted Orbs, sell it instead of spending more. Reforge before you fracture.
+</Callout>
+
+<Callout kind="warn" title="Costs">
+RankedBoost shows route costs from a snapshot on 13 Dec, about 1.44 Divine for this route in its chart. Its text is hard to read, so use the live prices here instead.
+</Callout>

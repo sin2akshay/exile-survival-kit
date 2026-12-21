@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0 (2026-12-21)
+- Item crafting guides, batch 1: cold-spell ES body armour (Heart of Ice), 4-spell-level Spirit amulet, caster staff, physical bow, campaign bow, crossbow, wand, evasion body armour. The Mobalytics ones are 1.0 sources with specific steps. Crossbow, wand and evasion chest are tagged draft where I had no item-specific 1.0 source.
+- 17 more icons (catalysts, runes, alloys, bones, omens).
+
 ## 0.3.3 (2026-12-21)
 - Header badge shows the game and league ("Path of Exile 2 · Conquerors of Wraeclast").
 - Tab title is "Exile Survival Kit" on the home page and "Guide name · Exile Survival Kit" elsewhere.

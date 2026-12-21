@@ -1,0 +1,43 @@
+---
+title: Evasion body armour
+summary: A fractured, Tier 1 evasion chest built by locking a strong mod, then finishing the other side with omens.
+difficulty: advanced
+itemTypes: [Body armour, Evasion]
+icon: fracturing-orb
+validFor: "1.0"
+checked: 2026-12-21
+confidence: draft
+sources:
+  - { title: "Guides-Factory: PoE2 body armour crafting guide", url: "https://guides-factory.com/guides/poe2-body-armour-crafting-guide", note: "worked examples; written for 0.5 and updated 7 Dec 2026, with prices from 0.5" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+
+<Callout kind="warn" title="Draft">
+The source is a worked-example guide from a creator video, last updated 7 Dec 2026, and its prices are from 0.5. I kept the method and left out the numbers.
+</Callout>
+
+**Target:** a cheap evasion base with Tier 1 evasion, Tier 1 resistances and one fractured line. The source's Slipstrike Vest example fractured 110 percent increased evasion.
+
+<CraftFlow>
+<Step title="Buy a cheap base" icon="scroll-of-wisdom">
+Item level 82, ideally with sockets.
+</Step>
+<Step title="Build to four mods" icon="aug">
+<Currency slug="aug" /> and <Currency slug="annul" /> until you have two Tier 1 mods, plus a <Currency slug="perfect-regal-orb" /> to make it Rare.
+<Branch when="A resistance is low">repeat with <Currency slug="perfect-flux" />.</Branch>
+</Step>
+<Step title="Fracture a Tier 1 mod" icon="fracturing-orb">
+<Currency slug="fracturing-orb" /> with four mods.
+<Branch when="It fractured junk">discard the base. The source says a later reroll doesn't save it.</Branch>
+</Step>
+<Step title="Finish the other side" icon="omen-of-greater-exaltation">
+Use <Currency slug="omen-of-dextral-exaltation" /> and <Currency slug="omen-of-greater-exaltation" /> to add the missing mods. Use <Currency slug="omen-of-whittling" /> only at the end, not on an unfinished item.
+</Step>
+<Step title="Quality and runes" icon="ancient-infuser">
+<Currency slug="ancient-infuser" /> toward 27 percent quality, then <Currency slug="perfect-iron-rune" />.
+</Step>
+</CraftFlow>

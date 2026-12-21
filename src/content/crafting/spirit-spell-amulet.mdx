@@ -1,0 +1,51 @@
+---
+title: 4-spell-level Spirit amulet
+summary: An endgame caster amulet with +4 to Spell Skills, high Spirit and Cast Speed, built from a fractured base with catalysts and a desecrated prefix.
+difficulty: advanced
+itemTypes: [Amulet]
+icon: fracturing-orb
+validFor: "1.0"
+checked: 2026-12-21
+confidence: consensus
+sources:
+  - { title: "Mobalytics: 4-spell Spirit amulet crafting guide", url: "https://mobalytics.gg/poe-2/guides/4-spells-spirit-amulet-crafting-guide", note: "steps, Chaos estimate; updated 18 Dec 2026, labeled 1.0" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+
+**Target:** +4 to Spell Skill levels, high Spirit, Cast Speed, one flexible suffix and a desecrated prefix.
+
+**Base:** an item level 75+ amulet with a **fractured +3 to Spell Skill levels**. Lunar bases suit Energy Shield builds. Solar bases add Spirit.
+
+<CraftFlow>
+<Step title="Get the fractured base" icon="fracturing-orb">
+Buy one, or fracture it yourself with a <Currency slug="fracturing-orb" />. With four fracturable mods the odds of locking the spell-level mod are about one in four.
+<Branch when="The fracture locked the wrong mod">some failed fractures can be sold back. Otherwise start on a new base.</Branch>
+</Step>
+<Step title="Maximum quality, then clear mods" icon="essence-of-the-breach">
+<Currency slug="essence-of-the-breach" /> adds +20 percent maximum quality. Then use <Currency slug="annul" /> until only one removable mod is left.
+<Branch when="No removable mod to annul">add one with an <Currency slug="exalted" /> first.</Branch>
+</Step>
+<Step title="Roll Spirit" icon="chaos">
+Spam <Currency slug="chaos" /> until Spirit lands on your tier. The source estimates about 200 Chaos for tier 2 or better.
+<Branch when="You rolled past a good Spirit mod">stop early next time. Overspamming can remove a good Spirit roll.</Branch>
+</Step>
+<Step title="Cast Speed" icon="skittering-catalyst">
+Raise quality to 40 percent with <Currency slug="skittering-catalyst" />, then use <Currency slug="omen-of-dextral-exaltation" />, <Currency slug="omen-of-catalysing-exaltation" /> and <Currency slug="omen-of-greater-exaltation" /> with a <Currency slug="perfect-exalted-orb" />.
+<Branch when="No Cast Speed">it isn't guaranteed even with the omens.</Branch>
+</Step>
+<Step title="Desecrate the prefix" icon="preserved-jawbone">
+Use a <Currency slug="ancient-collarbone" /> (cheaper: Preserved Collarbone) and reveal at the Well of Souls. <Currency slug="omen-of-abyssal-echoes" /> rerolls the options.
+<Branch when="Bad reveal">use <Currency slug="omen-of-light" /> with an <Currency slug="annul" /> to redo it.</Branch>
+</Step>
+<Step title="Caster quality" icon="sibilant-catalyst">
+Raise quality to at least 34 percent (40 recommended) with <Currency slug="sibilant-catalyst" /> to lift +3 to +4. This must come after the Cast Speed step.
+</Step>
+</CraftFlow>
+
+<Callout kind="note" title="Anoint">
+Anointing is optional and build-dependent.
+</Callout>

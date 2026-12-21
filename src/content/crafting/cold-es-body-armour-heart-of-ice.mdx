@@ -1,0 +1,48 @@
+---
+title: Cold spell ES body armour (Heart of Ice)
+summary: An Energy Shield chest with Spirit, high flat ES and the Heart of Ice Bloodmark, for a Spark or Comet Stormweaver.
+difficulty: advanced
+itemTypes: [Body armour, Energy Shield]
+icon: omen-of-greater-exaltation
+validFor: "1.0"
+checked: 2026-12-21
+confidence: consensus
+sources:
+  - { title: "Mobalytics: cold spellcaster ES body armour (Heart of Ice)", url: "https://mobalytics.gg/poe-2/guides/cold-spellcaster-es-body-armour-heart-of-ice-crafting-guide", note: "steps and fail branches; updated 19 Dec 2026, labeled 1.0" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+
+**Target:** a Magic-to-Rare ES chest with a Spirit prefix, a high Energy Shield percentage, high flat ES from desecration, and the Heart of Ice Bloodmark. The source builds for a Spark or Comet Stormweaver and wants about **90 Spirit** combined with the amulet.
+
+**Base:** a Magic ES body armour that already has a Spirit prefix, item level 75 or higher. The source prefers a Vile Robe. Other ES bases are cheaper, at lower ES.
+
+<CraftFlow>
+<Step title="Buy the Magic base" icon="aug">
+Magic ES chest with a Spirit prefix. If it has no suffix yet, add one with an <Currency slug="aug" />.
+</Step>
+<Step title="Make it Rare with an ES percentage prefix" icon="greater-essence-of-enhancement">
+Use a <Currency slug="greater-essence-of-enhancement" /> to upgrade to Rare and add the ES percent prefix.
+</Step>
+<Step title="Add two suffixes, keep one prefix open" icon="omen-of-greater-exaltation">
+Use <Currency slug="omen-of-greater-exaltation" /> and <Currency slug="omen-of-dextral-exaltation" /> with a <Currency slug="greater-exalted-orb" />. That adds two suffixes and leaves a prefix free for the desecrated mod.
+</Step>
+<Step title="Roll Heart of Ice" icon="vaal">
+Use a Bloodvial of Eldra to replace your weakest suffix with a Bloodmark, then reforge at the Forgemaster's Bench until Heart of Ice appears.
+<Branch when="No Heart of Ice">repeat the reforge. The source calls this the main random step.</Branch>
+</Step>
+<Step title="Desecrate flat Energy Shield" icon="ancient-rib">
+Use an <Currency slug="ancient-rib" /> with <Currency slug="omen-of-abyssal-echoes" />, reveal at the Well of Souls and pick high-tier flat ES. Do this only after Heart of Ice, so a failed reforge doesn't waste bones.
+<Branch when="Poor flat ES roll">use <Currency slug="omen-of-light" /> with an <Currency slug="annul" /> to remove the desecrated prefix, then repeat.</Branch>
+</Step>
+<Step title="Finish" icon="armourers-scrap">
+<Currency slug="armourers-scrap" /> for 20 percent quality, an <Currency slug="artificers" /> if you need sockets, then two <Currency slug="greater-iron-rune" /> (or <Currency slug="perfect-iron-rune" /> on a bigger budget).
+</Step>
+</CraftFlow>
+
+<Callout kind="note" title="Cost">
+The source gives no total. The base is the main variable: a Vile Robe costs more than other ES bases, and Perfect runes cost more than Greater.
+</Callout>

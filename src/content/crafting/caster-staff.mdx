@@ -1,0 +1,47 @@
+---
+title: Caster staff (+4 spell levels)
+summary: A Rare staff with +4 spell levels, more spell damage and cast speed, built on a Magic base for a Spark or Comet Stormweaver.
+difficulty: intermediate
+itemTypes: [Staff]
+icon: transcendent-alloy
+validFor: "1.0"
+checked: 2026-12-21
+confidence: consensus
+sources:
+  - { title: "Mobalytics: caster staff crafting guide", url: "https://mobalytics.gg/poe-2/guides/caster-staff-crafting-guide", note: "updated 17 Dec 2026, labeled 1.0; no failure branches in the source" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+
+**Target:** +4 to Level of all Spell Skills, 67 to 76 percent more Spell Damage, 39 to 47 percent Cast Speed (hybrid with extra Cold Damage), and a "gain as extra" damage mod. The source builds for a Spark or Comet Stormweaver, and calls the method general for casters.
+
+**Base:** an uncorrupted **Magic staff with +4 to Level of all Spell Skills** that meets your attributes. The source doesn't give an item level.
+
+<CraftFlow>
+<Step title="Start from the Magic staff" icon="perfect-orb-of-augmentation">
+If it has only the spell-level mod, add a suffix with a <Currency slug="perfect-orb-of-augmentation" />.
+</Step>
+<Step title="Rare with the spell damage prefix" icon="essence-of-sorcery">
+A <Currency slug="essence-of-sorcery" /> upgrades to Rare and guarantees the 67 to 76 percent more Spell Damage prefix.
+</Step>
+<Step title="Two more suffixes" icon="omen-of-greater-exaltation">
+<Currency slug="omen-of-dextral-exaltation" /> and <Currency slug="omen-of-greater-exaltation" /> with a <Currency slug="perfect-exalted-orb" /> guarantee two suffixes. Skip the next step if Cast Speed already rolled.
+</Step>
+<Step title="Guarantee the hybrid Cast Speed" icon="transcendent-alloy">
+Add sockets with <Currency slug="artificers" />, socket <Currency slug="astrids-creativity" /> for an extra crafted mod, then apply a <Currency slug="transcendent-alloy" />. Fill all three suffixes first so the prefixes aren't removed.
+</Step>
+<Step title="Desecrate" icon="preserved-jawbone">
+Use a <Currency slug="preserved-jawbone" /> and reveal at the Well of Souls. For a Stormweaver the source prefers extra fire, cold, lightning, then hybrid more spell damage and mana. Avoid extra chaos if you move to Elemental Archon. <Currency slug="omen-of-abyssal-echoes" /> gives a second set of choices.
+<Branch when="The reveal misses">it's random. The source gives no recovery step.</Branch>
+</Step>
+<Step title="Optional reforge, then finish" icon="hedgewitch-assandras-rune-of-wisdom">
+Sanguine Iron on a bad suffix, then reforge at the Forgemaster's Bench (random). Finish with <Currency slug="hedgewitch-assandras-rune-of-wisdom" /> (+1 spell levels) or <Currency slug="perfect-desert-rune" /> (extra fire).
+</Step>
+</CraftFlow>
+
+<Callout kind="warn" title="Costs">
+The guide gives none. A reader comment in the source says it cost upward of 20 Divines at the time. That is one person's report, not a figure.
+</Callout>

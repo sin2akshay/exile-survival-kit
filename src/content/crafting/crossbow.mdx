@@ -1,0 +1,36 @@
+---
+title: Crossbow (martial weapon method)
+summary: "The martial weapon craft applied to a crossbow: Rare, omen Exalts for prefixes and suffixes, then quality and sockets."
+difficulty: intermediate
+itemTypes: [Crossbow]
+icon: omen-of-sinistral-exaltation
+validFor: "1.0"
+checked: 2026-12-21
+confidence: draft
+sources:
+  - { title: "ConquestCapped: weapon crafting (1.0)", url: "https://conquestcapped.com/guides/path-of-exile-2/weapon-crafting/", note: "per-weapon orb order, mod tiers, stop rules; 21 Dec 2026" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+
+<Callout kind="warn" title="Draft">
+ConquestCapped covers crossbows in the same craft as other martial weapons. I did not read a crossbow-only guide, so the steps below are that general order and the item-specific lines are for you to choose.
+</Callout>
+
+**Base:** a Magic crossbow, item level **82**. A budget base at item level 75 still rolls tier 2 physical damage.
+
+<CraftFlow>
+<Step title="Rare, with a guaranteed line" icon="regal">
+<Currency slug="regal" />, or a Greater Essence on a budget.
+</Step>
+<Step title="Fill prefixes and suffixes" icon="omen-of-sinistral-exaltation">
+<Currency slug="exalted" /> with <Currency slug="omen-of-sinistral-exaltation" /> (prefix) or <Currency slug="omen-of-dextral-exaltation" /> (suffix).
+<Branch when="No damage prefix and no way to lock it">stop or sell.</Branch>
+</Step>
+<Step title="Optional Perfect Essence, then finish" icon="perfect-essence-of-enhancement">
+Quality, then sockets with <Currency slug="artificers" />.
+</Step>
+</CraftFlow>
