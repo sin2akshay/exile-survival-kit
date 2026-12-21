@@ -6,3 +6,5 @@
 - Components: strategy cards, filterable and sortable farming table, craft flowchart (steps and branches), currency icons with live price chips (market helper JSON, falls back to the guide's price, then a dash), callouts.
 - First guides: Grand Expedition chest runs, Abyss and Rogue Exiles (draft), Rare crafting basics.
 - 42 currency icons synced from poe-market-helper; docs for the source list and icon pipeline.
+
+- Base-item icons: pipeline designed in docs/icons.md, not built (CDN hash needs a trade-API lookup).
