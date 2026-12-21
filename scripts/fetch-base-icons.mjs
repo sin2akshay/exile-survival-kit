@@ -1,4 +1,4 @@
-// Looks up one normal-rarity example of each base named in src/data/bases.json through the public trade2 API,
+// Looks up one normal-rarity example of each base named in src/data/bases.json and src/data/tile-bases.json through the public trade2 API,
 // then downloads its icon from GGG's CDN into public/img/bases/<slug>.png. Run by the "Fetch base icons"
 // GitHub Action (the trade site is not reachable from the build sandbox). One request every few seconds,
 // honouring Retry-After, with a descriptive User-Agent.
@@ -9,7 +9,7 @@ const LEAGUE = process.env.LEAGUE || "Standard";
 const GAP = 7000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const slugify = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const names = [...new Set(Object.values(JSON.parse(readFileSync("src/data/bases.json", "utf8"))))];
+const names = [...new Set([...Object.values(JSON.parse(readFileSync("src/data/bases.json", "utf8"))), ...JSON.parse(readFileSync("src/data/tile-bases.json", "utf8"))])];
 mkdirSync("public/img/bases", { recursive: true });
 
 async function call(url, init = {}, tries = 4) {

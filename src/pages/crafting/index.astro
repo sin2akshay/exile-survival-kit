@@ -8,11 +8,11 @@ const all = (await getCollection("crafting")).sort((a, b) => a.data.title.locale
 const GROUPS: { title: string; types: { name: string; icon?: string }[] }[] = [
   { title: "Weapons", types: [
     { name: "Bow", icon: "Guardian Bow" }, { name: "Crossbow", icon: "Tense Crossbow" }, { name: "Staff", icon: "Gelid Staff" },
-    { name: "Wand", icon: "Attuned Wand" }, { name: "One-hand sword", icon: "Imperial Sword" }, { name: "Two-hand sword", icon: "Greatsword" },
-    { name: "One-hand mace" }, { name: "Two-hand mace" }, { name: "Spear", icon: "Ironhead Spear" }, { name: "Quarterstaff" }, { name: "Dagger" }, { name: "Sceptre" }, { name: "Axe" }, { name: "Flail" } ] },
+    { name: "Wand", icon: "Attuned Wand" }, { name: "One-hand sword", icon: "Imperial Sword" }, { name: "Two-hand sword", icon: "Claymore" },
+    { name: "One-hand mace", icon: "Brigand Mace" }, { name: "Two-hand mace", icon: "Leaden Greathammer" }, { name: "Spear", icon: "Ironhead Spear" }, { name: "Quarterstaff", icon: "Slicing Quarterstaff" }, { name: "Dagger", icon: "Obsidian Dagger" }, { name: "Sceptre", icon: "Devouring Sceptre" }, { name: "Axe", icon: "Boarding Hatchet" }, { name: "Flail", icon: "Stone Flail" } ] },
   { title: "Armour", types: [
     { name: "Body armour", icon: "Vile Robe" }, { name: "Helmet", icon: "Imperial Greathelm" }, { name: "Gloves", icon: "Riveted Mitts" }, { name: "Boots", icon: "Rawhide Boots" } ] },
-  { title: "Off-hand", types: [ { name: "Shield", icon: "Array Buckler" }, { name: "Focus" }, { name: "Quiver" } ] },
+  { title: "Off-hand", types: [ { name: "Shield", icon: "Array Buckler" }, { name: "Focus", icon: "Voodoo Focus" }, { name: "Quiver", icon: "Toxic Quiver" } ] },
   { title: "Jewellery", types: [ { name: "Amulet", icon: "Lunar Amulet" }, { name: "Ring", icon: "Iron Ring" }, { name: "Belt", icon: "Utility Belt" } ] },
 ];
 const items = all.filter((e) => e.data.group === "item");

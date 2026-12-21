@@ -13,3 +13,7 @@ Unique item icons (Headhunter, Mageblood) were copied by hand from the market he
 
 ## Fan content
 GGG's terms allow fan sites to show game art as long as the site is free, non-commercial and not presented as official, and the art stays GGG's. We keep the disclaimer in the footer and on About. Please confirm against GGG's current developer and fan-content policy before adding ads or donations.
+
+
+## Tile art for item types
+The crafting index tiles use bases listed in `src/data/tile-bases.json`, fetched by the same workflow. Add a base name there, add it as `icon` on the tile in `src/pages/crafting/index.astro`, and run the Action.
