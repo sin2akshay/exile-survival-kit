@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.11.1 (2026-12-21)
+- Mod wording fixes from the audit: staff cast speed range (43-48), boots life example. Item-level corrections intentionally not applied (this league's currency can bypass level gates). KB notes this.
+
 ## 0.11.0 (2026-12-21)
 - Added `docs/kb/`, a knowledge base for guide work: RePoE mod tables per item slot (regenerate with `python3 -I scripts/kb/build_mods.py mods.json`), mod rules, crafting currency effects, drop sources, creator notes copied from the research thread, and the 2026-12-21 mod audit (proposed fixes, not applied yet).
 

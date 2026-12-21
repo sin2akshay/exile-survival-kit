@@ -6,6 +6,9 @@ description: How to read the mod files and the rules guides must obey
 
 Source: RePoE fork `mods.json` (last-modified 2026-12-21, PoE2 1.0) and poe2db, read 2026-12-21. The file includes 1.0 content (for example the Conqueror's Heart of Ice body armour mod, `ConquerorsBodyArmourHeartOfIce1`, a suffix at item level 65).
 
+## Level gates can be bypassed this league
+Some new currency in this league lets mods roll above an item's normal level gate. Akshay verifies level corrections by hand. Do not "fix" an item level or tier-by-level in a guide card from these tables alone. Fix prefix and suffix labels, wording and ranges that match no tier at all.
+
 ## Reading `mods/<slot>.md`
 - A line is one mod **family**: `**Family** (stat id): ilvl: range; ilvl: range`. Each pair is a tier. Higher required item level means a better tier. Ranges are what the mod rolls between.
 - Prefix and suffix are fixed per mod. An item has at most 3 prefixes and 3 suffixes (rare). A guide card must label each mod with the side its family is under.
@@ -14,7 +17,7 @@ Source: RePoE fork `mods.json` (last-modified 2026-12-21, PoE2 1.0) and poe2db, 
 - `Gain/increased/more` wording: stat ids ending `_final` are "more" multipliers (staff and wand spell damage are "more Spell Damage"). Others are "increased".
 
 ## Hard rules for guide cards
-1. A mod's required item level must be at or below the item's level. A card must not show a value below the lowest tier of its family (for example boots life starts at 10) or above the top tier for that item level.
+1. A card must not show a value below the lowest tier of its family (for example boots life starts at 10) or above the top tier. Item-level gates are not enforced, see above.
 2. Prefix or suffix must match the list. Do not guess.
 3. Essence-only, desecrated and Bloodmark mods are not marked in `mods.json` (`is_essence_only` is empty). They roll at their own item level rules, so say so in the card note rather than quoting a tier from these files. A mod that is not in the slot file may still be a valid essence or desecrated mod. Check poe2db before showing it.
 4. Use game wording: "+N to Level of all Spell Skills", "N% increased Cast Speed", "+N to maximum Energy Shield", "N% to Fire Resistance" (shown with a plus sign in game: "+N% to Fire Resistance").
