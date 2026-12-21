@@ -5,6 +5,7 @@ Read this first when writing or fixing a guide, so facts don't have to be fetche
 | File | What it holds | Source and date |
 |---|---|---|
 | `mods/<slot>.md` | Every normal prefix and suffix that can roll on each item slot, by family, with tiers as `item level: range` | RePoE fork `mods.json`, file dated 2026-12-21 (1.0). Regenerate with `scripts/kb/build_mods.py` |
+| `warping-runes.md` | Socketable Warping runes (Katla's Gloom and others) that unlock extra mod pools; which rune goes in which slot | RePoE and poe2db, 2026-12-21 |
 | `mod-rules.md` | Rules for reading the mod files, and the hard rules a guide must not break | RePoE and poe2db, 2026-12-21 |
 | `crafting-currencies.md` | What each orb, essence, omen, bone and Forgemark does, with the gotchas we hit | poe2db pages read 2026-12-21, outputlag, allthings.how, pathofexile2wiki, creator notes |
 | `drop-sources.md` | What each farming strategy can drop, and what is unconfirmed | poe2db and creator videos, 2026-12-21 |

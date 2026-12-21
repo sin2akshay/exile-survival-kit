@@ -19,7 +19,7 @@ Some new currency in this league lets mods roll above an item's normal level gat
 ## Hard rules for guide cards
 1. A card must not show a value below the lowest tier of its family (for example boots life starts at 10) or above the top tier. Item-level gates are not enforced, see above.
 2. Prefix or suffix must match the list. Do not guess.
-3. Essence-only, desecrated and Bloodmark mods are not marked in `mods.json` (`is_essence_only` is empty). They roll at their own item level rules, so say so in the card note rather than quoting a tier from these files. A mod that is not in the slot file may still be a valid essence or desecrated mod. Check poe2db before showing it.
+3. A mod missing from a slot's table may come from a **Warping rune pool** (`mods/rune-pools.md`, `warping-runes.md`), for example Decay mods on gloves with Katla's Gloom. Do not call it desecrated-only without checking. Essence-only, desecrated and Bloodmark mods are not marked in `mods.json` (`is_essence_only` is empty). They roll at their own item level rules, so say so in the card note rather than quoting a tier from these files. A mod that is not in the slot file may still be a valid essence or desecrated mod. Check poe2db before showing it.
 4. Use game wording: "+N to Level of all Spell Skills", "N% increased Cast Speed", "+N to maximum Energy Shield", "N% to Fire Resistance" (shown with a plus sign in game: "+N% to Fire Resistance").
 5. Mark every number on a card as an example roll. Ranges come from these files, not from a creator's memory.
 

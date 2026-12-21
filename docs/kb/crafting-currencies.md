@@ -33,3 +33,6 @@ Sources and dates are on each line. "poe2db" means a poe2db.tw page read on 2026
 
 ## Quality, sockets, runes
 - Currencies improve quality per item type; sockets and runes: see `quality-sockets-and-runes` guide. 50 percent quality cap in 1.0 (single source).
+
+## Warping runes
+Astri's Creativity is a Warping rune: an extra crafted mod in an Augment Socket, replaceable. Katla's Gloom, Kolr's Hunt, Uhtred's Sidereus, Vorana's Carnage, Thrud's Might and Medved's Tending unlock extra mod pools. See `warping-runes.md`.

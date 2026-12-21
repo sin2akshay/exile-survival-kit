@@ -48,3 +48,5 @@ if __name__=='__main__':
     print(line(d,['boots'],'IncreasedLife',82,'prefix'))
 T.update({'SpellCriticalStrikeChance':"{0}% increased Critical Hit Chance for Spells",'PhysicalDamageReductionRating':"+{0} to Armour",'ManaRegeneration':"{0}% increased Mana Regeneration Rate",'ThornsPhysicalDamage':"{0} to {1} Physical Thorns damage"})
 T.update({'GlobalIncreaseSpellSkillGemLevel':"+{0} to Level of all Spell Skills"})
+T.update({'IgniteEffect':"{0}% increased Magnitude of Ignite you inflict",'AilmentEffect':"{0}% increased Magnitude of Ailments you inflict",'FasterAilmentDamage':"Damaging Ailments deal damage {0}% faster",
+ 'DamagingAilmentDuration':"{0}% increased Duration of Damaging Ailments on Enemies",'ElementalExposureEffect':"{0}% increased Exposure Effect",'BleedDotMultiplier':"{0}% increased Magnitude of Bleeding you inflict",'PoisonEffect':"{0}% increased Magnitude of Poison you inflict"})

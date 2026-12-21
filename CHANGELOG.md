@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.14.0 (2026-12-21)
+- New guide: Warping runes (which Augment Socket rune unlocks which mod pool). Ignite gloves guide rewritten around Katla's Gloom, with a socket step, RePoE Decay tiers and item cards (the earlier "desecrated-only" claim was wrong). Warping rune option callouts on the boots, helmet, gloves, body armour and weapon guides. KB: `warping-runes.md` and generated `mods/rune-pools.md`.
+
 ## 0.13.0 (2026-12-21)
 - Item cards on every item crafting guide that lacked them (base, mid-craft and finished), plus Rare crafting basics. Mod wording, prefix or suffix side and value ranges come from the RePoE tables in `docs/kb/mods/`. Added `scripts/kb/mod_line.py` to generate card lines from those tables. Item levels left as given, values are example rolls.
 
