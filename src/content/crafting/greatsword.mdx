@@ -1,0 +1,51 @@
+---
+title: "Greatsword (about 20 Divines in, 30 to 120 out)"
+summary: "A two-hand sword with T1 or T2 physical damage, flat physical, +3 attack skills and a Bloodmark or Sanguine Iron finish. ronarray's craft."
+group: item
+difficulty: advanced
+itemTypes: [Two-hand sword]
+icon: perfect-essence-of-battle
+validFor: "1.0"
+checked: 2026-12-21
+confidence: consensus
+sources:
+  - { title: "ronarray: greatsword craft (YouTube, 19 Dec 2026)", url: "https://youtu.be/B-oH1AELjzM", note: "the steps and prices are his. Auto captions, so I checked item names on poe2db" }
+  - { title: "poe2db: Perfect Essence of Battle", url: "https://poe2db.tw/us/Perfect_Essence_of_Battle", note: "checked: +3 attack skill levels on two-hand weapons, level 57 item" }
+  - { title: "poe2db: Sanguine Iron", url: "https://poe2db.tw/us/Sanguine_Iron", note: "checked: applies a Greater Forgemark to a weapon or quiver" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+import ItemCard from "../../components/ItemCard.astro";
+
+<Callout kind="warn" title="One creator">
+ronarray puts this at about 20 Divines in and 30 to 120 out, depending on the final lines. His prices are December snapshots from one video, and I haven't tested it.
+</Callout>
+
+**Base:** a great sword, item level 81 or higher, with Tier 1 or 2 percent physical damage (about 10 to 17 Divines to buy), with no fractures. A budget route uses any two-hand sword base (about 3 Divines) and rolls the physical damage yourself with Perfect Transmutation and Augmentation orbs, which he says resell for 15 to 18 Chaos on T1 bases ([0:33](https://youtu.be/B-oH1AELjzM?t=33)).
+
+<CraftFlow>
+<Step title="Flat physical damage" icon="greater-essence-of-abrasion">
+<Currency slug="greater-essence-of-abrasion" /> for the flat physical prefix. On a two-hand weapon it adds (21–32) to (36–54) Physical Damage, per poe2db ([4:21](https://youtu.be/B-oH1AELjzM?t=261)).
+</Step>
+<Step title="Desecrate a prefix" icon="omen-of-sinistral-necromancy">
+Use <Currency slug="omen-of-sinistral-necromancy" /> (the captions say "Sinister", but poe2db lists the Sinistral omen, which limits the next desecration to prefixes) with a Preserved Jawbone, hoping for physical plus accuracy. An Ancient Jawbone is about 40 Divines, too much here ([4:21](https://youtu.be/B-oH1AELjzM?t=261)).
+</Step>
+<Step title="Astri's Creativity, then suffixes" icon="astrids-creativity">
+<Currency slug="astrids-creativity" /> (about 2 Divines), then fill suffixes with a <Currency slug="greater-exalted-orb" /> and <Currency slug="omen-of-greater-exaltation" /> ([5:36](https://youtu.be/B-oH1AELjzM?t=336)).
+</Step>
+<Step title="+3 attack skills" icon="perfect-essence-of-battle">
+A <Currency slug="perfect-essence-of-battle" /> gives +3 on a two-hand weapon, and removes a suffix. Use <Currency slug="omen-of-dextral-crystallisation" /> to steer which one goes, unless the suffixes aren't full. He warns of about a 30 percent chance to remove attack speed if you have it ([6:15](https://youtu.be/B-oH1AELjzM?t=375), [12:41](https://youtu.be/B-oH1AELjzM?t=761)).
+<ItemCard rarity="rare" base="Greatsword" ilvl={81} mods={[
+ { t: "172% increased Physical Damage", k: "prefix" },
+ { t: "Adds 28 to 46 Physical Damage", k: "prefix" },
+ { t: "+3 to Level of all Attack Skills", k: "suffix" },
+]} note="example values" />
+</Step>
+<Step title="Finish with Sanguine Iron or a Bloodvial" icon="vaal">
+Use Sanguine Iron to change a bad suffix (hoping for attack speed or maximum rage), or a Bloodvial (he uses Kamaki, probably Komaki, the weapon vial) for a Bloodmark suffix such as vampiric sandstorms. About 30 Divines with vampiric, or 80 to 120 with attack speed and 849 pDPS ([6:54](https://youtu.be/B-oH1AELjzM?t=414)).
+<Branch when="The desecration was bad">take anything usable (such as channeling damage), or use Sanguine Iron on the bad prefix, or use <Currency slug="omen-of-light" /> (about 11 Divines, only if attack speed already rolled) ([10:45](https://youtu.be/B-oH1AELjzM?t=645)).</Branch>
+</Step>
+</CraftFlow>

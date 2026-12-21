@@ -7,8 +7,9 @@ itemTypes: [Belt]
 icon: omen-of-sinistral-exaltation
 validFor: "1.0"
 checked: 2026-12-21
-confidence: draft
+confidence: consensus
 sources:
+  - { title: "SaVeQ: day-1 snipe-and-slam crafts (YouTube, 15 Dec 2026)", url: "https://youtu.be/oUTyyxLZMIQ", note: "belt craft, 8:19 to 17:29. Auto captions" }
   - { title: "ConquestCapped: PoE 2 crafting guide (1.0)", url: "https://conquestcapped.com/guides/path-of-exile-2/crafting/" }
   - { title: "poe2crafting.com: guides", url: "https://poe2crafting.com/guides", note: "bone types by slot, omens, fracturing rules" }
 ---
@@ -18,7 +19,7 @@ import CraftFlow from "../../components/CraftFlow.astro";
 import Step from "../../components/Step.astro";
 import Branch from "../../components/Branch.astro";
 
-<Callout kind="warn" title="Draft">
+<Callout kind="warn" title="Method only">
 No 1.0 guide I could read walks through a finished belt step by step. This is the general order from the sources I did read, with belt-specific mod choices left to you. Check the mod tiers on poe2db or Craft of Exile before you spend.
 </Callout>
 
@@ -42,3 +43,10 @@ A Collarbone bone plus the Well of Souls adds a desecrated mod. Collarbones are 
 Quality, then sockets with <Currency slug="artificers" /> and runes where the slot has them.
 </Step>
 </CraftFlow>
+
+## A worked belt craft (SaVeQ)
+This is one creator's day-one craft from an auto-captioned video. The numbers are his and the prices have moved.
+- **Base:** an item level 71 belt (Tier 2 resistance suffixes) or level 60, cheap at about 4 Chaos ([8:19](https://youtu.be/oUTyyxLZMIQ?t=499)).
+- **Prefixes:** fill them with <Currency slug="omen-of-sinistral-exaltation" /> and an <Currency slug="exalted" />.
+- **Desecrate:** a Collarbone (about 20 Exalts) plus a faction omen (the cheapest was Kurgal) for a guaranteed resistance suffix. His example cost about 50 Exalts and sold for 2 Divines. Targets: 90 or more total resistance, two charm slots, Tier 1 life ([9:25](https://youtu.be/oUTyyxLZMIQ?t=565)).
+- **Essences:** a lesser Essence of Ice or Lightning works on a Magic belt. Avoid essences on a Rare ([12:47](https://youtu.be/oUTyyxLZMIQ?t=767)).

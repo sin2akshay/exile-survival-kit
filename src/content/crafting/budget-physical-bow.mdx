@@ -1,0 +1,64 @@
+---
+title: "Budget physical bow (about 10 to 12 Divines in)"
+summary: "A Guardian Bow with T2 physical damage, two suffix slams, +2 attack skills and a desecrated attack speed line. fubgun's craft."
+group: item
+difficulty: advanced
+itemTypes: [Bow]
+icon: perfect-essence-of-battle
+validFor: "1.0"
+checked: 2026-12-21
+confidence: consensus
+sources:
+  - { title: "fubgun: budget physical bow craft (YouTube, 19 Dec 2026)", url: "https://youtu.be/21Sd4V1YLns", note: "the steps and prices are his. Auto captions, so I checked item names on poe2db" }
+  - { title: "poe2db: Perfect Essence of Battle", url: "https://poe2db.tw/us/Perfect_Essence_of_Battle", note: "checked: +2 attack skill levels on bows and one-hand melee, level 57 item" }
+  - { title: "poe2db: Greater Essence of Abrasion", url: "https://poe2db.tw/us/Greater_Essence_of_Abrasion", note: "checked: flat physical damage prefix on a Magic item" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+import ItemCard from "../../components/ItemCard.astro";
+
+<Callout kind="warn" title="One creator">
+These are fubgun's steps and prices from a single video. He says it costs about 10 to 12 Divines and sells for 40 or more. The captions garble some names (his best base shows as "Woe bow"), so I used his other named bases and checked the items on poe2db. I haven't tested it in game.
+</Callout>
+
+**Target:** a bow with Tier 2 percent physical damage (about 155 percent or more), a flat physical prefix, +2 to attack skills, and attack speed. He prices a 570 pDPS +2 bow at about 40 to 45 Divines, and about 17 to 20 before the last Divine ([0:24](https://youtu.be/21Sd4V1YLns?t=24), [7:05](https://youtu.be/21Sd4V1YLns?t=425)).
+
+**Base:** a Guardian Bow, item level 81, with Tier 2 percent physical damage, about 5 Divines. Obliterator and Warmonger bows are alternatives (Obliterator and War bow trade range for +20% max quality).
+
+<CraftFlow>
+<Step title="Greater Essence of Abrasion" icon="greater-essence-of-abrasion">
+Use a <Currency slug="greater-essence-of-abrasion" /> on the Magic bow for a flat physical damage prefix ([1:36](https://youtu.be/21Sd4V1YLns?t=96)).
+<ItemCard rarity="rare" base="Guardian Bow" ilvl={81} mods={[
+ { t: "158% increased Physical Damage", k: "prefix", range: "(creator: T2, 155 or more)" },
+ { t: "Adds 22 to 38 Physical Damage", k: "prefix", range: "(16–24) to (28–42)" },
+]} />
+</Step>
+<Step title="Two suffix slams" icon="omen-of-greater-exaltation">
+<Currency slug="omen-of-greater-exaltation" /> and <Currency slug="omen-of-dextral-exaltation" /> with a <Currency slug="greater-exalted-orb" />. A Perfect Exalted isn't worth about 2 Divines here ([1:58](https://youtu.be/21Sd4V1YLns?t=118)).
+<Branch when="The suffixes are bad">exalt the open prefix instead, with a <Currency slug="perfect-exalted-orb" /> (item level 50 minimum). Only Accuracy is a bad result, about 1 in 9. If it lands, use Sanguine Iron on it at the end ([2:31](https://youtu.be/21Sd4V1YLns?t=151)).</Branch>
+</Step>
+<Step title="Sockets and Astri's Creativity" icon="astrids-creativity">
+He adds rune sockets, then <Currency slug="astrids-creativity" />. Only one can be equipped per character ([4:23](https://youtu.be/21Sd4V1YLns?t=263)). The captions garble the socket orbs, so the exact orbs are unconfirmed.
+</Step>
+<Step title="+2 attack skills" icon="perfect-essence-of-battle">
+With a full three prefixes and three suffixes, use a <Currency slug="perfect-essence-of-battle" /> to guarantee +2 to attack skills on a suffix ([5:28](https://youtu.be/21Sd4V1YLns?t=328)). poe2db confirms +2 for bows and one-hand weapons, and that it removes a random modifier.
+</Step>
+<Step title="Desecrate" icon="preserved-jawbone">
+Use <Currency slug="omen-of-dextral-necromancy" /> with a Jawbone, and an Omen the captions call "allegiance" (name unverified). If the +2 gets removed, repeat ([5:38](https://youtu.be/21Sd4V1YLns?t=338)).
+</Step>
+<Step title="Unveil for attack speed" icon="omen-of-light">
+He uses an Omen the captions call Leech, which makes the reveal offer attack speed (the three options are reservation, pierce and attack speed). I couldn't confirm the Omen's name on poe2db ([6:32](https://youtu.be/21Sd4V1YLns?t=392)).
+</Step>
+<Step title="Runes, then a Divine" icon="divine">
+Add runes and use a <Currency slug="divine" /> to improve values. His example went from 507 to 571 pDPS ([7:05](https://youtu.be/21Sd4V1YLns?t=425)). Optionally use a Blood Vial or Forgemark on a leftover suffix.
+<ItemCard rarity="rare" base="Guardian Bow" ilvl={81} quality={20} mods={[
+ { t: "158% increased Physical Damage", k: "prefix" },
+ { t: "Adds 22 to 38 Physical Damage", k: "prefix" },
+ { t: "+2 to Level of all Attack Skills", k: "suffix" },
+ { t: "17% increased Attack Speed", k: "desecrated" },
+]} note="example. His own result isn't reproduced" />
+</Step>
+</CraftFlow>

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0 (2026-12-21)
+- Creator setups folded into Grand Expedition (two fubgun videos), Ritual and the boss rush (ronarray), Abyss (redviles against MisoxShiru) and Breach gifts (SaVeQ), each linked to the video and timestamp. Ritual, boss rush and Abyss move from draft to creator consensus. Breach stays draft because part of its data is from the previous league.
+- New crafting guides: budget physical bow (fubgun) and greatsword (ronarray), with item cards. Belt and Forgemarks guides now carry SaVeQ's and Belton's material and move out of draft.
+- Castle farming now shows Forgemark, Bloodvial and quest reward icons fetched from the trade site's static data.
+- Names heard in captions were checked on poe2db: Sanguine Iron (Greater Forgemark), Perfect Essence of Battle (+2 on bows, +3 on two-hand weapons), Omen of Sinistral Necromancy (the captions say "Sinister"). Omen of Leech and Bloodvial of Kamaki pages weren't readable, so those names are marked unverified.
+
 ## 0.7.0 (2026-12-21)
 - Price bar is now a continuously scrolling marquee (15 items, pauses on hover and focus, static and scrollable when the reader prefers reduced motion).
 - Icon-only Exalted, Chaos and Divine picker at the top right. The choice is remembered and applies to the ticker and every price chip. Tiny prices fall back to Exalted in Divine mode.
