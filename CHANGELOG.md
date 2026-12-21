@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.11.0 (2026-12-21)
+- Added `docs/kb/`, a knowledge base for guide work: RePoE mod tables per item slot (regenerate with `python3 -I scripts/kb/build_mods.py mods.json`), mod rules, crafting currency effects, drop sources, creator notes copied from the research thread, and the 2026-12-21 mod audit (proposed fixes, not applied yet).
+
 ## 0.10.0 (2026-12-21)
 - Crafting index redesigned as a grid of item-type tiles grouped by Weapons, Armour, Off-hand and Jewellery. Each tile shows base art, a guide count and (on hover) the top three guide titles; clicking opens a drawer with that type's guides. Types with no guide yet are greyed out. Budget and Endgame chips still filter the tiles and update their counts. Techniques and Gearing and pricing stay as cards below. A guide appears under every item type listed in its `itemTypes`.
 

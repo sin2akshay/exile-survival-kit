@@ -1,0 +1,16 @@
+# Exile Survival Kit knowledge base
+
+Read this first when writing or fixing a guide, so facts don't have to be fetched again. Every file says where its facts came from and when. If a fact isn't here, check the source, then add it here.
+
+| File | What it holds | Source and date |
+|---|---|---|
+| `mods/<slot>.md` | Every normal prefix and suffix that can roll on each item slot, by family, with tiers as `item level: range` | RePoE fork `mods.json`, file dated 2026-12-21 (1.0). Regenerate with `scripts/kb/build_mods.py` |
+| `mod-rules.md` | Rules for reading the mod files, and the hard rules a guide must not break | RePoE and poe2db, 2026-12-21 |
+| `crafting-currencies.md` | What each orb, essence, omen, bone and Forgemark does, with the gotchas we hit | poe2db pages read 2026-12-21, outputlag, allthings.how, pathofexile2wiki, creator notes |
+| `drop-sources.md` | What each farming strategy can drop, and what is unconfirmed | poe2db and creator videos, 2026-12-21 |
+| `audit-2026-12-21.md` | Wrong claims found in the crafting guides on 2026-12-21, and their fixes | RePoE audit |
+| `creator-notes/` | Notes from creator video transcripts (farming, atlas, crafting, investing) with video and timestamp | Research thread, 2026-12-21. The 95 videos without transcripts are not covered |
+
+Not available from our environment: Maxroll, Reddit, YouTube pages, spreadsheets, and `www.pathofexile.com` (only the base-icon GitHub Action reaches it). poe2db is readable but some pages fail to load.
+
+When a guide disagrees with this folder, trust the RePoE tiers for numbers and affix type, and trust poe2db for how a currency behaves.

@@ -24,3 +24,6 @@ Games and leagues live in `src/data/games.ts`. The header switcher and footer re
 
 ## Crafting index tiles
 The crafting page groups item guides by item type. Which tile lists a guide comes from its `itemTypes` frontmatter (matched case-insensitively against the tile names in `src/pages/crafting/index.astro`). To add an item type, add it to `GROUPS` there, with a base name for its art if one is in `src/data/bases.json`.
+
+## Knowledge base
+`docs/kb/` holds the facts guides are written from (mod tiers per slot, currency effects, drop sources, creator notes), each with its source and date. Start at `docs/kb/README.md`.
