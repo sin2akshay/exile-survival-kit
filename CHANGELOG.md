@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.14.1 (2026-12-21)
-- Base art for every crafting index tile (two-hand sword, maces, dagger, sceptre, axe, flail, quarterstaff, focus, quiver): bases listed in `src/data/tile-bases.json` are fetched by the "Fetch base icons" Action. Guide cards now name a base that has art (Claymore, Leaden Greathammer, Azure Amulet, Gelid Staff, Rawhide Boots).
+- Base art for every crafting index tile (two-hand sword, maces, dagger, sceptre, quarterstaff, focus, quiver). Axe and Flail tiles removed: the trade site has no stock of either, so no art could be fetched: bases listed in `src/data/tile-bases.json` are fetched by the "Fetch base icons" Action. Guide cards now name a base that has art (Claymore, Leaden Greathammer, Azure Amulet, Gelid Staff, Rawhide Boots).
 
 ## 0.14.0 (2026-12-21)
 - New guide: Warping runes (which Augment Socket rune unlocks which mod pool). Ignite gloves guide rewritten around Katla's Gloom, with a socket step, RePoE Decay tiers and item cards (the earlier "desecrated-only" claim was wrong). Warping rune option callouts on the boots, helmet, gloves, body armour and weapon guides. KB: `warping-runes.md` and generated `mods/rune-pools.md`.
