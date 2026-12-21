@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.16.0 (2026-12-21)
+- New guides from the creator sheet's 1.0 tab: Day 1 league start (Expedition rush, with the 24 Atlas nodes decoded from the sheet's poe2db tree code), 200% Delirium in one map (Grand Mirror setup), and Map rushing for fragments and Abyss omens.
+- Abyss guide now has high, mid and low budget setups (tablets, mods, master, maps, biome, Atlas habits). Breach guide has a Hiveblood speed farm section.
+- New `MasterGrid` component: a 3 by 4 diagram of a master's upgrade squares with the picks marked, read from the sheet's screenshots. Node names in those screenshots are not legible, so only grid positions are given.
+- KB: `creator-sheet-1.0-league-strats.md`.
+- Draft banner on farming guides now reads "Single source or untested" instead of "Setup details are still missing".
+
 ## 0.15.0 (2026-12-21)
 - Rewrote every guide as direct steps. Attribution phrasing ("X says", "per the video") is gone from the body.
 - Credits, video links and timestamps now sit in a "References" section at the bottom of each guide. Unverified flags stay as short neutral notes.

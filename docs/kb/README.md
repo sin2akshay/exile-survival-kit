@@ -10,6 +10,7 @@ Read this first when writing or fixing a guide, so facts don't have to be fetche
 | `crafting-currencies.md` | What each orb, essence, omen, bone and Forgemark does, with the gotchas we hit | poe2db pages read 2026-12-21, outputlag, allthings.how, pathofexile2wiki, creator notes |
 | `drop-sources.md` | What each farming strategy can drop, and what is unconfirmed | poe2db and creator videos, 2026-12-21 |
 | `audit-2026-12-21.md` | Wrong claims found in the crafting guides on 2026-12-21, and their fixes | RePoE audit |
+| `creator-sheet-1.0-league-strats.md` | The PoE2 1.0 tab of Akshay's published Google Sheet: day 1 plan (decoded Atlas tree), Breach Hiveblood, three Abyss budgets, Grand Mirror Delirium, map rushing, master grid positions, what the screenshots do not show | Published sheet, 2026-12-21 |
 | `creator-notes/` | Notes from creator video transcripts (farming, atlas, crafting, investing) with video and timestamp | Research thread, 2026-12-21. The 95 videos without transcripts are not covered |
 
 Not available from our environment: Maxroll, Reddit, YouTube pages, spreadsheets, and `www.pathofexile.com` (only the base-icon GitHub Action reaches it). poe2db is readable but some pages fail to load.

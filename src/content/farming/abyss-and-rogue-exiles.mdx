@@ -18,6 +18,7 @@ drops:
   - { slug: ancient-collarbone, group: Bones, priced: true }
   - { slug: darkness-enthroned, label: "Abyss uniques", group: Uniques, priced: false, note: "also Undying Hate, Grip of Kulemak, Heart of the Well, The Unborn Lich, Unforeseen Consequences" }
 sources:
+  - { title: "Creator sheet: PoE2 1.0 league strategies (published Google Sheet, Dec 2026)", url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml#gid=490903713", note: "the PoE2 1.0 tab" }
   - { title: "redviles: Abyss farming, three budgets (YouTube, 18 Dec 2026)", url: "https://youtu.be/WFi_nNA63wE", note: "20-map tests per setup. Auto captions" }
   - { title: "MisoxShiru: Abyss state and the Amanamu vs Ulaman argument (YouTube, 19 Dec 2026)", url: "https://youtu.be/3OgR3Zv0zYw", note: "a rebuttal with his own test. Auto captions" }
   - { title: "poe2db: Abyss", url: "https://poe2db.tw/Abyss", note: "bones, lineage supports, uniques (game data)" }
@@ -26,6 +27,7 @@ sources:
 ---
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
+import MasterGrid from "../../components/MasterGrid.astro";
 
 <Callout kind="warn" title="Creator consensus: setups are unverified">
 This page lists what is known (what it costs, what it drops and what changed in 1.0) and the creator setups below. No setup is verified in game.
@@ -58,10 +60,40 @@ Bones also feed Desecration crafting. See [Rare crafting basics](../../crafting/
 ## Setups
 Two creators test Abyss and disagree on how good it is. The numbers are theirs and unverified.
 
-### Three budgets (20-map tests)
-- **High budget:** three different tablet types plus one unforeseen-abyss tablet, Hilda as master (8% per tablet type, rare monsters), and +1 Rogue Exile. Reported: about 8 abyss jewels per 30 maps, a diamond jewel every two maps, about 2 raw Divines per map, and an Echo or Light omen every ten maps. The best Divines per hour of the three.
-- **Mid budget:** cleanse zones (needs corruption zones) for Fracturing Orbs, with Jado. About one fracture per two maps and one Echo or Light per eight.
-- **Low budget:** three abyssal-depth tablets plus Doryani on any map (desert beats forest beats grass). About one Divine per three maps, with the most omens.
+### Budget setups (30-map tests)
+All three share the Atlas steps and run habits below. Pick the master upgrades shown in each grid.
+
+**High budget: Abyss Exile jewel and diamond farm.** Expected per map: 1 jewel per 2 maps, 2 raw Divines (double with 200% Delirium), and 1 Echo or Light omen per 11 to 13 maps (Light is 5x rarer). A 21 Dec note: only worth it with 200% Delirium from a Grand Mirror (see [200% Delirium setup](../grand-mirror-delirium-setup/)). Tests: 5 Divines of loot per map for 1.5 Divines of cost, and with a Grand Mirror (18 Dec) 7 Divines per map for 2.3 Divines.
+- **Tablets:** 1 Unforeseen Abyss and 3 tablets of different types (Hilda gives 8% per tablet type).
+- **Mandatory mod:** +1 Rogue Exile. **Extra:** rarity, effectiveness, monster rarity, number of rare monsters, pack size, one extra map mod.
+- **Master:** Hilda.
+<MasterGrid master="Hilda's Hunting" lit={[[1,1],[2,1],[3,3],[4,2]]} />
+- **Map:** buy 8-mod Tier 15 maps with 30% or more monster rarity.
+- **Biome:** cities only, in the order Vaal, Faridun, Ezomyte, because of the current prices of the unique Abyss tablet and the diamond jewel. Take all increased Rogue Exile nodes on the main Atlas tree and use 4 tablets in cities.
+
+**Mid budget: omen and Fracturing Orb farm.** Expected: 1 Fracturing Orb per 2 to 3 maps, 1 raw Divine per map, 1 Echo or Light omen per 9 to 11 maps. Test: 3 Divines of loot per map for 0.5 Divine of cost.
+- **Tablets:** 3 Abyss tablets.
+- **Mandatory mods:** increased rare monster % and monster rarity %. **Extra:** increased abyss depths %, abyssal modifiers, four-abyss chance, additional exile, extra rare monsters in abyss, one random map mod, one additional abyss.
+- **Master:** Jado.
+<MasterGrid master="Jado's Spycraft" lit={[[2,3],[3,1],[3,2],[4,2]]} />
+- **Map:** buy 8-mod Tier 15 maps with 30% or more monster rarity.
+- **Biome:** cleansed areas only. Fracturing Orbs do not drop elsewhere.
+
+**Low budget: depth omen rush.** Expected: 1 raw Divine per 3 maps and 1 Echo or Light omen per 7 to 9 maps.
+- **Tablets:** 3 Abyss tablets.
+- **Mandatory mod:** increased abyss depths %. **Extra:** increased rare monster, monster rarity, abyssal modifiers, four-abyss chance, additional exile, extra rare monsters in abyss, one random map mod, one additional abyss.
+- **Master:** Doryani.
+<MasterGrid master="Doryani's Science" lit={[[1,1],[2,1],[2,2],[3,3]]} />
+- **Map:** buy 8-mod Tier 15 maps with 25% or more monster effectiveness.
+- **Biome:** any. Prefer Desert, then Forest, then Grass.
+
+**Atlas and run habits (all three):**
+- Take the Ulaman faction node, the increased omens % node and the abyss effectiveness per pit node.
+- Clear every abyssal depth monster. The omen chance there is very high with Ulaman.
+- Open every abyssal coffer. Coffers are very likely with Ulaman.
+- At the end of the depths, where rares guard the chests, let the Ulaman rare use its cloning skill before you kill it.
+- Rogue Exiles can stand in the middle of the abyss without becoming Lichborn. This is intended in 1.0.
+
 - Ulaman beats Amanamu, because rare monsters duplicate one to three times and each drops separately.
 
 ### Counter-test
@@ -71,6 +103,7 @@ Two creators test Abyss and disagree on how good it is. The numbers are theirs a
 - Early gear: do Abyss first for desecrated currency, and take the abyssal-depth nodes.
 
 ## References
+- Creator sheet, PoE2 1.0 tab, rows "High Budget Abyss", "Mid Budget Abyss" and "Low Budget Abyss": [published sheet](https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml#gid=490903713). Master grid positions are read from the sheet's screenshots.
 - redviles, [Abyss three budgets](https://youtu.be/WFi_nNA63wE) (auto captions): [1:50](https://youtu.be/WFi_nNA63wE?t=110), [6:58](https://youtu.be/WFi_nNA63wE?t=418).
 - MisoxShiru, [Abyss counter-test](https://youtu.be/3OgR3Zv0zYw) (auto captions): [7:52](https://youtu.be/3OgR3Zv0zYw?t=472), [0:40](https://youtu.be/3OgR3Zv0zYw?t=40).
 - dslily, [early gear advice](https://youtu.be/0bnDnOqkJV0) (auto captions): [5:37](https://youtu.be/0bnDnOqkJV0?t=337).

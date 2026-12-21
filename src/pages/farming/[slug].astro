@@ -13,7 +13,7 @@ const d = entry.data;
 const { Content } = await render(entry);
 const groups = [...new Set(d.drops.map((x) => x.group))].map((g) => ({ g, items: d.drops.filter((x) => x.group === g) }));
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
-const conf = { verified: "Verified in game.", consensus: "Creator consensus. Not yet verified in game.", draft: "Draft. Setup details are still missing." }[d.confidence];
+const conf = { verified: "Verified in game.", consensus: "Creator consensus. Not yet verified in game.", draft: "Draft. Single source or untested. Check before you commit currency." }[d.confidence];
 ---
 <Base title={d.title} description={d.summary} nav="farming">
   <div class="crumb"><a href={url("/farming/")}>Farming</a> / {d.title}</div>

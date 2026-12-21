@@ -16,6 +16,7 @@ drops:
   - { slug: essence-of-the-breach, group: Genesis Tree, priced: true, note: "2% of Birthed Currency" }
   - { slug: skin-of-the-loyal, label: "Xesht uniques", group: Uniques, priced: false, note: "also Nightfall, Xoph's Blood, Choir of the Storm, The Pandemonius, Hand of Wisdom and Action, Beyond Reach, Controlled Metamorphosis" }
 sources:
+  - { title: "Creator sheet: PoE2 1.0 league strategies (published Google Sheet, Dec 2026)", url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml#gid=490903713", note: "the PoE2 1.0 tab" }
   - { title: "SaVeQ: Breach and Genesis womb-gift belts (YouTube, 17 Dec 2026)", url: "https://youtu.be/vey9jK_x7FQ", note: "Hive blood farming and gift printing; includes data from the previous league. Auto captions" }
   - { title: "SaVeQ: printing minion rings (YouTube, 19 Dec 2026)", url: "https://youtu.be/wRlVmm532y0", note: "gift item levels and blood costs. Auto captions" }
   - { title: "poe2db: Breach", url: "https://poe2db.tw/Breach", note: "splinters, Breachlord Sac, catalysts, Genesis Tree, uniques (game data)" }
@@ -24,6 +25,7 @@ sources:
   - { title: "Musabots: PoE2 currency farming at 1.0 launch", url: "https://musabots.com/blog/poe2-currency-farming", note: "currency-seller blog; income claims are player reports" }
 ---
 import Callout from "../../components/Callout.astro";
+import MasterGrid from "../../components/MasterGrid.astro";
 
 <Callout kind="warn" title="Draft">
 No source gives a waystone tier for Breach, and creators disagree on how good it is.
@@ -43,6 +45,22 @@ No source gives a waystone tier for Breach, and creators disagree on how good it
 - **Genesis Tree items:** Breach Rings (10% of Birthed Items with the Otherworldly Clutch node), Refined Breach Rings, Essence of the Breach (2% of Birthed Currency) and Wombgifts that grow into Breachstones.
 - **Xesht uniques:** Nightfall, Skin of the Loyal, Xoph's Blood, Choir of the Storm, The Pandemonius, Hand of Wisdom and Action, Beyond Reach and Controlled Metamorphosis. The page does not say which encounter drops which.
 
+## Hiveblood speed farm (day 1 to 3)
+A zero-setup Hiveblood farm. Expect about 6,000 Hiveblood per map with 3 tablets.
+
+<Callout kind="warn" title="Check the rates first">
+Absent amulets are about 10x rarer than last league, reportedly 500,000 to 800,000 Hiveblood for one. Do not run this farm unless you know the rates.
+</Callout>
+
+- **Maps:** any 6-mod map, on any biome. Cities give the most Hiveblood per hour.
+- **Tablets:** 3 or 4 Breach tablets with % Hiveblood, or Wombgift drop chance for self-sustain.
+- **Master:** Jado.
+<MasterGrid master="Jado's Spycraft" lit={[[1,1],[2,3],[3,1],[4,3]]} />
+- **Atlas, Breach tree:** take Ornate, unless another node is more expensive at the moment.
+- **Atlas, Currency tree (Divines and Gnawed Collarbone) and Catalyst tree:** as of 18 Dec, Catalysts should beat pure currency.
+- **Atlas, Amulet tree:** the preferred branch for Absent amulets and for rare amulets with +3 gem mods, or Spirit with resistances or defences.
+- A video with the full setup: [Breach Hiveblood speed farm](https://youtu.be/jnAFl7qWFs8).
+
 ## Genesis Tree womb gift printing
 One creator's method for Hive blood and the Genesis Tree. Part of the data comes from the previous league, so this stays a draft. Captions call the item "woe" or "wound" gifts. The item is the womb gift.
 - Farm Hive blood. Do not take the node that spawns a Hive near the map. A patch lets the Breach hive spawn with bridges, giving 8,000 to 10,000 blood per city map and 12,000 to 15,000 with bridges.
@@ -52,6 +70,7 @@ One creator's method for Hive blood and the Genesis Tree. Part of the data comes
 - Selling raw gifts is weak: lavish gifts sell for about 3 to 4 Chaos each.
 
 ## References
+- Creator sheet, PoE2 1.0 tab, row "Breach hiveblood 0 setup speed farming": [published sheet](https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml#gid=490903713). The Atlas branch screenshots show unnamed nodes, so only the branch names are listed. The Jado grid positions are read from a screenshot.
 - SaVeQ, [Genesis Tree gift printing](https://youtu.be/vey9jK_x7FQ) (auto captions): [3:41](https://youtu.be/vey9jK_x7FQ?t=221), [2:41](https://youtu.be/vey9jK_x7FQ?t=161), [8:56](https://youtu.be/vey9jK_x7FQ?t=536), [10:36](https://youtu.be/vey9jK_x7FQ?t=636), [15:45](https://youtu.be/vey9jK_x7FQ?t=945), [13:02](https://youtu.be/vey9jK_x7FQ?t=782).
 - SaVeQ, [Hive blood and bridges](https://youtu.be/wRlVmm532y0) (auto captions): [1:08](https://youtu.be/wRlVmm532y0?t=68), [2:15](https://youtu.be/wRlVmm532y0?t=135).
 - ConquestCapped rewards guide, Musabots and MagicFinder tier lists, [poe2db Breach](https://poe2db.tw/us/Breach).

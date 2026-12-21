@@ -1,0 +1,20 @@
+---
+// A small diagram of a master's 3 x 4 upgrade grid. `lit` lists the squares to
+// pick as [row, column] pairs. Squares are numbered 1 to 12, left to right then
+// top to bottom, so the reader can find them in the in-game panel.
+const { master, lit = [] } = Astro.props as { master: string; lit: [number, number][] };
+const on = new Set(lit.map(([r, c]) => (r - 1) * 3 + c));
+---
+<figure class="mgrid">
+  <figcaption>{master}: pick the squares marked below</figcaption>
+  <div class="mgrid-cells" role="img" aria-label={`${master} upgrade grid. Pick squares ${[...on].sort((a, b) => a - b).join(", ")} of 12, counted left to right then top to bottom.`}>
+    {Array.from({ length: 12 }, (_, i) => <span class={on.has(i + 1) ? "on" : ""}>{i + 1}</span>)}
+  </div>
+</figure>
+<style>
+  .mgrid{margin:1rem 0;display:inline-block}
+  .mgrid figcaption{font-size:.85rem;color:var(--muted,#9aa4b2);margin-bottom:.4rem}
+  .mgrid-cells{display:grid;grid-template-columns:repeat(3,2.6rem);gap:.3rem}
+  .mgrid-cells span{display:grid;place-items:center;height:2.6rem;border:1px solid #2a3442;border-radius:6px;background:#0d141d;color:#6c7586;font-size:.8rem}
+  .mgrid-cells span.on{background:#3a2a0c;border-color:#ffb02e;color:#ffd58a;font-weight:700}
+</style>
