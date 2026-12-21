@@ -18,7 +18,8 @@ const groups = [
     <p class="lead" style="font-size:1rem">{g.blurb}</p>
     <div class="grid3" style="margin-top:1rem">{g.list.map((e) => (
     <a class="tcard" style="--c:var(--gold)" href={url(`/crafting/${e.id}/`)}>
-      <div class="top"><Tile slug={e.data.icon} src={guideBaseIcon(e.id)} size="sm" /><h3>{e.data.title}</h3></div>
+      {guideBaseIcon(e.id) && <div class="artbox"><img src={guideBaseIcon(e.id)} alt="" loading="lazy" /></div>}
+      <div class="top">{!guideBaseIcon(e.id) && <Tile slug={e.data.icon} size="sm" />}<h3>{e.data.title}</h3></div>
       <p>{e.data.summary}</p>
       <div class="meta">{e.data.difficulty}{e.data.itemTypes.length ? " · " + e.data.itemTypes.join(", ") : ""}{e.data.confidence === "draft" ? " · draft" : ""}</div>
     </a>

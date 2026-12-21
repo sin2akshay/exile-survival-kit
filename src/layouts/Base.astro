@@ -3,13 +3,18 @@ import "../styles/global.css";
 import { ACTIVE_GAME, ACTIVE_LEAGUE } from "../data/games";
 import GameSwitcher from "../components/GameSwitcher.astro";
 import Ticker from "../components/Ticker.tsx";
+import UnitSelector from "../components/UnitSelector.tsx";
 import { currencyIcon, url } from "../lib/site";
 interface Props { title: string; description?: string; search?: boolean; nav?: "farming" | "crafting" | "" }
 const { title, description = "Farming and crafting guides for Path of Exile 2, with live prices.", search = true, nav = "" } = Astro.props;
-const ticker = ["divine", "exalted", "chaos", "perfect-flux", "omen-of-light", "ancient-jawbone", "omen-of-chance"].map((slug) => ({
-  slug, icon: currencyIcon(slug),
-  name: ({ divine: "Divine", exalted: "Exalted", chaos: "Chaos", "perfect-flux": "Perfect Flux", "omen-of-light": "Omen of Light", "ancient-jawbone": "Ancient Jawbone", "omen-of-chance": "Omen of Chance" } as Record<string, string>)[slug],
-}));
+const TICKER: [string, string, string?][] = [
+  ["divine", "Divine"], ["exalted", "Exalted"], ["chaos", "Chaos"], ["mirror", "Mirror of Kalandra", "mirror-of-kalandra"], ["perfect-exalted-orb", "Perfect Exalted"],
+  ["perfect-flux", "Perfect Flux"], ["fracturing-orb", "Fracturing Orb"], ["annul", "Annulment"], ["vaal", "Vaal Orb"], ["omen-of-light", "Omen of Light"],
+  ["omen-of-whittling", "Omen of Whittling"], ["omen-of-greater-exaltation", "Greater Exaltation Omen"], ["omen-of-chance", "Omen of Chance"],
+  ["ancient-jawbone", "Ancient Jawbone"], ["ancient-rib", "Ancient Rib"],
+];
+const ticker = TICKER.map(([slug, name, icon]) => ({ slug, name, icon: currencyIcon(icon ?? slug) }));
+const unitIcons = { exalted: currencyIcon("exalted"), chaos: currencyIcon("chaos"), divine: currencyIcon("divine") };
 ---
 <!doctype html>
 <html lang="en">
@@ -29,6 +34,7 @@ const ticker = ["divine", "exalted", "chaos", "perfect-flux", "omen-of-light", "
     <a class={`l ${nav === "crafting" ? "on" : ""}`} href={url("/crafting/")}>Crafting</a>
     <a class="l" href={url("/search/")}>Search</a>
     <a class="l" href={url("/about/")}>About</a>
+    <UnitSelector client:load icons={unitIcons} />
   </nav>
   <main><div class="wrap" data-pagefind-body={search ? "" : undefined}><slot /></div></main>
   <footer class="site"><div class="wrap">Written for {ACTIVE_GAME.name} patch {ACTIVE_LEAGUE.patch} ({ACTIVE_LEAGUE.name}). Fan-made, not affiliated with Grinding Gear Games. Path of Exile is a trademark of Grinding Gear Games and its art is theirs. <a href={url("/about/")}><u>Sources and credits</u></a></div></footer>

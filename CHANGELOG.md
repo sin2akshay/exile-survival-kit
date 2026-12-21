@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0 (2026-12-21)
+- Price bar is now a continuously scrolling marquee (15 items, pauses on hover and focus, static and scrollable when the reader prefers reduced motion).
+- Icon-only Exalted, Chaos and Divine picker at the top right. The choice is remembered and applies to the ticker and every price chip. Tiny prices fall back to Exalted in Divine mode.
+- Base item art is shown large: art cards on the crafting list, a tall art panel in guide headers and bigger art on item tooltips. Icons are upscaled 4x so they stay crisp (`scripts/upscale-bases.py`, run by the workflow).
+- "Castles and gold" is now two strategies, Castle farming and Gold farming, each with its own sources and drops. Both are tagged draft: the sources are third-party or pre-1.0.
+- The icon workflow also tries to fetch Forgemark, Crimson Iron and related icons from the trade site's static data (`src/data/static-icons.json`).
+
 ## 0.6.2 (2026-12-21)
 - Base item icons for all 18 example bases, fetched by the manual "Fetch base icons" workflow. They appear on item cards, item guide headers and the crafting list. See `docs/icons.md`.
 

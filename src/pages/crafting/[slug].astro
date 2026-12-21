@@ -15,7 +15,7 @@ const conf = { verified: "Verified in game.", consensus: "Creator consensus. Not
 ---
 <Base title={d.title} description={d.summary} nav="crafting">
   <div class="crumb"><a href={url("/crafting/")}>Crafting</a> / {d.title}</div>
-  <div class="ghero2">{baseIcon && <Tile src={baseIcon} size="lg" />}<h1>{d.title}</h1></div>
+  <div class="ghero2">{baseIcon && <div class="artpanel"><img src={baseIcon} alt="" /></div>}<h1>{d.title}</h1></div>
   <p class="lead">{d.summary}</p>
   <div class="strip">
     <div><small>Difficulty</small><b>{cap(d.difficulty)}</b></div>
