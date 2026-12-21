@@ -16,6 +16,7 @@ import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
 import Step from "../../components/Step.astro";
 import Branch from "../../components/Branch.astro";
+import ItemCard from "../../components/ItemCard.astro";
 
 **Target:** +4 to Level of all Spell Skills, 67 to 76 percent more Spell Damage, 39 to 47 percent Cast Speed (hybrid with extra Cold Damage), and a "gain as extra" damage mod. The source builds for a Spark or Comet Stormweaver, and calls the method general for casters.
 
@@ -27,6 +28,10 @@ If it has only the spell-level mod, add a suffix with a <Currency slug="perfect-
 </Step>
 <Step title="Rare with the spell damage prefix" icon="essence-of-sorcery">
 A <Currency slug="essence-of-sorcery" /> upgrades to Rare and guarantees the 67 to 76 percent more Spell Damage prefix.
+<ItemCard rarity="rare" base="Staff" ilvl={80} mods={[
+ { t: "+4 to Level of all Spell Skills", k: "suffix" },
+ { t: "72% more Spell Damage", k: "prefix", range: "(67–76)" },
+]} note="your base mod plus the guaranteed prefix" />
 </Step>
 <Step title="Two more suffixes" icon="omen-of-greater-exaltation">
 <Currency slug="omen-of-dextral-exaltation" /> and <Currency slug="omen-of-greater-exaltation" /> with a <Currency slug="perfect-exalted-orb" /> guarantee two suffixes. Skip the next step if Cast Speed already rolled.
@@ -42,6 +47,15 @@ Use a <Currency slug="preserved-jawbone" /> and reveal at the Well of Souls. For
 Sanguine Iron on a bad suffix, then reforge at the Forgemaster's Bench (random). Finish with <Currency slug="hedgewitch-assandras-rune-of-wisdom" /> (+1 spell levels) or <Currency slug="perfect-desert-rune" /> (extra fire).
 </Step>
 </CraftFlow>
+
+## The finished item
+<ItemCard rarity="rare" base="Staff" ilvl={80} implicit={[]} mods={[
+ { t: "+4 to Level of all Spell Skills", k: "suffix" },
+ { t: "72% more Spell Damage", k: "prefix", range: "(67–76)" },
+ { t: "43% increased Cast Speed", k: "suffix", range: "(39–47)" },
+ { t: "Gain 14% of Damage as Extra Cold Damage", k: "prefix" },
+ { t: "Gain 30% of Damage as Extra Fire Damage", k: "desecrated" },
+]} note="ranges are the guide's. Values vary" />
 
 <Callout kind="warn" title="Costs">
 The guide gives none. A reader comment in the source says it cost upward of 20 Divines at the time. That is one person's report, not a figure.

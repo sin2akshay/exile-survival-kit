@@ -1,0 +1,21 @@
+---
+// An in-game style item tooltip, drawn in HTML and CSS. Mod text and ranges come from the guide's sources.
+// <ItemCard rarity="rare" name="Example name" base="Vile Robe" ilvl={82} mods={[{ t: "…", k: "prefix", tier: 1 }]} />
+export interface Mod { t: string; k?: "prefix" | "suffix" | "fractured" | "desecrated" | "unrevealed" | "bloodmark"; tier?: number; range?: string }
+interface Props { rarity?: "normal" | "magic" | "rare" | "unique"; name?: string; base: string; ilvl?: number; quality?: number; implicit?: string[]; mods?: Mod[]; note?: string }
+const { rarity = "rare", name, base, ilvl, quality, implicit = [], mods = [], note } = Astro.props as Props;
+const tag: Record<string, string> = { fractured: "Fractured", desecrated: "Desecrated", unrevealed: "Unrevealed", bloodmark: "Bloodmark" };
+---
+<figure class={`icard r-${rarity}`} aria-label={`Example item: ${name ?? base}`}>
+  <div class="ic-head">{name && <div class="ic-name">{name}</div>}<div class={name ? "ic-base" : "ic-name"}>{base}</div></div>
+  <div class="ic-body">
+    {(ilvl || quality) && <div class="ic-props">{ilvl ? <span>Item Level: <b>{ilvl}</b></span> : null}{quality ? <span>Quality: <b class="q">+{quality}%</b></span> : null}</div>}
+    {implicit.length > 0 && <div class="ic-sep"><div class="ic-imp">{implicit.map((i) => <p>{i}</p>)}</div></div>}
+    {mods.length > 0 && <div class="ic-sep"><ul class="ic-mods">{mods.map((m) => (
+      <li class={`m-${m.k ?? "prefix"}`}>
+        <span class="ic-t">{m.t}{m.range && <small> {m.range}</small>}</span>
+        <span class="ic-tags">{m.tier ? <i class="tier">T{m.tier}</i> : null}{m.k && tag[m.k] ? <i class="tg">{tag[m.k]}</i> : null}</span>
+      </li>))}</ul></div>}
+  </div>
+  <figcaption>Example roll{note ? ` · ${note}` : ""}. Real rolls vary.</figcaption>
+</figure>

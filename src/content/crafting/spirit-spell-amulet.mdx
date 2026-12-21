@@ -16,6 +16,7 @@ import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
 import Step from "../../components/Step.astro";
 import Branch from "../../components/Branch.astro";
+import ItemCard from "../../components/ItemCard.astro";
 
 **Target:** +4 to Spell Skill levels, high Spirit, Cast Speed, one flexible suffix and a desecrated prefix.
 
@@ -24,6 +25,12 @@ import Branch from "../../components/Branch.astro";
 <CraftFlow>
 <Step title="Get the fractured base" icon="fracturing-orb">
 Buy one, or fracture it yourself with a <Currency slug="fracturing-orb" />. With four fracturable mods the odds of locking the spell-level mod are about one in four.
+<ItemCard rarity="rare" base="Lunar Amulet" ilvl={75} mods={[
+ { t: "+3 to Level of all Spell Skills", k: "fractured", range: "(3)" },
+ { t: "+22 to maximum Mana", k: "prefix" },
+ { t: "+18% to Lightning Resistance", k: "suffix" },
+ { t: "12% increased Mana Regeneration Rate", k: "suffix" },
+]} note="a fractured base with filler mods" />
 <Branch when="The fracture locked the wrong mod">some failed fractures can be sold back. Otherwise start on a new base.</Branch>
 </Step>
 <Step title="Maximum quality, then clear mods" icon="essence-of-the-breach">
@@ -32,6 +39,10 @@ Buy one, or fracture it yourself with a <Currency slug="fracturing-orb" />. With
 </Step>
 <Step title="Roll Spirit" icon="chaos">
 Spam <Currency slug="chaos" /> until Spirit lands on your tier. The source estimates about 200 Chaos for tier 2 or better.
+<ItemCard rarity="rare" base="Lunar Amulet" ilvl={75} quality={20} mods={[
+ { t: "+3 to Level of all Spell Skills", k: "fractured" },
+ { t: "+49 to Spirit", k: "prefix", range: "(47–50)", tier: 1 },
+]} note="mods cleared, Spirit rolled" />
 <Branch when="You rolled past a good Spirit mod">stop early next time. Overspamming can remove a good Spirit roll.</Branch>
 </Step>
 <Step title="Cast Speed" icon="skittering-catalyst">
@@ -46,6 +57,14 @@ Use a <Currency slug="ancient-collarbone" /> (cheaper: Preserved Collarbone) and
 Raise quality to at least 34 percent (40 recommended) with <Currency slug="sibilant-catalyst" /> to lift +3 to +4. This must come after the Cast Speed step.
 </Step>
 </CraftFlow>
+
+## The finished item
+<ItemCard rarity="rare" base="Lunar Amulet" ilvl={75} quality={40} mods={[
+ { t: "+4 to Level of all Spell Skills", k: "fractured", range: "(+3 base, quality adds one)" },
+ { t: "+49 to Spirit", k: "prefix", range: "(47–50)" },
+ { t: "22% increased Cast Speed", k: "suffix", range: "(21–24)" },
+ { t: "+62 to maximum Energy Shield", k: "desecrated" },
+]} note="the last mod is the desecrated one" />
 
 <Callout kind="note" title="Anoint">
 Anointing is optional and build-dependent.

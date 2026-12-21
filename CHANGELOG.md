@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0 (2026-12-21)
+- New `ItemCard` component: an in-game style item tooltip (rarity colours, item level, quality, tier tags, fractured, desecrated and Bloodmark mods) labeled "Example roll". Shown after key steps in the body armour, Spirit amulet, caster staff and SSF amulet guides. Ranges come from RePoE where available (Spirit, ES, cast speed, spell levels) and from the guide's own source for the staff.
+- The slot guides marked draft don't have cards yet because no source gives their mods.
+
 ## 0.4.1 (2026-12-21)
 - Item guides, batch 2 (all draft, general method): one-hand sword and mace, spear, boots, gloves, helmet, shield, ring, belt.
 - Two general guides: Gearing order and pricing, and Mirror-tier crafting principles (principles only; the source's numbers are not used).
