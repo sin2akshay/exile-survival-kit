@@ -21,3 +21,6 @@ Fan-made, not affiliated with Grinding Gear Games.
 
 ## Adding a game or league
 Games and leagues live in `src/data/games.ts`. The header switcher and footer read from it, and every guide has a `game` field (default `poe2`). Only Path of Exile 2 has content. To add Path of Exile 1, add its leagues there, set `live: true`, give its guides `game: poe1`, and route them under `/poe1/` so existing PoE 2 links keep working.
+
+## Crafting index tiles
+The crafting page groups item guides by item type. Which tile lists a guide comes from its `itemTypes` frontmatter (matched case-insensitively against the tile names in `src/pages/crafting/index.astro`). To add an item type, add it to `GROUPS` there, with a base name for its art if one is in `src/data/bases.json`.

@@ -181,3 +181,19 @@ nav.top .brand{margin-right:.2rem}
 .csec{scroll-margin-top:1rem;margin-top:2rem}.csec[hidden],.tcard[hidden]{display:none}
 .btag{font:700 .75rem "Barlow Condensed";text-transform:uppercase;letter-spacing:.04em;padding:.05rem .4rem;margin-right:.5rem;border:1px solid}
 .btag.budget{color:#58d68d;border-color:#2c6b47}.btag.endgame{color:#ffb23e;border-color:#6b4b1c}
+
+/* crafting index: item-type tiles with a guide drawer */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;align-items:start}
+.ttile{position:relative;display:flex;gap:.8rem;align-items:center;text-align:left;width:100%;background:var(--panel);border:1px solid var(--line);padding:.7rem .8rem;color:inherit;font:inherit;cursor:pointer}
+.ttile:hover,.ttile:focus-visible,.ttile.open{border-color:var(--amber);background:var(--panel2);outline:none}
+.ttile .tart{width:56px;height:56px;object-fit:contain;flex:none;filter:drop-shadow(0 4px 5px #000b)}
+.ttile .tart.ph{display:grid;place-items:center;border:1px dashed #243044;color:#2a3342;font:700 1.6rem "Barlow Condensed";filter:none}
+.tname{font:600 1.15rem/1.1 "Barlow Condensed";color:#fff;min-width:0}.tname small{display:block;color:var(--mute);font:400 .85rem Barlow,sans-serif;margin-top:.15rem}
+.tbadge{position:absolute;top:8px;right:8px;font:700 .85rem "Barlow Condensed";background:#1a1508;border:1px solid #5a4a22;color:var(--amber);padding:0 .45rem}
+.ttile.empty{opacity:.42;cursor:default}.ttile.empty:hover{border-color:var(--line);background:var(--panel)}.ttile.empty .tart{filter:grayscale(1)}
+.tpop{display:none;position:absolute;left:-1px;right:-1px;top:calc(100% + 4px);z-index:5;background:#0f1722;border:1px solid var(--amber);padding:.6rem .8rem;box-shadow:0 12px 30px #000a;font-size:.92rem;flex-direction:column;gap:.25rem}
+.tpop em{color:var(--amber);font-size:.8rem;font-style:normal;margin-top:.2rem}
+@media (hover:hover){.ttile:hover .tpop,.ttile:focus-visible .tpop{display:flex}.ttile.open .tpop{display:none}}
+.tdrawer{grid-column:1/-1;background:var(--panel);border:1px solid var(--amber);padding:1rem}
+.tdrawer[hidden],.tlist[hidden]{display:none}
+.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}

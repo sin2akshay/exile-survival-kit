@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.0 (2026-12-21)
+- Crafting index redesigned as a grid of item-type tiles grouped by Weapons, Armour, Off-hand and Jewellery. Each tile shows base art, a guide count and (on hover) the top three guide titles; clicking opens a drawer with that type's guides. Types with no guide yet are greyed out. Budget and Endgame chips still filter the tiles and update their counts. Techniques and Gearing and pricing stay as cards below. A guide appears under every item type listed in its `itemTypes`.
+
 ## 0.9.0 (2026-12-21)
 - The crafting page is split into sections by slot: Weapons, Body armour, Helmets, Gloves and boots, Shields, Jewellery, then Techniques and Gearing and pricing. Jump links with counts at the top, and Budget and Endgame filter chips. Guides have `slot` and optional `budget` fields in their frontmatter.
 

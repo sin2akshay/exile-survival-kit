@@ -2,42 +2,72 @@
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Tile from "../../components/Tile.astro";
-import { url, guideBaseIcon } from "../../lib/site";
+import { url, baseIconByName } from "../../lib/site";
 const all = (await getCollection("crafting")).sort((a, b) => a.data.title.localeCompare(b.data.title));
-const slotSection = (slot: string, title: string, blurb: string) => ({ id: slot, title, blurb, list: all.filter((e) => e.data.group === "item" && e.data.slot === slot) });
-const sections = [
-  slotSection("weapon", "Weapons", "Bows, crossbows, staves, wands, swords, maces and spears."),
-  slotSection("body-armour", "Body armour", "Energy Shield, evasion and armour chests."),
-  slotSection("helmet", "Helmets", "Helmet crafts."),
-  slotSection("gloves-boots", "Gloves and boots", "Gloves, and boots including movement speed."),
-  slotSection("shield", "Shields", "Shields and bucklers."),
-  slotSection("jewellery", "Jewellery", "Amulets, rings and belts."),
-  { id: "techniques", title: "Techniques", blurb: "How each crafting tool works, so you can mix them yourself.", list: all.filter((e) => e.data.group === "technique") },
-  { id: "general", title: "Gearing and pricing", blurb: "What to upgrade first and how to sell what you make.", list: all.filter((e) => e.data.group === "general") },
-].filter((s) => s.list.length > 0);
+// Item types shown as tiles. `icon` is a base name we already fetch art for, if any.
+const GROUPS: { title: string; types: { name: string; icon?: string }[] }[] = [
+  { title: "Weapons", types: [
+    { name: "Bow", icon: "Guardian Bow" }, { name: "Crossbow", icon: "Tense Crossbow" }, { name: "Staff", icon: "Gelid Staff" },
+    { name: "Wand", icon: "Attuned Wand" }, { name: "One-hand sword", icon: "Imperial Sword" }, { name: "Two-hand sword", icon: "Greatsword" },
+    { name: "One-hand mace" }, { name: "Spear", icon: "Ironhead Spear" }, { name: "Quarterstaff" }, { name: "Dagger" }, { name: "Sceptre" }, { name: "Axe" }, { name: "Flail" } ] },
+  { title: "Armour", types: [
+    { name: "Body armour", icon: "Vile Robe" }, { name: "Helmet", icon: "Imperial Greathelm" }, { name: "Gloves", icon: "Riveted Mitts" }, { name: "Boots", icon: "Rawhide Boots" } ] },
+  { title: "Off-hand", types: [ { name: "Shield", icon: "Array Buckler" }, { name: "Focus" }, { name: "Quiver" } ] },
+  { title: "Jewellery", types: [ { name: "Amulet", icon: "Lunar Amulet" }, { name: "Ring", icon: "Iron Ring" }, { name: "Belt", icon: "Utility Belt" } ] },
+];
+const items = all.filter((e) => e.data.group === "item");
+// A guide's itemTypes decide which tiles list it (case-insensitive match on the tile name).
+const forType = (name: string) => items.filter((e) => e.data.itemTypes.some((t) => t.toLowerCase() === name.toLowerCase()));
+const groups = GROUPS.map((g) => ({ ...g, types: g.types.map((t) => ({ ...t, art: baseIconByName(t.icon), list: forType(t.name) })) }));
+const techniques = all.filter((e) => e.data.group === "technique");
+const general = all.filter((e) => e.data.group === "general");
 ---
 <Base title="Crafting guides" nav="crafting">
   <h1>Crafting <span>guides</span></h1>
   <p class="lead">Step by step, with the orb to use at each step and what to do when a step goes wrong.</p>
-  <nav class="jump" aria-label="Sections">
-    {sections.map((s) => <a href={`#${s.id}`}>{s.title} <small>{s.list.length}</small></a>)}
-  </nav>
   <div class="filters" role="group" aria-label="Filter guides by budget" id="bfilter">
     <span>Show</span>
     <button class="chip on" data-b="all" aria-pressed="true">All</button>
     <button class="chip" data-b="budget" aria-pressed="false">Budget</button>
     <button class="chip" data-b="endgame" aria-pressed="false">Endgame</button>
   </div>
-  {sections.map((g) => (
+  {groups.map((g) => (
+    <section class="csec itemgroup">
+      <h2>{g.title}</h2>
+      <div class="tgrid">
+        {g.types.map((t) => (
+          <button type="button" class={`ttile${t.list.length ? "" : " empty"}`} data-t={t.name} aria-expanded="false" disabled={!t.list.length}>
+            {t.art ? <img class="tart" src={t.art} alt="" loading="lazy" /> : <span class="tart ph" aria-hidden="true">?</span>}
+            <span class="tname">{t.name}<small class="tcount">{t.list.length ? `${t.list.length} guide${t.list.length > 1 ? "s" : ""}` : "no guides yet"}</small></span>
+            {t.list.length > 0 && <span class="tbadge">{t.list.length}</span>}
+            {t.list.length > 0 && <span class="tpop">{t.list.slice(0, 3).map((e) => <span>{e.data.budget && <b class={`btag ${e.data.budget}`}>{e.data.budget}</b>}{e.data.title}</span>)}<em>Click to open</em></span>}
+          </button>
+        ))}
+        <div class="tdrawer" hidden>
+          {g.types.map((t) => (
+            <div class="tlist" data-for={t.name} hidden>
+              {t.list.map((e) => (
+                <a class="tcard" style="--c:var(--gold)" href={url(`/crafting/${e.id}/`)} data-b={e.data.budget ?? "other"}>
+                  <div class="top"><h3>{e.data.title}</h3></div>
+                  <p>{e.data.summary}</p>
+                  <div class="meta">{e.data.budget && <b class={`btag ${e.data.budget}`}>{e.data.budget}</b>}{e.data.difficulty}{e.data.confidence === "draft" ? " · draft" : ""}</div>
+                </a>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+  {[{ id: "techniques", title: "Techniques", blurb: "How each crafting tool works, so you can mix them yourself.", list: techniques }, { id: "general", title: "Gearing and pricing", blurb: "What to upgrade first and how to sell what you make.", list: general }].map((g) => (
     <section class="csec" id={g.id}>
       <h2>{g.title}</h2>
       <p class="lead" style="font-size:1rem">{g.blurb}</p>
       <div class="grid3" style="margin-top:1rem">{g.list.map((e) => (
-        <a class="tcard" style="--c:var(--gold)" href={url(`/crafting/${e.id}/`)} data-b={e.data.budget ?? "other"}>
-          {guideBaseIcon(e.id) && <div class="artbox"><img src={guideBaseIcon(e.id)} alt="" loading="lazy" /></div>}
-          <div class="top">{!guideBaseIcon(e.id) && <Tile slug={e.data.icon} size="sm" />}<h3>{e.data.title}</h3></div>
+        <a class="tcard" style="--c:var(--gold)" href={url(`/crafting/${e.id}/`)}>
+          <div class="top"><Tile slug={e.data.icon} size="sm" /><h3>{e.data.title}</h3></div>
           <p>{e.data.summary}</p>
-          <div class="meta">{e.data.budget && <b class={`btag ${e.data.budget}`}>{e.data.budget}</b>}{e.data.difficulty}{e.data.itemTypes.length ? " · " + e.data.itemTypes.join(", ") : ""}{e.data.confidence === "draft" ? " · draft" : ""}</div>
+          <div class="meta">{e.data.difficulty}{e.data.confidence === "draft" ? " · draft" : ""}</div>
         </a>
       ))}</div>
     </section>
@@ -45,19 +75,47 @@ const sections = [
 </Base>
 <script is:inline>
   (function () {
-    var bar = document.getElementById("bfilter"); if (!bar) return;
-    bar.addEventListener("click", function (ev) {
-      var btn = ev.target.closest("button[data-b]"); if (!btn) return;
-      var want = btn.getAttribute("data-b");
-      bar.querySelectorAll("button").forEach(function (b) { var on = b === btn; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
-      document.querySelectorAll(".csec").forEach(function (sec) {
-        var any = false;
-        sec.querySelectorAll(".tcard").forEach(function (c) {
-          var show = want === "all" || c.getAttribute("data-b") === want;
-          c.hidden = !show; if (show) any = true;
+    var want = "all";
+    var bar = document.getElementById("bfilter");
+    function refresh() {
+      document.querySelectorAll(".itemgroup").forEach(function (sec) {
+        var open = sec.querySelector(".ttile.open");
+        sec.querySelectorAll(".ttile[data-t]").forEach(function (tile) {
+          var list = sec.querySelector('.tlist[data-for="' + tile.getAttribute("data-t").replace(/"/g, '\\"') + '"]');
+          var cards = list ? list.querySelectorAll(".tcard") : [];
+          var n = 0;
+          cards.forEach(function (c) { var show = want === "all" || c.getAttribute("data-b") === want; c.hidden = !show; if (show) n++; });
+          var total = cards.length;
+          tile.classList.toggle("empty", n === 0);
+          tile.disabled = n === 0;
+          var cnt = tile.querySelector(".tcount"); var bd = tile.querySelector(".tbadge");
+          if (cnt) cnt.textContent = total === 0 ? "no guides yet" : (n === 0 ? "none for this filter" : n + " guide" + (n > 1 ? "s" : ""));
+          if (bd) { bd.textContent = n; bd.hidden = n === 0; }
         });
-        sec.hidden = !any;
+        if (open && open.disabled) closeAll(sec);
       });
+    }
+    function closeAll(sec) {
+      sec.querySelectorAll(".ttile.open").forEach(function (t) { t.classList.remove("open"); t.setAttribute("aria-expanded", "false"); });
+      var d = sec.querySelector(".tdrawer"); if (d) d.hidden = true;
+      sec.querySelectorAll(".tlist").forEach(function (l) { l.hidden = true; });
+    }
+    document.querySelectorAll(".itemgroup").forEach(function (sec) {
+      sec.addEventListener("click", function (ev) {
+        var tile = ev.target.closest(".ttile[data-t]"); if (!tile || tile.disabled) return;
+        var wasOpen = tile.classList.contains("open");
+        closeAll(sec);
+        if (wasOpen) return;
+        tile.classList.add("open"); tile.setAttribute("aria-expanded", "true");
+        var d = sec.querySelector(".tdrawer"); d.hidden = false;
+        sec.querySelectorAll(".tlist").forEach(function (l) { l.hidden = l.getAttribute("data-for") !== tile.getAttribute("data-t"); });
+      });
+    });
+    if (bar) bar.addEventListener("click", function (ev) {
+      var btn = ev.target.closest("button[data-b]"); if (!btn) return;
+      want = btn.getAttribute("data-b");
+      bar.querySelectorAll("button").forEach(function (b) { var on = b === btn; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+      refresh();
     });
   })();
 </script>
