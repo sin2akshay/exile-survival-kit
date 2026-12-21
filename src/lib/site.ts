@@ -4,7 +4,8 @@ import bases from "../data/bases.json";
 
 export const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 export const url = (p: string) => `${BASE}${p.startsWith("/") ? p : `/${p}`}`;
-export const PRICE_API = "https://sin2akshay.github.io/poe-market-helper";
+// The market helper publishes its JSON under /data/ (currency/all.json, summary.json). fetchedAt there is in milliseconds.
+export const PRICE_API = "https://sin2akshay.github.io/poe-market-helper/data";
 export const currencyIcon = (slug: string) => url(`/img/currency/${slug}.png`);
 export const currencyName = (slug: string) =>
   (names as Record<string, string>)[slug] ?? slug.replace(/-/g, " ");

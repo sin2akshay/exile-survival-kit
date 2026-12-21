@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.1 (2026-12-21)
+- Fixed the empty price ticker and missing prices on guides: the market helper publishes its JSON under `/data/`, and its `fetchedAt` is in milliseconds. Checked against the live JSON: all seven ticker items now show prices.
+
 ## 0.6.0 (2026-12-21)
 - Game and league are separate header dropdowns, driven by `src/data/games.ts`. Path of Exile 1 is listed as "coming later". Guides have a `game` field (default `poe2`) so PoE 1 content can be added without moving anything.
 - Base item art plumbing: `src/data/bases.json` maps each item guide to a base, and cards, guide headers and the crafting list use `public/img/bases/<slug>.png` when it exists.
