@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.2 (2026-12-21)
+- Base item icons for all 18 example bases, fetched by the manual "Fetch base icons" workflow. They appear on item cards, item guide headers and the crafting list. See `docs/icons.md`.
+
 ## 0.6.1 (2026-12-21)
 - Fixed the empty price ticker and missing prices on guides: the market helper publishes its JSON under `/data/`, and its `fetchedAt` is in milliseconds. Checked against the live JSON: all seven ticker items now show prices.
 
