@@ -1,10 +1,10 @@
 ---
 // An in-game style item tooltip, drawn in HTML and CSS. Mod text and ranges come from the guide's sources.
 // <ItemCard rarity="rare" name="Example name" base="Vile Robe" ilvl={82} mods={[{ t: "…", k: "prefix", tier: 1 }]} />
-export interface Mod { t: string; k?: "prefix" | "suffix" | "fractured" | "desecrated" | "unrevealed" | "bloodmark"; tier?: number; range?: string }
+export interface Mod { t: string; k?: "prefix" | "suffix" | "fractured" | "desecrated" | "unrevealed" | "bloodmark" | "marked"; tier?: number; range?: string }
 interface Props { rarity?: "normal" | "magic" | "rare" | "unique"; name?: string; base: string; ilvl?: number; quality?: number; implicit?: string[]; mods?: Mod[]; note?: string }
 const { rarity = "rare", name, base, ilvl, quality, implicit = [], mods = [], note } = Astro.props as Props;
-const tag: Record<string, string> = { fractured: "Fractured", desecrated: "Desecrated", unrevealed: "Unrevealed", bloodmark: "Bloodmark" };
+const tag: Record<string, string> = { fractured: "Fractured", desecrated: "Desecrated", unrevealed: "Unrevealed", bloodmark: "Bloodmark", marked: "Forgemark" };
 ---
 <figure class={`icard r-${rarity}`} aria-label={`Example item: ${name ?? base}`}>
   <div class="ic-head">{name && <div class="ic-name">{name}</div>}<div class={name ? "ic-base" : "ic-name"}>{base}</div></div>

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1 (2026-12-21)
+- New guide: budget boots with 35% movement speed (community Reddit method by u/Exoskeleton78), restated with item cards, checked against poe2db (Essence of Hysteria, Sanguar Thread, Sinistral Crystallisation) and the game's Movement Speed tiers (35% is the top tier, from item level 82). Tagged draft: one source, and the author expects a nerf.
+- Item cards gained a "Forgemark" tag for marked mods.
+
 ## 0.5.0 (2026-12-21)
 - New `ItemCard` component: an in-game style item tooltip (rarity colours, item level, quality, tier tags, fractured, desecrated and Bloodmark mods) labeled "Example roll". Shown after key steps in the body armour, Spirit amulet, caster staff and SSF amulet guides. Ranges come from RePoE where available (Spirit, ES, cast speed, spell levels) and from the guide's own source for the staff.
 - The slot guides marked draft don't have cards yet because no source gives their mods.
