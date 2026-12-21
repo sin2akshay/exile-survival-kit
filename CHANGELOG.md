@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2 (2026-12-21)
+- Drop lists checked against poe2db game data for Trial of Chaos (Trialmaster uniques, wager prizes), Trial of the Sekhemas (Zarokh relics), Atziri's Temple (uniques, temple currency, room rewards), Ritual, Abyss, Delirium, Breach and Expedition. Where poe2db and another source disagree (Headhunter and Mageblood, Expedition boons and Alloys, Mirror of Kalandra) the guide says so.
+- Breach: catalysts now come from the Genesis Tree only.
+- 40 more icons, and `npm run check:icons` fails if a guide uses an icon that is missing.
+
 ## 0.3.1 (2026-12-21)
 - Cost, speed and risk are now labeled colored pills (green is the good end) instead of dot triples.
 - Trial of Chaos and Trial of the Sekhemas are separate guides with their own drops (Fates, Trialmaster drops, Zarokh relics, lineage supports).

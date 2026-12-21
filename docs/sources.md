@@ -5,6 +5,7 @@ Used to write and fact-check guides. We link and restate; we never copy text. Da
 ## Farming
 | Source | Covers | Notes |
 |---|---|---|
+| [poe2db](https://poe2db.tw/) (Ritual, Expedition, Abyss, Breach, Delirium, Atziri's Temple, Trial of Chaos, Trial of the Sekhemas, Conquerors league) | Game-data drop lists | Main source for drops; some pages are cached copies. Does not cover profit or setups |
 | [ConquestCapped farming tier list](https://conquestcapped.com/guides/path-of-exile-2/farming-tier-list/) | Tiers, investment, drop values in Divines for 12 strategies | Best structured source; Atlas setups only given for Grand Expedition |
 | [MagicFinder farming guide](https://magicfinder.io/poe2-currency-farming-guide) | Expedition, Abyss, Ritual, Breach, Delirium, 1.0 drop changes | No profit figures |
 | [MMOPixel atlas farming](https://www.mmopixel.com/news/poe-2-1-0-atlas-farming-passive-nodes-for-currency-loot) | Atlas passive nodes | Not yet read; shop-affiliated, cross-check |
