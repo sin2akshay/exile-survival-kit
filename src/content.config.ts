@@ -2,6 +2,18 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
+// One way to run a mechanic. A guide with several methods shows a card per method and a section per method.
+const method = z.object({
+  id: z.string(), // anchor: /farming/<guide>/#<id>
+  title: z.string(),
+  blurb: z.string(),
+  investment: z.enum(["low", "medium", "high"]),
+  speed: z.enum(["slow", "medium", "fast"]),
+  risk: z.enum(["low", "medium", "high"]),
+  profit: z.string().optional(), // only where a source gives a figure
+  drops: z.array(z.string()).default([]), // currency slugs, best three or four
+});
+
 const patch = z.object({
   validFor: z.string().default("1.0"), // game version the guide was checked against
   checked: z.coerce.date(), // date the facts were last verified
@@ -48,6 +60,7 @@ export const collections = {
       featured: z.boolean().default(false), // the home page's "best low-risk pick"
       icon: z.string().optional(), // tile icon; defaults to the first drop
       drops: z.array(drop).default([]),
+      methods: z.array(method).default([]),
       boons: z.array(z.object({ title: z.string(), from: z.string() })).default([]),
     }),
   }),

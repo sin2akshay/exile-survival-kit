@@ -197,3 +197,19 @@ nav.top .brand{margin-right:.2rem}
 .tdrawer{grid-column:1/-1;background:var(--panel);border:1px solid var(--amber);padding:1rem}
 .tdrawer[hidden],.tlist[hidden]{display:none}
 .tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.mpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:1rem 0 2rem}
+.mcard{display:flex;flex-direction:column;gap:.55rem;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--amber);padding:.9rem 1rem;text-decoration:none;color:var(--text,#dfe6ee)}
+.mcard:hover,.mcard:focus-visible{border-color:var(--amber);background:var(--panel2)}
+.mcard b{font:700 1.25rem "Barlow Condensed";color:#fff}
+.mcard p{margin:0;font-size:.92rem;color:var(--mute)}
+.mcard .mprofit{font:600 .95rem "Barlow Condensed";color:var(--amber)}
+.mcard .drops{margin-top:auto}
+.method{scroll-margin-top:5rem;margin:2rem 0;padding:1rem 1.1rem;border-left:3px solid var(--line);background:linear-gradient(90deg,#0d141d,transparent)}
+.method:target{border-left-color:var(--amber);background:linear-gradient(90deg,#1a1710,transparent)}
+.method h2{margin-top:0}
+.method .anchor{opacity:0;margin-left:.4rem;text-decoration:none;color:var(--mute);font-size:.8em}
+.method:hover .anchor,.method:target .anchor{opacity:1}
+.mlinks{display:flex;flex-wrap:wrap;gap:4px;margin-top:.35rem}
+.mlinks a{font:600 .8rem "Barlow Condensed";border:1px solid var(--line);padding:0 .45rem;color:var(--mute);text-decoration:none;background:var(--panel)}
+.mlinks a:hover{color:var(--amber);border-color:var(--amber)}
+@media(max-width:700px){.mpick{grid-template-columns:1fr}}

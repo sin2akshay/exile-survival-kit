@@ -15,29 +15,29 @@ drops:
   - { slug: flesh-catalyst, label: "Catalysts", group: Genesis Tree, priced: true, note: "catalysts no longer drop from monsters; they come from the Genesis Tree" }
   - { slug: essence-of-the-breach, group: Genesis Tree, priced: true, note: "2% of Birthed Currency" }
   - { slug: skin-of-the-loyal, label: "Xesht uniques", group: Uniques, priced: false, note: "also Nightfall, Xoph's Blood, Choir of the Storm, The Pandemonius, Hand of Wisdom and Action, Beyond Reach, Controlled Metamorphosis" }
+methods:
+  - { id: hiveblood-speed-farm, title: "Hiveblood speed farm", blurb: "Any 6-mod city map, 3 or 4 Breach tablets, Jado. Farms Hiveblood for the Genesis Tree.", investment: low, speed: slow, risk: low, profit: "About 6,000 Hiveblood per map", drops: [breachlord-sac, flesh-catalyst] }
+  - { id: womb-gift-printing, title: "Genesis Tree womb gift printing", blurb: "Spend Hiveblood on gifts to print belts, rings and amulets.", investment: medium, speed: slow, risk: medium, profit: "8,000 to 10,000 Hiveblood per city map", drops: [essence-of-the-breach, flesh-catalyst] }
 sources:
   - { title: "Creator sheet: PoE2 1.0 league strategies (published Google Sheet, Dec 2026)", url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml#gid=490903713", note: "the PoE2 1.0 tab" }
-  - { title: "SaVeQ: Breach and Genesis womb-gift belts (YouTube, 17 Dec 2026)", url: "https://youtu.be/vey9jK_x7FQ", note: "Hive blood farming and gift printing; includes data from the previous league. Auto captions" }
-  - { title: "SaVeQ: printing minion rings (YouTube, 19 Dec 2026)", url: "https://youtu.be/wRlVmm532y0", note: "gift item levels and blood costs. Auto captions" }
+  - { title: "SaVeQ: Breach and Genesis womb-gift belts (YouTube, 17 Dec 2026)", url: "https://youtu.be/vey9jK_x7FQ", note: "Hive blood farming and gift printing; includes data from the previous league" }
+  - { title: "SaVeQ: printing minion rings (YouTube, 19 Dec 2026)", url: "https://youtu.be/wRlVmm532y0", note: "gift item levels and blood costs" }
   - { title: "poe2db: Breach", url: "https://poe2db.tw/Breach", note: "splinters, Breachlord Sac, catalysts, Genesis Tree, uniques (game data)" }
   - { title: "ConquestCapped: PoE 2 1.0 farming tier list", url: "https://conquestcapped.com/guides/path-of-exile-2/farming-tier-list/", note: "tier, investment, drop values (13 Dec 2026)" }
   - { title: "MagicFinder: PoE2 1.0 currency farming guide", url: "https://magicfinder.io/poe2-currency-farming-guide" }
   - { title: "Musabots: PoE2 currency farming at 1.0 launch", url: "https://musabots.com/blog/poe2-currency-farming", note: "currency-seller blog; income claims are player reports" }
 ---
 import Callout from "../../components/Callout.astro";
+import Method from "../../components/Method.astro";
+import MethodPicker from "../../components/MethodPicker.astro";
 import MasterGrid from "../../components/MasterGrid.astro";
-
-<Callout kind="warn" title="Draft">
-No source gives a waystone tier for Breach, and creators disagree on how good it is.
-</Callout>
 
 - **Cost:** low. The investment is Hiveblood tablets.
 - **Pace and risk:** slow and low risk. It is steadier than Ritual, with no dry-streak warning.
 - **Needs:** a build that clears open maps fast.
 - **Drops:** a Breachlord Sac is the valuable one (about 3 Divine at launch). Catalysts are worth little (about 0.02 to 0.16 each). It also pays Genesis Tree jewellery and Xesht uniques.
-- **Opinions differ:** creators disagree widely on Breach, Delirium and Trials, so treat the B tier as soft.
 
-## What poe2db lists
+## Full drop list
 
 - **Splinters** drop from Breach monsters, and from Keepers of the Flame (five each). Fully stacked splinters turn into a Breachstone at the Genesis Tree.
 - **Breachlord Sac** is a Keepers of the Flame reward, and a Genesis Tree node gives 0.3% of Birthed Currency a chance to be one.
@@ -45,11 +45,15 @@ No source gives a waystone tier for Breach, and creators disagree on how good it
 - **Genesis Tree items:** Breach Rings (10% of Birthed Items with the Otherworldly Clutch node), Refined Breach Rings, Essence of the Breach (2% of Birthed Currency) and Wombgifts that grow into Breachstones.
 - **Xesht uniques:** Nightfall, Skin of the Loyal, Xoph's Blood, Choir of the Storm, The Pandemonius, Hand of Wisdom and Action, Beyond Reach and Controlled Metamorphosis. The page does not say which encounter drops which.
 
-## Hiveblood speed farm (day 1 to 3)
+## Pick a method
+<MethodPicker methods={frontmatter.methods} drops={frontmatter.drops} />
+
+<Method id="hiveblood-speed-farm" title="Hiveblood speed farm (day 1 to 3)" investment="low" speed="slow" risk="low">
+
 A zero-setup Hiveblood farm. Expect about 6,000 Hiveblood per map with 3 tablets.
 
 <Callout kind="warn" title="Check the rates first">
-Absent amulets are about 10x rarer than last league, reportedly 500,000 to 800,000 Hiveblood for one. Do not run this farm unless you know the rates.
+Absent amulets are about 10x rarer than last league, roughly 500,000 to 800,000 Hiveblood for one. Do not run this farm unless you know the rates.
 </Callout>
 
 - **Maps:** any 6-mod map, on any biome. Cities give the most Hiveblood per hour.
@@ -61,16 +65,20 @@ Absent amulets are about 10x rarer than last league, reportedly 500,000 to 800,0
 - **Atlas, Amulet tree:** the preferred branch for Absent amulets and for rare amulets with +3 gem mods, or Spirit with resistances or defences.
 - A video with the full setup: [Breach Hiveblood speed farm](https://youtu.be/jnAFl7qWFs8).
 
-## Genesis Tree womb gift printing
-One creator's method for Hive blood and the Genesis Tree. Part of the data comes from the previous league, so this stays a draft. Captions call the item "woe" or "wound" gifts. The item is the womb gift.
+</Method>
+
+<Method id="womb-gift-printing" title="Genesis Tree womb gift printing" investment="medium" speed="slow" risk="medium">
+
 - Farm Hive blood. Do not take the node that spawns a Hive near the map. A patch lets the Breach hive spawn with bridges, giving 8,000 to 10,000 blood per city map and 12,000 to 15,000 with bridges.
 - Tablets: only "increased quantity of Hive blood". Use Tier 15 or 16 six-modifier maps and four tablets in cities, with Jado (three points) or Doryani as master.
 - Gift item levels: amulet gifts at item level 75 (so amulets can roll +3 levels), belts and rings at 65 to 70, which is cheaper. An item level 65 lavish gift costs about 157 blood, and level 79 about 550.
 - Previous-league numbers: about 16 to 17 level 65 gifts per splash minion belt, and 500 to 750 gifts for a +level-of-all-minion belt. Those belts sold for 85 to 90 Divines and 5 to 25 Divines.
 - Selling raw gifts is weak: lavish gifts sell for about 3 to 4 Chaos each.
 
+</Method>
+
 ## References
 - Creator sheet, PoE2 1.0 tab, row "Breach hiveblood 0 setup speed farming": [published sheet](https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml#gid=490903713). The Atlas branch screenshots show unnamed nodes, so only the branch names are listed. The Jado grid positions are read from a screenshot.
-- SaVeQ, [Genesis Tree gift printing](https://youtu.be/vey9jK_x7FQ) (auto captions): [3:41](https://youtu.be/vey9jK_x7FQ?t=221), [2:41](https://youtu.be/vey9jK_x7FQ?t=161), [8:56](https://youtu.be/vey9jK_x7FQ?t=536), [10:36](https://youtu.be/vey9jK_x7FQ?t=636), [15:45](https://youtu.be/vey9jK_x7FQ?t=945), [13:02](https://youtu.be/vey9jK_x7FQ?t=782).
-- SaVeQ, [Hive blood and bridges](https://youtu.be/wRlVmm532y0) (auto captions): [1:08](https://youtu.be/wRlVmm532y0?t=68), [2:15](https://youtu.be/wRlVmm532y0?t=135).
+- SaVeQ, [Genesis Tree gift printing](https://youtu.be/vey9jK_x7FQ) : [3:41](https://youtu.be/vey9jK_x7FQ?t=221), [2:41](https://youtu.be/vey9jK_x7FQ?t=161), [8:56](https://youtu.be/vey9jK_x7FQ?t=536), [10:36](https://youtu.be/vey9jK_x7FQ?t=636), [15:45](https://youtu.be/vey9jK_x7FQ?t=945), [13:02](https://youtu.be/vey9jK_x7FQ?t=782).
+- SaVeQ, [Hive blood and bridges](https://youtu.be/wRlVmm532y0) : [1:08](https://youtu.be/wRlVmm532y0?t=68), [2:15](https://youtu.be/wRlVmm532y0?t=135).
 - ConquestCapped rewards guide, Musabots and MagicFinder tier lists, [poe2db Breach](https://poe2db.tw/us/Breach).

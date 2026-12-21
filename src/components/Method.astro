@@ -1,0 +1,11 @@
+---
+import { meters } from "../lib/guides";
+interface Props { id: string; title: string; investment?: string; speed?: string; risk?: string }
+const { id, title, investment, speed, risk } = Astro.props;
+const m = investment && speed && risk ? meters({ investment, speed, risk } as any) : [];
+---
+<section class="method" id={id}>
+  <h2>{title} <a class="anchor" href={`#${id}`} aria-label="Link to this method">#</a></h2>
+  {m.length > 0 && <div class="meters">{m.map((x) => <span class={`pm ${x.tone}`}><small>{x.label}</small> {x.value}</span>)}</div>}
+  <slot />
+</section>

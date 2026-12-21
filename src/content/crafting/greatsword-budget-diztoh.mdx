@@ -11,7 +11,7 @@ validFor: "1.0"
 checked: 2026-12-21
 confidence: draft
 sources:
-  - { title: "Diztoh: great sword budget craft (YouTube)", url: "https://youtu.be/2mrbDno6WT8", note: "the steps, prices and timestamps are his. Auto captions, so item names are checked where noted. Not tested by us" }
+  - { title: "Diztoh: great sword budget craft (YouTube)", url: "https://youtu.be/2mrbDno6WT8" }
   - { title: "poe2db: Perfect Essence of Battle", url: "https://poe2db.tw/us/Perfect_Essence_of_Battle", note: "checked: +3 attack skills on two-hand weapons, removes a random modifier" }
 ---
 import Callout from "../../components/Callout.astro";
@@ -21,8 +21,8 @@ import Step from "../../components/Step.astro";
 import Branch from "../../components/Branch.astro";
 import ItemCard from "../../components/ItemCard.astro";
 
-<Callout kind="warn" title="Unverified">
-Great swords are reported as the highest-damage weapon right now. Both demo runs missed attack speed and the third socket, so expect to repeat steps. Item levels are as the creator states them. Not tested in game.
+<Callout kind="note" title="Expect retries">
+Attack speed and the third socket often miss, so expect to repeat steps.
 </Callout>
 
 **Target:** a great sword with flat and percent physical damage, +levels of all melee skills, and attack speed.
@@ -30,7 +30,7 @@ Great swords are reported as the highest-damage weapon right now. Both demo runs
 **Base:** a magic great sword with a Tier 4 percent physical roll, about 50 Chaos to 3 Divines. A low roll can be improved with a Divine later. A 3 Divine base or a 1 Divine hybrid Tier 1 base also works.
 
 <Callout kind="note" title="Warping rune option">
-<Currency slug="thruds-might" /> (Weapon) lets Destruction mods roll: physical, elemental, chaos and mana modifier effect (RePoE). See <a href="../warping-runes/">Warping runes</a>. Effects other than Katla's Gloom are from game data and unverified.
+<Currency slug="thruds-might" /> (Weapon) lets Destruction mods roll: physical, elemental, chaos and mana modifier effect. See <a href="../warping-runes/">Warping runes</a>.
 </Callout>
 
 <CraftFlow>
@@ -60,16 +60,12 @@ Use a Blood Vial of Kamaki to put a Blood Mark on a chosen suffix and fracture i
  { t: "+3 to Level of all Attack Skills", k: "suffix" },
  { t: "Sandstorms are vampiric", k: "bloodmark" },
  { t: "17% increased Attack Speed", k: "suffix", range: "(17–19)" },
-]} note="example roll. Blood Mark wording is from the captions and unverified" />
+]} note="example roll" />
 </Step>
 <Step title="Divine, runes, sockets" icon="divine">
 Two <Currency slug="divine" /> orbs and a <Currency slug="greater-iron-rune" />, then the Temple of Corruption for a third socket. Neither demo run got the socket.
 </Step>
 </CraftFlow>
-
-<Callout kind="note" title="Unverified">
-The Kamaki Blood Vial outcome names could not be checked on poe2db. Prices are December snapshots.
-</Callout>
 
 ## References
 - Diztoh, [great sword budget craft](https://youtu.be/2mrbDno6WT8): intro [0:00](https://youtu.be/2mrbDno6WT8), base [0:11](https://youtu.be/2mrbDno6WT8?t=11), Abrasion [0:43](https://youtu.be/2mrbDno6WT8?t=43), Astri's and Essence of Battle [1:02](https://youtu.be/2mrbDno6WT8?t=62) and [1:20](https://youtu.be/2mrbDno6WT8?t=80), desecration [1:46](https://youtu.be/2mrbDno6WT8?t=106), suffixes [2:11](https://youtu.be/2mrbDno6WT8?t=131), Blood Vial [2:27](https://youtu.be/2mrbDno6WT8?t=147), Forgemark [3:47](https://youtu.be/2mrbDno6WT8?t=227), runes and Temple [5:25](https://youtu.be/2mrbDno6WT8?t=325), second run [6:30](https://youtu.be/2mrbDno6WT8?t=390).

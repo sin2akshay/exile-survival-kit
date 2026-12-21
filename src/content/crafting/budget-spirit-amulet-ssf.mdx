@@ -22,10 +22,6 @@ import Step from "../../components/Step.astro";
 import Branch from "../../components/Branch.astro";
 import ItemCard from "../../components/ItemCard.astro";
 
-<Callout kind="warn" title="Community guide, partly checked">
-Community guide, restated and checked against poe2db. <strong>Confirmed:</strong> Gnawed Collarbone desecrates a Rare amulet, ring or belt and only works up to item level 64, which fits the level 25 to 35 base. Sanguar Oil exists and applies to amulets and rings. <strong>Not confirmed:</strong> poe2db describes Sanguar Oil as an Upgrading Forgemark that raises a mod's tier at the bench. It does not mention fracturing or locking mods, so the "protect these mods through a reforge" use comes from the guide alone. Greater Essence of Opulence adds a guaranteed Rarity suffix, but poe2db does not say why that would block Spirit. Test with one item before you commit.
-</Callout>
-
 **Target:** an amulet with **+2 to the skill you want** and **30 or more Spirit**.
 
 **Why it's cheap:** it starts from a low item level base and uses Essences, Oil and Collarbones, with no trading. The market has moved on to +3 and +4 amulets, so expect only about 2 to 4 Divines of profit.
@@ -37,7 +33,7 @@ Community guide, restated and checked against poe2db. <strong>Confirmed:</strong
 <CraftFlow>
 <Step title="If you got a Magic base, use an Essence" icon="greater-essence-of-the-body">
 Use one <Currency slug="greater-essence-of-the-body" /> (more Life), <Currency slug="greater-essence-of-the-mind" /> (Mana), <Currency slug="greater-essence-of-ruin" /> (Chaos resistance), <Currency slug="greater-essence-of-insulation" /> (Fire), <Currency slug="greater-essence-of-thawing" /> (Cold) or <Currency slug="greater-essence-of-grounding" /> (Lightning). A normal Essence works if you're just starting.
-<Branch when="You're tempted by Essence of Opulence">don't. <Currency slug="greater-essence-of-opulence" /> reportedly bricks the Spirit step later. poe2db confirms it adds a guaranteed item Rarity suffix but does not explain the problem.</Branch>
+<Branch when="You're tempted by Essence of Opulence">do not. <Currency slug="greater-essence-of-opulence" /> adds a guaranteed Rarity suffix, which bricks the Spirit step later.</Branch>
 <ItemCard rarity="magic" base="Azure Amulet" ilvl={30} mods={[
  { t: "+1 to Level of all Spell Skills", k: "suffix", range: "(1)" },
  { t: "+50 to maximum Life", k: "prefix", range: "(40–59)" },

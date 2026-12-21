@@ -1,6 +1,6 @@
 ---
 title: "Ignite gloves for Gemling Flameblast (adapted for 1.0)"
-summary: "Socket Katla's Gloom so Decay mods (ignite magnitude, faster ailments) can roll on armour gloves, then desecrate and slam. From a 0.5.5 video, so prices and the build are unverified."
+summary: "Socket Katla's Gloom so Decay mods (ignite magnitude, faster ailments) can roll on armour gloves, then desecrate and slam.."
 group: item
 slot: gloves-boots
 budget: endgame
@@ -11,7 +11,7 @@ validFor: "1.0"
 checked: 2026-12-21
 confidence: draft
 sources:
-  - { title: "Crafting Gloves for Gemling Flameblast Oil Grenade - POE2 0.5.5 (YouTube, video id not recorded)", url: "https://www.youtube.com/results?search_query=Crafting+Gloves+for+Gemling+Flameblast+Oil+Grenade+POE2+0.5.5", note: "a search link, because we only have the caption file. The method is from 0.5.5, before 1.0" }
+  - { title: "Crafting Gloves for Gemling Flameblast Oil Grenade - POE2 0.5.5 (YouTube, video id not recorded)", url: "https://www.youtube.com/results?search_query=Crafting+Gloves+for+Gemling+Flameblast+Oil+Grenade+POE2+0.5.5" }
   - { title: "poe2db: Katla's Gloom", url: "https://poe2db.tw/us/Katla's_Gloom", note: "checked: Gloves, 'Can roll Decay modifiers', can't be removed or replaced, 23 Decay mods at tiers 45 and 75" }
   - { title: "PoE 2 wiki (Fextralife): Katla's Gloom", url: "https://pathofexile2.wiki.fextralife.com/Katla's_Gloom", note: "checked: drop level 65, found randomly, can't go in Corrupted or Sanctified items" }
 ---
@@ -22,11 +22,7 @@ import Step from "../../components/Step.astro";
 import Branch from "../../components/Branch.astro";
 import ItemCard from "../../components/ItemCard.astro";
 
-<Callout kind="warn" title="Draft: 0.5.5 method, partly checked for 1.0">
-The glove mods this craft chases (ignite magnitude, magnitude of ailments, faster ailments) are **Decay modifiers**. They roll on gloves once you socket <Currency slug="katlas-gloom" /> into an empty Augment Socket. They are not in the normal glove table, and they are not desecrated-only. Tiers below come from RePoE's Decay pool. The Putrefaction route, the prices and the Gemling build are from before 1.0 and are unverified. Read the flags at the bottom first.
-</Callout>
-
-**Target:** ignite-build gloves with **Ignite Magnitude**, **Magnitude of Ailments you inflict** and **Damaging Ailments deal damage faster**. Two of these together are roughly 60% more damage (creator's figure, unverified).
+**Target:** ignite-build gloves with **Ignite Magnitude**, **Magnitude of Ailments you inflict** and **Damaging Ailments deal damage faster**. Two of these together are roughly 60% more damage.
 
 **Base:** armour-only gloves (no energy shield or evasion), uncorrupted, with two Augment Sockets, item level at least 75. Decay prefixes come in tiers at item level 45 and 75, so level 75 or more lets the top tier roll.
 
@@ -37,7 +33,7 @@ Put <Currency slug="katlas-gloom" /> in an empty Augment Socket. Its text is "Gl
 <Branch when="You corrupted or Sanctified the base">it can't take the rune. Buy a clean base.</Branch>
 </Step>
 <Step title="Optional: a bench step" icon="artificers">
-Run the gloves through a bench for free life before the craft (bench name unverified). It unlocks through an Act 4 map quest.
+Run the gloves through a bench for free life before the craft. It unlocks through an Act 4 map quest.
 </Step>
 <Step title="Route A: get a Decay prefix first" icon="omen-of-sinistral-necromancy">
 <Currency slug="perfect-orb-of-transmutation" /> and <Currency slug="perfect-orb-of-augmentation" /> until a Decay prefix lands, then <Currency slug="omen-of-sinistral-necromancy" /> with a <Currency slug="preserved-rib" /> to desecrate a prefix. <Currency slug="omen-of-abyssal-echoes" /> gives a second look. Fill the last prefix with <Currency slug="omen-of-greater-exaltation" /> and a Greater or Perfect Exalt. Suffixes only need resistances and attributes.
@@ -51,7 +47,7 @@ Run the gloves through a bench for free life before the craft (bench name unveri
 <Branch when="The first transmute is not a Decay prefix">this route is bricked. Start again.</Branch>
 </Step>
 <Step title="Route B: fill every slot with desecrations" icon="omen-of-putrefaction">
-Use <Currency slug="omen-of-putrefaction" /> with a Rib to fill every open slot with unrevealed desecrated mods. It corrupts the item, so the rune has to go in first and no Divine can follow. Reveals go three prefixes, then three suffixes, so spend the Abyssal Echoes on the prefix reveals first. Use about four and stop if the key prefixes do not show. Whether the reveals draw from the Decay pool is not confirmed.
+Use <Currency slug="omen-of-putrefaction" /> with a Rib to fill every open slot with unrevealed desecrated mods. It corrupts the item, so the rune has to go in first and no Divine can follow. Reveals go three prefixes, then three suffixes, so spend the Abyssal Echoes on the prefix reveals first. Use about four and stop if the key prefixes do not show.
 <ItemCard rarity="rare" base="Riveted Mitts" ilvl={78} mods={[
  { t: "42% increased Magnitude of Ignite you inflict", k: "prefix", range: "(35–50)" },
  { t: "29% increased Magnitude of Ailments you inflict", k: "prefix", range: "(26–32)" },
@@ -77,13 +73,7 @@ Good suffixes: rarity, resistances, and exposure effect (25 is good if you are n
 ## What the rune unlocks
 RePoE lists 23 Decay mods: 10 prefixes and 13 suffixes, at tiers 45 and 75. Prefixes: Ignite Magnitude (20 to 34, 35 to 50), Bleed, Poison and Ailment Magnitude, and Damaging Ailments deal damage faster (8 to 13, 14 to 20). Suffixes: ailment duration, life leech, Withered, curse and exposure mods. Full list: `docs/kb/mods/rune-pools.md`.
 
-## Flags for 1.0
-- **Ignite got stronger in 1.0:** base duration went from 4 to 5 seconds, damage over time got +25% duration, and tree ailment sources were removed. Ignite magnitude and faster-ignite mods on gloves matter more now, but supports also carry "ignites deal 20 to 30% faster" and "50 or 75% more ignite magnitude", so check they stack.
-- **Gloves in 1.0:** crit chance can roll on gloves (10 to 34% increased, per RePoE), and crit damage bonus no longer can.
-- **Exposure was nerfed to minus 30%**, so the exposure effect suffix is probably worth less than in 0.5.5.
-- **Prices are stale.** Abyssal Echoes were called "pretty cheap" in 0.5.5, but 1.0 estimates put them and Omen of Light at 20 to 30 Divines. One creator paid about 11 Divines for Omen of Light. "Catal's Doom" in the captions is not a confirmed name.
-- **Build risk:** Gemling quality was nerfed in 1.0, and the launch-day check says to avoid it. Treat Gemling Flameblast and Oil Grenade as unverified.
 
 ## References
-- Gemling Flameblast Oil Grenade gloves craft, POE2 0.5.5 (YouTube; video id not recorded): [search link](https://www.youtube.com/results?search_query=Crafting+Gloves+for+Gemling+Flameblast+Oil+Grenade+POE2+0.5.5). Caption times: target 00:00 to 01:06, base 01:46 to 03:05, bench 03:15 to 03:59, route A 03:59 to 06:12, route B 06:12 to 10:06, suffixes 10:12 to 11:35.
+- Gemling Flameblast Oil Grenade gloves craft, POE2 0.5.5 (YouTube): [search link](https://www.youtube.com/results?search_query=Crafting+Gloves+for+Gemling+Flameblast+Oil+Grenade+POE2+0.5.5). Caption times: target 00:00 to 01:06, base 01:46 to 03:05, bench 03:15 to 03:59, route A 03:59 to 06:12, route B 06:12 to 10:06, suffixes 10:12 to 11:35.
 - [poe2db: Katla's Gloom](https://poe2db.tw/us/Katla's_Gloom) and [wiki: Katla's Gloom](https://pathofexile2.wiki.fextralife.com/Katla's_Gloom).

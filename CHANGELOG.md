@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.0 (2026-12-21)
+- Farming mechanics with several methods are now hubs: a shared "how it works" section, a card per method (cost, speed and risk pills, profit where a source gives one, best drops as icons), then a section per method with its own link, for example `/farming/abyss-and-rogue-exiles/#mid-budget`. Done for Abyss (3 methods), Grand Expedition (2), Breach (2) and Gold farming (4).
+- Add a method with `methods:` in the guide's frontmatter, `<MethodPicker />` and one `<Method id="...">` section per method (see Abyss).
+- The home board links each method under its strategy.
+- Guide bodies no longer carry meta commentary (caption notes, "one creator's method", data caveats, draft explanations). Provenance stays in the KB and References. Style rule added to `docs/kb/README.md`.
+
 ## 0.16.0 (2026-12-21)
 - New guides from the creator sheet's 1.0 tab: Day 1 league start (Expedition rush, with the 24 Atlas nodes decoded from the sheet's poe2db tree code), 200% Delirium in one map (Grand Mirror setup), and Map rushing for fragments and Abyss omens.
 - Abyss guide now has high, mid and low budget setups (tablets, mods, master, maps, biome, Atlas habits). Breach guide has a Hiveblood speed farm section.

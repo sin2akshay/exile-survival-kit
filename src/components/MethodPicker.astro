@@ -1,0 +1,19 @@
+---
+import Tile from "./Tile.astro";
+import { meters } from "../lib/guides";
+import { currencyName } from "../lib/site";
+interface Props { methods: any[]; drops?: any[] }
+const { methods, drops = [] } = Astro.props;
+const flag = (slug: string) => drops.find((d) => d.slug === slug)?.flag ?? "";
+---
+<div class="mpick">
+  {methods.map((m) => (
+    <a class="mcard" href={`#${m.id}`}>
+      <b>{m.title}</b>
+      <p>{m.blurb}</p>
+      <div class="meters">{meters(m).map((x) => <span class={`pm ${x.tone}`}><small>{x.label}</small> {x.value}</span>)}</div>
+      {m.profit && <div class="mprofit">{m.profit}</div>}
+      {m.drops.length > 0 && <div class="drops">{m.drops.slice(0, 4).map((s: string) => <span title={currencyName(s)}><Tile slug={s} size="sm" flag={flag(s)} /></span>)}</div>}
+    </a>
+  ))}
+</div>

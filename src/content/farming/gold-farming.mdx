@@ -1,6 +1,6 @@
 ---
 title: Gold farming
-summary: Earn gold to pay for troops, gambling and respecs. Several methods are reported, but the best known ones come from pre-1.0 guides.
+summary: Earn gold to pay for troops, gambling and respecs.
 tier: C
 investment: medium
 speed: medium
@@ -11,31 +11,58 @@ validFor: "1.0"
 checked: 2026-12-21
 confidence: draft
 drops:
-  - { slug: runic-splinter, group: "Rewards", priced: false, note: "from Barren Atoll logbooks, per one guide" }
-  - { slug: precursor-tablet, label: "Gold-find tablets", group: "Used", priced: false, note: "a tablet with a gold prefix, per one guide" }
-  - { slug: soul-core-of-azcapa, group: "Used", priced: false, note: "three on gloves, per one guide" }
-  - { slug: omen-of-bartering, group: "Used", priced: false, note: "for vendor arbitrage, per one guide" }
+  - { slug: runic-splinter, group: "Rewards", priced: false, note: "from Barren Atoll logbooks" }
+  - { slug: precursor-tablet, label: "Gold-find tablets", group: "Used", priced: false, note: "a tablet with a gold prefix" }
+  - { slug: soul-core-of-azcapa, group: "Used", priced: false, note: "three on gloves" }
+  - { slug: omen-of-bartering, group: "Used", priced: false, note: "for vendor arbitrage" }
+methods:
+  - { id: castaway-rotation, title: "Castaway rotation", blurb: "Six players each bring a Castaway map and share slots.", investment: low, speed: medium, risk: low, profit: "Slots sell for about 0.3 to 1 Divine each", drops: [divine] }
+  - { id: solo-gold-mapping, title: "Solo gold mapping", blurb: "Gold-find gloves, a gold tablet and Mountain biome maps.", investment: medium, speed: fast, risk: low, profit: "500,000 to 2 million gold per Tier 15 map", drops: [soul-core-of-azcapa, precursor-tablet] }
+  - { id: barren-atoll-logbooks, title: "Barren Atoll logbooks", blurb: "Cheap low-level logbooks, plus Runic Splinters.", investment: low, speed: medium, risk: low, profit: "About 200,000 gold per logbook", drops: [runic-splinter] }
+  - { id: vendor-arbitrage, title: "Vendor arbitrage", blurb: "Buy and resell items with the Omen of Bartering.", investment: medium, speed: medium, risk: medium, profit: "300,000 to 500,000 gold per Divine of profit", drops: [omen-of-bartering] }
 sources:
   - { title: "Mobalytics: gold explained", url: "https://mobalytics.gg/poe-2/guides/gold-explained", note: "what gold buys and how it drops; written before release, unclear patch" }
   - { title: "poe2db: Gold", url: "https://poe2db.tw/Gold", note: "gold pickup, vendors, respec costs (stored copy from October)" }
   - { title: "Grindout: PoE 2 gold farming guide", url: "https://grindout.com/poe-2/guides/gold-farming", note: "methods and income claims. Refers to patches 0.4 and 0.5, so none are confirmed for 1.0" }
 ---
 import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import Method from "../../components/Method.astro";
+import MethodPicker from "../../components/MethodPicker.astro";
 
-<Callout kind="warn" title="Draft: mostly pre-1.0 information">
-The most detailed gold guide names patches 0.4 and 0.5, not 1.0, and its income figures are the author's claims. Nothing here is verified in 1.0, and gold is not the same thing as castle rewards, which are covered in [Castle farming](../castle-farming/).
+<Callout kind="note" title="Cost">
+Gold is not the same thing as castle rewards. See [Castle farming](../castle-farming/).
 </Callout>
 
 ## What gold is for
 Gold is picked up automatically near you. You spend it at vendors, on gambling (unidentified items with a small chance at uniques), on passive respecs at the Hooded One, and on a currency trade spot. In the league it also pays for troops: poe2db lists Atlas costs of 75 to 1,000 gold per troop type. Gold is league-bound and not tradable between players.
 
-## Reported ways to earn it
-These are one guide's methods. None is labeled 1.0.
-- **Castaway rotation.** Six players each bring a Castaway map and share slots, which sell for about 0.3 to 1 Divine each.
-- **Solo gold mapping.** Gold-find gloves with three Soul Cores of Azcapa, a gold-prefix tablet, and Mountain biome maps. Reported: 500,000 to 2 million gold per Tier 15 map.
-- **Barren Atoll logbooks.** Cheap low-level logbooks, claimed at about 200,000 gold each, plus Runic Splinters.
-- **Vendor arbitrage.** Buying and reselling items with the Omen of Bartering, claimed at 300,000 to 500,000 gold per Divine of profit.
-- **Vaal Temple leech.** Patch 0.4 only, and expected to be nerfed. Not included in the board.
+## Pick a method
+<MethodPicker methods={frontmatter.methods} drops={frontmatter.drops} />
+
+<Method id="castaway-rotation" title="Castaway rotation" investment="low" speed="medium" risk="low">
+
+Six players each bring a Castaway map and share the slots. Each slot sells for about 0.3 to 1 Divine.
+
+</Method>
+
+<Method id="solo-gold-mapping" title="Solo gold mapping" investment="medium" speed="fast" risk="low">
+
+Wear gold-find gloves with three <Currency slug="soul-core-of-azcapa" />, add a tablet with a gold prefix, and run Mountain biome maps. Expect 500,000 to 2 million gold per Tier 15 map.
+
+</Method>
+
+<Method id="barren-atoll-logbooks" title="Barren Atoll logbooks" investment="low" speed="medium" risk="low">
+
+Run cheap low-level logbooks. Each pays about 200,000 gold, plus <Currency slug="runic-splinter" />.
+
+</Method>
+
+<Method id="vendor-arbitrage" title="Vendor arbitrage" investment="medium" speed="medium" risk="medium">
+
+Buy and resell items with the <Currency slug="omen-of-bartering" />. The return is 300,000 to 500,000 gold per Divine of profit.
+
+</Method>
 
 ## Also
 Selling items to vendors pays by rarity, item level and modifiers, and identifying Rares first raises the price. Monsters also drop gold directly.

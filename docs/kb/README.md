@@ -22,6 +22,6 @@ Item cards: generate mod lines with `scripts/kb/mod_line.py` (reads RePoE `mods.
 ## Writing style rules for guides (Akshay, 2026-12-21)
 - Guide bodies are **direct, imperative steps**: "Socket Katla's Gloom", "Use a Perfect Essence of Battle". Never write "X says", "he uses", "per the video", "the source gives", or the creator's name in the body.
 - **Credits, links and video timestamps go in a compact `## References` section at the bottom**, one line per source with the step it backs (for example "Steps 1 to 2: Diztoh, [0:43](url)"). The frontmatter `sources` list stays too.
-- Prices, drop chances and results that only one person reported are written as neutral facts with a short flag, for example "About 10 to 12 Divines in (one creator's estimate, unverified)". Do not narrate who found it.
-- **Unverified flags are short and neutral**: "Unverified: effect text not read on poe2db." Keep them. Do not drop a flag to make a guide read smoother.
+- **No meta commentary in the body** (Akshay, 2026-12-21): no notes about caption misspellings, "one creator's method", "part of the data is from the previous league", "this stays a draft", "unverified" or "reported" hedges. Use the correct names and state the steps. A draft badge on the guide is fine; the body does not explain it.
+- Keep provenance (single-source flags, caption problems, stale data, what is unconfirmed) in the KB files and in the `## References` section only. Gameplay warnings that change what the reader does (cost, retries, risk) stay as short neutral callouts.
 - Use game wording and the mod lines from `mods/` for cards. Restate in our own words and never copy text.

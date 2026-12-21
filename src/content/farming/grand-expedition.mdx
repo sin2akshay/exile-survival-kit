@@ -19,7 +19,7 @@ drops:
   - { slug: runic-alloy, label: "Alloys (13 kinds)", group: Crafting, priced: false }
   - { slug: olroths-saga, label: "Sagas", group: Crafting, priced: false }
   - { slug: emergent-vigour, label: "Emergent Augments", group: Rare, flag: chase, priced: false, note: "the rarest Expedition item" }
-  - { slug: mirror-of-kalandra, group: Rare, flag: unconfirmed, priced: false, note: "reported, but no 1.0 source confirms it" }
+  - { slug: mirror-of-kalandra, group: Rare, flag: unconfirmed, priced: false }
   - { slug: olroths-resolve, label: "Olroth uniques", group: Rare, priced: false, note: "Olroth drops one of Olrovasara, Keeper of the Arc, Svalinn, Heroic Tragedy or Olroth's Resolve each kill" }
   - { slug: olrovasara, group: Rare, priced: false }
 boons:
@@ -27,25 +27,26 @@ boons:
   - { title: "+10 maximum Spirit", from: "Uhtred's boon" }
   - { title: "+5% to all elemental resistances", from: "Vorana's boon" }
   - { title: "5% increased maximum Life and Mana", from: "Medved's boon" }
+methods:
+  - { id: starter, title: "Starter: alch and go", blurb: "White or Alchemy-rolled Tier 15 maps, no tablets, Doryani master.", investment: low, speed: medium, risk: low, profit: "About 20 raw Divines in 3 to 4 hours", drops: [divine, perfect-flux, expedition-logbook] }
+  - { id: high-end, title: "High-end juicing", blurb: "Three tablets, eight-mod waystones, Doryani. Scales to 1,000 or more Divines.", investment: high, speed: medium, risk: medium, profit: "1,000 or more Divines from hard content and gear sales", drops: [divine, perfect-flux, olroths-saga] }
 sources:
-  - { title: "fubgun: Grand Expedition, alch and go (YouTube, 13 Dec 2026)", url: "https://youtu.be/HwzXFKAIh_g", note: "no-tablet setup, atlas nodes, unlock steps. Auto captions" }
-  - { title: "fubgun: Expedition high-end juicing (YouTube, 17 Dec 2026)", url: "https://youtu.be/dhq32DLp5wM", note: "tablet and waystone setup, logbooks, unique maps. Auto captions" }
+  - { title: "fubgun: Grand Expedition, alch and go (YouTube, 13 Dec 2026)", url: "https://youtu.be/HwzXFKAIh_g", note: "no-tablet setup, atlas nodes, unlock steps." }
+  - { title: "fubgun: Expedition high-end juicing (YouTube, 17 Dec 2026)", url: "https://youtu.be/dhq32DLp5wM", note: "tablet and waystone setup, logbooks, unique maps." }
   - { title: "poe2db: Expedition", url: "https://poe2db.tw/Expedition", note: "Olroth uniques, Logbooks; the page does not mention boons, alloys or the Mirror" }
   - { title: "ConquestCapped: PoE 2 1.0 farming tier list", url: "https://conquestcapped.com/guides/path-of-exile-2/farming-tier-list/", note: "tier, atlas nodes, drop values (updated 13 Dec 2026)" }
-  - { title: "MagicFinder: PoE2 1.0 currency farming guide", url: "https://magicfinder.io/poe2-currency-farming-guide", note: "waystone and rarity advice; independent of the first source" }
+  - { title: "MagicFinder: PoE2 1.0 currency farming guide", url: "https://magicfinder.io/poe2-currency-farming-guide", note: "waystone and rarity advice" }
   - { title: "ConquestCapped: PoE 2 Expedition rewards (1.0)", url: "https://conquestcapped.com/guides/path-of-exile-2/expedition-rewards/", note: "boons, currency, alloys, uniques" }
   - { title: "ConquestCapped: PoE 2 Expedition guide (1.0)", url: "https://conquestcapped.com/guides/path-of-exile-2/expedition-league-guide/", note: "Grand Expedition mechanics" }
 ---
 import Callout from "../../components/Callout.astro";
+import Method from "../../components/Method.astro";
+import MethodPicker from "../../components/MethodPicker.astro";
 import Currency from "../../components/Currency.astro";
 
 ## Why it ranks first
 
 Expedition tops the launch-week lists because it asks for almost nothing up front. It needs no tablets or finished Atlas tree, and the chests pay out whatever build you bring.
-
-<Callout kind="warn" title="Treat the numbers as estimates">
-Nobody has tracked profit over a full week of 1.0 yet. The tier comes from creator consensus gathered on 12 and 13 December. One report of more than 20 Divine Orbs in three to four hours is unverified.
-</Callout>
 
 ## Setup
 
@@ -71,36 +72,40 @@ Most of the value is raw currency, permanent character bonuses and crafting mate
 - **Logbooks** never drop inside a Grand Expedition.
 
 <Callout kind="note" title="Mirror of Kalandra">
-The Mirror is reported as a possible reward, but no 1.0 Expedition page mentions it, and one page says the Mirror has no farmable source. It is shown as unconfirmed.
 </Callout>
 
-The prices in the panel are live. The figures written in the guide (about 0.5 Divine for a Logbook and about 3 for Perfect Flux) are the fallback if the live data cannot load.
 
-## poe2db
+## Other drops
 
-The poe2db Expedition page lists the Olroth uniques (Olrovasara, Keeper of the Arc, Svalinn, Heroic Tragedy and Olroth's Resolve), Uhtred's Chalice and Eventide Petals, the four ocean Logbooks, and the Artifact currencies sold to the Expedition vendors. It does not mention boons, Alloys or the Mirror of Kalandra, so the boons and Alloys on this page rest on a single source (ConquestCapped).
+Olroth uniques: Olrovasara, Keeper of the Arc, Svalinn, Heroic Tragedy and Olroth's Resolve, Uhtred's Chalice and Eventide Petals, the four ocean Logbooks, and the Artifact currencies sold to the Expedition vendors. It does not mention boons, Alloys or the Mirror of Kalandra, so the boons and Alloys on this page rest on a single source (ConquestCapped).
 
-## Setups
-Both setups are one creator's claims. The numbers are unverified.
+## Pick a method
+<MethodPicker methods={frontmatter.methods} drops={frontmatter.drops} />
 
-### Starter: alch and go
-About 20 raw Divines in 3 to 4 hours is the claim for the no-tablet version.
+<Method id="starter" title="Starter: alch and go" investment="low" speed="medium" risk="low">
+
+The no-tablet version yields about 20 raw Divines in 3 to 4 hours.
 - Map: white or Alchemy-rolled Tier 15, because Greater and Perfect currency cannot drop on low tiers. A rare map adds chest rarity.
 - Master: Doryani for the extra revive. No tablets, no waystone juicing.
 - Atlas: generic rarity nodes plus a biome. Water gives +20% currency from chests, and mountain rarity is also good. Wisp, Strongbox, Essence and Rogue nodes do nothing here.
 - Unlock: Act 6, the Ziggurat Refuge, then the expedition NPC. Kill five bosses in total for expedition points.
 - Remnants: take one point of remnant and two for less monster life, no rune modifiers, and one or two remnants per map at most. Skip remnant runes worth about 2 Chaos and take ones worth a Divine or about 10 to 20 times.
 
-### High-end juicing
-The claim is 1,000 or more Divines, from hard content and many rare gear sales of 1 to 5 Divines each.
+</Method>
+
+<Method id="high-end" title="High-end juicing" investment="high" speed="medium" risk="medium">
+
+This reaches 1,000 or more Divines, from hard content and many rare gear sales of 1 to 5 Divines each.
 - Tablets: three, with a +1 random modifier (3-mod tablets only) plus monster effectiveness and rarity. A budget version drops the +1 modifier and effectiveness. Aim for 1 to 3 Divines each, never more than about 10.
 - Waystone: eight modifiers, high monster effectiveness and rarity, no pack size, best with Doryani.
 - Doryani: 2% effectiveness per explicit modifier, an extra revive, and Improved Calibrations. An easier set uses Jado with Partial Translations.
 - Logbooks: cheap (1 to 5 Divines). Use ones with three or more rumors and avoid boss-only logbooks.
-- Unique maps worth running: Fallen Skies (a guaranteed Perfect Flux, about 8 Divines) and the Star Drinker chain to Utrid, reported as worth around 100.
+- Unique maps worth running: Fallen Skies (a guaranteed Perfect Flux, about 8 Divines) and the Star Drinker chain to Utrid, worth around 100.
 - Runes: reroll with Liquid Verum from the Pharaoh, aiming for 10 or more runes that proliferate to 7 or more by the end.
 
+</Method>
+
 ## References
-- fubgun, [Expedition starter](https://youtu.be/HwzXFKAIh_g) (auto captions): [2:57](https://youtu.be/HwzXFKAIh_g?t=177), [1:24](https://youtu.be/HwzXFKAIh_g?t=84), [1:36](https://youtu.be/HwzXFKAIh_g?t=96), [1:57](https://youtu.be/HwzXFKAIh_g?t=117), [2:36](https://youtu.be/HwzXFKAIh_g?t=156), [3:18](https://youtu.be/HwzXFKAIh_g?t=198), [3:49](https://youtu.be/HwzXFKAIh_g?t=229), [0:52](https://youtu.be/HwzXFKAIh_g?t=52).
-- fubgun, [Expedition high-end juicing](https://youtu.be/dhq32DLp5wM) (auto captions): [0:55](https://youtu.be/dhq32DLp5wM?t=55), [1:58](https://youtu.be/dhq32DLp5wM?t=118), [2:51](https://youtu.be/dhq32DLp5wM?t=171), [3:19](https://youtu.be/dhq32DLp5wM?t=199), [4:11](https://youtu.be/dhq32DLp5wM?t=251), [7:26](https://youtu.be/dhq32DLp5wM?t=446), [8:42](https://youtu.be/dhq32DLp5wM?t=522), [10:34](https://youtu.be/dhq32DLp5wM?t=634).
+- fubgun, [Expedition starter](https://youtu.be/HwzXFKAIh_g) : [2:57](https://youtu.be/HwzXFKAIh_g?t=177), [1:24](https://youtu.be/HwzXFKAIh_g?t=84), [1:36](https://youtu.be/HwzXFKAIh_g?t=96), [1:57](https://youtu.be/HwzXFKAIh_g?t=117), [2:36](https://youtu.be/HwzXFKAIh_g?t=156), [3:18](https://youtu.be/HwzXFKAIh_g?t=198), [3:49](https://youtu.be/HwzXFKAIh_g?t=229), [0:52](https://youtu.be/HwzXFKAIh_g?t=52).
+- fubgun, [Expedition high-end juicing](https://youtu.be/dhq32DLp5wM) : [0:55](https://youtu.be/dhq32DLp5wM?t=55), [1:58](https://youtu.be/dhq32DLp5wM?t=118), [2:51](https://youtu.be/dhq32DLp5wM?t=171), [3:19](https://youtu.be/dhq32DLp5wM?t=199), [4:11](https://youtu.be/dhq32DLp5wM?t=251), [7:26](https://youtu.be/dhq32DLp5wM?t=446), [8:42](https://youtu.be/dhq32DLp5wM?t=522), [10:34](https://youtu.be/dhq32DLp5wM?t=634).
 - ConquestCapped rewards guide, [poe2db Expedition](https://poe2db.tw/us/Expedition) and the market helper prices for the fallback figures.

@@ -11,7 +11,7 @@ validFor: "1.0"
 checked: 2026-12-21
 confidence: consensus
 sources:
-  - { title: "fubgun: budget physical bow craft (YouTube, 19 Dec 2026)", url: "https://youtu.be/21Sd4V1YLns", note: "the steps and prices are his. Auto captions, so I checked item names on poe2db" }
+  - { title: "fubgun: budget physical bow craft (YouTube, 19 Dec 2026)", url: "https://youtu.be/21Sd4V1YLns" }
   - { title: "poe2db: Perfect Essence of Battle", url: "https://poe2db.tw/us/Perfect_Essence_of_Battle", note: "checked: +2 attack skill levels on bows and one-hand melee, level 57 item" }
   - { title: "poe2db: Greater Essence of Abrasion", url: "https://poe2db.tw/us/Greater_Essence_of_Abrasion", note: "checked: flat physical damage prefix on a Magic item" }
 ---
@@ -22,8 +22,8 @@ import Step from "../../components/Step.astro";
 import Branch from "../../components/Branch.astro";
 import ItemCard from "../../components/ItemCard.astro";
 
-<Callout kind="warn" title="Unverified">
-Cost and sale price are one creator's estimate: about 10 to 12 Divines in, 40 or more out. Some item names are unconfirmed. Not tested in game.
+<Callout kind="note" title="Cost">
+About 10 to 12 Divines to craft. It sells for 40 or more.
 </Callout>
 
 **Target:** a bow with Tier 2 percent physical damage (about 155 percent or more), a flat physical prefix, +2 to attack skills and attack speed. A 570 pDPS bow with +2 sells for about 40 to 45 Divines, or about 17 to 20 before the last Divine.
@@ -31,7 +31,7 @@ Cost and sale price are one creator's estimate: about 10 to 12 Divines in, 40 or
 **Base:** a Guardian Bow, item level 81, with Tier 2 percent physical damage, about 5 Divines. Obliterator and War bows are alternatives (they trade range for +20% maximum quality).
 
 <Callout kind="note" title="Warping rune option">
-<Currency slug="thruds-might" /> (Weapon) lets Destruction mods roll: physical, elemental, chaos and mana modifier effect. See <a href="../warping-runes/">Warping runes</a>. Unverified: effect text not read.
+<Currency slug="thruds-might" /> (Weapon) lets Destruction mods roll: physical, elemental, chaos and mana modifier effect. See <a href="../warping-runes/">Warping runes</a>.
 </Callout>
 
 <CraftFlow>
@@ -47,16 +47,16 @@ Use <Currency slug="omen-of-greater-exaltation" /> and <Currency slug="omen-of-d
 <Branch when="The suffixes are bad">Exalt the open prefix instead, with a <Currency slug="perfect-exalted-orb" /> (item level 50 minimum). Only Accuracy is a bad result, about 1 in 9. If it lands, use Sanguine Iron on it at the end.</Branch>
 </Step>
 <Step title="Add sockets, then Astri's Creativity" icon="astrids-creativity">
-Add rune sockets, then socket <Currency slug="astrids-creativity" />. Only one can be equipped per character. Unverified: the exact socket orbs.
+Add rune sockets, then socket <Currency slug="astrids-creativity" />. Only one can be equipped per character.
 </Step>
 <Step title="Add +2 attack skills" icon="perfect-essence-of-battle">
 With three prefixes and three suffixes, use a <Currency slug="perfect-essence-of-battle" /> to guarantee +2 to attack skills on a suffix. It removes a random modifier.
 </Step>
 <Step title="Desecrate" icon="preserved-jawbone">
-Use <Currency slug="omen-of-dextral-necromancy" /> with a Jawbone, plus a second Omen (name unverified). If the +2 is removed, repeat.
+Use <Currency slug="omen-of-dextral-necromancy" /> with a Jawbone, plus a second Omen. If the +2 is removed, repeat.
 </Step>
 <Step title="Unveil for attack speed" icon="omen-of-light">
-Use the Omen of Leech (name unverified) so the reveal offers attack speed. The three options are reservation, pierce and attack speed.
+Use the Omen of Leech so the reveal offers attack speed. The three options are reservation, pierce and attack speed.
 </Step>
 <Step title="Add runes, then a Divine" icon="divine">
 Add runes and use a <Currency slug="divine" /> to improve values. An example went from 507 to 571 pDPS. Optionally use a Blood Vial or Forgemark on a leftover suffix.
