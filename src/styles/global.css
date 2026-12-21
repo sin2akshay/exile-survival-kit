@@ -115,6 +115,7 @@ tr.row:hover{background:#0f1620}
 .pm small{font:500 .8rem "Barlow Condensed";color:var(--mute)}
 .pm.good{--k:var(--A)}.pm.mid{--k:var(--amber)}.pm.bad{--k:var(--dn)}
 nav.top .brand{margin-right:.2rem}
+.gs{margin-right:auto;display:flex;gap:.5rem;flex-wrap:wrap}.gs-dd{position:relative}.gs-dd summary{list-style:none;cursor:pointer;font:600 .9rem "Barlow Condensed";color:var(--amber);border:1px solid #5a4a22;background:#1a1508;padding:.15rem .65rem;white-space:nowrap}.gs-dd summary::-webkit-details-marker{display:none}.gs-dd summary::after{content:" ▾";opacity:.7}.gs-k{color:#8a7a52;margin-right:.2rem}.gs-dd ul{position:absolute;z-index:30;top:100%;left:0;min-width:100%;margin:2px 0 0;padding:.3rem 0;list-style:none;background:#10151d;border:1px solid #5a4a22}.gs-dd li{padding:.3rem .8rem;color:#c9d4e3;white-space:nowrap;font-size:.95rem}.gs-dd li.on{color:var(--amber)}.gs-dd li.off{color:#5d6a7d}.gs-dd li small{margin-left:.5rem;color:#6c7586;font-size:.75rem}
 .league{margin-right:auto;font:600 .9rem "Barlow Condensed";color:var(--amber);border:1px solid #5a4a22;background:#1a1508;padding:.1rem .65rem;white-space:nowrap}
 .icard{--rc:#ffff77;margin:.8rem 0;max-width:430px;background:#07090d;border:1px solid var(--rc);box-shadow:0 0 0 1px #000,0 6px 22px #0008;font-family:Barlow,sans-serif}
 .icard.r-normal{--rc:#c8c8c8}.icard.r-magic{--rc:#8888ff}.icard.r-rare{--rc:#ffff77}.icard.r-unique{--rc:#e07b2d}
@@ -140,7 +141,7 @@ nav.top .brand{margin-right:.2rem}
 @media(max-width:700px){
  nav.top{position:static;gap:.4rem 1rem;padding:.6rem 1rem}
  nav.top .brand{flex:1 0 100%;margin-right:0}
- nav.top .league{order:5;flex:1 0 100%;font-size:.75rem;text-align:left}
+ nav.top .gs{order:5;flex:1 0 100%}
  nav.top a.l{order:2;font-size:1.15rem;padding:.35rem 0}
  .cur{white-space:normal}
  table,tbody{display:block}thead{display:none}
@@ -154,3 +155,4 @@ nav.top .brand{margin-right:.2rem}
  .who{font-size:1.2rem}
 }
 @media(max-width:560px){.fstep{grid-template-columns:44px minmax(0,1fr);gap:.6rem}.fstep .tile{width:42px;height:42px}.fstep:not(:last-child)::before{left:21px;top:46px}.fbody{padding:.7rem .8rem}}
+.tile img.base{object-fit:contain;padding:6px}.ghero2{display:flex;gap:1rem;align-items:center}.ghero2 h1{margin:0}.ic-art{display:block;margin:.3rem auto 0;max-height:96px;max-width:100px;object-fit:contain}

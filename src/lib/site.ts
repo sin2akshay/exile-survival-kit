@@ -1,4 +1,6 @@
+import { existsSync } from "node:fs";
 import names from "../data/currency-names.json";
+import bases from "../data/bases.json";
 
 export const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 export const url = (p: string) => `${BASE}${p.startsWith("/") ? p : `/${p}`}`;
@@ -7,3 +9,12 @@ export const currencyIcon = (slug: string) => url(`/img/currency/${slug}.png`);
 export const currencyName = (slug: string) =>
   (names as Record<string, string>)[slug] ?? slug.replace(/-/g, " ");
 export const hasIcon = (slug: string) => slug in names;
+
+// Base item art (public/img/bases/<slug>.png) is fetched by the "Fetch base icons" workflow. Returns undefined until a file exists.
+export const baseSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+export const baseIconByName = (name?: string) => {
+  if (!name) return undefined;
+  const slug = baseSlug(name);
+  return existsSync(`public/img/bases/${slug}.png`) ? url(`/img/bases/${slug}.png`) : undefined;
+};
+export const guideBaseIcon = (id: string) => baseIconByName((bases as Record<string, string>)[id]);

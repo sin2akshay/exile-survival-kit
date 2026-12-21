@@ -18,3 +18,6 @@ Add `src/content/farming/<slug>.mdx` or `src/content/crafting/<slug>.mdx`. The f
 - `docs/icons.md`: icon pipeline and GGG fan-content note
 
 Fan-made, not affiliated with Grinding Gear Games.
+
+## Adding a game or league
+Games and leagues live in `src/data/games.ts`. The header switcher and footer read from it, and every guide has a `game` field (default `poe2`). Only Path of Exile 2 has content. To add Path of Exile 1, add its leagues there, set `live: true`, give its guides `game: poe1`, and route them under `/poe1/` so existing PoE 2 links keep working.

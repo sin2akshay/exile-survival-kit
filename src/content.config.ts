@@ -26,6 +26,7 @@ const drop = z.object({
 });
 
 const base = {
+  game: z.enum(["poe2", "poe1"]).default("poe2"),
   title: z.string(),
   summary: z.string(),
   ...patch.shape,

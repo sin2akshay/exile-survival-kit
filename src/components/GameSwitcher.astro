@@ -1,0 +1,13 @@
+---
+import { GAMES, ACTIVE_GAME, ACTIVE_LEAGUE } from "../data/games";
+---
+<div class="gs" aria-label="Game and league">
+  <details class="gs-dd">
+    <summary title="Game"><span class="gs-k">Game</span> {ACTIVE_GAME.name}</summary>
+    <ul>{GAMES.map((g) => <li class={g.id === ACTIVE_GAME.id ? "on" : g.live ? "" : "off"}>{g.name}{!g.live && <small>coming later</small>}</li>)}</ul>
+  </details>
+  <details class="gs-dd">
+    <summary title="League"><span class="gs-k">League</span> {ACTIVE_LEAGUE.name}</summary>
+    <ul>{ACTIVE_GAME.leagues.map((l) => <li class={l.id === ACTIVE_LEAGUE.id ? "on" : ""}>{l.name}<small>patch {l.patch}</small></li>)}</ul>
+  </details>
+</div>

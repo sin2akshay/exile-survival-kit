@@ -1,6 +1,6 @@
 ---
 import { currencyIcon } from "../lib/site";
-interface Props { slug?: string; tier?: string; size?: "sm" | "md" | "lg"; flag?: string }
-const { slug, tier = "", size = "md", flag = "" } = Astro.props;
+interface Props { slug?: string; src?: string; tier?: string; size?: "sm" | "md" | "lg"; flag?: string }
+const { slug, src, tier = "", size = "md", flag = "" } = Astro.props;
 ---
-<div class={`tile ${size === "md" ? "" : size} ${tier} ${flag}`.trim()}>{slug ? <img src={currencyIcon(slug)} alt="" loading="lazy" /> : <span class="ph">?</span>}</div>
+<div class={`tile ${size === "md" ? "" : size} ${tier} ${flag}`.trim()}>{src ? <img class="base" src={src} alt="" loading="lazy" /> : slug ? <img src={currencyIcon(slug)} alt="" loading="lazy" /> : <span class="ph">?</span>}</div>

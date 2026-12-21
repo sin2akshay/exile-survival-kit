@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0 (2026-12-21)
+- Game and league are separate header dropdowns, driven by `src/data/games.ts`. Path of Exile 1 is listed as "coming later". Guides have a `game` field (default `poe2`) so PoE 1 content can be added without moving anything.
+- Base item art plumbing: `src/data/bases.json` maps each item guide to a base, and cards, guide headers and the crafting list use `public/img/bases/<slug>.png` when it exists.
+
 ## 0.5.2 (2026-12-21)
 - Mobile pass at 360 and 430 px on every page type: the header wraps cleanly (brand, links, then league badge) and is no longer sticky on phones, the strategy board becomes stacked cards with drop icons and labeled meters, craft flows use a narrower icon column, and long currency names wrap instead of overflowing. No horizontal scrolling on any page.
 

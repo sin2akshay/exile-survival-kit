@@ -1,5 +1,7 @@
 ---
 import "../styles/global.css";
+import { ACTIVE_GAME, ACTIVE_LEAGUE } from "../data/games";
+import GameSwitcher from "../components/GameSwitcher.astro";
 import Ticker from "../components/Ticker.tsx";
 import { currencyIcon, url } from "../lib/site";
 interface Props { title: string; description?: string; search?: boolean; nav?: "farming" | "crafting" | "" }
@@ -22,13 +24,13 @@ const ticker = ["divine", "exalted", "chaos", "perfect-flux", "omen-of-light", "
   <Ticker client:load items={ticker} />
   <nav class="top">
     <a class="brand" href={url("/")}><img src={currencyIcon("divine")} alt="" />Exile Survival Kit</a>
-    <span class="league" title="The game and league these guides are written for">Path of Exile 2 · Conquerors of Wraeclast</span>
+    <GameSwitcher />
     <a class={`l ${nav === "farming" ? "on" : ""}`} href={url("/farming/")}>Farming</a>
     <a class={`l ${nav === "crafting" ? "on" : ""}`} href={url("/crafting/")}>Crafting</a>
     <a class="l" href={url("/search/")}>Search</a>
     <a class="l" href={url("/about/")}>About</a>
   </nav>
   <main><div class="wrap" data-pagefind-body={search ? "" : undefined}><slot /></div></main>
-  <footer class="site"><div class="wrap">Written for Path of Exile 2 patch 1.0. Fan-made, not affiliated with Grinding Gear Games. Path of Exile is a trademark of Grinding Gear Games and its art is theirs. <a href={url("/about/")}><u>Sources and credits</u></a></div></footer>
+  <footer class="site"><div class="wrap">Written for {ACTIVE_GAME.name} patch {ACTIVE_LEAGUE.patch} ({ACTIVE_LEAGUE.name}). Fan-made, not affiliated with Grinding Gear Games. Path of Exile is a trademark of Grinding Gear Games and its art is theirs. <a href={url("/about/")}><u>Sources and credits</u></a></div></footer>
 </body>
 </html>
