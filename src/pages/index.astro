@@ -1,0 +1,19 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import StrategyCard from "../components/StrategyCard.astro";
+import { url } from "../lib/site";
+const farming = (await getCollection("farming")).sort((a, b) => "SABC".indexOf(a.data.tier) - "SABC".indexOf(b.data.tier));
+const crafting = await getCollection("crafting");
+---
+<Base title="Path of Exile 2 farming and crafting guides">
+  <h1>Exile Survival Kit</h1>
+  <p>Structured farming and crafting guides for Path of Exile 2 1.0. Every strategy has the same fields, every craft is a step-by-step flowchart, and item prices update live, so you don't need a creator's spreadsheet.</p>
+  <h2>Top farming strategies</h2>
+  <div class="grid">{farming.slice(0, 6).map((e) => <StrategyCard entry={e} />)}</div>
+  <p><a href={url("/farming/")}>All strategies, with filters →</a></p>
+  <h2>Crafting guides</h2>
+  <div class="grid">{crafting.map((e) => (
+    <a class="card" href={url(`/crafting/${e.id}/`)}><h3>{e.data.title}</h3><p>{e.data.summary}</p><div class="tags"><span class="tag">{e.data.difficulty}</span></div></a>
+  ))}</div>
+</Base>

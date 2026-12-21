@@ -1,0 +1,22 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import GuideMeta from "../../components/GuideMeta.astro";
+import Currency from "../../components/Currency.astro";
+export async function getStaticPaths() {
+  return (await getCollection("farming")).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+---
+<Base title={d.title} description={d.summary}>
+  <span class={`tier ${d.tier}`}>{d.tier} tier</span>
+  <h1>{d.title}</h1>
+  <p>{d.summary}</p>
+  <div class="tags"><span class={`tag ${d.investment}`}>investment: {d.investment}</span><span class="tag">speed: {d.speed}</span><span class={`tag ${d.risk === "high" ? "high" : ""}`}>risk: {d.risk}</span><span class="tag">needs: {d.build}</span></div>
+  {d.waystone && <p><strong>Waystones:</strong> {d.waystone}</p>}
+  {d.drops.length > 0 && <><h2>What it drops (live prices)</h2><ul>{d.drops.map((x) => <li><Currency slug={x.slug} qty={x.qty} price fallbackDivine={x.fallbackDivine} /></li>)}</ul></>}
+  <Content />
+  <GuideMeta data={d} />
+</Base>

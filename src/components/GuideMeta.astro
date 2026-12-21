@@ -1,0 +1,10 @@
+---
+import type { CollectionEntry } from "astro:content";
+interface Props { data: CollectionEntry<"farming">["data"] | CollectionEntry<"crafting">["data"] }
+const { data } = Astro.props;
+const label = { verified: "Verified in game", consensus: "Creator consensus, not yet verified in game", draft: "Draft, setup details incomplete" }[data.confidence];
+---
+<p class="meta">Checked against {data.validFor} on {data.checked.toISOString().slice(0, 10)} · <strong>{label}</strong></p>
+<h2 id="sources">Sources</h2>
+<p class="meta">Facts below were checked against these pages and are restated in our own words.</p>
+<ul class="src">{data.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a>{s.note && <span class="meta"> — {s.note}</span>}</li>)}</ul>

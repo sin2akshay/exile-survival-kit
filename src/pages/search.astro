@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import { url } from "../lib/site";
+---
+<Base title="Search" search={false}>
+  <h1>Search</h1>
+  <link href={url("/pagefind/pagefind-ui.css")} rel="stylesheet" />
+  <div id="search" class="pagefind-ui"></div>
+  <noscript>Search needs JavaScript.</noscript>
+  <script is:inline define:vars={{ bundle: url("/pagefind/pagefind-ui.js") }}>
+    const s = document.createElement("script");
+    s.src = bundle;
+    s.onload = () => new PagefindUI({ element: "#search", showSubResults: true, baseUrl: bundle.replace("pagefind/pagefind-ui.js", "") });
+    document.head.appendChild(s);
+  </script>
+</Base>

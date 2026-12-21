@@ -1,0 +1,13 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import FarmTable from "../../components/FarmTable.tsx";
+import { url } from "../../lib/site";
+const rows = (await getCollection("farming")).map((e) => ({ ...e.data, title: e.data.title, href: url(`/farming/${e.id}/`) }))
+  .map(({ title, href, tier, investment, speed, risk, build, summary }) => ({ title, href, tier, investment, speed, risk, build, summary }));
+---
+<Base title="Farming strategies">
+  <h1>Farming strategies</h1>
+  <p class="meta">Tiers are launch-week creator consensus, not measured profit. Click a column to sort.</p>
+  <FarmTable client:load rows={rows} />
+</Base>

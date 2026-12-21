@@ -1,0 +1,20 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import GuideMeta from "../../components/GuideMeta.astro";
+import Currency from "../../components/Currency.astro";
+export async function getStaticPaths() {
+  return (await getCollection("crafting")).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+---
+<Base title={d.title} description={d.summary}>
+  <h1>{d.title}</h1>
+  <p>{d.summary}</p>
+  <div class="tags"><span class="tag">{d.difficulty}</span>{d.itemTypes.map((t) => <span class="tag">{t}</span>)}</div>
+  {d.currencies.length > 0 && <><h2>Currency you'll use (live prices)</h2><ul>{d.currencies.map((x) => <li><Currency slug={x.slug} qty={x.qty} price fallbackDivine={x.fallbackDivine} /></li>)}</ul></>}
+  <Content />
+  <GuideMeta data={d} />
+</Base>

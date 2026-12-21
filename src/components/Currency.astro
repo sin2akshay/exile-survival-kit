@@ -1,0 +1,7 @@
+---
+import PriceChip from "./PriceChip.tsx";
+import { currencyIcon, currencyName, hasIcon } from "../lib/site";
+interface Props { slug: string; qty?: number; price?: boolean; fallbackDivine?: number; name?: string }
+const { slug, qty = 1, price = false, fallbackDivine, name } = Astro.props;
+---
+<span class="cur">{hasIcon(slug) && <img src={currencyIcon(slug)} alt="" loading="lazy" />}<span>{qty > 1 ? `${qty}× ` : ""}{name ?? currencyName(slug)}</span>{price && <PriceChip client:visible slug={slug} qty={qty} fallbackDivine={fallbackDivine} />}</span>

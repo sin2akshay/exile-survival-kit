@@ -1,0 +1,12 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { url } from "../../lib/site";
+const all = await getCollection("crafting");
+---
+<Base title="Crafting guides">
+  <h1>Crafting guides</h1>
+  <div class="grid">{all.map((e) => (
+    <a class="card" href={url(`/crafting/${e.id}/`)}><h3>{e.data.title}</h3><p>{e.data.summary}</p><div class="tags"><span class="tag">{e.data.difficulty}</span>{e.data.itemTypes.map((t) => <span class="tag">{t}</span>)}</div></a>
+  ))}</div>
+</Base>

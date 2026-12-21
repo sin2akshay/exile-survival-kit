@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import { PRICE_API } from "../lib/site";
+---
+<Base title="About, sources and credits">
+  <h1>About</h1>
+  <p>Exile Survival Kit turns the farming and crafting knowledge that usually lives in creator spreadsheets into structured, searchable guides with live prices. It is a fan project and is not affiliated with Grinding Gear Games.</p>
+  <h2>How guides are made</h2>
+  <ul>
+    <li>Each guide lists the sources it was checked against and the game version and date it was checked on. We restate facts in our own words and link the originals.</li>
+    <li>A guide marked <em>consensus</em> rests on creator reports that nobody has measured yet. <em>Verified</em> means tested in game.</li>
+    <li>Prices come from <a href={PRICE_API}>the market helper</a> (poe.ninja data, refreshed hourly) and load in your browser. If that fails, you see the price written in the guide, marked with a tilde.</li>
+  </ul>
+  <h2>Credits and fan content</h2>
+  <p>Item and currency icons are Grinding Gear Games' artwork, used under their fan content policy. Path of Exile is a trademark of Grinding Gear Games.</p>
+</Base>
