@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.11.2 (2026-12-21)
+- KB creator notes now include six more transcripts: Diztoh 2H sword and great hammer crafts, the full ElektroPOE 1000-div sword clip, Mattjestic Vaal-socket flips, GhazzyTV's castle mechanic, and a 0.5.5 ignite gloves craft flagged for 1.0 changes. No guide changes.
+
 ## 0.11.1 (2026-12-21)
 - Mod wording fixes from the audit: staff cast speed range (43-48), boots life example. Item-level corrections intentionally not applied (this league's currency can bypass level gates). KB notes this.
 

@@ -34,7 +34,54 @@ Base: Guardian bow (caption "Woe bow" is best but costliest; Obliterator and War
 
 ## E. Mirror-tier and high-end (Belton vdM3F_J0EE8, ElektroPOE XC23zLvR8jc)
 - **Legacy jewel corruption (Belton)** [vdM3F 01:34-14:50]: legacy Against the Darkness has a large radius and 4%/4% (a corruption roll to 5/5 times 1.2 catalyst -> 6%/6%, ~69 mirrors at the time). Trick: keep jewel at 0 quality when using Hinekora's Lock + Vaal Orb + Omen of Corruption, because a 50% chance gives an integer reroll (x0.78 to x1.22); breakpoint for 4->5 is a >=13 reroll; lock burn by applying a different catalyst, then reset to attribute quality. Averages ~41 locks (Against the Darkness 5/5), ~45 for Temporalis 4.79, ~84 for gloves. 31 locks ~ 2 per mirror.
-- **Elektro sword (clip)** [XC23 00:18-01:47]: plan for 1000-div 2H sword: fracture T1 attack speed, chaos spam T1 phys, whittle for +5 melee and hybrid, desecrate to block accuracy, unveil T1 flat; final sale used a lock to test options. Mostly commentary, no clean step list. The craft ends ~1400 pDPS; Elektro lists at 200 div [19:45-20:50].
+- **Elektro 1000-div 2H sword (full clip, now read)** [XC23]: target = triple T1 phys (flat, %, hybrid), T1 attack speed, +5 melee skills and explicit phys magnitude [00:10-01:21]. Plan: fracture T1 attack speed, chaos-spam T1 %phys, then whittle (Omen of Whittling, caption "whittles") for +5 and hybrid, desecrate to block accuracy, unveil T1 flat [00:24-01:50]. Chaos-ing the T1 attack speed on is cheaper than whittling for it (a hit rate of about 1 in 180 per click) [02:40-03:10]. Notes from the run:
+  - T1 attack speed is ilvl 77 and T1 accuracy is ilvl 76, so dropping the item to ilvl 65 keeps them off while you whittle prefixes; chaos then only removes prefixes (the chaos-prefix omen) [03:27, 05:07-05:43].
+  - Forge Mark and whittle no longer combine ("they updated it"; tested on boots and the fire res was removed anyway) [08:05-08:56].
+  - With 3 of 4 fractured, a bad fracture is a 25% risk. Final steps used Omen of Light plus prefix jawbone spam for T1 %phys, which stalled at T3 [10:56-12:57].
+  - He spent one Hinekora's Lock (~240-250 div at the time) to test chaos, greater chaos, dextral/whittle and alloy outcomes. Attack speed got hit every time, and Sovereign Alloy was what saved it. Result: +5, attack speed, augmented-item effect, hybrid and %phys, about 1,400 pDPS [14:20-20:03].
+  - Listed at ~200 div, a buyer accepted [20:25-20:51]. The video is stream commentary, so the steps are partly reconstructed.
 
-## F. Not covered (no transcript)
-Diztoh mace/sword crafts, Lolcohol forgemark daggers, Mattjestic socket/gem crafts, GhazzyTV breach minion crafting, SaVeQ amulet/minion belt crafts, animeprincess caster crafts. See 00-README for ids.
+## F. Diztoh weapon crafts (1.0), new
+### F1. Great sword (2H sword) budget craft (Diztoh 2mrbDno6WT8)
+Pitch: great swords have the highest DPS weapon right now [2mrb 00:00]. Two runs shown, no fractures needed.
+1. Base: magic great sword, cap ~50c (2-3 div), T4 increased phys (a low roll can be Divined up) [00:11-00:36]; second run: 3 div base, T4-to-5 %phys, or a 1-div hybrid T1 base [06:30-06:54].
+2. Greater Essence of Abrasion makes it rare with flat phys; add the two augmentable sockets [00:43-00:54].
+3. Astri's Creativity (~20c on the Expedition tab) adds a second crafted mod [01:02-01:17], then Omen of Dextral Crystallization + Perfect Essence of Battle for +levels of all melee, which replaces a suffix. The omen makes the essence remove only a suffix, so the bad one goes [01:20-01:46, 07:13-07:31].
+4. Desecrate a prefix with Omen of Sinistral Necromancy + preserved Jawbone, hoping for the hybrid phys mod; Sanguine Iron is the fallback and Omen of Light was too expensive [01:46-02:11, 08:18-08:44].
+5. Fill the two suffix slots with Omen of Greater Exaltation + Greater Exalt (add Omen of Dextral Exaltation to force both into suffixes), hoping for attack speed [02:11-02:27, 07:31-08:18].
+6. Cleanup: Blood Vial of Kamaki puts a Blood Mark on a chosen suffix. On 2H swords poe2db lists 3-4 outcomes; best are "trigger Impaling Blade on heavy stun" and "Sandstorms are vampiric". It fractures the result [02:27-04:38, 08:54-09:38]. Greater Forge Mark / Sanguine Iron at the reforging bench rerolls a bad suffix and can be repeated [03:47-05:09, 09:17-09:31]. Reduced attribute requirements is a useful suffix for 2H swords [06:22, 09:31].
+7. Finish: Divine (two used), Greater Iron Rune, then Temple of Corruption for a third socket. Neither demo run got the socket [05:25-06:14, 10:17-10:41]. Both demos missed attack speed, so expect it to need re-rolls.
+
+### F2. Great hammer (2H mace) recipe (Diztoh Z3SUGNgGlSk)
+Pitch: a "predeterministic" recipe once you have the base [Z3SU 00:07].
+1. Base: Massive Great Hammer, normal, ilvl 82, 3 augmentable sockets (market filter), uncorrupted, ~3 div [00:14-00:44].
+2. Transmute to hit the hybrid phys + accuracy prefix (annul and retry if not); it can carry a useful suffix like attack speed or +melee [00:44-01:39].
+3. Greater Essence of Abrasion for flat phys [01:49].
+4. Omen of the Blackblooded (forces the Kurgal desecration, the mace-specific modifier) + Omen of Sinistral Necromancy + preserved Jawbone gives increased phys but reduced attack speed (the downside of this method) [02:07-02:41].
+5. Omen of Greater Exaltation + Greater Exalt for suffixes (got strength and attack speed). To add +levels: Astri's Creativity + Perfect Essence of Battle, hoping attack speed is not removed. Astri's is getting pricier as everyone uses it [02:41-03:26].
+6. Two Master Work runes and quality to 20, Divine, Vaal Blacksmith infuser for quality, then Temple of Corruption for a fourth socket. The first run missed the socket but got a 16% increased phys enchant [03:26-05:21].
+- Higher-DPS variant: avoid sacrificing the socket by starting from a base with +levels of all melee: normal/no-augmentable-sockets base for ~2c, risk the fracture (hitting +levels = already won). An exceptional base with levels plus fractured phys costs ~250 div [05:29-06:22].
+- Run 2: hit +levels naturally off the Exalt, three Greater Iron + three Master Work runes, Divine for %phys, Sanguine Iron on one suffix (rerolled to the worst result), Temple gave the 4th socket [06:29-09:19].
+- Pricing method: Shift+Alt on the weapon opens the market panel; compare by physical DPS (not total DPS), with a count group on +levels and 4 sockets. Priced ~70 div for 780 pDPS; the base itself ~30 div, so only about 2x. Accuracy and light radius mods hurt the value [09:32-10:56]. Use a gold budget: buying these needs a lot of gold [06:22].
+
+## G. Gloves for an ignite build (0.5.5 method, re-checked for 1.0)
+Source: "Crafting Gloves for Gemling Flameblast Oil Grenade - POE2 0.5.5" (video id and creator not known; not in the creator list, and the folder holds only the .srt). Cite as [GLOV mm:ss]. It is a 0.5.5 video, so see the 1.0 flags below before using it.
+**Method as shown (0.5.5):**
+1. Goal: ignite-build gloves with "ignite magnitude", "magnitude of ailments you inflict", and "damaging ailments deal damage faster" (a 20% T1 faster-ailment mod was shown), roughly 60% more damage from two mods [GLOV 00:00-01:06, 06:03-06:41].
+2. Base: armour-only gloves (0 ES, 0 EV), uncorrupted, 2 augmentable sockets, ilvl at least 75 (the mod pool needs it; prefixes cap at 78, suffixes at 82) [01:46-03:05].
+3. Route A (bricked if the first transmute is not a good prefix): Perfect Transmute / Perfect Augment, then Omen of Sinistral Necromancy + preserved Rib to desecrate a prefix, so the item has a prefix slot taken and you get two looks at the prefix pool with Abyssal Echoes; end with Omen of Greater Exaltation + Greater/Perfect Exalt to fill the last prefix. Suffixes only need resistances and attributes [03:59-06:12].
+4. Route B (what he actually did): Omen of Putrefaction + a Rib fills every open slot with unrevealed desecrated mods. It corrupts the item, so no Divine afterward [06:12-06:36, 09:50-10:06]. Reveal order is three prefixes then three suffixes, so spend Abyssal Echoes on the prefix reveals first [08:24-09:13].
+5. Use Abyssal Echoes (about 4) and stop using them when the key prefix mods do not appear [07:04-09:21]. Suffix picks: rarity, resistances, exposure effect ("25 exposure effect is good if you're not using Blackflame") [10:12-11:35].
+6. A bench step first: put the gloves through the "Visium bench" (caption; likely the Kalguuran/artificer bench, unverified) for free life/ward before the craft, unlocked via the Act 4 map quest [03:15-03:59].
+7. Cost: Catal's Doom / the desecrated pool, ~15-20 exalts each and "45 exalts for the prefix". The caption "Catal's Doom" and "Cataloom" is not confirmed; check poe2db [00:15-00:37, 07:19-07:51].
+**1.0 flags (from the KB's 1.0 data and the other transcripts):**
+- Ignite is stronger in 1.0: base duration 4s to 5s, DoT +25% duration, and tree ailment sources removed [raw/01]. Ignite magnitude and faster-ignite mods on gloves are worth more now, because ailment chance has to come from gear. Supports now carry "ignites deal 20-30% faster" (Ignite I-III) and "50/75% more ignite magnitude" (Searing Flame), so check the glove mods stack with those [raw/03].
+- 1.0 added crit chance on gloves (confirmed in the RePoE glove table, tiers 10-34% increased crit chance, ilvl 5-58), and Crit Damage Bonus cannot roll on gloves anymore [raw/03, docs/kb/mods/gloves.md]. No ignite or ailment mods appear in that normal-mod table, so the mods in this video are desecrated-only and are not tiered by RePoE. Per the KB mod rules, quote no tier for them.
+- Exposure was nerfed to -30% [KB]. "Exposure effect" suffix is probably worth less than in 0.5.5.
+- Prices are stale: Abyssal Echoes were "pretty cheap" in the video, but SaVeQ expects them and Omen of Light to rise to 20-30 div in 1.0 [3xjB 00:56-01:37]. Omen of Light was ~11 div in ronarray's craft [B-oH 10:45-12:41] and Diztoh called it "a little bit expensive" [2mrb 02:02]. Exalt prices also changed, so rework any budget.
+- Gemling Legionnaire: Advanced Thaumaturgy was nerfed on ~75 gems and the launch-day check says avoid Gemling quality [KB 02, raw/04]. Treat the build behind these gloves (Flameblast, Oil Grenade, Gemling) as unverified. redviles has two 1.0 ignite Gemling videos not yet read: sAtE28mheuk (2-3X more damage) and I4kodonjdi0 (Oil Grenade).
+- Not verified for 1.0: the desecrated glove mod pool and whether the Omen of Putrefaction / Abyssal Echoes behave identically. A 1.0 test craft or poe2db check is needed.
+
+
+## H. Not covered (no transcript)
+Lolcohol forgemark daggers, Mattjestic 2-socket gem crafts, GhazzyTV breach minion crafting, SaVeQ amulet/minion belt crafts, animeprincess caster crafts. See 00-README for ids. The Vaal-socket gamble from Mattjestic bnM6vFfedGY is in the investing notes.

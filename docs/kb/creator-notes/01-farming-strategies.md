@@ -49,5 +49,18 @@ Context [3OgR 00:40-06:21]: 1.0 made Amanamu's Void omens a chance, not guarante
 - Selling raw gifts: lavish ~3-4c each, so farm T1 maps with gift quantity tablets (~10-15c each) [vey9 13:02-13:43]. Also citadel fragments often >1 div; 120-150% waystone drop chance to get multiple [wRlV 04:13-05:12].
 - Minion ring tech (SaVeQ, claims 300-400 div): print ilvl 70-73 signet gifts (~320 blood; ilvl 80 ~1k), keep rings with attack speed/crit chance/crit bonus + minion damage; desecrate with Omen of Leech/Sinister Necromancy, Essence of the Breach, Necrotic Catalysts [wRlV 07:23-26:10]. Spirit-efficiency blood-vial suffix is ~1 in 100.
 
-## 7. Currency to avoid wasting (misc)
+## 7. Conquerors of Wraeclast castle mechanic (GhazzyTV F5t722lnsGU, 12-18)
+Creator's own findings, early league; he flags that some of it is unconfirmed and balance may change.
+- Setup: reach the Last Bastion on the atlas (your castle hub, with a quest chain). Pick a faction; he says Maraketh is best because his friends play it and Karui/Ezomyte are "filled with propagandists" [F5t7 00:41-01:47]. A Karui bonus (+200 life) and other faction traditions are in raw/02.
+- Quest chain: three commanders, one from each of Moruka, Lazarin and Wrathmire castles; each castle gives a signet. Put all three signets in the Sangu Sanctuary device to spawn the league boss ("ridiculous drops") [01:47-02:37].
+- Signets are expensive and the quest version cannot be sold. To repeat: win three burning nodes (PvP battles); at the end of each a beacon makes one castle re-runnable, so three burning nodes let you redo all three castles and then the boss, or sell the signets, which are "worth quite a lot of currency" [02:37-03:37].
+- Castle ownership: a community map shows who owns what (green Ezomyte, red Karui, yellow Maraketh). Castles connect by borders; connected hostile castles "nibble" garrison power, so a castle with many hostile neighbours becomes easy to siege over time [03:37-07:05].
+- **Mark of Silas (item):** applies a blood moon to a castle and cuts its garrison power by about 80%, needs a connecting tower. None on market; one sniped for 400 div, and he spent about 350 div farming them. He thinks GGG should remove it as it rewards pooling currency [07:05-10:14].
+- Troops: build unit-production buildings first, then upgrade the trading post (hourly troop income), then upgrade units. Hire for gold. One recruit pass took him to ~152-170k power [10:14-11:27]. Recruitment outposts give 5-6k power each, if you clear the connected map yourself (not a jump), best with high waystone quality, T16 and three tablets [11:27-13:04].
+- Battles scale to your power: bringing far more power than required makes the next fight harder, so use the fewest, tankiest units (healers, self-resurrecting spear blood vampires). If you are losing, log out to the hideout to reset the fight and your losses, though you still pay the supply and map cost. Not possible in castle PvP [13:04-15:02].
+- Rewards: chest item level follows the map tier, but the chest reward amount does not. He saw several divines from white T1 maps, the same as T15 with 6 mods. Recommendation: run low-tier maps with few units [15:02-16:15].
+- Castle sieges want overkill power. Faction balance helps smaller factions: factions with fewer castles or members defend and siege more easily; Karui castles had millions of power and the others 500k-1M [16:15-21:05]. Commanders sent on maps gave weak rewards and may lose troops, and he stopped using them [16:44-18:27].
+- Link to crafting: castles drop a material that replaces unwanted mods with Fractured mods [raw/01-patch-1.0.0-notes]. The video does not mention it.
+
+## 8. Currency to avoid wasting (misc)
 - Coordinator note: tablet farming (XTheFarmerX JCb7) is covered in the investing notes.
