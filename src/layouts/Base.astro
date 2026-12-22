@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import { ACTIVE_GAME, ACTIVE_LEAGUE } from "../data/games";
 import GameSwitcher from "../components/GameSwitcher.astro";
+import SearchPalette from "../components/SearchPalette.astro";
 import Ticker from "../components/Ticker.tsx";
 import UnitSelector from "../components/UnitSelector.tsx";
 import { currencyIcon, url } from "../lib/site";
@@ -33,7 +34,7 @@ const unitIcons = { exalted: currencyIcon("exalted"), chaos: currencyIcon("chaos
     <a class={`l ${nav === "farming" ? "on" : ""}`} href={url("/farming/")}>Farming</a>
     <a class={`l ${nav === "crafting" ? "on" : ""}`} href={url("/crafting/")}>Crafting</a>
     <a class={`l ${nav === "castles" ? "on" : ""}`} href={url("/castles/")}>Castles</a>
-    <a class="l" href={url("/search/")}>Search</a>
+    <SearchPalette />
     <a class="l" href={url("/about/")}>About</a>
     <UnitSelector client:load icons={unitIcons} />
   </nav>

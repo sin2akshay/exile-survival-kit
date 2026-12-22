@@ -1,0 +1,60 @@
+---
+import { url } from "../lib/site";
+---
+<button type="button" class="l sbtn" id="sbtn" aria-label="Search (Ctrl+K)" aria-haspopup="dialog">
+  <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2"/></svg>
+  <span>Search</span><kbd>Ctrl K</kbd>
+</button>
+<dialog id="spal" aria-label="Search guides">
+  <div class="sp-box">
+    <div class="sp-in">
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2"/></svg>
+      <input id="sq" type="search" placeholder="Search guides, items, currency…" autocomplete="off" spellcheck="false" aria-controls="sres" />
+      <button type="button" id="sx" aria-label="Close">Esc</button>
+    </div>
+    <div id="sres" class="sp-res" role="listbox"><p class="sp-hint">Type to search farming, crafting and castle guides.</p></div>
+  </div>
+</dialog>
+<script is:inline define:vars={{ bundle: url("/pagefind/pagefind.js"), root: url("/") }}>
+(() => {
+  const d = document.getElementById("spal"), q = document.getElementById("sq"), res = document.getElementById("sres");
+  let pf, items = [], sel = -1, tok = 0;
+  const load = () => pf ||= import(bundle).then(m => (m.options?.({ baseUrl: root }), m));
+  const open = () => { if (!d.open) d.showModal(); q.focus(); q.select(); load(); };
+  const close = () => d.open && d.close();
+  document.getElementById("sbtn").addEventListener("click", open);
+  document.getElementById("sx").addEventListener("click", close);
+  d.addEventListener("click", e => { if (e.target === d) close(); });
+  addEventListener("keydown", e => {
+    const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); d.open ? close() : open(); }
+    else if (e.key === "/" && !typing && !d.open) { e.preventDefault(); open(); }
+  });
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const group = u => /\/farming\//.test(u) ? "Farming" : /\/crafting\//.test(u) ? "Crafting" : /\/castles\//.test(u) ? "Castles" : "Other";
+  const paint = () => items.forEach((a, i) => a.classList.toggle("on", i === sel));
+  const go = i => { sel = (i + items.length) % items.length; paint(); items[sel].scrollIntoView({ block: "nearest" }); };
+  q.addEventListener("keydown", e => {
+    if (!items.length) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); go(sel + 1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); go(sel - 1); }
+    else if (e.key === "Enter") { e.preventDefault(); (items[sel] || items[0]).click(); }
+  });
+  q.addEventListener("input", async () => {
+    const term = q.value.trim(), my = ++tok;
+    if (!term) { res.innerHTML = '<p class="sp-hint">Type to search farming, crafting and castle guides.</p>'; items = []; return; }
+    let r;
+    try { const p = await load(); r = await p.debouncedSearch(term, {}, 120); } catch { res.innerHTML = '<p class="sp-hint">Search index not built yet (it appears after a full build).</p>'; return; }
+    if (!r || my !== tok) return;
+    const data = await Promise.all(r.results.slice(0, 24).map(x => x.data()));
+    if (my !== tok) return;
+    if (!data.length) { res.innerHTML = `<p class="sp-hint">No results for “${esc(term)}”.</p>`; items = []; return; }
+    const groups = {};
+    data.forEach(x => (groups[group(x.url)] ||= []).push(x));
+    res.innerHTML = ["Farming", "Crafting", "Castles", "Other"].filter(g => groups[g]).map(g =>
+      `<h3>${g}</h3>` + groups[g].map(x => `<a href="${x.url}" role="option"><b>${esc(x.meta.title || x.url)}</b><span>${x.excerpt}</span></a>`).join("")).join("");
+    items = [...res.querySelectorAll("a")]; sel = 0; paint();
+  });
+  d.addEventListener("close", () => { q.value = ""; res.innerHTML = '<p class="sp-hint">Type to search farming, crafting and castle guides.</p>'; items = []; });
+})();
+</script>

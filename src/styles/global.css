@@ -232,3 +232,23 @@ nav.top .brand{margin-right:.2rem}
 .tcard{position:relative}
 .wipbanner{margin:0 0 1rem;padding:.6rem .9rem;border:1px dashed #b5523f;background:#2a1411;color:#f3cfc7}
 .wipbanner b{color:#fff}
+/* search palette */
+nav.top .sbtn{background:none;border:0;border-bottom:2px solid transparent;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;font:600 1.1rem "Barlow Condensed";color:#9fb0c6;padding:.2rem 0}
+nav.top .sbtn:hover{color:#fff;border-color:var(--amber)}
+.sbtn kbd{font:600 .75rem Barlow;color:var(--mute);border:1px solid var(--line);padding:0 .35rem;background:var(--panel)}
+dialog#spal{margin:10vh auto 0;padding:0;border:1px solid #3a2e21;background:var(--panel);color:var(--txt);width:min(680px,94vw);max-height:76vh;box-shadow:0 20px 60px #000c;overflow:hidden}
+dialog#spal::backdrop{background:#000a;backdrop-filter:blur(3px)}
+.sp-box{display:flex;flex-direction:column;max-height:76vh}
+.sp-in{display:flex;align-items:center;gap:.7rem;padding:.8rem 1rem;border-bottom:1px solid var(--line);color:var(--amber)}
+.sp-in input{flex:1;background:none;border:0;outline:0;color:#fff;font:500 1.15rem Barlow;min-width:0}
+.sp-in button{background:var(--panel2);border:1px solid var(--line);color:var(--mute);font:600 .75rem Barlow;padding:.15rem .45rem;cursor:pointer}
+.sp-res{overflow:auto;padding:.3rem 0 .6rem}
+.sp-res h3{font:700 .95rem "Barlow Condensed";letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin:.7rem 1rem .2rem}
+.sp-res a{display:block;padding:.5rem 1rem;border-left:3px solid transparent;color:#c3cfde}
+.sp-res a b{display:block;font:700 1.15rem "Barlow Condensed";color:#fff}
+.sp-res a span{display:block;font-size:.85rem;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sp-res a mark{background:none;color:var(--amber);font-weight:600}
+.sp-res a.on,.sp-res a:hover{background:var(--panel2);border-left-color:var(--amber)}
+.sp-hint{color:var(--mute);padding:1rem}
+@media(max-width:860px){nav.top .sbtn{order:2;font-size:1.15rem;padding:.35rem 0}.sbtn kbd{display:none}dialog#spal{margin-top:4vh}}
+.sp-in input::-webkit-search-cancel-button{display:none}
