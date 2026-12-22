@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.20.1 (2026-12-22)
+- Fix: tall item images no longer spill out of their square icon tiles on the farming list, home board and guides. Images are boxed inside the tile and keep their proportions.
+
 ## 0.28.0 (2026-12-22)
 - Search is now an overlay on every page instead of a separate page: click Search in the header, or press Ctrl+K or `/`. Results appear as you type, grouped into Farming, Crafting and Castles; arrow keys and Enter pick one, Esc closes. Works on phones.
 

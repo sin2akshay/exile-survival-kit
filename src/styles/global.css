@@ -26,14 +26,14 @@ footer.site .wrap{padding-top:0;padding-bottom:0}
 button.chip:hover{border-color:#44566e}.chip.on{border-color:var(--amber);color:var(--amber)}
 .chip.price{color:var(--amber);padding:0 .5rem;font-size:.9rem}.chip.stale{color:var(--mute)}
 .tile{position:relative;width:76px;height:76px;flex:none;display:grid;place-items:center;background:linear-gradient(#17120d,#0b0907);border:1px solid #3a2e21;box-shadow:inset 0 0 18px #000}
-.tile img{width:62%;filter:drop-shadow(0 0 12px var(--c,#c8a15a))}
+.tile img{position:absolute;inset:19%;width:62%;height:62%;object-fit:contain;filter:drop-shadow(0 0 12px var(--c,#c8a15a))}
 .tile.sm{width:48px;height:48px}.tile.lg{width:132px;height:132px}
 .tile.S,.tile.A,.tile.B,.tile.C{border-color:var(--c)}
 .dots{letter-spacing:3px;font-size:.7rem;color:#46556a;white-space:nowrap}.dots b{color:#9fb3cc;font-weight:400}
 /* drop icons */
 .drops{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .dr{position:relative;width:44px;height:44px;display:grid;place-items:center;background:linear-gradient(#17120d,#0b0907);border:1px solid #3a2e21}
-.dr img{width:78%}
+.dr img{position:absolute;inset:11%;width:78%;height:78%;object-fit:contain}
 .dr.chase{border-color:var(--chase);box-shadow:0 0 12px #8f5bff88,inset 0 0 12px #8f5bff44}
 .dr.chase::after{content:"";position:absolute;top:-4px;right:-4px;width:10px;height:10px;background:var(--chase);transform:rotate(45deg)}
 .dr.unconfirmed{border-style:dashed;opacity:.75}
@@ -153,7 +153,7 @@ nav.top .brand{margin-right:.2rem}
  .who{font-size:1.2rem}
 }
 @media(max-width:560px){.fstep{grid-template-columns:44px minmax(0,1fr);gap:.6rem}.fstep .tile{width:42px;height:42px}.fstep:not(:last-child)::before{left:21px;top:46px}.fbody{padding:.7rem .8rem}}
-.tile img.base{object-fit:contain;padding:6px}.ghero2{display:flex;gap:1rem;align-items:center}.ghero2 h1{margin:0}.ic-art{display:block;margin:.3rem auto 0;max-height:96px;max-width:100px;object-fit:contain}
+.tile img.base{inset:0;width:100%;height:100%;object-fit:contain;padding:6px}.ghero2{display:flex;gap:1rem;align-items:center}.ghero2 h1{margin:0}.ic-art{display:block;margin:.3rem auto 0;max-height:96px;max-width:100px;object-fit:contain}
 
 .ticker{overflow:hidden;border-bottom:1px solid var(--line);background:#0b1017;font:600 1.05rem "Barlow Condensed";height:2.5rem;display:flex;align-items:center}
 .ticker .track{display:flex;width:max-content;animation:tk calc(var(--n) * 4s) linear infinite}
