@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.24.0 (2026-12-22)
+- Castles page: 2D / 3D switch. The 3D view stands each castle on the terrain as a tower in its faction colour, with orbit, zoom and pan, hover cards and click-to-select like the 2D map. Tower height can show garrison, strength or softness. Overlays (strength rings, frontlines, fresh captures, attacks, strike targets) carry over. Built with three.js, loaded only when 3D is opened.
+
 ## 0.25.0 (2026-12-22)
 - General crafting guide (Rare crafting basics): new "League materials" table and a flow step for Forgemarks, Bloodvials and the Reforging Bench.
 - Crimson Iron and Forgemarks guide rewritten: bench unlock, full material table by item and tier (Forgemark, Greater, Perfect, Upgrading, jewel), step by step, Bloodvials with pool sizes, where they drop, price guide and when to use which. Fixed the vial name (Sevira) and the wrong "reveals" wording.

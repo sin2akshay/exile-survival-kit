@@ -18,9 +18,11 @@
     "astro": "^7.5.2",
     "pagefind": "^1.6.0",
     "preact": "^11.3.0",
+    "three": "^0.188.0",
     "typescript": "^6.0.3"
   },
   "devDependencies": {
-    "@types/node": "^26.6.12"
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0"
   }
 }
