@@ -1,0 +1,105 @@
+---
+title: "Oil Grenade crossbow craft (Redviles)"
+summary: "A cheap rare crossbow for Oil Grenade ignite builds: Bloodmark first, then Alloys and Exalts for the suffixes, then Jawbone desecration for the prefixes."
+group: item
+slot: weapon
+budget: budget
+difficulty: advanced
+itemTypes: [Crossbow]
+icon: sovereign-alloy
+validFor: "1.0"
+checked: 2026-12-22
+confidence: draft
+sources:
+  - { title: "poe2db: Bloodvial of Komaki", url: "https://poe2db.tw/us/Bloodvial_of_Komaki" }
+  - { title: "poe2db: Sovereign Alloy", url: "https://poe2db.tw/us/Sovereign_Alloy" }
+  - { title: "poe2db: Prismatic Alloy", url: "https://poe2db.tw/us/Prismatic_Alloy" }
+  - { title: "poe2db: Passion of Aldur", url: "https://poe2db.tw/us/Passion_of_Aldur" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+import ItemCard from "../../components/ItemCard.astro";
+
+**Base:** an Extravagant Crossbow, item level 81 or higher, with three sockets. Two sockets also work if three cost too much.
+
+<Callout kind="note" title="What the crossbow needs">
+Ignite only needs enough hit damage to apply consistently, so one good prefix can be enough, even with two dead prefixes. Test the finished crossbow in maps before you spend more on it. Guaranteeing strong prefixes takes 100 to 200 or more Divines of <Currency slug="omen-of-whittling" />, so this craft is the cheapest route, not a guaranteed one.
+</Callout>
+
+<CraftFlow>
+<Step title="Buy the base" icon="bloodvial-of-komaki">
+Buy an Extravagant Crossbow at item level 81 or higher with three sockets.
+<ItemCard rarity="normal" base="Extravagant Crossbow" ilvl={81} mods={[]} note="the base" />
+</Step>
+
+<Step title="Apply the Bloodmark" icon="perfect-orb-of-augmentation">
+Use <Currency slug="perfect-orb-of-transmutation" /> and <Currency slug="perfect-orb-of-augmentation" /> until the Magic crossbow has a suffix. Then use a <Currency slug="bloodvial-of-komaki" /> on it to replace that suffix with a Bloodmark.
+<Branch when="You miss the suffix or the Bloodmark">restart on a new base.</Branch>
+<ItemCard rarity="magic" base="Extravagant Crossbow" ilvl={81} mods={[
+ { t: "20% chance for Merging Skills to fire doubled amount of Projectiles", k: "bloodmark", range: "(15–25)" },
+]} note="Bloodmark in place of the suffix" />
+</Step>
+
+<Step title="Build the prefixes" icon="annul">
+Use <Currency slug="perfect-orb-of-augmentation" /> to add a prefix, then <Currency slug="annul" /> the prefix and repeat until you keep a usable one: percent physical damage, flat physical damage or flat fire damage.
+<ItemCard rarity="magic" base="Extravagant Crossbow" ilvl={81} mods={[
+ { t: "162% increased Physical Damage", k: "prefix", range: "(155–169)" },
+ { t: "20% chance for Merging Skills to fire doubled amount of Projectiles", k: "bloodmark", range: "(15–25)" },
+]} note="a usable prefix kept" />
+</Step>
+
+<Step title="Regal" icon="regal">
+Use a <Currency slug="perfect-regal-orb" /> and look at what it adds.
+<Branch when="The Regal adds a suffix">continue with step 5.</Branch>
+<Branch when="The Regal adds a prefix">go to "If the Regal added a prefix" below.</Branch>
+</Step>
+
+<Step title="Socketed Augment suffix" icon="sovereign-alloy">
+Use <Currency slug="omen-of-dextral-crystallisation" /> with a <Currency slug="sovereign-alloy" />. The Omen limits the Alloy to removing a suffix, and the Alloy adds a guaranteed "increased effect of Socketed Augment Items" suffix.
+<ItemCard rarity="rare" base="Extravagant Crossbow" ilvl={81} mods={[
+ { t: "162% increased Physical Damage", k: "prefix", range: "(155–169)" },
+ { t: "20% chance for Merging Skills to fire doubled amount of Projectiles", k: "bloodmark", range: "(15–25)" },
+ { t: "25% increased effect of Socketed Augment Items", k: "suffix", range: "(20–30)" },
+]} note="after the Sovereign Alloy" />
+</Step>
+
+<Step title="Fill the third suffix" icon="omen-of-dextral-exaltation">
+Use <Currency slug="omen-of-dextral-exaltation" /> with an <Currency slug="exalted" /> to add the third suffix.
+</Step>
+
+<Step title="Astrid's Creativity, then Magnitude of Ailments" icon="astrids-creativity">
+Socket <Currency slug="astrids-creativity" /> to give the crossbow additional crafted modifiers. Then use another <Currency slug="omen-of-dextral-crystallisation" /> with a <Currency slug="prismatic-alloy" /> for a guaranteed "increased Magnitude of Ailments you inflict" suffix.
+<ItemCard rarity="rare" base="Extravagant Crossbow" ilvl={81} mods={[
+ { t: "162% increased Physical Damage", k: "prefix", range: "(155–169)" },
+ { t: "20% chance for Merging Skills to fire doubled amount of Projectiles", k: "bloodmark", range: "(15–25)" },
+ { t: "25% increased effect of Socketed Augment Items", k: "suffix", range: "(20–30)" },
+ { t: "27% increased Magnitude of Ailments you inflict", k: "suffix", range: "(20–30)" },
+]} note="suffixes finished" />
+</Step>
+
+<Step title="Fill the prefixes" icon="greater-exalted-orb">
+With the suffixes finished, use a <Currency slug="greater-exalted-orb" /> or <Currency slug="perfect-exalted-orb" /> to add one prefix. Then use an <Currency slug="ancient-jawbone" /> with <Currency slug="omen-of-abyssal-echoes" /> to desecrate the third prefix and pick the best reveal.
+<ItemCard rarity="rare" base="Extravagant Crossbow" ilvl={81} mods={[
+ { t: "162% increased Physical Damage", k: "prefix", range: "(155–169)" },
+ { t: "Adds 133 to 201 Fire Damage", k: "prefix", range: "(123–143) / (187–216)" },
+ { t: "20% chance for Merging Skills to fire doubled amount of Projectiles", k: "bloodmark", range: "(15–25)" },
+ { t: "25% increased effect of Socketed Augment Items", k: "suffix", range: "(20–30)" },
+ { t: "27% increased Magnitude of Ailments you inflict", k: "suffix", range: "(20–30)" },
+]} note="two prefixes, a desecrated third still unrevealed" />
+</Step>
+
+<Step title="Convert to fire" icon="passion-of-aldur">
+If the last two steps gave you cold or lightning damage, socket <Currency slug="passion-of-aldur" /> to turn all Cold and Lightning modifiers on the weapon into Fire. Do this only after the prefixes are done.
+</Step>
+</CraftFlow>
+
+## If the Regal added a prefix
+1. Use <Currency slug="omen-of-dextral-exaltation" /> with an <Currency slug="exalted" /> to add a random suffix.
+2. Return to step 5 and finish the suffixes: Sovereign Alloy, the third suffix, Astrid's Creativity and Prismatic Alloy.
+3. Keep the random prefix. Desecrate the third modifier with an <Currency slug="ancient-jawbone" /> and <Currency slug="omen-of-abyssal-echoes" />, then finish from step 8.
+
+## References
+- Redviles, Oil Grenade crossbow craft (community guide shared in chat), [poe2db: Bloodvial of Komaki](https://poe2db.tw/us/Bloodvial_of_Komaki), [Sovereign Alloy](https://poe2db.tw/us/Sovereign_Alloy), [Prismatic Alloy](https://poe2db.tw/us/Prismatic_Alloy), [Passion of Aldur](https://poe2db.tw/us/Passion_of_Aldur).
