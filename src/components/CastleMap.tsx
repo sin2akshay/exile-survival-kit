@@ -121,6 +121,17 @@ export default function CastleMap({ base, art, guide }: Props) {
       const v = (c: Castle) => sortBy === "name" ? title(c.index).toLowerCase() : sortBy === "owner" ? c.account.toLowerCase() : sortBy === "power" ? power(c) : sortBy === "cmdr" ? c.commanders : -hoursSince(c.captured, clock);
       const x = v(a), y = v(b); return (x < y ? -1 : x > y ? 1 : b.commanders - a.commanders) * (asc ? 1 : -1);
     });
+  const needle = q.trim().toLowerCase();
+  const hit = needle ? new Set(cs.filter((c) => `${title(c.index)} ${c.account} ${c.index}`.toLowerCase().includes(needle)).map((c) => c.index)) : null;
+  const hitOwners = hit ? new Set(cs.filter((c) => hit.has(c.index)).map((c) => c.account)).size : 0;
+  const fitHits = () => {
+    if (!hit || !hit.size) return;
+    const ps = [...hit].map((i) => pos.get(i)!).filter(Boolean);
+    const x0 = Math.min(...ps.map((p) => p[0])), x1 = Math.max(...ps.map((p) => p[0])), y0 = Math.min(...ps.map((p) => p[1])), y1 = Math.max(...ps.map((p) => p[1]));
+    const k = Math.max(1, Math.min(4, Math.min(W / (x1 - x0 + 40), H / (y1 - y0 + 30))));
+    setView({ k, x: W / 2 - k * (x0 + x1) / 2, y: H / 2 - k * (y0 + y1) / 2 });
+    if (hit.size === 1) setSel([...hit][0]);
+  };
   const sortTo = (k: typeof sortBy) => { if (k === sortBy) setAsc(!asc); else { setSortBy(k); setAsc(k === "name" || k === "owner"); } };
   const named = cs.filter((c) => nm(c.index)).length;
   const selC = sel !== null ? g.by.get(sel) : undefined;
@@ -145,6 +156,13 @@ export default function CastleMap({ base, art, guide }: Props) {
             <button class={mode === "3d" ? "on" : ""} aria-pressed={mode === "3d"} onClick={() => setMode("3d")}>3D view</button>
             {mode === "3d" && <label>Tower height <select value={heightBy} onChange={(e) => setHeightBy((e.target as HTMLSelectElement).value as HeightBy)}><option value="garrison">Garrison (commanders)</option><option value="strength">Strength</option><option value="softness">Softness (easy targets tall)</option></select></label>}
           </div>
+          <div class="cm-find" role="search">
+            <input type="search" value={q} placeholder="Find a player, castle name or number" aria-label="Find on the map"
+              onInput={(e) => setQ((e.target as HTMLInputElement).value)} onKeyDown={(e) => { if (e.key === "Enter") fitHits(); if (e.key === "Escape") setQ(""); }} />
+            {hit && <span class="cm-found" aria-live="polite">{hit.size ? `${hit.size} castle${hit.size > 1 ? "s" : ""}${hitOwners > 1 ? ` · ${hitOwners} players` : ""}` : "No match"}</span>}
+            {hit && hit.size > 0 && <button type="button" onClick={fitHits}>Show</button>}
+            {hit && <button type="button" aria-label="Clear search" onClick={() => setQ("")}>×</button>}
+          </div>
           <div class="cm-meta">{cs.length} castles · {attacked.length} under attack · {live ? `updated ${updMin} min ago` : "sample snapshot"}</div>
         </div>
         <div class="cm-map" onMouseLeave={() => setTip(null)}>
@@ -159,7 +177,7 @@ export default function CastleMap({ base, art, guide }: Props) {
                 return <line x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke={fr ? "#ff5a3a" : "#e8d8b0"} stroke-opacity={fr ? 0.95 : 0.5} stroke-width={fr ? 0.7 : 0.4} stroke-dasharray={fr ? "2 1" : "1 1.2"} />;
               }))}
               {cs.map((c) => {
-                const p = pos.get(c.index)!, h = hoursSince(c.captured, clock), dim = fac && c.faction !== fac;
+                const p = pos.get(c.index)!, h = hoursSince(c.captured, clock), dim = (fac && c.faction !== fac) || (hit && !hit.has(c.index)), found = !!hit && hit.has(c.index);
                 const k = 0.92 + Math.min(0.3, Math.log10(1 + c.commanders) * 0.13), r = 3.9, a = c.relative_strength * Math.PI * 2, hue = Math.round(120 * (1 - softness(c)));
                 const tg = targetSet.has(c.index), mineHere = me && c.faction === me;
                 return (
@@ -168,6 +186,8 @@ export default function CastleMap({ base, art, guide }: Props) {
                     onMouseMove={(e) => { const b = (e.currentTarget as SVGGElement).ownerSVGElement!.getBoundingClientRect(); setTip({ i: c.index, x: e.clientX - b.left, y: e.clientY - b.top }); }}>
                     {ov.fresh && h < 24 && <circle r="6.6" fill="#ffd9a0" opacity={0.18 + 0.5 * (1 - h / 24)} filter="url(#cmglow)" />}
                     {ov.attack && c.flags?.UnderAttack && <circle class="ping" r="4" fill="none" stroke="#ff8a3a" stroke-width=".6" />}
+                    {found && <circle class="ping" r="5.4" fill="none" stroke="#fff4c8" stroke-width=".8" />}
+                    {found && <circle r="4.6" fill="none" stroke="#ffd36a" stroke-width=".7" />}
                     {tg && <circle r="6.2" fill="none" stroke="#ffe08a" stroke-width=".7" stroke-dasharray="1.6 1.2" class="spin" />}
                     {ov.strength && c.relative_strength < 0.97 && <>
                       <circle r={r} fill="none" stroke="#000" stroke-opacity=".55" stroke-width="1" />
