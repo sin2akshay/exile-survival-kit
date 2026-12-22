@@ -1,6 +1,6 @@
 # Exile Survival Kit
 
-Farming and crafting guides for Path of Exile 2 1.0, built to replace creator spreadsheets: structured strategy pages, craft flowcharts, filters, search and live prices.
+Farming and crafting guides for Path of Exile 2 1.0, built to replace creator spreadsheets: structured strategy pages, craft flowcharts, filters, instant search (Ctrl+K overlay on every page) and live prices.
 
 Live site: https://sin2akshay.github.io/exile-survival-kit/ (Pages source is GitHub Actions).
 

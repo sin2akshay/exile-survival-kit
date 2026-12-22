@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.28.0 (2026-12-22)
+- Search is now an overlay on every page instead of a separate page: click Search in the header, or press Ctrl+K or `/`. Results appear as you type, grouped into Farming, Crafting and Castles; arrow keys and Enter pick one, Esc closes. Works on phones.
+
 ## 0.27.0 (2026-12-22)
 - Castles page: new banner above the map (title, live counts, territory bar, faction plates with castles taken and an "I fight for" toggle, one-line war summary) replacing the old stat strip and war report.
 - Castle cards are smaller and show 4 across, 16 at a time (4x4); "Show more" adds 16 and "Show less" collapses; the whole card opens the castle on the map.
