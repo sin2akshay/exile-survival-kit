@@ -32,7 +32,7 @@ sc.view_settings.exposure = -0.3
 
 
 # ---------- materials ----------
-def tex_mat(name, base, scale=1.0, bump=1.0, disp=None, tint=(1, 1, 1, 1), tint_mix=0.0, rough_mul=1.0):
+def tex_mat(name, base, scale=1.0, bump=1.0, disp=None, tint=(1, 1, 1, 1), tint_mix=0.0, rough_mul=1.0, sat=1.0):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
@@ -48,11 +48,19 @@ def tex_mat(name, base, scale=1.0, bump=1.0, disp=None, tint=(1, 1, 1, 1), tint_
         n.image = bpy.data.images.load(p)
         n.image.colorspace_settings.name = cs
         n.extension = "REPEAT"
+        if name.startswith("obj_"):  # box (triplanar) projection so vertical walls are not streaked
+            n.projection = "BOX"
+            n.projection_blend = 0.25
         nt.links.new(mp.outputs["Vector"], n.inputs["Vector"])
         return n
 
     d = img("diff", "sRGB")
     col = d.outputs["Color"]
+    if sat != 1.0:
+        hs = nt.nodes.new("ShaderNodeHueSaturation")
+        hs.inputs["Saturation"].default_value = sat
+        nt.links.new(col, hs.inputs["Color"])
+        col = hs.outputs["Color"]
     if tint_mix > 0:
         mx = nt.nodes.new("ShaderNodeMixRGB")
         mx.blend_type = "MULTIPLY"

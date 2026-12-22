@@ -6,9 +6,9 @@ from valako import box, cyl, cone, assign, smooth, tex_mat, solid, rng
 
 BRICK = tex_mat("obj_brick", "brick_wall_02", 0.3, 1.2, tint=(0.62, 0.26, 0.16, 1), tint_mix=0.95)
 SAND_STONE = tex_mat("obj_sandstone", "brick_wall_02", 0.18, 1.0, tint=(0.66, 0.46, 0.33, 1), tint_mix=0.95)
-DARK = tex_mat("obj_darkstone", "rock_boulder_cracked", 0.3, 1.5, tint=(0.34, 0.34, 0.37, 1), tint_mix=0.95)
-DARK2 = tex_mat("obj_darkstone2", "rock_face", 0.12, 1.5, tint=(0.3, 0.3, 0.33, 1), tint_mix=0.95)
-ROOF_D = solid("roofd", (0.1, 0.1, 0.12, 1), 0.6)
+DARK = tex_mat("obj_darkstone", "rock_boulder_cracked", 0.3, 1.5, tint=(0.17, 0.17, 0.2, 1), tint_mix=1.0, sat=0.15)
+DARK2 = tex_mat("obj_darkstone2", "rock_face", 0.12, 1.5, tint=(0.15, 0.15, 0.18, 1), tint_mix=1.0, sat=0.15)
+ROOF_D = solid("roofd", (0.035, 0.035, 0.045, 1), 0.95)
 DOME_M = tex_mat("obj_dome", "brick_wall_02", 0.5, 1.0, tint=(0.5, 0.13, 0.08, 1), tint_mix=0.95)
 DARKWIN = solid("darkwin", (0.01, 0.01, 0.015, 1), 0.4)
 
@@ -24,12 +24,9 @@ def sphere(loc, r, mat, squash=1.0, seg=24):
 
 def ribbed_dome(x, y, z, r, mat, ribs=14):
     out = [sphere((x, y, z), r, mat, 0.9)]
-    for i in range(ribs):
-        a = i / ribs * math.tau
-        o = box((x + math.cos(a) * r * 0.5, y + math.sin(a) * r * 0.5, z + r * 0.55), (r * 1.0, 0.18, 0.18), SAND_STONE)
-        o.rotation_euler = (0, 0, a)
-        o.rotation_euler = (0, math.radians(-35), a)
-        out.append(o)
+    for k in range(3):  # horizontal bands instead of protruding ribs
+        zz = z + r * (0.25 + 0.25 * k); rr = r * math.sqrt(max(0.05, 1 - ((zz - z) / (r * 0.9)) ** 2)) * 1.02
+        out.append(cyl((x, y, zz), rr, 0.22, SAND_STONE, 24))
     out.append(cone((x, y, z + r * 0.95), 0.25, 0.0, r * 0.7, SAND_STONE, 8))
     return out
 
@@ -74,15 +71,14 @@ def crenellate_ring(x, y, z, r, n, mat):
     out = []
     for i in range(n):
         a = i / n * math.tau
-        b = box((x + math.cos(a) * r, y + math.sin(a) * r, z), (0.9, 0.9, 1.0), mat)
+        b = box((x + math.cos(a) * r, y + math.sin(a) * r, z), (0.7, 0.7, 0.9), mat)
         b.rotation_euler = (0, 0, a)
         out.append(b)
     return out
 
 
 def round_tower(x, y, z, r, h, mat, roof=False):
-    out = [cyl((x, y, z + h / 2), r, h, mat, 16), cyl((x, y, z + h + 0.15), r * 1.12, 0.5, DARK2, 16)]
-    out += crenellate_ring(x, y, z + h + 0.9, r * 1.05, 10, mat)
+    out = [cyl((x, y, z + h / 2), r, h, mat, 16), cyl((x, y, z + h + 0.35), r * 1.12, 1.0, DARK2, 16)]
     for a in range(4):
         t = a / 4 * math.tau + 0.4
         w = box((x + math.cos(t) * r * 0.98, y + math.sin(t) * r * 0.98, z + h * 0.6), (0.4, 0.4, 1.0), DARKWIN)
@@ -103,18 +99,12 @@ def fortress():
         w = box((x, y, 4.2), (4.6, 1.4, 5.6), DARK)
         w.rotation_euler = (0, 0, a + math.pi / 2)
         parts.append(w)
-        for k in range(3):
-            c = box((x, y, 7.4), (1.0, 1.5, 1.0), DARK)
-            c.rotation_euler = (0, 0, a + math.pi / 2)
-            c.location.x += math.cos(a + math.pi / 2) * (k - 1) * 1.6
-            c.location.y += math.sin(a + math.pi / 2) * (k - 1) * 1.6
-            parts.append(c)
     for i, a in enumerate((196, 225, 255, 285, 315, 344)):
         r = math.radians(a)
         parts += round_tower(math.cos(r) * 13.4, math.sin(r) * 10.9 + 1, 1.2, 2.6, 10 + (i % 2) * 2, DARK, roof=(i % 3 == 0))
     # keep
     parts.append(box((0, 5, 7.5), (13, 9, 12), DARK))
-    parts += crenellate_ring(0, 5, 14.2, 7.0, 16, DARK)
+    parts.append(box((0, 5, 13.8), (13.8, 9.8, 0.9), DARK2))   # parapet slab
     for sx in (-1, 1):
         parts += round_tower(sx * 6.0, 5.0, 1.2, 2.2, 16, DARK, roof=True)
     for i in range(3):

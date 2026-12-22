@@ -7,7 +7,7 @@ import json, math, sys
 data = json.load(open(sys.argv[1]))
 cs = data["data"] if isinstance(data, dict) and "data" in data else (data["castles"] if "castles" in data else data)
 import random
-BLOCK, JIT, MIN = 36.0, 7.0, 36.0
+BLOCK, JIT, MIN = 44.0, 8.0, 44.0
 rnd = random.Random(1801)           # fixed seed: positions never change between renders
 xs = [c["block_x"] for c in cs]; ys = [c["block_y"] for c in cs]
 x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)

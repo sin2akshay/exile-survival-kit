@@ -68,7 +68,7 @@ dune_m = smoothstep(0.50, 0.58, fbm(260, 41, 3)) * (1 - lake_m)
 forest_m = smoothstep(0.42, 0.56, fbm(70, 53, 3)) * (1 - dune_m) * (1 - mount_m)
 Z = 6 * (fbm(150, 3, 4) - 0.5) + 2.0 * (fbm(18, 7, 3) - 0.5)
 Z += dune_m * (1.3 * np.sin(X / 6.0 + 4 * fbm(40, 9, 2)) * np.sin(Y / 9.0) + 1.8)
-Z += mount_m * (7 + 16 * ridge * ridge) + mount_m * 3.0 * (fbm(9, 17, 3) - 0.5)
+Z += mount_m * (9 + 20 * ridge * ridge) + mount_m * 7.0 * (fbm(11, 17, 4) - 0.5) + mount_m * 2.5 * np.abs(fbm(4, 19, 2) - 0.5)
 Z -= lake_m * 9
 # flatten plateaus under castles
 for k, (cx, cy) in pos.items():
@@ -89,9 +89,11 @@ faces = np.stack([idx[:-1, :-1].ravel(), idx[:-1, 1:].ravel(), idx[1:, 1:].ravel
 me = bpy.data.meshes.new("terrain")
 me.from_pydata(verts.tolist(), [], faces.tolist())
 me.update()
-sand = dune_m * (1 - mount_m)
-rockw = np.clip(mount_m * 1.2 + smoothstep(0.55, 1.2, np.hypot(*np.gradient(Z, STEP))), 0, 1)
-snow = smoothstep(18, 28, Z) * mount_m
+shore_band = smoothstep(-6.0, -4.4, Z) * (1 - smoothstep(-3.6, -2.2, Z)) * (1 - mount_m)
+dune_only = dune_m * (1 - mount_m)
+sand = np.maximum(dune_m * (1 - mount_m), shore_band)
+rockw = np.clip(mount_m * 1.4 + smoothstep(0.55, 1.2, np.hypot(*np.gradient(Z, STEP))), 0, 1)
+snow = smoothstep(17, 26, Z) * mount_m * smoothstep(0.50, 0.62, fbm(13, 61, 3)) * smoothstep(0.35, 0.65, np.hypot(*np.gradient(Z, STEP)) * -1 + 1.3)
 shore = smoothstep(-1.5, 0.6, Z)
 cw = np.stack([sand, 1 - sand, rockw, snow], 1 if False else -1).reshape(-1, 4)
 attr = me.color_attributes.new("cw", "FLOAT_COLOR", "POINT")
@@ -124,8 +126,8 @@ def tinted(node, col, f=1.0):
     nt.links.new(node.outputs["Color"], m.inputs["Color1"]); return m
 
 
-sandc = tinted(timg("coast_sand_rocks_02", "diff", "sRGB"), (0.8, 0.66, 0.46, 1))
-grassc = tinted(timg("forest_ground_04", "diff", "sRGB"), (0.17, 0.3, 0.1, 1))
+sandc = tinted(timg("coast_sand_rocks_02", "diff", "sRGB"), (0.78, 0.7, 0.52, 1))
+grassc = tinted(timg("forest_ground_04", "diff", "sRGB"), (0.13, 0.27, 0.08, 1))
 rockc = tinted(timg("rock_face", "diff", "sRGB"), (0.4, 0.4, 0.43, 1))
 attrn = nt.nodes.new("ShaderNodeVertexColor"); attrn.layer_name = "cw"
 sep = nt.nodes.new("ShaderNodeSeparateColor"); nt.links.new(attrn.outputs["Color"], sep.inputs["Color"])
@@ -159,7 +161,7 @@ def hz(x, y):
 
 def region(x, y):
     i = min(max(int(round((x + PADX) / STEP)), 0), nx - 1); j = min(max(int(round((y + PADY) / STEP)), 0), ny - 1)
-    return dict(sand=float(sand[j, i]), mount=float(mount_m[j, i]), forest=float(forest_m[j, i]), lake=float(lake_m[j, i]))
+    return dict(sand=float(dune_only[j, i]), mount=float(mount_m[j, i]), forest=float(forest_m[j, i]), lake=float(lake_m[j, i]))
 
 
 # water
@@ -176,11 +178,11 @@ masters = {}
 
 def finish_master(name, parts):
     # remove build-time lights, join into one mesh, hide
+    meshes = [o for o in parts if o.type == "MESH"]
     for o in list(sc.objects):
         if o.type == "LIGHT":
             bpy.data.objects.remove(o)
     bpy.ops.object.select_all(action="DESELECT")
-    meshes = [o for o in parts if o.type == "MESH"]
     for o in meshes:
         o.select_set(True)
     bpy.context.view_layer.objects.active = meshes[0]
@@ -202,6 +204,34 @@ bpy.data.objects.remove(flat)
 for m in masters.values():
     m.hide_render = True; m.hide_viewport = True
 
+def build_prop(fn, *a):
+    before = set(sc.objects)
+    fn(*a)
+    return [o for o in sc.objects if o not in before and o.type == "MESH"]
+
+
+def camp():
+    V.campfire(0, 0)
+    for i in range(3):
+        a = i * 2.1 + 0.4
+        V.cone((math.cos(a) * 4.5, math.sin(a) * 4.5, 1.3), 2.0, 0.05, 2.6, V.TENT, 4)
+    for i in range(4):
+        V.box((3 + i * 0.9, -3 + (i % 2) * 0.8, 0.5), (0.9, 0.9, 0.9), V.WOOD_DARK)
+
+
+bpy.ops.mesh.primitive_plane_add(size=300, location=(0, 0, 0))
+flat = bpy.context.active_object
+V.ground = flat; V._BVH.clear()
+pm = {}
+pm["camp"] = finish_master("camp", build_prop(camp))
+pm["tower"] = finish_master("tower", build_prop(V.watchtower, 0, 0))
+pm["ruin"] = finish_master("ruin", build_prop(V.ruin, 0, 0, 0.3))
+pm["siege"] = finish_master("siege", build_prop(V.catapult, 0, 0, 0.4))
+bpy.data.objects.remove(flat)
+for m in pm.values():
+    m.hide_render = True; m.hide_viewport = True
+lap("prop masters")
+
 # ---------- place castles ----------
 STYLE_BY = {}
 placed = {}
@@ -218,11 +248,27 @@ for k, (cx, cy) in pos.items():
     z = hz(cx, cy)
     o.location = (cx, cy, z)
     o.rotation_euler = (0, 0, math.radians((k * 37) % 40 - 20) if st != "timber" else math.radians(((k * 29) % 30) - 15))
-    s = 0.8 + ((k * 13) % 7) * 0.035
+    nn = min(math.hypot(cx - qx, cy - qy) for j, (qx, qy) in pos.items() if j != k)
+    s = max(1.0, min(2.0, nn * 0.92 / 27.0)) * (0.95 + ((k * 13) % 7) * 0.02)
     o.scale = (s, s, s)
     placed[k] = (cx, cy, z)
     bpy.ops.object.light_add(type="POINT", location=(cx, cy - 6, z + 5))
-    L = bpy.context.active_object; L.data.energy = 9000; L.data.color = (1, 0.55, 0.22); L.data.shadow_soft_size = 2
+    L = bpy.context.active_object; L.data.energy = 1100; L.data.color = (1, 0.55, 0.22); L.data.shadow_soft_size = 2
+# props around every castle
+prng = np.random.default_rng(77)
+for k, (cx, cy, z) in placed.items():
+    kinds = ["camp"] + (["tower"] if k % 2 == 0 else []) + (["ruin"] if k % 3 == 0 else []) + (["siege"] if k % 5 == 0 else [])
+    for kind in kinds:
+        a = prng.uniform(0, 6.28); r = prng.uniform(30, 46)
+        x, y = cx + math.cos(a) * r, cy + math.sin(a) * r * 0.9
+        if region(x, y)["lake"] > 0.2 or any(math.hypot(x - qx, y - qy) < 22 for j, (qx, qy, _) in placed.items() if j != k):
+            continue
+        o = pm[kind].copy(); o.data = pm[kind].data; o.hide_render = False; o.hide_viewport = False
+        sc.collection.objects.link(o); o.location = (x, y, hz(x, y)); o.rotation_euler = (0, 0, prng.uniform(0, 6.28))
+        sz = prng.uniform(1.0, 1.35); o.scale = (sz, sz, sz)
+        if kind in ("camp", "tower"):
+            bpy.ops.object.light_add(type="POINT", location=(x, y, hz(x, y) + (9.5 if kind == "tower" else 1.5)))
+            L = bpy.context.active_object; L.data.energy = 7000 if kind == "tower" else 1800; L.data.color = (1, 0.5, 0.16); L.data.shadow_soft_size = 0.6
 lap("castles placed")
 
 # ---------- trees, rocks, props ----------
@@ -232,7 +278,7 @@ for v in variants:
 coll = bpy.data.collections.new("trees"); sc.collection.children.link(coll)
 n_trees = 0
 dens = forest_m * (1 - near) * (1 - lake_m) * (1 - snow) * (1 - sand * 0.9) * (1 - rockw * 0.9) + 0.03 * (1 - near) * (1 - lake_m)
-target = int(WW * WH / 17.0 * 1.2)
+target = int(WW * WH / 17.0 * 0.6)
 pts = rng.random((target * 2, 2)) * [WW + 2 * PADX - 20, WH + 2 * PADY - 20] - [PADX - 10, PADY - 10]
 for x, y in pts:
     i = min(max(int(round((x + PADX) / STEP)), 0), nx - 1); j = min(max(int(round((y + PADY) / STEP)), 0), ny - 1)
@@ -252,11 +298,11 @@ w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
 bg = w.node_tree.nodes["Background"]; sky = w.node_tree.nodes.new("ShaderNodeTexSky")
 sky.sky_type = "MULTIPLE_SCATTERING"; sky.sun_elevation = math.radians(26); sky.sun_rotation = math.radians(210)
 sky.air_density = 1.2
-w.node_tree.links.new(sky.outputs["Color"], bg.inputs["Color"]); bg.inputs["Strength"].default_value = 0.22
+w.node_tree.links.new(sky.outputs["Color"], bg.inputs["Color"]); bg.inputs["Strength"].default_value = 0.14
 bpy.ops.object.light_add(type="SUN"); sun = bpy.context.active_object
 sun.rotation_euler = (math.radians(64), 0, math.radians(35)); sun.data.energy = 2.6
 sun.data.color = (1.0, 0.84, 0.64); sun.data.angle = math.radians(1.5)
-V.sc.view_settings.exposure = -0.6
+V.sc.view_settings.exposure = -0.85
 
 bpy.ops.object.camera_add()
 cam = bpy.context.active_object
