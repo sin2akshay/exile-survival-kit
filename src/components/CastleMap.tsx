@@ -173,7 +173,7 @@ export default function CastleMap({ base, art, guide }: Props) {
         <div class="cm-map" onMouseLeave={() => setTip(null)}>
           <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Map of the castles, coloured by faction"
             onPointerDown={down as any} onPointerMove={move as any} onPointerUp={up as any} onPointerCancel={up as any} onDblClick={(e: any) => { const [x, y] = toSvg(e); zoomAt(x, y, 1.8); }}>
-            <defs><filter id="cmglow"><feGaussianBlur stdDeviation="1.2" /></filter><radialGradient id="cmvig" cx="50%" cy="50%" r="75%"><stop offset="55%" stop-color="#000" stop-opacity="0" /><stop offset="100%" stop-color="#000" stop-opacity=".65" /></radialGradient></defs>
+            <defs><radialGradient id="cmfire"><stop offset="0" stop-color="#ffd27a" stop-opacity=".95" /><stop offset=".35" stop-color="#ff8a2a" stop-opacity=".55" /><stop offset="1" stop-color="#ff5a10" stop-opacity="0" /></radialGradient><filter id="cmglow"><feGaussianBlur stdDeviation="1.2" /></filter><radialGradient id="cmvig" cx="50%" cy="50%" r="75%"><stop offset="55%" stop-color="#000" stop-opacity="0" /><stop offset="100%" stop-color="#000" stop-opacity=".65" /></radialGradient></defs>
             <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
               {mode === "scene" ? <>
                 <image href={`${art}/scene/overview.webp`} x="0" y="0" width={W} height={H} preserveAspectRatio="none" />
@@ -185,7 +185,10 @@ export default function CastleMap({ base, art, guide }: Props) {
               </> : <image href={`${art}/terrain.webp`} x="0" y="0" width={W} height={H} preserveAspectRatio="none" />}
               {cs.flatMap((c) => c.adjacent_castle_indices.filter((j) => j > c.index && g.by.has(j)).map((j) => {
                 const o = g.by.get(j)!, p = pos.get(c.index)!, q = pos.get(j)!, fr = o.faction !== c.faction && ov.front;
-                return <line x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke={fr ? "#ff5a3a" : "#e8d8b0"} stroke-opacity={fr ? 0.95 : 0.5} stroke-width={fr ? 0.7 : 0.4} stroke-dasharray={fr ? "2 1" : "1 1.2"} />;
+                const sc3 = mode === "scene";
+                const far = sc3 && Math.hypot(p[0] - q[0], p[1] - q[1]) > 13 && !fr;
+                return <g><line x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke={fr ? "#ff5a3a" : sc3 ? "#e2bd6a" : "#e8d8b0"} stroke-opacity={fr ? 0.95 : sc3 ? 0.8 : 0.5} stroke-width={fr ? 0.7 : sc3 ? 0.32 : 0.4} stroke-dasharray={fr ? "2 1" : sc3 ? "1.4 1" : "1 1.2"} />
+                  {far && <circle cx={(p[0] + q[0]) / 2} cy={(p[1] + q[1]) / 2} r=".6" fill="#b8903f" stroke="#1a1208" stroke-width=".18" />}</g>;
               }))}
               {cs.map((c) => {
                 const p = pos.get(c.index)!, h = hoursSince(c.captured, clock), dim = (fac && c.faction !== fac) || (hit && !hit.has(c.index)), found = !!hit && hit.has(c.index);
@@ -206,9 +209,12 @@ export default function CastleMap({ base, art, guide }: Props) {
                     </>}
                     <circle r="4.4" fill="transparent" />
                     {mode === "scene" ? <>
-                      <circle r="6.2" fill={COL[c.faction]} opacity=".34" filter="url(#cmglow)" />
-                      <circle r="3.6" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="1.5" />
-                      <circle r="3.6" fill="none" stroke={COL[c.faction]} stroke-width={mineHere ? 1.1 : 0.8} stroke-opacity=".95" />
+                      <circle class="cm-fire" r="9" fill="url(#cmfire)" style={`animation-delay:${((c.index * 37) % 26) / 10}s`} />
+                      <circle r="5" fill={COL[c.faction]} opacity=".3" filter="url(#cmglow)" />
+                      <circle r="3.7" fill="#120d08" fill-opacity=".72" />
+                      <image href={`${art}/castle.webp`} x="-3.5" y="-3.5" width="7" height="7" />
+                      <circle r="3.75" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="1.5" />
+                      <circle r="3.75" fill="none" stroke={COL[c.faction]} stroke-width={mineHere ? 1.1 : 0.85} stroke-opacity=".98" />
                     </> : <>
                       <circle r="3.3" fill={COL[c.faction]} opacity=".32" filter="url(#cmglow)" />
                       <circle r="2.78" fill="none" stroke={COL[c.faction]} stroke-width={mineHere ? 0.9 : 0.6} />

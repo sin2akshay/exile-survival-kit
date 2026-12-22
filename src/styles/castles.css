@@ -29,7 +29,7 @@
 .cm-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.5rem}
 .cm-chips{display:flex;gap:.5rem;flex-wrap:wrap}.cm-meta{color:var(--mutec);font-size:.85rem;font-style:italic}
 .cm-map{position:relative;aspect-ratio:200/112;max-height:86vh;width:100%;margin:0 auto;background:#0b0d0e;overflow:hidden;border:1px solid #6b5630;box-shadow:0 0 0 3px #0c0a07,0 0 0 4px #3a2e21,0 0 50px #000 inset}
-@media(max-width:700px){.cm-map{aspect-ratio:auto;height:78vh}.cm-map svg{height:100%}}
+@media(max-width:700px){.cm-map{max-height:none}}
 .cm-map svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.cm-map svg:active{cursor:grabbing}
 .cm .node{cursor:pointer;outline:none}.cm .node .hov{opacity:0;transition:opacity .12s}.cm .node:hover .hov,.cm .node:focus-visible .hov{opacity:1}
 .cm .lbl{font:600 2.7px Georgia,serif;fill:#f6ecd0;stroke:#000;stroke-width:.7px;paint-order:stroke;pointer-events:none}
@@ -93,3 +93,8 @@
 .cm-find button{background:#1a140c;border:1px solid #5a4a2a;color:#e8d4a0;padding:.3rem .6rem;cursor:pointer;font:inherit;border-radius:2px}
 .cm-find button:hover{border-color:#c9a35a}
 .cm-found{font-size:.82rem;color:#d9c48c;white-space:nowrap}
+
+/* fire glow behind each castle in the rendered view: opacity and scale only, off for reduced motion */
+.cm-fire{mix-blend-mode:screen;transform-box:fill-box;transform-origin:center;animation:cmfl 2.8s ease-in-out infinite alternate;pointer-events:none}
+@keyframes cmfl{0%{opacity:.6;transform:scale(.93)}45%{opacity:.95;transform:scale(1.05)}100%{opacity:.7;transform:scale(.98)}}
+@media (prefers-reduced-motion:reduce){.cm-fire{animation:none;opacity:.8}}
