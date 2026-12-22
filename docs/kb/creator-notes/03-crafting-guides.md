@@ -116,7 +116,7 @@ Added to the site tablet crafting guide on 2026-12-22.
 - Site guide: `amulet-spirit-cycling-profit.mdx`.
 
 ## L. League materials, general crafting guide (2026-12-22)
-Added a "League materials" section and a flow step to `rare-crafting-basics.mdx` and rewrote `crimson-iron-and-forgemarks.mdx`. Facts, prices and source conflicts are in `../crafting-currencies.md`. Open: where each material drops (only "treasury rooms in castles" is stated), whether base reroll metals have an item level 64 limit, and the exact Bloodforged mod lists per item (poe2crafting.com has them; not copied).
+Added a "League materials" section and a flow step to `rare-crafting-basics.mdx` and rewrote `crimson-iron-and-forgemarks.mdx`. Facts, prices and source conflicts are in `../crafting-currencies.md`. Open: where each material drops (only "treasury rooms in castles" is stated),  the exact Bloodforged mod lists per item (poe2crafting.com has them; not copied).
 
 ## H. Not covered (no transcript)
 Lolcohol forgemark daggers, Mattjestic 2-socket gem crafts, GhazzyTV breach minion crafting, SaVeQ minion belt crafts, animeprincess caster crafts. See 00-README for ids. The Vaal-socket gamble from Mattjestic bnM6vFfedGY is in the investing notes.

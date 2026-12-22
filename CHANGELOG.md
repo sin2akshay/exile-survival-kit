@@ -6,6 +6,7 @@
 ## 0.25.0 (2026-12-22)
 - General crafting guide (Rare crafting basics): new "League materials" table and a flow step for Forgemarks, Bloodvials and the Reforging Bench.
 - Crimson Iron and Forgemarks guide rewritten: bench unlock, full material table by item and tier (Forgemark, Greater, Perfect, Upgrading, jewel), step by step, Bloodvials with pool sizes, where they drop, price guide and when to use which. Fixed the vial name (Sevira) and the wrong "reveals" wording.
+- Plain Forgemarks now say they work on items of item level 64 or lower; Greater and Perfect set mod level 35+ and 50+ (checked on poe2db and the PoE2 wiki).
 - KB: `crafting-currencies.md` league materials section, creator notes section L.
 
 ## 0.24.0 (2026-12-22)
