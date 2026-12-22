@@ -1,15 +1,15 @@
 """Palace and fortress builders (the timber keep lives in valako.py). All built around the origin on flat ground."""
-import math
+import math, random
 import bpy
 import valako as V
 from valako import box, cyl, cone, assign, smooth, tex_mat, solid, rng
 
-BRICK = tex_mat("obj_brick", "brick_wall_02", 0.3, 1.2, tint=(0.62, 0.26, 0.16, 1), tint_mix=0.95)
-SAND_STONE = tex_mat("obj_sandstone", "brick_wall_02", 0.18, 1.0, tint=(0.66, 0.46, 0.33, 1), tint_mix=0.95)
+BRICK = tex_mat("obj_brick", "brick_wall_02", 0.3, 1.2, tint=(0.40, 0.085, 0.06, 1), tint_mix=0.97)
+SAND_STONE = tex_mat("obj_sandstone", "brick_wall_02", 0.18, 1.0, tint=(0.46, 0.30, 0.22, 1), tint_mix=0.95)
 DARK = tex_mat("obj_darkstone", "rock_boulder_cracked", 0.3, 1.5, tint=(0.17, 0.17, 0.2, 1), tint_mix=1.0, sat=0.15)
 DARK2 = tex_mat("obj_darkstone2", "rock_face", 0.12, 1.5, tint=(0.15, 0.15, 0.18, 1), tint_mix=1.0, sat=0.15)
 ROOF_D = solid("roofd", (0.035, 0.035, 0.045, 1), 0.95)
-DOME_M = tex_mat("obj_dome", "brick_wall_02", 0.5, 1.0, tint=(0.5, 0.13, 0.08, 1), tint_mix=0.95)
+DOME_M = tex_mat("obj_dome", "brick_wall_02", 0.5, 1.0, tint=(0.30, 0.045, 0.035, 1), tint_mix=0.97)
 DARKWIN = solid("darkwin", (0.01, 0.01, 0.015, 1), 0.4)
 
 
@@ -44,18 +44,20 @@ def onion_tower(x, y, z, r, h):
     return out
 
 
-def palace():
+def palace(v=0):
+    R = random.Random(100 + v)
     parts = []
+    th = 9.5 + R.random() * 2.5; dr = 4.6 + R.random() * 1.4; side = v != 1
     parts.append(box((0, 0, 1.0), (26, 19, 2.0), SAND_STONE))                 # plinth
     parts.append(box((0, 0, 5.2), (21, 14, 6.4), BRICK))                      # hall
     parts.append(box((0, 0, 9.0), (15, 10, 1.2), SAND_STONE))                 # parapet band
     for sx in (-1, 1):
         for sy in (-1, 1):
-            parts += onion_tower(sx * 10.6, sy * 7.4, 2.0, 2.2, 10.5)
-    parts += [cyl((0, 0, 11.5), 4.6, 5.0, BRICK, 24)]                         # central drum
-    parts += ribbed_dome(0, 0, 14.0, 5.4, DOME_M, 16)
-    for sx in (-1, 1):                                                        # side domes
-        parts += ribbed_dome(sx * 6.2, 0, 10.0, 3.0, DOME_M, 10)
+            parts += onion_tower(sx * 10.6, sy * 7.4, 2.0, 2.0 + 0.5 * R.random(), th + (sy > 0) * 1.5 * R.random())
+    parts += [cyl((0, 0, 11.5), dr, 5.0, BRICK, 24)]                         # central drum
+    parts += ribbed_dome(0, 0, 14.0, dr + 0.8, DOME_M, 16)
+    for sx in ((-1, 1) if side else (1,)):                                    # side domes
+        parts += ribbed_dome(sx * 6.2, 0, 10.0, 3.0 + 0.6 * R.random(), DOME_M, 10)
     for i in range(5):                                                         # entrance arches + steps
         x = (i - 2) * 3.4
         parts.append(box((x, -7.15, 4.6), (1.6, 0.4, 3.4), DARKWIN))
@@ -89,7 +91,8 @@ def round_tower(x, y, z, r, h, mat, roof=False):
     return out
 
 
-def fortress():
+def fortress(v=0):
+    R = random.Random(200 + v)
     parts = []
     parts.append(box((0, 0, 0.7), (30, 24, 1.4), DARK2))
     # curtain wall: arc of segments facing the camera
@@ -100,13 +103,14 @@ def fortress():
         w.rotation_euler = (0, 0, a + math.pi / 2)
         parts.append(w)
     for i, a in enumerate((196, 225, 255, 285, 315, 344)):
-        r = math.radians(a)
-        parts += round_tower(math.cos(r) * 13.4, math.sin(r) * 10.9 + 1, 1.2, 2.6, 10 + (i % 2) * 2, DARK, roof=(i % 3 == 0))
+        r = math.radians(a + R.uniform(-4, 4))
+        parts += round_tower(math.cos(r) * 13.4, math.sin(r) * 10.9 + 1, 1.2, 2.3 + R.random() * 0.8, 8 + R.random() * 5, DARK, roof=(R.random() < 0.5))
     # keep
-    parts.append(box((0, 5, 7.5), (13, 9, 12), DARK))
-    parts.append(box((0, 5, 13.8), (13.8, 9.8, 0.9), DARK2))   # parapet slab
+    kw, kd, kh = 11 + R.random() * 4, 8 + R.random() * 3, 10 + R.random() * 5
+    parts.append(box((0, 5, 1.2 + kh / 2), (kw, kd, kh), DARK))
+    parts.append(box((0, 5, 1.2 + kh + 0.4), (kw + 0.8, kd + 0.8, 0.9), DARK2))   # parapet slab
     for sx in (-1, 1):
-        parts += round_tower(sx * 6.0, 5.0, 1.2, 2.2, 16, DARK, roof=True)
+        parts += round_tower(sx * (kw / 2 - 0.2), 5.0 + (R.random() - .5) * 2, 1.2, 2.0, kh + 3 + R.random() * 3, DARK, roof=True)
     for i in range(3):
         parts.append(box((-3 + i * 3, -0.1, 6), (0.7, 0.4, 1.5), DARKWIN))
     # courtyard fire

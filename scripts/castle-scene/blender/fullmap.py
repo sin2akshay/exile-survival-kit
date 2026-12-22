@@ -23,7 +23,7 @@ sc.render.resolution_x = WIDTH
 ELEV = 50.0
 # ---------- terrain fields (metres) ----------
 STEP = 2.5
-PADX, PADY = 150, 150
+PADX, PADY = 170, 380
 gx = np.arange(-PADX, WW + PADX + 1, STEP)
 gy = np.arange(-PADY, WH + PADY + 1, STEP)
 X, Y = np.meshgrid(gx, gy)
@@ -126,7 +126,7 @@ def tinted(node, col, f=1.0):
     nt.links.new(node.outputs["Color"], m.inputs["Color1"]); return m
 
 
-sandc = tinted(timg("coast_sand_rocks_02", "diff", "sRGB"), (0.78, 0.7, 0.52, 1))
+sandc = tinted(timg("coast_sand_rocks_02", "diff", "sRGB"), (0.62, 0.58, 0.48, 1))
 grassc = tinted(timg("forest_ground_04", "diff", "sRGB"), (0.13, 0.27, 0.08, 1))
 rockc = tinted(timg("rock_face", "diff", "sRGB"), (0.4, 0.4, 0.43, 1))
 attrn = nt.nodes.new("ShaderNodeVertexColor"); attrn.layer_name = "cw"
@@ -196,8 +196,10 @@ def finish_master(name, parts):
 bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 0, 0))
 flat = bpy.context.active_object
 V.ground = flat; V._BVH.clear()
-masters["palace"] = finish_master("palace", S.palace()); lap("palace")
-masters["fortress"] = finish_master("fortress", S.fortress()); lap("fortress")
+for vi in range(3):
+    masters[f"palace{vi}"] = finish_master(f"palace{vi}", S.palace(vi))
+    masters[f"fortress{vi}"] = finish_master(f"fortress{vi}", S.fortress(vi))
+lap("palace+fortress variants")
 vparts = V.valako(0, 0, 0)
 masters["timber"] = finish_master("timber", vparts); lap("timber")
 bpy.data.objects.remove(flat)
@@ -242,15 +244,18 @@ for k, (cx, cy) in pos.items():
     if k == 18:
         st = "timber"
     STYLE_BY[k] = st
-    o = masters[st].copy(); o.data = masters[st].data
+    mk = st if st == "timber" else f"{st}{(k * 7) % 3}"
+    o = masters[mk].copy(); o.data = masters[mk].data
     o.hide_render = False; o.hide_viewport = False
     sc.collection.objects.link(o)
     z = hz(cx, cy)
     o.location = (cx, cy, z)
     o.rotation_euler = (0, 0, math.radians((k * 37) % 40 - 20) if st != "timber" else math.radians(((k * 29) % 30) - 15))
     nn = min(math.hypot(cx - qx, cy - qy) for j, (qx, qy) in pos.items() if j != k)
-    s = max(1.0, min(2.0, nn * 0.92 / 27.0)) * (0.95 + ((k * 13) % 7) * 0.02)
-    o.scale = (s, s, s)
+    s = 0.92 + ((k * 13) % 7) * 0.025
+    if any(abs(cx - qx) < 52 and abs(cy - qy) < 60 for j, (qx, qy) in pos.items() if j != k):
+        s *= 0.82
+    o.scale = (-s if k % 2 else s, s, s)
     placed[k] = (cx, cy, z)
     bpy.ops.object.light_add(type="POINT", location=(cx, cy - 6, z + 5))
     L = bpy.context.active_object; L.data.energy = 1100; L.data.color = (1, 0.55, 0.22); L.data.shadow_soft_size = 2
@@ -295,14 +300,12 @@ lap(f"trees {n_trees}")
 
 # ---------- lighting and camera ----------
 w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
-bg = w.node_tree.nodes["Background"]; sky = w.node_tree.nodes.new("ShaderNodeTexSky")
-sky.sky_type = "MULTIPLE_SCATTERING"; sky.sun_elevation = math.radians(26); sky.sun_rotation = math.radians(210)
-sky.air_density = 1.2
-w.node_tree.links.new(sky.outputs["Color"], bg.inputs["Color"]); bg.inputs["Strength"].default_value = 0.14
+bg = w.node_tree.nodes["Background"]
+bg.inputs["Color"].default_value = (0.42, 0.5, 0.58, 1); bg.inputs["Strength"].default_value = float(os.environ.get("SKY", "0.6"))
 bpy.ops.object.light_add(type="SUN"); sun = bpy.context.active_object
-sun.rotation_euler = (math.radians(64), 0, math.radians(35)); sun.data.energy = 2.6
-sun.data.color = (1.0, 0.84, 0.64); sun.data.angle = math.radians(1.5)
-V.sc.view_settings.exposure = -0.85
+sun.rotation_euler = (math.radians(40), 0, math.radians(35)); sun.data.energy = float(os.environ.get("SUN", "1.9"))
+sun.data.color = (1.0, 0.94, 0.84); sun.data.angle = math.radians(14)      # big sun: soft, short shadows
+V.sc.view_settings.exposure = float(os.environ.get("EXPO", "-0.4"))
 
 bpy.ops.object.camera_add()
 cam = bpy.context.active_object
@@ -316,7 +319,7 @@ cam.data.clip_end = 3000
 sc.camera = cam
 visible_h = (WH * math.sin(math.radians(ELEV)) + 70 * math.cos(math.radians(ELEV)))
 aspect = (WW + 40) / visible_h
-sc.render.resolution_y = int(WIDTH / aspect)
+sc.render.resolution_y = int(WIDTH * 112 / 200)   # page view box is 200 x 112
 sc.cycles.samples = SAMPLES
 sc.cycles.use_denoising = True
 if REGION:

@@ -106,8 +106,15 @@ STONE = tex_mat("obj_stone", "rock_boulder_cracked", 0.22, 1.4, tint=(0.55, 0.56
 ROCKM = tex_mat("obj_rock", "rock_face", 0.07, 1.6, tint=(0.62, 0.64, 0.68, 1), tint_mix=0.5)
 GRASS = tex_mat("obj_grass", "forest_ground_04", 0.06, 1.0, tint=(0.28, 0.5, 0.17, 1), tint_mix=1.0)
 SNOW = solid("snow", (0.8, 0.84, 0.9, 1), 0.7)
-FOLIAGE = solid("foliage", (0.05, 0.11, 0.045, 1), 0.85)
-FOLIAGE2 = solid("foliage2", (0.1, 0.14, 0.04, 1), 0.85)
+def foliage(name, a, b):
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree
+    oi = nt.nodes.new("ShaderNodeObjectInfo"); mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"
+    mx.inputs["A"].default_value = a; mx.inputs["B"].default_value = b
+    nt.links.new(oi.outputs["Random"], mx.inputs["Factor"])
+    bs = nt.nodes["Principled BSDF"]; nt.links.new(mx.outputs["Result"], bs.inputs["Base Color"]); bs.inputs["Roughness"].default_value = 0.9
+    return m
+FOLIAGE = foliage("foliage", (0.012, 0.03, 0.012, 1), (0.04, 0.06, 0.015, 1))
+FOLIAGE2 = foliage("foliage2", (0.02, 0.04, 0.012, 1), (0.07, 0.07, 0.015, 1))
 BARK = solid("bark", (0.07, 0.045, 0.03, 1), 0.95)
 FIRE = solid("fire", (1, 0.45, 0.1, 1), 0.5, emit=(1, 0.42, 0.08, 1), strength=60)
 TENT = solid("tent", (0.45, 0.4, 0.3, 1), 0.9)
@@ -474,13 +481,13 @@ def build_tree_variants():
                 c.rotation_euler = ((rng.random() - .5) * .12, (rng.random() - .5) * .12, rng.random() * 6)
                 parts.append(c)
         else:  # broadleaf: clumped icospheres
-            for j in range(9):
-                bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=0.9 + rng.random() * 0.6,
+            for j in range(14):
+                bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=0.55 + rng.random() * 0.55,
                                                        location=((rng.random() - .5) * 2.6, (rng.random() - .5) * 2.6, h * 0.75 + rng.random() * 1.8))
                 s = bpy.context.active_object
                 assign(s, FOLIAGE2 if j % 2 else FOLIAGE)
                 tn = bpy.data.textures.new("lf", "CLOUDS"); tn.noise_scale = 0.5
-                dmm = s.modifiers.new("d", "DISPLACE"); dmm.texture = tn; dmm.strength = 0.7
+                dmm = s.modifiers.new("d", "DISPLACE"); dmm.texture = tn; dmm.strength = 1.1
                 smooth(s)
                 parts.append(s)
         for p in parts:

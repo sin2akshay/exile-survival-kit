@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
-import type { HeightBy } from "./Castle3D";
 import CastleBoard from "./CastleBoard";
 import CastleHero from "./CastleHero";
 import CastleBriefing from "./CastleBriefing";
@@ -12,6 +11,7 @@ interface Props { base: string; art: string; guide: string }
 const OV = [["strength", "Strength gauges"], ["front", "Frontlines"], ["fresh", "Fresh captures"], ["attack", "Under attack"]] as const;
 type OvKey = (typeof OV)[number][0];
 const W = 200, H = 112;
+const TR = 4, TC = 8; // tiles of the rendered scene
 const nm = (i: number) => (names as Record<string, string>)[String(i)];
 const title = (i: number) => nm(i) ?? `Castle ${i}`;
 
@@ -45,9 +45,8 @@ export default function CastleMap({ base, art, guide }: Props) {
   const [sortBy, setSortBy] = useState<"name" | "owner" | "power" | "cmdr" | "held">("power");
   const [asc, setAsc] = useState(false);
   const [lf, setLf] = useState<Faction | null>(null);
-  const [mode, setMode] = useState<"2d" | "3d">("2d");
-  const [C3, setC3] = useState<any>(null);
-  const [heightBy, setHeightBy] = useState<HeightBy>("garrison");
+  const [mode, setMode] = useState<"map" | "scene">("map");
+  const [scene, setScene] = useState<{ pos: Map<number, number[]>; style: Map<number, string> } | null>(null);
   const [win, setWin] = useState<24 | 168>(24);
   const [view, setView] = useState({ k: 1, x: 0, y: 0 });
   const svgRef = useRef<SVGSVGElement>(null);
@@ -59,12 +58,19 @@ export default function CastleMap({ base, art, guide }: Props) {
     get(`${DATA}/now.json`).then((d) => { setNow(d); setLive(true); }).catch(() => get(`${base}/data/castles-sample.json`).then(setNow).catch(() => {}));
     get(`${DATA}/history.json`).then(setHist).catch(() => {});
   }, []);
-  useEffect(() => { if (mode === "3d" && !C3) import("./Castle3D").then((m) => setC3(() => m.default)).catch(() => setMode("2d")); }, [mode]);
+  useEffect(() => {
+    fetch(`${base}/data/scene-layout.json`).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => {
+      const pos = new Map<number, number[]>(), style = new Map<number, string>();
+      for (const [k, v] of Object.entries(d.castles as Record<string, [number, number, string]>)) { pos.set(+k, [v[0] * W, v[1] * H]); style.set(+k, v[2]); }
+      setScene({ pos, style }); setMode("scene");
+    }).catch(() => {});
+  }, []);
   const pick = (f: Faction | null) => { setMe(f); try { f ? localStorage.setItem("ck-castle-faction", f) : localStorage.removeItem("ck-castle-faction"); } catch {} };
 
   const cs = now?.data ?? [];
   const g = useMemo(() => graph(cs), [now]);
-  const pos = useMemo(() => (cs.length ? layout(cs) : new Map<number, number[]>()), [now]);
+  const flatPos = useMemo(() => (cs.length ? layout(cs) : new Map<number, number[]>()), [now]);
+  const pos = mode === "scene" && scene ? scene.pos : flatPos;
 
   // Zoom around a point (svg units), clamped so the map never leaves the frame.
   const zoomAt = (cx: number, cy: number, f: number) => setView((v) => {
@@ -152,9 +158,8 @@ export default function CastleMap({ base, art, guide }: Props) {
             {OV.map(([k, n]) => <button class={`chip ${ov[k] ? "on" : ""}`} aria-pressed={ov[k]} onClick={() => setOv({ ...ov, [k]: !ov[k] })}>{n}</button>)}
           </div>
           <div class="cm-mode" role="group" aria-label="View">
-            <button class={mode === "2d" ? "on" : ""} aria-pressed={mode === "2d"} onClick={() => setMode("2d")}>2D map</button>
-            <button class={mode === "3d" ? "on" : ""} aria-pressed={mode === "3d"} onClick={() => setMode("3d")}>3D view</button>
-            {mode === "3d" && <label>Tower height <select value={heightBy} onChange={(e) => setHeightBy((e.target as HTMLSelectElement).value as HeightBy)}><option value="garrison">Garrison (commanders)</option><option value="strength">Strength</option><option value="softness">Softness (easy targets tall)</option></select></label>}
+            <button class={mode === "scene" ? "on" : ""} aria-pressed={mode === "scene"} disabled={!scene} onClick={() => setMode("scene")}>3D view</button>
+            <button class={mode === "map" ? "on" : ""} aria-pressed={mode === "map"} onClick={() => setMode("map")}>Game map</button>
           </div>
           <div class="cm-find" role="search">
             <input type="search" value={q} placeholder="Find a player, castle name or number" aria-label="Find on the map"
@@ -166,12 +171,18 @@ export default function CastleMap({ base, art, guide }: Props) {
           <div class="cm-meta">{cs.length} castles · {attacked.length} under attack · {live ? `updated ${updMin} min ago` : "sample snapshot"}</div>
         </div>
         <div class="cm-map" onMouseLeave={() => setTip(null)}>
-          {mode === "3d" ? (C3 ? <C3 cs={cs} pos={pos} g={g} art={art} clock={clock} heightBy={heightBy} sel={sel} fac={fac} targets={targetSet} mine={me} ov={ov} labelFor={(c: Castle) => nm(c.index) ?? `#${c.index}`} onSelect={setSel} onHover={(i: number | null, x: number, y: number) => setTip(i === null ? null : { i, x, y })} /> : <p class="cm-load3">Loading the 3D view…</p>) : null}
-          <svg style={mode === "3d" ? "display:none" : ""} ref={svgRef} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Map of the castles, coloured by faction"
+          <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Map of the castles, coloured by faction"
             onPointerDown={down as any} onPointerMove={move as any} onPointerUp={up as any} onPointerCancel={up as any} onDblClick={(e: any) => { const [x, y] = toSvg(e); zoomAt(x, y, 1.8); }}>
             <defs><filter id="cmglow"><feGaussianBlur stdDeviation="1.2" /></filter><radialGradient id="cmvig" cx="50%" cy="50%" r="75%"><stop offset="55%" stop-color="#000" stop-opacity="0" /><stop offset="100%" stop-color="#000" stop-opacity=".65" /></radialGradient></defs>
             <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
-              <image href={`${art}/terrain.webp`} x="0" y="0" width={W} height={H} preserveAspectRatio="none" />
+              {mode === "scene" ? <>
+                <image href={`${art}/scene/overview.webp`} x="0" y="0" width={W} height={H} preserveAspectRatio="none" />
+                {view.k >= 1.8 && Array.from({ length: TR * TC }, (_, n) => {
+                  const r = Math.floor(n / TC), c = n % TC, x = (c * W) / TC, y = (r * H) / TR, w = W / TC, h = H / TR;
+                  const vx0 = -view.x / view.k, vy0 = -view.y / view.k, vx1 = vx0 + W / view.k, vy1 = vy0 + H / view.k;
+                  return x + w > vx0 && x < vx1 && y + h > vy0 && y < vy1 ? <image key={n} href={`${art}/scene/t_${r}_${c}.webp`} x={x} y={y} width={w + 0.05} height={h + 0.05} preserveAspectRatio="none" /> : null;
+                })}
+              </> : <image href={`${art}/terrain.webp`} x="0" y="0" width={W} height={H} preserveAspectRatio="none" />}
               {cs.flatMap((c) => c.adjacent_castle_indices.filter((j) => j > c.index && g.by.has(j)).map((j) => {
                 const o = g.by.get(j)!, p = pos.get(c.index)!, q = pos.get(j)!, fr = o.faction !== c.faction && ov.front;
                 return <line x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke={fr ? "#ff5a3a" : "#e8d8b0"} stroke-opacity={fr ? 0.95 : 0.5} stroke-width={fr ? 0.7 : 0.4} stroke-dasharray={fr ? "2 1" : "1 1.2"} />;
@@ -181,7 +192,7 @@ export default function CastleMap({ base, art, guide }: Props) {
                 const k = 0.92 + Math.min(0.3, Math.log10(1 + c.commanders) * 0.13), r = 3.9, a = c.relative_strength * Math.PI * 2, hue = Math.round(120 * (1 - softness(c)));
                 const tg = targetSet.has(c.index), mineHere = me && c.faction === me;
                 return (
-                  <g class="node" transform={`translate(${p[0]} ${p[1]}) scale(${k})`} opacity={dim ? 0.18 : 1} tabIndex={0} role="button" aria-label={`Castle ${c.index}, ${c.faction}, strength ${Math.round(c.relative_strength * 100)} percent, ${c.commanders} commanders`}
+                  <g class="node" transform={`translate(${p[0]} ${p[1]}) scale(${k * (mode === "scene" ? 0.52 : 1)})`} opacity={dim ? 0.18 : 1} tabIndex={0} role="button" aria-label={`Castle ${c.index}, ${c.faction}, strength ${Math.round(c.relative_strength * 100)} percent, ${c.commanders} commanders`}
                     onClick={() => click(c.index)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setSel(c.index)}
                     onMouseMove={(e) => { const b = (e.currentTarget as SVGGElement).ownerSVGElement!.getBoundingClientRect(); setTip({ i: c.index, x: e.clientX - b.left, y: e.clientY - b.top }); }}>
                     {ov.fresh && h < 24 && <circle r="6.6" fill="#ffd9a0" opacity={0.18 + 0.5 * (1 - h / 24)} filter="url(#cmglow)" />}
@@ -193,10 +204,16 @@ export default function CastleMap({ base, art, guide }: Props) {
                       <circle r={r} fill="none" stroke="#000" stroke-opacity=".55" stroke-width="1" />
                       <path d={`M0 ${-r}A${r} ${r} 0 ${a > Math.PI ? 1 : 0} 1 ${(Math.sin(a) * r).toFixed(2)} ${(-Math.cos(a) * r).toFixed(2)}`} fill="none" stroke={`hsl(${hue} 72% 50%)`} stroke-width=".85" stroke-linecap="round" />
                     </>}
-                    <circle r="3.3" fill={COL[c.faction]} opacity=".32" filter="url(#cmglow)" />
-                    <circle r="2.78" fill="none" stroke={COL[c.faction]} stroke-width={mineHere ? 0.9 : 0.6} />
-                    <image href={`${art}/castle.webp`} x="-3.5" y="-3.5" width="7" height="7" />
-                    <image class="hov" href={`${art}/castle-hover.webp`} x="-3.5" y="-3.5" width="7" height="7" />
+                    <circle r="4.4" fill="transparent" />
+                    {mode === "scene" ? <>
+                      <circle r="3.6" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="1.5" />
+                      <circle r="3.6" fill="none" stroke={COL[c.faction]} stroke-width={mineHere ? 1.1 : 0.8} stroke-opacity=".95" />
+                    </> : <>
+                      <circle r="3.3" fill={COL[c.faction]} opacity=".32" filter="url(#cmglow)" />
+                      <circle r="2.78" fill="none" stroke={COL[c.faction]} stroke-width={mineHere ? 0.9 : 0.6} />
+                      <image href={`${art}/castle.webp`} x="-3.5" y="-3.5" width="7" height="7" />
+                      <image class="hov" href={`${art}/castle-hover.webp`} x="-3.5" y="-3.5" width="7" height="7" />
+                    </>}
                     {sel === c.index && <circle r="5" fill="none" stroke="#fff" stroke-width=".5" />}
                     <text y="6.4" text-anchor="middle" class="lbl">{view.k >= 2.2 && nm(c.index) ? nm(c.index) : c.index}</text>
                   </g>
@@ -205,12 +222,12 @@ export default function CastleMap({ base, art, guide }: Props) {
             </g>
             <rect width={W} height={H} fill="url(#cmvig)" pointer-events="none" />
           </svg>
-          {mode === "2d" && <div class="cm-zoom">
+          <div class="cm-zoom">
             <button aria-label="Zoom in" onClick={() => zoomAt(W / 2, H / 2, 1.4)}>+</button>
             <button aria-label="Zoom out" onClick={() => zoomAt(W / 2, H / 2, 1 / 1.4)}>−</button>
             <button aria-label="Reset view" onClick={() => setView({ k: 1, x: 0, y: 0 })}>⌂</button>
-          </div>}
-          <p class="cm-hint">{mode === "3d" ? "Drag to rotate, scroll or pinch to zoom, right-drag to pan, click a castle for details" : "Scroll or pinch to zoom, drag to pan, click a castle for details"}</p>
+          </div>
+          <p class="cm-hint">Scroll or pinch to zoom, drag to pan, click a castle for details</p>
           {tip && g.by.get(tip.i) && <Tip c={g.by.get(tip.i)!} x={tip.x} y={tip.y} clock={clock} hostile={hostile(g.by.get(tip.i)!)} />}
           {selC && (
             <div class="cm-det">

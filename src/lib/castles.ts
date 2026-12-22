@@ -82,19 +82,3 @@ export const FULL_POWER = 910000;
 export const power = (c: Castle) => Math.round(c.relative_strength * FULL_POWER);
 
 export const MAP_W = 200, MAP_H = 112;
-/** Map positions in a 200 x 112 space: the game's own castle coordinates, with overlapping castles spread apart so each has room. */
-export function layoutCastles(cs: Castle[]) {
-  const xs = cs.map((c) => c.block_x), ys = cs.map((c) => c.block_y);
-  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-  const home = new Map(cs.map((c) => [c.index, [16 + ((c.block_x - x0) / (x1 - x0)) * 168, 14 + ((y1 - c.block_y) / (y1 - y0)) * 84]]));
-  const pos = new Map([...home].map(([k, v]) => [k, [...v]]));
-  for (let it = 0; it < 500; it++) {
-    for (let a = 0; a < cs.length; a++) for (let b = a + 1; b < cs.length; b++) {
-      const p = pos.get(cs[a].index)!, q = pos.get(cs[b].index)!;
-      let dx = q[0] - p[0], dy = q[1] - p[1]; const d = Math.hypot(dx, dy) || 0.01;
-      if (d < 11) { const f = (11 - d) / 4; dx /= d; dy /= d; p[0] -= dx * f; p[1] -= dy * f; q[0] += dx * f; q[1] += dy * f; }
-    }
-    for (const c of cs) { const p = pos.get(c.index)!, h = home.get(c.index)!; p[0] = Math.max(8, Math.min(MAP_W - 8, p[0] + (h[0] - p[0]) * 0.008)); p[1] = Math.max(8, Math.min(MAP_H - 10, p[1] + (h[1] - p[1]) * 0.008)); }
-  }
-  return pos;
-}
