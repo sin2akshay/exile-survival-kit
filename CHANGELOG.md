@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.25.0 (2026-12-22)
+- General crafting guide (Rare crafting basics): new "League materials" table and a flow step for Forgemarks, Bloodvials and the Reforging Bench.
+- Crimson Iron and Forgemarks guide rewritten: bench unlock, full material table by item and tier (Forgemark, Greater, Perfect, Upgrading, jewel), step by step, Bloodvials with pool sizes, where they drop, price guide and when to use which. Fixed the vial name (Sevira) and the wrong "reveals" wording.
+- KB: `crafting-currencies.md` league materials section, creator notes section L.
+
 ## 0.24.0 (2026-12-22)
 - New crafting guide: Spirit cycling on +3 level amulets (SaVeQ, XTheFarmerX): Auric Gold fractures two prefixes, then desecrate with the Sinistral Necromancy omen and cycle with a cheap alloy until Spirit. Includes base checklist, building your own base, odds and cost, and pricing. Linked to the other amulet guides.
 - KB: creator notes crafting section K.

@@ -1,48 +1,86 @@
 ---
 title: Crimson Iron and Forgemarks (league mechanic)
-summary: Conquerors of Wraeclast materials that reforge a mod as Fractured, upgrade a chosen mod, or add a Bloodmark.
+summary: "The Conquerors of Wraeclast reforging materials: which metal, hide or gold fits each item, how a mark turns into a fractured mod, and when Bloodvials beat them."
 difficulty: advanced
 itemTypes: [Weapons, Armour, Jewellery]
 icon: fracturing-orb
 validFor: "1.0"
-checked: 2026-12-21
+checked: 2026-12-22
 confidence: consensus
 sources:
   - { title: "Belton: Forgemarks and Blood Marks explained (YouTube, 14 Dec 2026)", url: "https://youtu.be/IA2DFEFVfP4", note: "mechanics, tiers and the vial matrix" }
   - { title: "poe2db: Sanguine Iron and Sanguar Thread", url: "https://poe2db.tw/us/Sanguine_Iron", note: "checked: Sanguine Iron applies a Greater Forgemark to a weapon or quiver; Sanguar Thread applies an Upgrading Forgemark to armour or a belt" }
+  - { title: "outputlag: Forgemarks and reforging", url: "https://outputlag.com/guides/path-of-exile-2-forgemarks-crimson-copper-iron-reforging/", note: "tier table, restrictions, bench unlock" }
+  - { title: "poe2crafting.com: Reforging Bench guide", url: "https://poe2crafting.com/guides/poe2-reforging-bench-forgemarks", note: "Bloodforged chances per item, resolve rules" }
+  - { title: "ConquestCapped: fractured reforging", url: "https://conquestcapped.com/guides/path-of-exile-2/fractured-reforging/", note: "prices, vials, restrictions" }
   - { title: "outputlag: PoE2 1.0 crafting guide", url: "https://outputlag.com/guides/path-of-exile-2-how-to-craft-1-0-crafting-guide/", note: "essence numbers, omens, desecration, Crimson Iron, quality" }
 ---
 import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
 
-## Reforging with iron, hide and gold
+Forgemarks let you pick a mod you don't want and swap it for a random new one that is **fractured**, so Chaos Orbs, Annulments and other crafts can't touch it afterwards. Bloodvials do the same with a special suffix you can't get any other way.
 
-Reforging at Varric's bench reveals a **random Fractured mod** that Chaos Orbs can't remove. The material depends on the item:
+## Unlock the bench
 
-| Item | Base, Greater, Perfect material |
+Finish the Act 1 quest **Forged in Blood**: open the switch on the pillar by the Blood Basin in the Mausoleum of the Praetor, kill the Sanguar Acolyte, and bring the Reforging Hammer to Varric in Clearfell Encampment. You reforge at Varric's Reforging Bench. The Forgemaster's Bench is a different bench and does not reveal marks.
+
+## Pick the material
+
+| Item | Forgemark | Greater (mod level 35+) | Perfect (mod level 50+) | Upgrading |
+|---|---|---|---|---|
+| Weapon or quiver | <Currency slug="crimson-iron" /> | Sanguine Iron | Sovereign Iron | Sanguar Resin |
+| Armour or belt | Scarlet Hide | Incurable Hide | Undying Hide | Sanguar Thread |
+| Amulet or ring | Vermilion Gold | Auric Gold | Eternal Gold | Sanguar Oil |
+| Rare jewel | Raw Bloodstone | none | none | none |
+
+- **Forgemark, Greater and Perfect** replace a mod of your choice with a random fractured mod from the item's normal pool, on the same side (prefix or suffix). Greater and Perfect only remove the low-tier results. They don't change which mods are likely.
+- **Upgrading Forgemarks** keep the mod and raise it one tier, then fracture it. They only work on items of level 35 or lower and only drop in Acts 1 and 2.
+- Raw Bloodstone only works on Rare jewels.
+
+## Do it
+
+1. Unequip the item. It must be a Rare.
+2. Right-click the material, then left-click the item and choose the mod to replace. Repeat for every bad mod. You can mark as many as you like.
+3. Reforge once at Varric's bench. Every mark turns into a random fractured mod at the same time.
+4. Finish the rest of the item. The fractured mods stay.
+
+<Callout kind="warn" title="One reforge per item">
+An item with any fractured mod can't be marked again, and items fractured with a Fracturing Orb or by Essence of the Breach can't be reforged. Mark every unwanted mod before you reforge, and fill the open slots afterwards.
+</Callout>
+
+- Mark your worst or dead mods. A mark never improves the mod it replaces, except Upgrading marks.
+- Save Greater and Perfect materials for gear you plan to keep. A bad roll is locked in.
+- A mod from the same group as one already on the item can't roll, which slightly helps the odds.
+- Desecrated mods can't be fractured.
+
+## Bloodvials
+
+A Bloodvial replaces one **suffix** with a Bloodmark. At the bench it becomes a fractured **Bloodforged** mod. Only one Bloodmark fits on an item, it can't go on a prefix, and the base needs item level 65 or higher.
+
+| Vial | Fits |
 |---|---|
-| Weapon or quiver | Crimson Iron, Sanguine Iron, Sovereign Iron |
-| Armour or belt | Scarlet Hide, Incurable Hide, Undying Hide |
-| Amulet or ring | Vermilion Gold, Auric Gold, Eternal Gold |
-| Jewel | Raw Bloodstone (no higher tiers) |
+| <Currency slug="bloodvial-of-komaki" /> | Weapon or quiver |
+| <Currency slug="bloodvial-of-eldra" /> | Helmet, gloves, boots, body armour |
+| Bloodvial of Rithva | Amulet or ring |
+| Bloodvial of Sevira | Amulet or belt |
 
-These drop at drop level 30. Some castles drop a material that replaces unwanted mods with Fractured ones.
+Each item type has its own short list of Bloodforged mods, all equally likely: boots, helmets, crossbows, staves, wands and one-hand swords have 3, bows, daggers, gloves, maces, spears and two-hand swords have 4, rings have 5, belts have 8 and amulets have 9. Short lists make Bloodvials the most reliable way to land a specific result. Many of the mods grant skills or effects you can't roll anywhere else.
 
-## Forgemarks and Bloodvials
+Examples: vampiric sandstorms on a sword, poison on hit or repeated attacks on a bow, moonbeams on spears and staves, an extra charm slot on a belt, Spellslinger on an amulet.
 
-- **Upgrading Forgemarks** (Sanguar Resin, Thread, Oil) raise a chosen mod by one tier at the bench.
-- **Bloodvials** place a Bloodmark in place of a suffix: Komaki for weapons, Eldra for armour, Rithva for amulets and rings, Sevira for amulets and belts.
+## Where they come from
 
-## Suggested use
+All of these drop from treasury rooms in conquered fortifications and castles, and sell on the Currency Exchange. Greater, Perfect and Bloodvial materials are much rarer. As a guide to prices, at the start of the league Crimson Iron was about 1 Exalted Orb, Auric Gold about 80 Exalted Orbs, Eternal Gold about 3 Divine Orbs and a Bloodvial of Sevira about 2.5 Divine Orbs. Check live prices before you buy.
 
-League tip: reforge the weapon's worst mod with Crimson Iron, then Chaos the rest.
+## Which one to use
 
-## Forgemark and Blood Mark details
-- **Upgrading Forgemarks** work only on items of level 35 or lower. They raise a chosen modifier's tier, then fracture it.
-- **Forgemarks** come in three tiers (weapon or quiver, armour or belt, amulet or ring). They swap a bad modifier for a random one of a limited level (64, 35 and 50 respectively), then fracture it. Several marks can sit on one item and resolve together at the reforging bench. They cannot go on an already fractured item. They work on Magic items and jewels.
-- **Blood Marks** (from Bloodvials) place a chosen suffix that you can't get elsewhere. It is always a suffix, always fractured, and only one is allowed per item. It is exclusive with other fractures and the Essence of the Breach quality fracture.
-- **Vial matrix:** Komaki for weapons, Eldra for armour, Rithva for amulets and rings, and Saveraa for amulets and belts.
-- **Use:** it bridges the gap for players who do not chase perfection (two fractured mods, chaos spam, an essence and a desecrate give five good mods), but adds nothing at the very top.
+- **Budget crafts:** Crimson Iron, Scarlet Hide or Vermilion Gold on the worst mod, then Chaos and an essence. Two fractured mods plus a desecrated mod give you five good mods without chasing perfection.
+- **Dead prefixes on an amulet:** two Auric Gold clear two prefixes before you cycle desecrated mods. See [Spirit cycling on +3 level amulets](../amulet-spirit-cycling-profit/).
+- **A weapon with a suffix slot to spare:** a Bloodvial of Komaki for a mod nobody else has.
+- **Mirror-tier items:** these add nothing at the very top.
 
 ## References
-- Belton, [Forgemarks and Blood Marks explained](https://youtu.be/IA2DFEFVfP4) (14 Dec 2026): Upgrading Forgemarks [0:51](https://youtu.be/IA2DFEFVfP4?t=51), Forgemarks [1:56](https://youtu.be/IA2DFEFVfP4?t=116), assessment [4:10](https://youtu.be/IA2DFEFVfP4?t=250), Blood Marks [13:08](https://youtu.be/IA2DFEFVfP4?t=788), vial matrix [17:15](https://youtu.be/IA2DFEFVfP4?t=1035).
-- [poe2db: Sanguine Iron and Sanguar Thread](https://poe2db.tw/us/Sanguine_Iron), [outputlag: PoE2 1.0 crafting guide](https://outputlag.com/guides/path-of-exile-2-how-to-craft-1-0-crafting-guide/).
+- [outputlag: Forgemarks and reforging](https://outputlag.com/guides/path-of-exile-2-forgemarks-crimson-copper-iron-reforging/): tiers, restrictions, bench unlock.
+- [poe2crafting.com: Reforging Bench guide](https://poe2crafting.com/guides/poe2-reforging-bench-forgemarks) and [ConquestCapped: fractured reforging](https://conquestcapped.com/guides/path-of-exile-2/fractured-reforging/): mod lists per item, prices, vials.
+- poe2db item pages: [Crimson Iron](https://poe2db.tw/us/Crimson_Iron), [Auric Gold](https://poe2db.tw/us/Auric_Gold), [Sanguine Iron](https://poe2db.tw/us/Sanguine_Iron), [Sovereign Iron](https://poe2db.tw/us/Sovereign_Iron), [Bloodvial of Komaki](https://poe2db.tw/us/Bloodvial_of_Komaki).
+- Belton, [Forgemarks and Blood Marks explained](https://youtu.be/IA2DFEFVfP4) (14 Dec 2026): vial examples [22:55](https://youtu.be/IA2DFEFVfP4?t=1375).
