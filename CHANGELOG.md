@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.29.0 (2026-12-22)
+- Castles page: the map now has a rendered "3D view": a path-traced picture of the whole map (three castle styles with variants, forest, lakes, ridges, camps and firelight) that zooms in through tiles. It replaces the live three.js view, which was slow and plain. The "Game map" view stays.
+- Castles are spread on the real block grid with a clear strip of land around each, so they no longer overlap.
+- New search box above the map: type a player, castle name or number to highlight every match (Enter zooms to them). It also filters the castle cards.
+- Castle 93 is Greatwolf Garrison (matched from a hover tooltip screenshot).
+- Render pipeline and notes: `scripts/castle-scene/blender/` and `docs/kb/castle-render.md`. Textures are CC0 from Poly Haven.
+
 ## 0.20.1 (2026-12-22)
 - Fix: tall item images no longer spill out of their square icon tiles on the farming list, home board and guides. Images are boxed inside the tile and keep their proportions.
 
