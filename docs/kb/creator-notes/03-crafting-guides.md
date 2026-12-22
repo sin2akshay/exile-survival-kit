@@ -96,5 +96,12 @@ Guide on the site: crafting/tablet-crafting-for-profit. Creator claims he made 5
 - Mod wording and ranges were checked on poe2db's Tablet page on 2026-12-22 (one pool for all tablet types, with prefix or suffix per row). "Increased omens" = Ritual Favours have increased chance to be Omens; "additional rerolls" = allow rerolling Favours additional times.
 - Not verified: how many of these Delirium/Abyss mod pairs are priced the same in later weeks; the Atlas passive names for the two requirement nodes.
 
+## J. More tablet crafting (BawLoch QBpjmvO_3sw; The_Benderr S7SbzomemL0, German)
+Added to the site tablet crafting guide on 2026-12-22.
+- Same loop as Vascor, plus Forge Master reforge: 3 same-rarity leftovers give 1 unidentified rare, identify, exalt to 4 mods [QBpj 07:43-08:05; S7Sb 13:16-13:37]. Use the lowest orbs: all tablet mods have the same weight, so Greater/Perfect orbs do not help [S7Sb 11:38-11:58]. Alchemy also rerolls the original two mods [QBpj 07:20-07:43]. Craft in bulk [QBpj 16:24; S7Sb 14:20].
+- Jackpots per type: Ritual extra rerolls (1-3, higher roll more), Omen chance, tribute combos; BawLoch made ~230 div from one quad stash of Ritual tablets [QBpj 08:27-09:35]. Breach: unstable breaches spawn 2 additional rare monsters when stabilised (roll of 2), ~1 div alone and doubling with each effectiveness mod; Hiveblood/Wombgift only worth it at 50%+ [QBpj 09:57-10:42; S7Sb 15:18-17:15]. Temple: 5-10% additional crystal from Vaal Beacons, 5% vs 10% differs by over 1 div [QBpj 11:04; S7Sb 21:13-21:50]. Expedition: additional Verisium Remnant, with duplicated runic monsters / extra runic modifier [QBpj 12:35; S7Sb 19:15]. Irradiated: additional random map modifier + effectiveness 10-15 div [S7Sb 17:15-17:55]. Overseer: additional Azmeri Spirits prefix + suffix ~12 div, ~18 div with Strongboxes [S7Sb 20:37-21:13].
+- **Conflict:** BawLoch says Delirium tablets are almost a divine uncrafted (drop rate gutted) and not worth crafting; Vascor (18 Dec) priced normal Delirium at ~14c. Prices differ by date; the guide says to sell Delirium uncrafted and check the trade site.
+- Not verified: the Overseer tablet name in 1.0 (caption), and prices from 20-22 Dec.
+
 ## H. Not covered (no transcript)
 Lolcohol forgemark daggers, Mattjestic 2-socket gem crafts, GhazzyTV breach minion crafting, SaVeQ amulet/minion belt crafts, animeprincess caster crafts. See 00-README for ids. The Vaal-socket gamble from Mattjestic bnM6vFfedGY is in the investing notes.

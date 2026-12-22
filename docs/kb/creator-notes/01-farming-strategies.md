@@ -64,3 +64,13 @@ Creator's own findings, early league; he flags that some of it is unconfirmed an
 
 ## 8. Currency to avoid wasting (misc)
 - Coordinator note: tablet farming (XTheFarmerX JCb7) is covered in the investing notes.
+
+## 9. Tablet farming with Irradiated Tablets (BawLoch QBpjmvO_3sw 18:02; The_Benderr S7SbzomemL0 22:24, German)
+Guide on the site: farming/tablet-farming-irradiated. Maxroll's tablet farming page (maxroll.gg/poe2/currency/tablet-farming-strategy) was not reachable from our environment on 2026-12-22 (host not allowed), so it is not covered yet.
+- Mechanic [QBpj 00:22-01:10; S7Sb 00:21-01:03]: tablets drop from their own mechanic; using a tablet of that type lowers its drops; Irradiated adds a random mechanic with no drop penalty.
+- BawLoch mid setup: 3 Irradiated rolled for waystone drop chance + monster effectiveness (+ rarity), 2-3c each; filter 100 waystone chance, 29 effectiveness, 1 monster rarity; Jado (2-3 passives, only 2 needed); mountain/ocean biome (60% increased tablet drop node); 100+ maps: ~2-3 div profit per map, ~40% of profit from tablets, crafting doubled tablet value except Delirium [QBpj 01:10-05:24, 16:03-16:49]. High-end version (Doryani, +1 random map mod Irradiated at ~50c each) judged not worth the cost [01:57-02:42].
+- Benderr: 3 Irradiated with effectiveness + monster rarity, or easier double rarity; he tested with and without waystone quantity and saw the same tablet count; Jado nodes corrupted waystones (additional random modifier, 0-40% tablet mod effect), 20% more extra random content, exceptional items; six-mod corrupted maps; Atlas effectiveness / pack size, magic pack size; Mountain quantity of tablets; city route via citadels (fragments 1-3 div) or ocean route with Expedition tree node; ~400 div in 3 days, 140-170 div/day [S7Sb 00:00-10:26, 13:57-14:20].
+- **Conflict:** BawLoch says tablet drops scale with waystone drop chance; Benderr's test shows no gain. The guide recommends rolling for effectiveness and rarity and not paying for waystone chance.
+- Where tablets drop [QBpj 05:24-06:35]: Breach (end of unstable breaches and hives, and hive monsters), Abyss (abysses), Temple (Vaal Beacon chest, stack of 3-6 from beacon uniques), Expedition (runic monster markers, ~6 per map, up to 15), Ritual (monsters on altars; no need to finish), Delirium (about 3 in 100 maps).
+- Batch craft after 20-30 maps, not per map [S7Sb 14:20-14:59]. White Ritual tablets list at 8-9c and sell instantly [S7Sb 10:41-11:18].
+
