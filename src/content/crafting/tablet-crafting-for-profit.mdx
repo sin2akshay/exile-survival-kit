@@ -18,9 +18,10 @@ import CraftFlow from "../../components/CraftFlow.astro";
 import Step from "../../components/Step.astro";
 import Branch from "../../components/Branch.astro";
 import ItemCard from "../../components/ItemCard.astro";
+import RegexList from "../../components/RegexList.astro";
 
 <Callout kind="warn" title="Prices move">
-All prices here were seen one week after the league started. Open the trade site and check each modifier pair before you buy. Some good modifiers sell slowly, so keep some currency spare.
+Prices below were seen on 18 December, one week into the league. Open the trade site and check each modifier pair before you buy. Some good modifiers sell slowly, so keep some currency spare.
 </Callout>
 
 ## Before you start
@@ -49,20 +50,25 @@ Use an <Currency slug="alch" /> on the remaining tablets. This gives four new mo
 A normal tablet shows up to six different modifiers (two from Transmute and Augment, four from Alchemy) for at most one Chaos of loss when you resell the junk. Spamming <Currency slug="chaos" /> orbs costs more than it returns. Magic tablets that already have two modifiers are worse value, because turning them Rare only shows four more.
 </Callout>
 
+## Searching the stash
+Use the stash search with the strings below. Copy each one exactly, quotation marks included. Strings with several quoted parts only match tablets that have all of those parts. Where a list has several lines, enter them one search at a time.
+
 ## Delirium tablets (safest, most profit)
-A normal Delirium tablet costs 14 Chaos, the most of the three types. A Magic one costs the same, and a Rare with no good modifiers resells for 13 Chaos.
+Normal and Magic tablets cost about 14 Chaos. A Rare with no good modifiers resells for about 13 Chaos.
 
-**Single modifiers worth selling**
-- Extra Rogue Exiles.
-- Delirium Encounters more likely to spawn Unique Bosses.
-- Increased Mirror Shards from Delirium Fog.
-- Map has 1 additional random Modifiers. This is the rarest one and sells for about 30 Chaos alone.
+[Open the Delirium tablet trade search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACq2Sy2rDMBBFf6XMWoTRyCNLWvcTuivBOLFSBH5hSSUl-N-Lm6SbYJxFVlqM7rlnhC4QU51yBHeBYUxh6MFB9Mc81YfWwywg_YweHLz7Nkwhd28fyyCB-AtGcJ-X-5W6b0DAKbTJT9dBaMDBGH1uht31qPrcHfxUDacqRx-ryXd16EP_BQK-6zb7RaQLPTiJ8yxuCH8e23AMabd0VooZpTZkLAhoQlyEGnBpyn4lQaiZEUk-Jh5rBXT1GZzk1f7SKsmMhjZpxDeaWqWRQo1Iptx2M3c1WlWzmqxGRLO96L_a6kMzSyyQbPEKmDJKM0tpy1fQLKJViuUTMLrBSK-qqVKiYV3KZz8UG8OSCvNYP-_n_fwLZJwICVYDAAA)
 
-**Prefix pairs**
-- Monster Effectiveness with increased rare monsters, or with increased Rarity of Items. These sell for 20 to 50 Chaos.
+| Modifier | Sells for |
+|---|---|
+| Extra Rogue Exiles | 30 Chaos |
+| More unique bosses (Delirium Encounters more likely to spawn Unique Bosses) | 24 to 30 Chaos |
+| Increased Mirror Shards | 20 to 38 Chaos |
+| 1 additional random Modifier | 24 Chaos |
+| Effectiveness and rare monsters (prefix pair) | 30 to 50 Chaos |
+| Effectiveness and item Rarity (prefix pair) | 20 to 25 Chaos |
+| Any pair of unique bosses, Fracturing Mirrors, Simulacrum Splinters and Mirror Shards (suffix pair) | up to about 7 Divines |
 
-**Suffix pairs**
-- Any Delirium combination that is not about Delirium duration. These can sell for several Divines depending on the rolls.
+Extra Delirium duration adds no value.
 
 <ItemCard rarity="rare" name="Delirium Precursor Tablet" base="Delirium Precursor Tablet" mods={[
  { t: "Monsters have 13% increased Effectiveness", k: "prefix", range: "(10–15)" },
@@ -71,38 +77,71 @@ A normal Delirium tablet costs 14 Chaos, the most of the three types. A Magic on
  { t: "Delirium Fog in Map spawns 20% increased Mirror Shards", k: "suffix", range: "(12–26)" },
 ]} note="a good pair plus two singles" />
 
-**Pricing the rest:** list unsorted Rares at 20 Chaos, then lower the price to the generic Rare price in two steps. Do not check every one of them, because you will be rate limited.
+**Magic tablets:** search this, then <Currency slug="regal" /> and <Currency slug="exalted" /> the hits.
+<RegexList items={[{ label: "Single modifiers", text: '"nh|nco|har|ndo"' }]} />
+
+**Rare tablets:** use an <Currency slug="alch" /> on the rest and enter these one at a time.
+<RegexList items={[
+ { label: "Single modifiers", text: '"nh|nco|har|ndo"' },
+ { label: "Effectiveness and rare monsters", text: '"^monsters h" "r of ra"' },
+ { label: "Effectiveness and item Rarity", text: '"^monsters h" "ms f"' },
+ { label: "Suffix pair", text: '"fra" "tac"' },
+]} />
+
+**Pricing the rest:** list the tablets that hit nothing at about 50% over the buying price, then lower them in two steps toward the Rare resale price. High rolls can be worth more, but checking every one on the trade site takes a lot of time.
 
 ## Ritual tablets (riskier, biggest jackpots)
-A normal Ritual tablet costs 6 Chaos and a Magic one 5. Only suffixes set the price here, so a Magic tablet with just a prefix is the same as a normal one and usually cheaper. Rares with nothing resell for 3 Chaos, but slowly.
+A normal Ritual tablet costs about 6 Chaos and a Magic one about 5. A Rare with nothing sells for about 3. Only suffixes set the price, so a Magic tablet with just a prefix is worth the same as a normal one and is usually cheaper.
 
-**What sells**
-- **Additional rerolls** (Ritual Altars allow rerolling Favours 1 to 3 additional times): 7 to 10 Divines, and much more with a good second Ritual suffix.
-- **Increased Omens** (Ritual Favours have increased chance to be Omens), alone: 8 to 18 Chaos.
-- **Suffix pairs:** deferring and rerolling costing reduced Tribute, together with increased Tribute gained: 9 to 26 Chaos. Prefixes barely matter.
+[Open the Ritual tablet trade search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACq2U32rDIBTGX2Wc67ToMUeNjzF2N0qwjduE_CPq6Ah595G12QolpBfzRlHP73yfRx0hRBtTADNC10fftWAguFMa7LF2MGUQv3oHBp59TLZ-epmnI2Q_YQHM67hssG0FGbz5OrrhsuArMNAHl6puf-nKNjVHN5TdW5mCC-XgGutb375DBp-2Tm6W0fgWDGfTlF0R7tzX_uTjfs5ZCiLGpUZdQAaVD7OgCkwckluJQCaJGEN-H3GfNoPGnsFwWs2vCsGJmMZNGtKVJlZpKJhkDLXa1qYXabgqTSjONEnFHz0a0po45lo9GsCRKaGKfNs8X7yvqeUiJy2oKPQmayeWuuxw9WKgRqalpMfLkq-yOBUKpZRq2-ZSFrEubFZGqHL5P0Zz5IUmwTXb5InFqmLTdJgONw90hDjYypU3EzfDfvCnP0yb6voKugx_v4rTh-0CTHP7Bm_GQG1LBAAA)
+
+| Modifier | Sells for |
+|---|---|
+| Rerolling Favours an additional time (up to 3 times) | 7 to 10 Divines |
+| Increased chance for Favours to be Omens | 8 to 18 Chaos |
+| Deferring costs reduced Tribute and Monsters grant increased Tribute | 11 to 18 Chaos |
+| Deferring costs reduced Tribute and Rerolling costs reduced Tribute | 17 to 26 Chaos |
+| Monsters grant increased Tribute and Rerolling costs reduced Tribute | 9 to 15 Chaos |
+
+A tablet with additional rerolls and a good second Ritual suffix sells for much more. If a tablet has rerolls but not the full 3, a <Currency slug="divine" /> can raise it. A full 3 is worth about 3 Divines more.
 
 <ItemCard rarity="magic" name="Ritual Precursor Tablet" base="Ritual Precursor Tablet" mods={[
  { t: "Ritual Altars in Map allow rerolling Favours 3 additional times", k: "suffix", range: "(1–3)" },
  { t: "Ritual Favours in Map have 55% increased chance to be Omens", k: "suffix", range: "(35–70)" },
 ]} note="the best Magic result" />
 
-**Checking Magic tablets:** search for additional rerolls and for Omen chance above 50%, take those out, then <Currency slug="regal" /> and <Currency slug="exalted" />. For the rest, make them Rare and search the single modifiers and suffix pairs. Copy each search with its quotation marks.
+**Magic tablets:** this finds additional rerolls and Omen chance of 50% and above. Take those out, then <Currency slug="regal" /> and <Currency slug="exalted" />.
+<RegexList items={[{ label: "Rerolls and Omen chance 50%+", text: '"allo|l fa.*([5-6]\\d|70)\\("' }]} />
+
+**Rare tablets:** make the rest Rare with an <Currency slug="alch" /> and enter these one at a time.
+<RegexList items={[
+ { label: "Single modifiers", text: '"l fa|allo"' },
+ { label: "Deferring and Tribute gained", text: '"rri" "iced"' },
+ { label: "Deferring and Rerolling", text: '"rri" "^rer"' },
+ { label: "Tribute gained and Rerolling", text: '"iced" "^rer"' },
+]} />
 
 **Pricing the rest:** list a bit over what you paid, then drop to the minimum with any modifiers after about an hour.
 
-**Gamble:** if a tablet has additional rerolls but not the full 3, a <Currency slug="divine" /> can raise it. A full 3 is worth about 3 Divines more.
-
 ## Abyss tablets
-Abyss tablets are hard to lose money on, because the base and a tablet with a prefix cost about the same.
+A normal Abyss tablet costs about 6 Chaos and a Magic one about 5. A Rare with nothing sells for about 5, so it is hard to lose money.
 
-**Single modifiers worth selling**
-- Extra Rogue Exiles.
-- Abysses have increased chance to lead to an Abyssal Depths.
-- Map has 1 additional random Modifiers.
+[Open the Abyss tablet trade search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACq2Sz4qDQAzGX2XJWUom8y_Obd9hb0sRW6fLgFVxxqWl-O6LWz0V0UNPAxPyy_d9yQNiKtMQwT2g7VJoG3AQ_Xnoy1PtYcwg3TsPDj5P9xg_vqbfBNl_VwT3_VjqZVNBBpdQJ98_C6ECB130Q9Uenk_RDNeT74v2UgzRx6L31zI0ofmBDH7LevCTimtowAkcx2xG-FtXh3NIh2lmIbVGYZg4hwyqECdBFbjUD36lg9BojUjiteN1bAbX8gZO6NX5NpdCa2TapJGeaXKVRhINIrHd1saLNFqVJq1A1saKvdFoZi1Isd2dpZKSUWm1bX7xvqZWWIGEaOUO1rIWuXoWZDknxUq9haZIGy0FI-8Nxhhl0ChWb9gjWSKWQiJuH2w-02jVS66UkSiEfEvMnKPU2uRmkybtTFM4jsfxOP4BXAoRuGsEAAA)
 
-**Prefix pairs:** the same as Delirium (Effectiveness with rare monsters or item Rarity). They also pair with Abyssal Depths and abyss Effectiveness.
-
-**Suffix pairs:** Map has 1 additional random Modifiers combined with other Abyss modifiers (very rare), and a chance to contain four additional Abysses combined with Effectiveness per closed Pit, rare monsters spawned from Abysses, or Abyssal Depths.
+| Modifier | Sells for |
+|---|---|
+| Extra Rogue Exiles | 35 Chaos |
+| Abysses more likely to lead to an Abyssal Depths | 14 to 23 Chaos |
+| 1 additional random Modifier | 15 Chaos |
+| Effectiveness and rare monsters (prefix pair) | 23 to 28 Chaos |
+| Effectiveness and item Rarity (prefix pair) | 20 to 25 Chaos |
+| Rare monsters and Abyssal Depths | 17 to 30 Chaos |
+| Effectiveness and Effectiveness per closed Pit | 9 to 14 Chaos |
+| Additional random Modifier and four-Abyss chance (suffix pair) | about 5 Divines |
+| Additional random Modifier and Effectiveness per closed Pit | about 8 Divines |
+| Four-Abyss chance and Effectiveness per closed Pit | 18 to 40 Chaos |
+| Four-Abyss chance and rare monsters from Abysses | 8 to 19 Chaos |
+| Four-Abyss chance and Abyssal Depths | 16 to 35 Chaos |
 
 <ItemCard rarity="rare" name="Abyss Precursor Tablet" base="Abyss Precursor Tablet" mods={[
  { t: "Monsters have 13% increased Effectiveness", k: "prefix", range: "(10–15)" },
@@ -111,7 +150,26 @@ Abyss tablets are hard to lose money on, because the base and a tablet with a pr
  { t: "Abysses in Map have 15% increased chance to lead to an Abyssal Depths", k: "suffix", range: "(10–20)" },
 ]} note="a good prefix pair plus two suffixes" />
 
-**Process:** search the single modifiers and the prefix and suffix pairs on the Magic tablets, then check again once a tablet has four modifiers. Make the rest Rare and check them with all the pair searches. List the leftovers at about 50% over the buying price, to cover high rolls, and go down over time.
+**Magic tablets:** enter these one at a time, and check again once a tablet has four modifiers.
+<RegexList items={[
+ { label: "Single modifiers", text: '"nh|ead|ndo"' },
+ { label: "Rare monsters and Abyssal Depths", text: '"r of ra" "ead"' },
+ { label: "Effectiveness and per closed Pit", text: '"^monsters h" "t,"' },
+]} />
+
+**Rare tablets:** make the rest Rare with an <Currency slug="alch" /> and enter these one at a time.
+<RegexList items={[
+ { label: "Single modifiers", text: '"nh|ead|ndo"' },
+ { label: "Rare monsters and Abyssal Depths", text: '"r of ra" "ead"' },
+ { label: "Effectiveness and per closed Pit", text: '"^monsters h" "t,"' },
+ { label: "Effectiveness and rare monsters", text: '"^monsters h" "r of ra"' },
+ { label: "Effectiveness and item Rarity", text: '"^monsters h" "ms f"' },
+ { label: "Four Abysses and per closed Pit", text: '"four" "t,"' },
+ { label: "Four Abysses and rare monsters from Abysses", text: '"four" "wne"' },
+ { label: "Four Abysses and Abyssal Depths", text: '"four" "ead"' },
+]} />
+
+**Pricing the rest:** list the leftovers at about 50% over the buying price to cover high rolls, then go down over time.
 
 ## Extras
 - **Pre-generated tablets:** these lose about 60% of their value if you hit nothing. They are still a profit if priced right.
@@ -132,9 +190,10 @@ Result: about 70 Divines of listings plus about 13 Divines for the leftovers, cl
 - Vascor, [How to Get Rich With Tablets, Tablet Crafting Guide for PoE2 1.0](https://youtu.be/tclJRwqDLHM) (YouTube, 11:12).
   - Requirements and starting capital: [0:30](https://youtu.be/tclJRwqDLHM?t=30), [0:44](https://youtu.be/tclJRwqDLHM?t=44), price-check overlay [1:02](https://youtu.be/tclJRwqDLHM?t=62), buying rarity [1:31](https://youtu.be/tclJRwqDLHM?t=91).
   - The loop and the Chaos warning: [1:49](https://youtu.be/tclJRwqDLHM?t=109), [2:20](https://youtu.be/tclJRwqDLHM?t=140), search order [3:36](https://youtu.be/tclJRwqDLHM?t=216).
-  - Delirium prices and modifiers: [1:43](https://youtu.be/tclJRwqDLHM?t=103), [2:46](https://youtu.be/tclJRwqDLHM?t=166), [3:01](https://youtu.be/tclJRwqDLHM?t=181), pricing the rest [4:00](https://youtu.be/tclJRwqDLHM?t=240).
+  - Delirium modifiers and pricing the rest: [1:43](https://youtu.be/tclJRwqDLHM?t=103), [2:46](https://youtu.be/tclJRwqDLHM?t=166), [4:00](https://youtu.be/tclJRwqDLHM?t=240).
   - Ritual: [4:17](https://youtu.be/tclJRwqDLHM?t=257), [5:07](https://youtu.be/tclJRwqDLHM?t=307), listing and the Divine gamble [5:21](https://youtu.be/tclJRwqDLHM?t=321).
   - Abyss: [5:38](https://youtu.be/tclJRwqDLHM?t=338), process [6:29](https://youtu.be/tclJRwqDLHM?t=389).
   - Extras: [6:51](https://youtu.be/tclJRwqDLHM?t=411).
   - Worked example: [7:20](https://youtu.be/tclJRwqDLHM?t=440), results [9:54](https://youtu.be/tclJRwqDLHM?t=594) and [10:22](https://youtu.be/tclJRwqDLHM?t=622).
+- Prices dated 18 December, all search strings and the trade searches: the video description, as sent by the project owner (Delirium, Ritual and Abyss sections).
 - poe2db, [Tablet modifiers](https://poe2db.tw/us/Tablet): example card wording and ranges.
