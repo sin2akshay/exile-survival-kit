@@ -7,12 +7,12 @@ import json, math, sys
 data = json.load(open(sys.argv[1]))
 cs = data["data"] if isinstance(data, dict) and "data" in data else (data["castles"] if "castles" in data else data)
 import random
-BLOCK, JIT = 58.0, 6.0
-DX, DY = 52.0, 60.0     # two castles must be >= DX apart sideways OR >= DY apart in depth (a clear strip of land, seen from the camera)
+BLOCK, JIT = 64.0, 6.0
+DX, DY = 60.0, 70.0     # two castles must be >= DX apart sideways OR >= DY apart in depth (a clear strip of land, seen from the camera)
 rnd = random.Random(1801)           # fixed seed: positions never change between renders
 xs = [c["block_x"] for c in cs]; ys = [c["block_y"] for c in cs]
 x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
-PAD = 80.0
+PAD = 40.0
 W, H = (x1 - x0) * BLOCK + 2 * PAD, (y1 - y0) * BLOCK + 2 * PAD
 home = {c["index"]: [PAD + (c["block_x"] - x0) * BLOCK + rnd.uniform(-JIT, JIT), PAD + (c["block_y"] - y0) * BLOCK + rnd.uniform(-JIT, JIT)] for c in cs}
 pos = {k: v[:] for k, v in home.items()}

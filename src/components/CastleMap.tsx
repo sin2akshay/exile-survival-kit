@@ -206,6 +206,7 @@ export default function CastleMap({ base, art, guide }: Props) {
                     </>}
                     <circle r="4.4" fill="transparent" />
                     {mode === "scene" ? <>
+                      <circle r="6.2" fill={COL[c.faction]} opacity=".34" filter="url(#cmglow)" />
                       <circle r="3.6" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="1.5" />
                       <circle r="3.6" fill="none" stroke={COL[c.faction]} stroke-width={mineHere ? 1.1 : 0.8} stroke-opacity=".95" />
                     </> : <>

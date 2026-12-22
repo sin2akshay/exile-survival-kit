@@ -98,10 +98,10 @@ def solid(name, color, rough=0.8, emit=None, strength=0.0):
     return m
 
 
-WOOD = tex_mat("obj_wood", "wood_plank_wall", 0.35, 1.0, tint=(0.62, 0.42, 0.3, 1), tint_mix=0.85)
-SHINGLE2 = tex_mat("obj_shingle2", "wood_plank_wall", 1.3, 1.2, tint=(0.62, 0.5, 0.4, 1), tint_mix=0.9)
+WOOD = tex_mat("obj_wood", "wood_plank_wall", 0.35, 1.0, tint=(0.9, 0.64, 0.45, 1), tint_mix=0.85)
+SHINGLE2 = tex_mat("obj_shingle2", "wood_plank_wall", 1.3, 1.2, tint=(0.9, 0.72, 0.55, 1), tint_mix=0.9)
 WOOD_DARK = tex_mat("obj_wood_dark", "wood_plank_wall", 0.5, 1.0, tint=(0.34, 0.22, 0.15, 1), tint_mix=0.9)
-SHINGLE = tex_mat("obj_shingle", "wood_plank_wall", 0.9, 1.2, tint=(0.5, 0.33, 0.22, 1), tint_mix=0.9)
+SHINGLE = tex_mat("obj_shingle", "wood_plank_wall", 0.9, 1.2, tint=(0.78, 0.52, 0.35, 1), tint_mix=0.9)
 STONE = tex_mat("obj_stone", "rock_boulder_cracked", 0.22, 1.4, tint=(0.55, 0.56, 0.6, 1), tint_mix=0.85)
 ROCKM = tex_mat("obj_rock", "rock_face", 0.07, 1.6, tint=(0.62, 0.64, 0.68, 1), tint_mix=0.5)
 GRASS = tex_mat("obj_grass", "forest_ground_04", 0.06, 1.0, tint=(0.28, 0.5, 0.17, 1), tint_mix=1.0)
@@ -561,7 +561,7 @@ def make_water():
     m = bpy.data.materials.new("water")
     m.use_nodes = True
     b = m.node_tree.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value = (0.02, 0.09, 0.11, 1)
+    b.inputs["Base Color"].default_value = (0.012, 0.055, 0.07, 1)
     b.inputs["Roughness"].default_value = 0.04
     b.inputs["Transmission Weight"].default_value = 0.6
     b.inputs["IOR"].default_value = 1.33

@@ -4,10 +4,10 @@ import bpy
 import valako as V
 from valako import box, cyl, cone, assign, smooth, tex_mat, solid, rng
 
-BRICK = tex_mat("obj_brick", "brick_wall_02", 0.3, 1.2, tint=(0.40, 0.085, 0.06, 1), tint_mix=0.97)
+BRICK = tex_mat("obj_brick", "brick_wall_02", 0.3, 1.2, tint=(0.52, 0.11, 0.08, 1), tint_mix=0.97)
 SAND_STONE = tex_mat("obj_sandstone", "brick_wall_02", 0.18, 1.0, tint=(0.46, 0.30, 0.22, 1), tint_mix=0.95)
-DARK = tex_mat("obj_darkstone", "rock_boulder_cracked", 0.3, 1.5, tint=(0.17, 0.17, 0.2, 1), tint_mix=1.0, sat=0.15)
-DARK2 = tex_mat("obj_darkstone2", "rock_face", 0.12, 1.5, tint=(0.15, 0.15, 0.18, 1), tint_mix=1.0, sat=0.15)
+DARK = tex_mat("obj_darkstone", "rock_boulder_cracked", 0.3, 1.5, tint=(0.27, 0.27, 0.31, 1), tint_mix=1.0, sat=0.15)
+DARK2 = tex_mat("obj_darkstone2", "rock_face", 0.12, 1.5, tint=(0.24, 0.24, 0.28, 1), tint_mix=1.0, sat=0.15)
 ROOF_D = solid("roofd", (0.035, 0.035, 0.045, 1), 0.95)
 DOME_M = tex_mat("obj_dome", "brick_wall_02", 0.5, 1.0, tint=(0.30, 0.045, 0.035, 1), tint_mix=0.97)
 DARKWIN = solid("darkwin", (0.01, 0.01, 0.015, 1), 0.4)

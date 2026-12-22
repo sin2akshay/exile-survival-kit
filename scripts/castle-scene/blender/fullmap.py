@@ -68,7 +68,7 @@ dune_m = smoothstep(0.50, 0.58, fbm(260, 41, 3)) * (1 - lake_m)
 forest_m = smoothstep(0.42, 0.56, fbm(70, 53, 3)) * (1 - dune_m) * (1 - mount_m)
 Z = 6 * (fbm(150, 3, 4) - 0.5) + 2.0 * (fbm(18, 7, 3) - 0.5)
 Z += dune_m * (1.3 * np.sin(X / 6.0 + 4 * fbm(40, 9, 2)) * np.sin(Y / 9.0) + 1.8)
-Z += mount_m * (9 + 20 * ridge * ridge) + mount_m * 7.0 * (fbm(11, 17, 4) - 0.5) + mount_m * 2.5 * np.abs(fbm(4, 19, 2) - 0.5)
+Z += mount_m * (9 + 20 * ridge * ridge) + mount_m * 7.0 * (fbm(11, 17, 4) - 0.5) + mount_m * 5.0 * (1 - np.abs(2 * fbm(16, 19, 3) - 1)) + mount_m * 2.2 * (fbm(5, 23, 3) - 0.5)
 Z -= lake_m * 9
 # flatten plateaus under castles
 for k, (cx, cy) in pos.items():
@@ -141,7 +141,7 @@ def mixc(a, b, fac):
 
 c1 = mixc(grassc.outputs["Color"], sandc.outputs["Color"], sep.outputs[0])
 c2 = mixc(c1, rockc.outputs["Color"], sep.outputs[2])
-snowc = nt.nodes.new("ShaderNodeRGB"); snowc.outputs[0].default_value = (0.82, 0.86, 0.92, 1)
+snowc = nt.nodes.new("ShaderNodeRGB"); snowc.outputs[0].default_value = (0.5, 0.53, 0.6, 1)
 c3 = mixc(c2, snowc.outputs[0], attrn.outputs["Alpha"])
 nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.012; nz.inputs["Detail"].default_value = 4
 nt.links.new(coord.outputs["Object"], nz.inputs["Vector"])
@@ -254,13 +254,13 @@ for k, (cx, cy) in pos.items():
     o.location = (cx, cy, z)
     o.rotation_euler = (0, 0, math.radians((k * 37) % 40 - 20) if st != "timber" else math.radians(((k * 29) % 30) - 15))
     nn = min(math.hypot(cx - qx, cy - qy) for j, (qx, qy) in pos.items() if j != k)
-    s = 0.92 + ((k * 13) % 7) * 0.025
-    if any(abs(cx - qx) < 52 and abs(cy - qy) < 60 for j, (qx, qy) in pos.items() if j != k):
+    s = 1.34 + ((k * 13) % 7) * 0.035
+    if any(abs(cx - qx) < 60 and abs(cy - qy) < 70 for j, (qx, qy) in pos.items() if j != k):
         s *= 0.82
     o.scale = (-s if k % 2 else s, s, s)
     placed[k] = (cx, cy, z)
-    bpy.ops.object.light_add(type="POINT", location=(cx, cy - 6, z + 5))
-    L = bpy.context.active_object; L.data.energy = 1100; L.data.color = (1, 0.55, 0.22); L.data.shadow_soft_size = 2
+    bpy.ops.object.light_add(type="POINT", location=(cx, cy - 10, z + 14))
+    L = bpy.context.active_object; L.data.energy = float(os.environ.get('CASTLIGHT', '5000')); L.data.color = (1, 0.55, 0.22); L.data.shadow_soft_size = 9
 # props around every castle
 prng = np.random.default_rng(77)
 for k, (cx, cy, z) in placed.items():
@@ -285,7 +285,7 @@ for v in variants:
 coll = bpy.data.collections.new("trees"); sc.collection.children.link(coll)
 n_trees = 0
 dens = forest_m * (1 - near) * (1 - lake_m) * (1 - snow) * (1 - sand * 0.9) * (1 - rockw * 0.9) + 0.03 * (1 - near) * (1 - lake_m)
-target = int(WW * WH / 17.0 * 1.1)
+target = int(WW * WH / 17.0 * 0.85)
 pts = rng.random((target * 2, 2)) * [WW + 2 * PADX - 20, WH + 2 * PADY - 20] - [PADX - 10, PADY - 10]
 for x, y in pts:
     i = min(max(int(round((x + PADX) / STEP)), 0), nx - 1); j = min(max(int(round((y + PADY) / STEP)), 0), ny - 1)
