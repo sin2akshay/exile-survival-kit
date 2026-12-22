@@ -3,7 +3,9 @@ Textures are CC0 from Poly Haven (polyhaven.com), downloaded to TEX (see fetch-t
 Usage: python valako.py <out.png> [samples] [width]
 Everything else (geometry, layout, lighting) is generated here.
 """
-import bpy, bmesh, math, random, sys, os
+import bpy, bmesh, math, random, sys, os, time
+T0 = time.time()
+def lap(s): print(f'[{time.time()-T0:6.1f}s] {s}', flush=True)
 from mathutils import Vector, Euler
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp/valako.png"
@@ -143,6 +145,32 @@ def uv_box_fix(o):
     return o
 
 
+def pivot_rotate(parts, pivot, rot):
+    e = bpy.data.objects.new("pv", None)
+    sc.collection.objects.link(e)
+    e.location = pivot
+    bpy.context.view_layer.update()
+    for o in parts:
+        o.parent = e
+        o.matrix_parent_inverse = e.matrix_world.inverted()
+    e.rotation_euler = rot
+    return e
+
+
+def gable_ends(cx, cy, z, w, d, rise, overhang, mat):
+    half = w / 2 + overhang
+    out = []
+    for sy in (-1, 1):
+        me = bpy.data.meshes.new("gbl")
+        y = cy + sy * (d / 2 + 0.02)
+        me.from_pydata([(cx - w / 2, y, z), (cx + w / 2, y, z), (cx, y, z + rise * (w / 2) / half)], [], [(0, 1, 2)])
+        o = bpy.data.objects.new("gbl", me)
+        sc.collection.objects.link(o)
+        o.data.materials.append(mat)
+        out.append(o)
+    return out
+
+
 def gable_roof(cx, cy, z, w, d, rise, overhang, mat, rows=10):
     """Gabled roof along Y axis built from real shingle rows (slightly offset for a layered look)."""
     out = []
@@ -158,6 +186,7 @@ def gable_roof(cx, cy, z, w, d, rise, overhang, mat, rows=10):
             o = box((cx + x, cy, zz), (row_h * 1.25, d + overhang * 2, 0.07), (SHINGLE2 if i % 2 else mat),
                     rot=(0, side * ang, 0))
             out.append(o)
+    out += gable_ends(cx, cy, z, w, d, rise, overhang, WOOD)
     # ridge beam
     out.append(box((cx, cy, z + rise + 0.06), (0.22, d + overhang * 2 + 0.3, 0.16), WOOD_DARK))
     return out
@@ -209,6 +238,13 @@ def make_terrain():
     dm.texture = t
     dm.strength = 14
     dm.mid_level = 0.45
+    t2 = bpy.data.textures.new("n2", "CLOUDS")
+    t2.noise_scale = 6
+    t2.noise_depth = 3
+    dm2 = g.modifiers.new("d2", "DISPLACE")
+    dm2.texture = t2
+    dm2.strength = 1.4
+    dm2.mid_level = 0.5
     # ridge: raise ground behind the castle (negative Y is toward camera, positive Y is away)
     bm = bmesh.new()
     bm.from_mesh(g.data)
@@ -239,11 +275,20 @@ def make_terrain():
     return g
 
 
+_BVH = {}
+
+
 def height_at(ground, x, y):
-    dg = bpy.context.evaluated_depsgraph_get()
-    ev = ground.evaluated_get(dg)
-    hit, loc, nor, idx = ev.ray_cast(Vector((x, y, 200)), Vector((0, 0, -1)))
-    return loc.z if hit else 0.0
+    """Ray-cast against a BVH of the evaluated terrain, built once (re-evaluating the depsgraph per call is very slow)."""
+    if "b" not in _BVH:
+        from mathutils.bvhtree import BVHTree
+        dg = bpy.context.evaluated_depsgraph_get()
+        ev = ground.evaluated_get(dg)
+        me = ev.to_mesh()
+        _BVH["b"] = BVHTree.FromPolygons([v.co.copy() for v in me.vertices], [tuple(p.vertices) for p in me.polygons])
+        ev.to_mesh_clear()
+    hit = _BVH["b"].ray_cast(Vector((x, y, 200)), Vector((0, 0, -1)))
+    return hit[0].z if hit and hit[0] else 0.0
 
 
 # ---------- castle ----------
@@ -271,11 +316,20 @@ def valako(cx, cy, z):
     for i, (w, d, h) in enumerate([(24, 19, 1.1), (21, 16.5, 1.1)]):
         parts.append(box((cx, cy, z + 0.55 + i * 1.1), (w, d, h), STONE))
     z0 = z + 2.2
-    # stacked, narrowing storeys with gabled roofs (leaning slightly like the in-game keep)
+    # stacked, narrowing storeys with gabled roofs, each leaning a little more
     specs = [(18, 13, 4.2, 3.2), (14.5, 11, 4.0, 3.0), (11, 8.5, 3.8, 3.0), (7.6, 6.4, 3.4, 2.8)]
     zz = z0
+    lean_x = 0.0
     for i, (w, d, h, rise) in enumerate(specs):
-        parts += tier(cx + (i * 0.35), cy, zz, w, d, h, rise, f"t{i}")
+        grp = tier(cx, cy, zz, w, d, h, rise, f"t{i}")
+        if i < 3:  # side wings with perpendicular gables
+            for sx in (-1, 1):
+                wd, ww = d * 0.62, w * 0.42
+                wing = tier(cx + sx * (w / 2 + ww / 2 - 0.4), cy + 0.4, zz, wd, ww, h * 0.78, rise * 0.7, f"w{i}")
+                pivot_rotate(wing, (cx + sx * (w / 2 + ww / 2 - 0.4), cy + 0.4, zz), (0, 0, math.radians(90)))
+        if i > 0:
+            pivot_rotate(grp, (cx, cy, zz), (math.radians(1.2 * i), math.radians(-2.0 * i), math.radians(2.5 * i)))
+        parts += grp
         zz += h + rise * 0.55
     # tall top tower with beacon
     parts.append(box((cx + 1.4, cy, zz + 2.2), (3.2, 3.2, 4.4), WOOD))
@@ -318,6 +372,81 @@ def valako(cx, cy, z):
     return parts
 
 
+
+def rubble(cx, cy, n=140):
+    for i in range(n):
+        a = rng.random() * math.tau
+        r = 12 + rng.random() ** 0.7 * 34
+        x, y = cx + math.cos(a) * r, cy + math.sin(a) * r * 0.8
+        zl = height_at(ground, x, y)
+        s = 0.12 + rng.random() ** 2 * 0.7
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=s, location=(x, y, zl + s * 0.3))
+        o = bpy.context.active_object
+        o.scale = (1.2, 1.0, 0.7)
+        o.rotation_euler = (rng.random(), rng.random(), rng.random() * 6)
+        assign(o, STONE if i % 3 else ROCKM)
+
+
+def campfire(x, y):
+    zl = height_at(ground, x, y)
+    for k in range(6):
+        a = k / 6 * math.tau
+        cyl((x + math.cos(a) * 0.55, y + math.sin(a) * 0.55, zl + 0.15), 0.11, 0.9, BARK, 6, rot=(math.radians(70) * math.cos(a), math.radians(70) * math.sin(a), 0))
+    cone((x, y, zl + 0.7), 0.4, 0.0, 1.3, FIRE, 8)
+    bpy.ops.object.light_add(type="POINT", location=(x, y, zl + 1.0))
+    L = bpy.context.active_object
+    L.data.energy = 900
+    L.data.color = (1, 0.5, 0.16)
+    L.data.shadow_soft_size = 0.4
+
+
+def watchtower(x, y, fire=True):
+    zl = height_at(ground, x, y)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            cyl((x + sx * 1.1, y + sy * 1.1, zl + 4.0), 0.16, 8.0, WOOD_DARK, 6, rot=(-sy * 0.06, sx * 0.06, 0))
+    box((x, y, zl + 8.0), (3.2, 3.2, 0.25), WOOD_DARK)
+    for sx in (-1, 1):
+        box((x + sx * 1.5, y, zl + 8.7), (0.14, 3.2, 1.2), WOOD)
+        box((x, y + sx * 1.5, zl + 8.7), (3.2, 0.14, 1.2), WOOD)
+    pyramid_roof(x, y, zl + 9.3, 2.6, 1.8, SHINGLE)
+    if fire:
+        cone((x, y, zl + 8.6), 0.5, 0.0, 2.2, FIRE, 8)
+        bpy.ops.object.light_add(type="POINT", location=(x, y, zl + 9.0))
+        L = bpy.context.active_object
+        L.data.energy = 6000
+        L.data.color = (1, 0.5, 0.16)
+
+
+def ruin(x, y, ang):
+    zl = height_at(ground, x, y)
+    for i in range(7):
+        h = 1.2 + rng.random() * 3.2
+        box((x + math.cos(ang) * i * 1.9, y + math.sin(ang) * i * 1.9, zl + h / 2), (1.8, 0.9, h), STONE, rot=(0, 0, ang + rng.random() * .2))
+    cyl((x + 3, y + 5, zl + 2.5), 0.9, 5, STONE, 10)
+
+
+def catapult(x, y, ang):
+    zl = height_at(ground, x, y)
+    parts = [box((x, y, zl + 0.5), (3.2, 1.6, 0.4), WOOD_DARK), cyl((x, y, zl + 1.6), 0.12, 2.8, WOOD, 6, rot=(0, math.radians(55), 0))]
+    for sx in (-1, 1):
+        parts.append(cyl((x + sx * 1.3, y - 0.9, zl + 0.5), 0.5, 0.15, WOOD, 12, rot=(math.radians(90), 0, 0)))
+        parts.append(cyl((x + sx * 1.3, y + 0.9, zl + 0.5), 0.5, 0.15, WOOD, 12, rot=(math.radians(90), 0, 0)))
+    pivot_rotate(parts, (x, y, zl), (0, 0, ang))
+
+
+def props(cx, cy):
+    for a, r in [(0.4, 38), (2.6, 42), (4.2, 36), (5.3, 44)]:
+        campfire(cx + math.cos(a) * r, cy + math.sin(a) * r * 0.8)
+    watchtower(cx - 44, cy + 6)
+    watchtower(cx + 48, cy + 20)
+    ruin(cx - 34, cy - 34, 0.4)
+    ruin(cx + 30, cy + 40, 2.5)
+    for a in (0.9, 3.3):
+        catapult(cx + math.cos(a) * 30, cy + math.sin(a) * 24, a)
+    rubble(cx, cy)
+
+
 # ---------- trees ----------
 def build_tree_variants():
     vs = []
@@ -352,7 +481,7 @@ def build_tree_variants():
     return vs
 
 
-def scatter_trees(variants, center, n=2400):
+def scatter_trees(variants, center, n=4200):
     coll = bpy.data.collections.new("trees")
     sc.collection.children.link(coll)
     placed = 0
@@ -361,7 +490,7 @@ def scatter_trees(variants, center, n=2400):
         tries += 1
         x = rng.uniform(-170, 170)
         y = rng.uniform(-110, 150)
-        if math.hypot(x - center[0], y - center[1]) < 34:
+        if math.hypot(x - center[0], y - center[1]) < 30:
             continue
         if abs(x + 78 + 18 * math.sin(y / 38.0)) < 16:
             continue
@@ -462,14 +591,15 @@ def lighting_and_camera(target):
     sc.camera = c
 
 
-ground = make_terrain()
+ground = make_terrain(); lap('terrain')
 CX, CY = 0, -8
 ZC = height_at(ground, CX, CY)
-make_water()
-castle_parts = valako(CX, CY, ZC)
+make_water(); lap('water')
+castle_parts = valako(CX, CY, ZC); lap('castle')
 variants = build_tree_variants()
-scatter_trees(variants, (CX, CY))
-scatter_rocks()
+scatter_trees(variants, (CX, CY)); lap('trees')
+scatter_rocks(); lap('rocks')
+props(CX, CY); lap('props')
 lighting_and_camera((CX, CY, ZC + 6))
 sc.render.filepath = OUT
 bpy.ops.render.render(write_still=True)
