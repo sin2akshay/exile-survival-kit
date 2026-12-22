@@ -6,7 +6,14 @@ import json, os, sys
 from PIL import Image
 Image.MAX_IMAGE_PIXELS = None
 src, lay, pub = sys.argv[1:4]
-im = Image.open(src).convert("RGB")
+if not os.path.exists(src) and os.path.exists(src[:-4] + "_00.png"):   # quarters from fullmap.py QUAD=1: stitch 2 x 2
+    stem = src[:-4]; q = [[Image.open(f"{stem}_{r}{c}.png").convert("RGB") for c in range(2)] for r in range(2)]
+    im = Image.new("RGB", (q[0][0].width + q[0][1].width, q[0][0].height + q[1][0].height))
+    for r in range(2):
+        for c in range(2):
+            im.paste(q[r][c], (c * q[0][0].width, r * q[0][0].height))
+else:
+    im = Image.open(src).convert("RGB")
 out = os.path.join(pub, "img/castles/scene"); os.makedirs(out, exist_ok=True)
 ov = im.resize((2400, round(2400 * im.height / im.width)), Image.LANCZOS); ov.save(os.path.join(out, "overview.webp"), quality=80)
 TR, TC = 4, 8

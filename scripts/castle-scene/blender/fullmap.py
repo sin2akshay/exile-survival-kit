@@ -116,6 +116,7 @@ def timg(base, kind, cs):
     n = nt.nodes.new("ShaderNodeTexImage")
     n.image = bpy.data.images.load(os.path.join(V.TEX, f"{base}_{kind}.jpg"))
     n.image.colorspace_settings.name = cs
+    n.projection = "BOX"; n.projection_blend = 0.3
     nt.links.new(mapn.outputs["Vector"], n.inputs["Vector"])
     return n
 
@@ -200,8 +201,9 @@ for vi in range(3):
     masters[f"palace{vi}"] = finish_master(f"palace{vi}", S.palace(vi))
     masters[f"fortress{vi}"] = finish_master(f"fortress{vi}", S.fortress(vi))
 lap("palace+fortress variants")
-vparts = V.valako(0, 0, 0)
-masters["timber"] = finish_master("timber", vparts); lap("timber")
+for vi in range(3):
+    masters[f"timber{vi}"] = finish_master(f"timber{vi}", V.valako(0, 0, 0))
+lap("timber variants")
 bpy.data.objects.remove(flat)
 for m in masters.values():
     m.hide_render = True; m.hide_viewport = True
@@ -244,7 +246,7 @@ for k, (cx, cy) in pos.items():
     if k == 18:
         st = "timber"
     STYLE_BY[k] = st
-    mk = st if st == "timber" else f"{st}{(k * 7) % 3}"
+    mk = f"{st}{(k * 7) % 3}"
     o = masters[mk].copy(); o.data = masters[mk].data
     o.hide_render = False; o.hide_viewport = False
     sc.collection.objects.link(o)
@@ -283,7 +285,7 @@ for v in variants:
 coll = bpy.data.collections.new("trees"); sc.collection.children.link(coll)
 n_trees = 0
 dens = forest_m * (1 - near) * (1 - lake_m) * (1 - snow) * (1 - sand * 0.9) * (1 - rockw * 0.9) + 0.03 * (1 - near) * (1 - lake_m)
-target = int(WW * WH / 17.0 * 0.6)
+target = int(WW * WH / 17.0 * 1.1)
 pts = rng.random((target * 2, 2)) * [WW + 2 * PADX - 20, WH + 2 * PADY - 20] - [PADX - 10, PADY - 10]
 for x, y in pts:
     i = min(max(int(round((x + PADX) / STEP)), 0), nx - 1); j = min(max(int(round((y + PADY) / STEP)), 0), ny - 1)
@@ -291,7 +293,7 @@ for x, y in pts:
         continue
     o = variants[int(rng.integers(0, len(variants)))].copy(); o.data = variants[0].data if False else o.data
     o.hide_render = False; o.location = (x, y, Z[j, i] - 0.1)
-    sc_ = 0.6 + rng.random() * 0.8
+    sc_ = 0.8 + rng.random() * 0.9
     o.scale = (sc_, sc_, sc_ * (0.9 + rng.random() * 0.4)); o.rotation_euler = (0, 0, rng.random() * 6.28)
     coll.objects.link(o); n_trees += 1
 for v in variants:
@@ -335,6 +337,16 @@ for k, (cx, cy, z) in placed.items():
     pix[k] = [round(c.x, 5), round(1 - c.y, 5), STYLE_BY[k]]
 json.dump({"res": [sc.render.resolution_x, sc.render.resolution_y], "castles": pix}, open(OUT + ".layout.json", "w"))
 lap("setup done, rendering")
-sc.render.filepath = OUT
-bpy.ops.render.render(write_still=True)
+if os.environ.get("QUAD"):
+    stem = OUT[:-4]
+    for r in range(2):
+        for c in range(2):
+            sc.render.use_border = True; sc.render.use_crop_to_border = True
+            sc.render.border_min_x, sc.render.border_max_x = c / 2, (c + 1) / 2
+            sc.render.border_min_y, sc.render.border_max_y = 1 - (r + 1) / 2, 1 - r / 2
+            sc.render.filepath = f"{stem}_{r}{c}.png"
+            bpy.ops.render.render(write_still=True); lap(f"quarter {r}{c} saved")
+else:
+    sc.render.filepath = OUT
+    bpy.ops.render.render(write_still=True)
 lap("done")
