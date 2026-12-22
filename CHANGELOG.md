@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.19.0 (2026-12-22)
+- New crafting guide: Oil Grenade crossbow (Redviles), with a Regal prefix/suffix branch and item cards. New icons: Bloodvial of Komaki, Sovereign Alloy, Prismatic Alloy, Passion of Aldur, Extravagant Crossbow art.
+
 ## 0.19.1 (2026-12-22)
 - Tablet guide: prices updated to the 18 December values, stash search strings with a copy button for each, and trade search links per tablet type. New `RegexList` component.
 
