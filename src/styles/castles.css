@@ -1,0 +1,36 @@
+/* Castles page. Panels are drawn in CSS to echo the game's UI; the map parchment, frame and castle badge are the game's own art (see About). */
+.cm{--gilt:#c9a35a;--gilt2:#f0d592;--ink:#dbd8ce;--mutec:#8c8475;font-family:Georgia,"Palatino Linotype",serif}
+.cm .mute{color:var(--mutec);font-size:.88rem}.cm b{color:#fff;font-weight:600}.cm .bad{color:#ff7a6a}.cm .good{color:#8fd694}
+.cm-load{color:var(--mute);padding:2rem 0}
+.cm-fac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:1rem 0}
+.cm-fac .cm-meta{grid-column:1/-1;color:var(--mutec);font-size:.85rem;font-style:italic}
+.cm-f{position:relative;display:grid;grid-template-columns:48px 1fr auto;gap:.2rem .8rem;align-items:center;text-align:left;padding:.7rem .9rem;background:linear-gradient(#17130e,#0c0a07);border:1px solid #3a2e21;box-shadow:inset 0 0 0 1px #000,inset 0 1px 0 #6b5630}
+.cm-f.on{border-color:var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 40%,transparent),inset 0 0 0 1px #000}
+.cm-f img{grid-row:1/3;border-radius:50%;box-shadow:0 0 0 2px var(--c),0 0 12px color-mix(in srgb,var(--c) 60%,transparent)}
+.cm-f .n{color:var(--gilt2);font-size:1.05rem;letter-spacing:.05em;text-transform:uppercase;display:flex;flex-direction:column;line-height:1.15}.cm-f .n small{color:var(--mutec);font-size:.75rem;text-transform:none;letter-spacing:0}
+.cm-f b{font:700 1.9rem "Barlow Condensed",serif;color:var(--c)}
+.cm-f .bar{grid-column:1/-1;height:5px;background:#1b150e;display:block}.cm-f .bar u{display:block;height:100%;background:var(--c);text-decoration:none}
+.cm-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:1rem;align-items:start}
+@media(max-width:960px){.cm-grid{grid-template-columns:1fr}.cm-fac{grid-template-columns:1fr}}
+.cm-chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem}
+.cm-frame{position:relative;aspect-ratio:100/52;overflow:hidden;background:#050505}
+.cm-stage{position:absolute;left:4.15%;top:2.2%;width:91.7%;aspect-ratio:100/54.2;background:#0b0d0e}
+.cm-stage .bg{position:absolute;inset:0;width:100%;height:100%;filter:brightness(1.25) contrast(1.1)}
+.cm-stage svg{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.cm-frame .frm{position:absolute;left:50%;top:50%;width:135%;transform:translate(-50%,-50%);pointer-events:none;z-index:4}
+.cm .node{cursor:pointer;outline:none}.cm .node .hov{opacity:0;transition:opacity .12s}.cm .node:hover .hov,.cm .node:focus-visible .hov{opacity:1}
+@keyframes cmp{0%{r:3;opacity:.9}100%{r:8;opacity:0}}.cm .ping{animation:cmp 1.8s infinite}
+@media(prefers-reduced-motion:reduce){.cm .ping{animation:none}}
+.cm-note{color:var(--mutec);font-size:.82rem;font-style:italic;margin:.5rem 0 0}
+.cm-side{display:flex;flex-direction:column;gap:.9rem}
+.cm-box{background:linear-gradient(#15110c,#0b0907);border:1px solid #3a2e21;box-shadow:inset 0 1px 0 #6b5630;padding:.85rem}
+.cm-box h2{margin:0 0 .6rem;font:600 .8rem Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gilt);border-bottom:1px solid #3a2e21;padding-bottom:.4rem}
+.cm-det p{margin:.25rem 0;font-size:.92rem}.cm-det a{color:var(--gilt2)}
+.cm .lnk{background:none;border:0;padding:0 .3rem;font:inherit;text-decoration:underline;cursor:pointer}
+.meter{position:relative;height:18px;background:#1b150e;border:1px solid #3a2e21;margin:.4rem 0}.meter i{position:absolute;inset:0 auto 0 0}.meter span{position:relative;display:block;text-align:center;font-size:.78rem;line-height:16px;text-shadow:0 1px 2px #000}
+.cm-tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin-bottom:.5rem}.cm-tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mutec);padding:.2rem .3rem;font:inherit;font-size:.78rem}.cm-tabs button.on{color:var(--gilt2);border-color:var(--gilt)}
+.cm-list{list-style:none;margin:0;padding:0}.cm-list li{display:flex;justify-content:space-between;gap:.5rem;padding:.3rem .25rem;font-size:.88rem;cursor:pointer}.cm-list li:nth-child(odd){background:#ffffff08}.cm-list li:hover{background:#c9a35a22}.cm-list em{color:var(--mutec);font-style:normal;font-size:.82rem}
+.cm-tip{position:absolute;z-index:6;pointer-events:none;min-width:200px;background:linear-gradient(#17120c,#0a0806f2);border:1px solid var(--gilt);box-shadow:0 6px 24px #000;padding:.5rem .75rem;font-size:.85rem}
+.cm-tip h3{margin:0;font:600 .95rem Georgia,serif;text-align:center;letter-spacing:.05em}.cm-tip .sub{text-align:center;color:var(--mutec);font-size:.78rem;border-top:1px solid #4a3a24;margin:.25rem 0;padding-top:.25rem}.cm-tip p{margin:.1rem 0}.cm-tip b{color:#8888ff}
+.cm-trend h2{margin-top:1.6rem}.cm-spark{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}@media(max-width:700px){.cm-spark{grid-template-columns:1fr}}
+.cm-spark>div{position:relative;background:linear-gradient(#15110c,#0b0907);border:1px solid #3a2e21;padding:.5rem .7rem;display:grid;grid-template-columns:1fr auto;align-items:center}.cm-spark span{color:var(--c);font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}.cm-spark b{font:700 1.4rem "Barlow Condensed",serif;color:var(--c)}.cm-spark svg{grid-column:1/-1;width:100%;height:36px}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.21.0 (2026-12-22)
+- New Castles page (top menu): live map of the Conquerors of Wraeclast castles on the game's map parchment, with faction cards, overlays for strength, frontlines, fresh captures and attacks, item-style tooltips, a detail panel, and lists for easy targets, castles under attack, recent captures, most contested castles and top holders. Linked to the Castle farming guide.
+- New `Castle snapshot` workflow (every 15 minutes) copies GGG's castle endpoint and keeps a capture log, flip counts and hourly faction counts on the `castle-data` branch. The capture log and trend fill in as snapshots build up.
+- KB: `docs/kb/castle-api.md`.
+
 ## 0.20.0 (2026-12-22)
 - Farming guides can be marked unfinished with `status: incomplete` in frontmatter. They get a "Not finished" marker on the farming list and the home board, and a banner on the guide. Marked now: Atziri's Temple, Delirium and Simulacrum, Waystone and tablet crafting (no setup steps yet).
 

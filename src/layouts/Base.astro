@@ -5,7 +5,7 @@ import GameSwitcher from "../components/GameSwitcher.astro";
 import Ticker from "../components/Ticker.tsx";
 import UnitSelector from "../components/UnitSelector.tsx";
 import { currencyIcon, url } from "../lib/site";
-interface Props { title: string; description?: string; search?: boolean; nav?: "farming" | "crafting" | "" }
+interface Props { title: string; description?: string; search?: boolean; nav?: "farming" | "crafting" | "castles" | "" }
 const { title, description = "Farming and crafting guides for Path of Exile 2, with live prices.", search = true, nav = "" } = Astro.props;
 const TICKER: [string, string, string?][] = [
   ["divine", "Divine"], ["exalted", "Exalted"], ["chaos", "Chaos"], ["mirror", "Mirror of Kalandra", "mirror-of-kalandra"], ["perfect-exalted-orb", "Perfect Exalted"],
@@ -32,6 +32,7 @@ const unitIcons = { exalted: currencyIcon("exalted"), chaos: currencyIcon("chaos
     <GameSwitcher />
     <a class={`l ${nav === "farming" ? "on" : ""}`} href={url("/farming/")}>Farming</a>
     <a class={`l ${nav === "crafting" ? "on" : ""}`} href={url("/crafting/")}>Crafting</a>
+    <a class={`l ${nav === "castles" ? "on" : ""}`} href={url("/castles/")}>Castles</a>
     <a class="l" href={url("/search/")}>Search</a>
     <a class="l" href={url("/about/")}>About</a>
     <UnitSelector client:load icons={unitIcons} />

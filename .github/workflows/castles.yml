@@ -1,0 +1,36 @@
+name: Castle snapshot
+
+# Every 15 minutes: copy GGG's public castle endpoint (no CORS, so browsers can't read it) and keep a small history.
+# The result lives on the orphan `castle-data` branch (one commit, force-pushed so the repo doesn't grow) and the
+# Castles page reads it from raw.githubusercontent.com, so the site itself never needs a rebuild for fresh data.
+on:
+  schedule: [{ cron: "*/15 * * * *" }]
+  workflow_dispatch:
+
+permissions: { contents: write }
+concurrency: { group: castles, cancel-in-progress: false }
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Restore the last snapshot and history
+        run: |
+          mkdir -p castle-data
+          if git ls-remote --exit-code --heads origin castle-data >/dev/null 2>&1; then
+            git fetch --depth=1 origin castle-data
+            git archive FETCH_HEAD | tar -x -C castle-data
+          fi
+      - run: node scripts/castles-snapshot.mjs castle-data
+      - name: Publish to the castle-data branch
+        run: |
+          cd castle-data
+          git init -q -b castle-data
+          git config user.name "castle-snapshot[bot]"
+          git config user.email "castle-snapshot@users.noreply.github.com"
+          git add now.json history.json
+          git commit -q -m "Castle snapshot $(date -u +%FT%TZ)"
+          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" castle-data
