@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.22.0 (2026-12-22)
+- Castles page redesign: the map now spans the page, with room between castles, number labels, zoom and pan (wheel, pinch, drag, buttons), and works on phones.
+- War report strip: who took the most castles, with took, lost and net per faction over 24 hours or 7 days once snapshots have built up (until then, castles taken in the last 24 hours from GGG's capture times).
+- "I fight for" faction picker (remembered in the browser): gold rings on the map mark enemy castles you can reach, plus Strike next and Defend first lists.
+- New insight cards worked out from GGG's data: how garrisons harden with time held, captures per 4 hours by faction, chokepoints (castles whose loss splits a faction's block), territory blocks, top holders, oldest stronghold. Each says what it means for a player.
+
 ## 0.21.0 (2026-12-22)
 - New Castles page (top menu): live map of the Conquerors of Wraeclast castles on the game's map parchment, with faction cards, overlays for strength, frontlines, fresh captures and attacks, item-style tooltips, a detail panel, and lists for easy targets, castles under attack, recent captures, most contested castles and top holders. Linked to the Castle farming guide.
 - New `Castle snapshot` workflow (every 15 minutes) copies GGG's castle endpoint and keeps a capture log, flip counts and hourly faction counts on the `castle-data` branch. The capture log and trend fill in as snapshots build up.

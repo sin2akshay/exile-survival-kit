@@ -14,7 +14,7 @@ Add `src/content/farming/<slug>.mdx` or `src/content/crafting/<slug>.mdx`. The f
 `npm run dev`, `npm run build` (builds the site and the search index), `npm run check`, `npm run icons` (see `docs/icons.md`).
 
 ## Castles page
-`/castles/` is a live map of the Conquerors of Wraeclast castles (`src/components/CastleMap.tsx`, `src/styles/castles.css`). GGG's castle endpoint has no CORS header, so the `Castle snapshot` workflow (`.github/workflows/castles.yml`, every 15 minutes) runs `scripts/castles-snapshot.mjs`, which saves `now.json` and a small `history.json` (capture log, flip counts, hourly faction counts) on the orphan `castle-data` branch. The page reads them from raw.githubusercontent.com and falls back to `public/data/castles-sample.json`. Details and art paths: `docs/kb/castle-api.md`.
+`/castles/` is a live map of the Conquerors of Wraeclast castles (`src/components/CastleMap.tsx`, `src/styles/castles.css`). GGG's castle endpoint has no CORS header, so the `Castle snapshot` workflow (`.github/workflows/castles.yml`, every 15 minutes) runs `scripts/castles-snapshot.mjs`, which saves `now.json` and a small `history.json` (capture log, flip counts, hourly faction counts) on the orphan `castle-data` branch. The page (map with zoom and pan, war report, faction picker, insight cards; the graph maths is in `src/lib/castles.ts`) reads them from raw.githubusercontent.com and falls back to `public/data/castles-sample.json`. Details and art paths: `docs/kb/castle-api.md`.
 
 ## Docs
 - `docs/sources.md`: 1.0 guide sources and known gaps
