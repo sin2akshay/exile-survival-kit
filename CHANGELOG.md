@@ -1,6 +1,9 @@
 # Changelog
 
 ## 0.20.0 (2026-12-22)
+- Farming guides can be marked unfinished with `status: incomplete` in frontmatter. They get a "Not finished" marker on the farming list and the home board, and a banner on the guide. Marked now: Atziri's Temple, Delirium and Simulacrum, Waystone and tablet crafting (no setup steps yet).
+
+## 0.20.0 (2026-12-22)
 - New farming guide: Tablet farming with Irradiated Tablets (setup, Jado, biome routes, Atlas picks, where each tablet type drops, batch selling). Linked both ways with the tablet crafting guide and Waystone crafting.
 - Tablet crafting guide: Forge Master reforge step, "use the lowest orbs" tip, and sections for Breach, Irradiated, Expedition, Temple and Overseer tablets.
 - Tablet crafting guide: the Maxroll search strings for Breach, Ritual, Temple, Expedition and Abyss, each with a copy button.

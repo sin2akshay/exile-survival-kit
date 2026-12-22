@@ -11,6 +11,7 @@ const farming = (await getCollection("farming")).sort(bySort);
   <div class="grid3" style="margin-top:1.6rem">{farming.map((e) => (
     <a class={`tcard ${e.data.tier}`} href={farmHref(e)}>
       <div class="top"><span class={`tier ${e.data.tier}`}>{e.data.tier}</span><h3>{e.data.title}</h3></div>
+      {e.data.status === "incomplete" && <span class="wip" title="This guide has no setup steps yet">Not finished</span>}
       <DropIcons icons={dropIcons(e.data)} />
       <p>{e.data.summary}</p>
       <div class="meters">{meters(e.data).map((m) => <span class={`pm ${m.tone}`}><small>{m.label}</small> {m.value}</span>)}</div>

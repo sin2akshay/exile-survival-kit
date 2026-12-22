@@ -14,6 +14,7 @@ const rows = farming.map((e) => ({
   title: e.data.title, href: farmHref(e), tier: e.data.tier, blurb: e.data.summary.split(/(?<=\.)\s/)[0],
   invest: lvl(e.data.investment), speed: e.data.speed === "medium" ? 2 : lvl(e.data.speed), risk: lvl(e.data.risk),
   meters: meters(e.data), build: e.data.build, icon: iconSlug(e.data) ? currencyIcon(iconSlug(e.data)!) : "", drops: dropIcons(e.data),
+  incomplete: e.data.status === "incomplete",
   methods: e.data.methods.map((m) => ({ title: m.title, href: `${farmHref(e)}#${m.id}` })),
 }));
 ---

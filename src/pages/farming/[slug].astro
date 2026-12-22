@@ -25,6 +25,7 @@ const conf = { verified: "Verified in game.", consensus: "Creator consensus. Not
       <p class="lead">{d.summary}</p>
     </div>
   </div>
+  {d.status === "incomplete" && <div class="wipbanner"><b>Not finished.</b> This guide has no setup steps yet. The drop list and notes below are what is known so far.</div>}
   <div class="strip">
     <div><small>Investment</small><b>{cap(d.investment)}</b></div><div><small>Speed</small><b>{cap(d.speed)}</b></div>
     <div><small>Risk</small><b>{cap(d.risk)}</b></div><div><small>Needs</small><b style="font-size:1.1rem">{d.build}</b></div>

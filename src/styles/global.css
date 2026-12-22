@@ -227,3 +227,8 @@ nav.top .brand{margin-right:.2rem}
 .treetip{position:absolute;z-index:5;max-width:min(300px,90%);background:#0d141d;border:1px solid var(--amber);padding:.5rem .65rem;pointer-events:none;box-shadow:0 6px 18px #000a}
 .treetip b{display:block;font:700 1.05rem "Barlow Condensed";color:#fff}
 .treetip span{font-size:.88rem;color:#c8d3e0}
+.wip{display:inline-block;margin-left:.5rem;padding:0 .45rem;font:600 .8rem "Barlow Condensed";color:#ffb4a8;border:1px dashed #b5523f;background:#2a1411;vertical-align:middle;white-space:nowrap}
+.tcard .wip{position:absolute;top:.6rem;right:.6rem;margin:0}
+.tcard{position:relative}
+.wipbanner{margin:0 0 1rem;padding:.6rem .9rem;border:1px dashed #b5523f;background:#2a1411;color:#f3cfc7}
+.wipbanner b{color:#fff}

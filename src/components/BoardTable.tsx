@@ -2,7 +2,7 @@ import { useMemo, useState } from "preact/hooks";
 
 export interface Icon { src: string; label: string; flag?: string }
 export interface Meter { label: string; value: string; tone: string }
-export interface Row { title: string; href: string; tier: string; blurb: string; invest: number; speed: number; risk: number; meters: Meter[]; build: string; icon: string; drops: Icon[]; methods?: { title: string; href: string }[] }
+export interface Row { title: string; href: string; tier: string; blurb: string; invest: number; speed: number; risk: number; meters: Meter[]; build: string; icon: string; drops: Icon[]; incomplete?: boolean; methods?: { title: string; href: string }[] }
 
 const FILTERS: Record<string, [string, (r: Row) => boolean]> = {
   all: ["All", () => true],
@@ -30,7 +30,7 @@ export default function BoardTable({ rows }: { rows: Row[] }) {
             <tr class="row">
               <td><a class="who" href={r.href}>
                 <div class={`tile sm ${r.tier}`}>{r.icon ? <img src={r.icon} alt="" /> : <span class="ph">?</span>}</div>
-                <div>{r.title}<small>{r.blurb}</small></div></a>
+                <div>{r.title}{r.incomplete && <span class="wip">Not finished</span>}<small>{r.blurb}</small></div></a>
                 {r.methods && r.methods.length > 0 && <div class="mlinks">{r.methods.map((m) => <a href={m.href}>{m.title}</a>)}</div>}</td>
               <td><span class={`tier ${r.tier}`}>{r.tier}</span></td>
               <td>{r.drops.length ? (
