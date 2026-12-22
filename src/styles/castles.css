@@ -66,3 +66,17 @@
 .cm-tip h3{font:600 1.05rem Georgia,serif;font-variant:small-caps;letter-spacing:.08em;color:var(--gilt2);padding:.25rem 0 .35rem;border-bottom:1px solid #5a4528;margin-bottom:.4rem}.cm-tip h3 small{color:var(--mutec);font-size:.75rem}
 .cm-tip .g{text-align:center;font-variant:small-caps;letter-spacing:.05em;color:#a69c88;margin:.1rem 0}.cm-tip .g span{color:#e8e0cc}.cm-tip .g .own{color:#8fd0ff}
 .cm-tip .sep{height:1px;background:linear-gradient(90deg,transparent,#c9a35a,transparent);margin:.4rem 0}
+
+/* castle list, laid out like the in-game Faction Influence Panel */
+.cm-list{margin:1.5rem 0;border:1px solid #4a3a24;background:linear-gradient(#17120c,#0a0806);box-shadow:inset 0 1px 0 #6b5630;padding:1rem}
+.cm-list .lh{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:flex-end}.cm-list .eyebrow{margin:0;color:var(--gilt);text-transform:uppercase;letter-spacing:.2em;font-size:.75rem}.cm-list h2{margin:0;font:600 1.6rem Georgia,serif;color:var(--gilt2);display:block}
+.cm-list .lc{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}.cm-list .lc button{background:#15110c;border:1px solid #3a2e21;color:var(--ink);padding:.3rem .8rem;font:inherit;font-size:.85rem}.cm-list .lc button.on{border-color:var(--c);color:var(--c)}
+.cm-list input{background:#0a0806;border:1px solid #3a2e21;color:var(--ink);padding:.35rem .7rem;font:inherit;font-size:.85rem;min-width:200px}
+.cm-list .ln{color:var(--mutec);font-size:.82rem;font-style:italic;margin:.6rem 0}
+.lt{border:1px solid #2a2117}.lt .body{max-height:520px;overflow:auto}
+.lt .tr{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.8fr) 1.2fr .9fr .7fr;gap:.5rem;padding:.4rem .8rem;align-items:center;border-top:1px solid #ffffff0d;cursor:pointer;font-variant:small-caps;letter-spacing:.03em}
+.lt .tr:nth-child(odd){background:#ffffff05}.lt .tr:hover,.lt .tr.sel{background:#c9a35a22}
+.lt .th{cursor:default;background:#0a0806;position:sticky;top:0;z-index:1;font-variant:normal}.lt .th button{background:none;border:0;text-align:left;color:var(--mutec);font:inherit;font-size:.85rem;padding:0}.lt .th button.on{color:var(--gilt2)}
+.lt .nm{font-size:1.02rem;color:#e8e0cc;border-left:3px solid var(--c);padding-left:.5rem}.lt .ow{color:#8fd0ff;font-variant:normal;font-style:italic;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.88rem}.lt .pw,.lt .pr,.lt .hd{font-variant:normal}.lt .pr{color:#d8d0bc}.lt .hd{color:var(--mutec);font-size:.85rem}
+@media(max-width:700px){.lt .tr{grid-template-columns:minmax(0,1.6fr) 1fr .8fr}.lt .ow,.lt .hd{display:none}.lt .th button:nth-child(2),.lt .th button:nth-child(5){display:none}}
+.cm-tip .pw span{color:#e5b8a8}

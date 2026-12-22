@@ -1,4 +1,21 @@
 {
-  "_note": "Castle index to in-game name. GGG's endpoint has no names, so only names confirmed against the game are listed. Add more as they are confirmed.",
-  "7": "Khatal Keep"
+  "_note": "Castle index to in-game name. GGG's endpoint has no names. These were matched from Akshay's screenshots of the in-game Faction Influence Panel (2026-12-22, about 15:50 UTC) by faction, owner and Protected count against the endpoint snapshot; see docs/kb/castle-api.md. Only confirmed names are listed.",
+  "4": "Shakari Refuge",
+  "7": "Khatal Keep",
+  "8": "Weylin Bastion",
+  "14": "Greatwolf Refuge",
+  "18": "Valako Manor",
+  "19": "Craiceann Acropolis",
+  "20": "Varashta Manor",
+  "21": "Rongokurai Keep",
+  "24": "Skothe Bastion",
+  "25": "Gull Acropolis",
+  "28": "Rigwald Palace",
+  "33": "Varashta Rampart",
+  "34": "Garukhan Hold",
+  "37": "Ngamahu Stronghold",
+  "39": "Rashi Manor",
+  "41": "Skothe Garrison",
+  "44": "Lani Hua Stronghold",
+  "45": "Halani Bastion"
 }

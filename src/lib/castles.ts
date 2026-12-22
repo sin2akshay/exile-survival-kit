@@ -76,3 +76,7 @@ export function holders(cs: Castle[]) {
   for (const c of cs) m.set(holder(c.account), [...(m.get(holder(c.account)) ?? []), c]);
   return [...m.entries()].map(([name, list]) => ({ name, list })).sort((a, b) => b.list.length - a.list.length);
 }
+
+/** The game shows 910,000 as full power; the endpoint's relative_strength looks like power / 910,000, so this is an estimate (about 1 to 3 percent off in the cases we checked). */
+export const FULL_POWER = 910000;
+export const power = (c: Castle) => Math.round(c.relative_strength * FULL_POWER);

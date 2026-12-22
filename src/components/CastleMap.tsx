@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import names from "../data/castle-names.json";
-import { COL, FACTIONS, ago, blocks, chokepoints, exposed, garrison, graph, holder, holders, hoursSince, momentum, softness, strikeTargets, type Castle, type Faction, type Hist } from "../lib/castles";
+import { COL, FACTIONS, ago, blocks, chokepoints, exposed, garrison, graph, holder, holders, hoursSince, momentum, power, softness, strikeTargets, type Castle, type Faction, type Hist } from "../lib/castles";
 
 // Where the Castle snapshot workflow publishes (see .github/workflows/castles.yml). The sample is the fallback until it has run.
 const DATA = "https://raw.githubusercontent.com/sin2akshay/exile-survival-kit/castle-data";
@@ -37,6 +37,10 @@ export default function CastleMap({ base, art, guide }: Props) {
   const [fac, setFac] = useState<Faction | null>(null);
   const [sel, setSel] = useState<number | null>(null);
   const [tip, setTip] = useState<{ i: number; x: number; y: number } | null>(null);
+  const [q, setQ] = useState("");
+  const [sortBy, setSortBy] = useState<"name" | "owner" | "power" | "cmdr" | "held">("power");
+  const [asc, setAsc] = useState(false);
+  const [lf, setLf] = useState<Faction | null>(null);
   const [win, setWin] = useState<24 | 168>(24);
   const [view, setView] = useState({ k: 1, x: 0, y: 0 });
   const svgRef = useRef<SVGSVGElement>(null);
@@ -102,6 +106,14 @@ export default function CastleMap({ base, art, guide }: Props) {
   const lead = haveWar ? [...FACTIONS].sort((a, b) => war[b].took - war[b].lost - (war[a].took - war[a].lost))[0] : null;
   const grabbedAll = FACTIONS.reduce((s, f) => s + grabbed[f], 0);
   const topGrab = [...FACTIONS].sort((a, b) => grabbed[b] - grabbed[a])[0];
+  const rarity = (f: Faction) => counts[f];
+  const rows = cs.filter((c) => (!lf || c.faction === lf) && (!q || `${title(c.index)} ${c.account} ${c.index}`.toLowerCase().includes(q.toLowerCase())))
+    .sort((a, b) => {
+      const v = (c: Castle) => sortBy === "name" ? title(c.index).toLowerCase() : sortBy === "owner" ? c.account.toLowerCase() : sortBy === "power" ? power(c) : sortBy === "cmdr" ? c.commanders : -hoursSince(c.captured, clock);
+      const x = v(a), y = v(b); return (x < y ? -1 : x > y ? 1 : b.commanders - a.commanders) * (asc ? 1 : -1);
+    });
+  const sortTo = (k: typeof sortBy) => { if (k === sortBy) setAsc(!asc); else { setSortBy(k); setAsc(k === "name" || k === "owner"); } };
+  const named = cs.filter((c) => nm(c.index)).length;
   const selC = sel !== null ? g.by.get(sel) : undefined;
   const events = (hist?.events ?? []).filter((e) => e.k === "capture").slice(0, 10);
   const series = (hist?.series ?? []).slice(-72);
@@ -214,6 +226,31 @@ export default function CastleMap({ base, art, guide }: Props) {
         <div class="cm-legend"><span><i style="background:#e0b341" />Maraketh</span><span><i style="background:#5b9fe0" />Ezomyte</span><span><i style="background:#4fbf6a" />Karui</span><span class="g"><i />Gauge: strength (green soft, red strong)</span><span class="f"><i />Red dashes: two factions meet</span>{me && <span class="t"><i />Gold ring: strike target for {me}</span>}</div>
       </section>
 
+      <section class="cm-list" aria-label="Castle list">
+        <div class="lh">
+          <div><p class="eyebrow">Faction influence</p><h2>All castles</h2></div>
+          <div class="lc">
+            {FACTIONS.map((f) => <button class={lf === f ? "on" : ""} style={`--c:${COL[f]}`} aria-pressed={lf === f} onClick={() => setLf(lf === f ? null : f)}>{f} · {counts[f]}</button>)}
+            <input type="search" placeholder="Search name or owner" value={q} onInput={(e) => setQ((e.target as HTMLInputElement).value)} aria-label="Search castles" />
+          </div>
+        </div>
+        <p class="ln">Rarity bonus is about 1% per castle held (the game shows 33% for Ezomyte's 33): {FACTIONS.map((f) => `${f} ${rarity(f)}%`).join(", ")}. {named} of {cs.length} castle names are known so far; the rest show their number. Power is an estimate: strength × 910,000.</p>
+        <div class="lt" role="table">
+          <div class="tr th" role="row">
+            {([["name", "Castle name"], ["owner", "Owner"], ["power", "Power"], ["cmdr", "Protected"], ["held", "Held"]] as const).map(([k, n]) => <button class={sortBy === k ? "on" : ""} onClick={() => sortTo(k)}>{n}{sortBy === k ? (asc ? " ▲" : " ▼") : ""}</button>)}
+          </div>
+          <div class="body">{rows.map((c) => (
+            <div class={`tr ${sel === c.index ? "sel" : ""}`} role="row" tabIndex={0} onClick={() => setSel(c.index)} onKeyDown={(e) => e.key === "Enter" && setSel(c.index)}>
+              <span class="nm" style={`--c:${COL[c.faction]}`}>{title(c.index)}{nm(c.index) ? "" : ""}</span>
+              <span class="ow">{c.account}</span>
+              <span class="pw" style={`color:${c.relative_strength > 0.97 ? "#e8e0cc" : "hsl(" + Math.round(120 * (1 - softness(c))) + " 60% 62%)"}`}>≈{power(c).toLocaleString("en-US")}</span>
+              <span class="pr">{c.commanders ? `x${c.commanders.toLocaleString("en-US")}` : ""}</span>
+              <span class="hd">{ago(hoursSince(c.captured, clock))}</span>
+            </div>
+          ))}{!rows.length && <p class="mute">No castle matches.</p>}</div>
+        </div>
+      </section>
+
       <section class="cm-ins">
         <h2>What the data says</h2>
         <div class="cm-cards">
@@ -296,6 +333,7 @@ function Tip({ c, x, y, clock, hostile }: { c: Castle; x: number; y: number; clo
       <p class="g">Faction: <span style={`color:${COL[c.faction]}`}>{c.faction}</span></p>
       <p class="g">Owned by: <span class="own">{c.account}</span></p>
       <p class="g">Stationed commanders: <span>{c.commanders}</span></p>
+      <p class="g pw">Enemy power: <span>≈{power(c).toLocaleString("en-US")}</span></p>
       <div class="sep" />
       <p>Strength <b>{Math.round(c.relative_strength * 100)}%</b> · held <b>{ago(hoursSince(c.captured, clock))}</b></p>
       <p>Hostile links <b class={hostile ? "bad" : "good"}>{hostile}</b></p>

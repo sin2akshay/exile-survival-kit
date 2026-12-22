@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.23.0 (2026-12-22)
+- Castles page: hover card now follows the in-game one (Faction, Owned by, Stationed commanders, estimated Enemy power). New "All castles" list like the Faction Influence Panel, with faction filter, search and sorting by name, owner, power, protected and time held, plus a rarity bonus note.
+- 18 Ezomyte castle names (Khatal Keep, Weylin Bastion and others) matched from in-game screenshots; the other castles show their number until Maraketh and Karui names are confirmed. Power is an estimate (strength x 910,000).
+
 ## 0.22.0 (2026-12-22)
 - Castles page redesign: the map now spans the page, with room between castles, number labels, zoom and pan (wheel, pinch, drag, buttons), and works on phones.
 - War report strip: who took the most castles, with took, lost and net per faction over 24 hours or 7 days once snapshots have built up (until then, castles taken in the last 24 hours from GGG's capture times).
