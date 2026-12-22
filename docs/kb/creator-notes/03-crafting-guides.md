@@ -104,14 +104,15 @@ Added to the site tablet crafting guide on 2026-12-22.
 - **Conflict:** BawLoch says Delirium tablets are almost a divine uncrafted (drop rate gutted) and not worth crafting; Vascor (18 Dec) priced normal Delirium at ~14c. Prices differ by date; the guide says to sell Delirium uncrafted and check the trade site.
 - Not verified: the Overseer tablet name in 1.0 (caption), and prices from 20-22 Dec.
 
-## K. Amulet Spirit cycling (SaVeQ 76zbAAsFcRI, 23:06, 12-22)
-- Pitch: 100-150 div capital, "made 400 div"; works on prefixes or suffixes, rings too; level types Projectile/Melee/Minion/Spell/Trap [0:00-1:10, 12:34].
-- Base: +levels amulet plus 2 decent suffixes: crit chance, crit damage, rarity, resists, attributes, Dex. Avoid cast speed, life/mana regen, Int, Str (ok). Not fractured, no essence suffix (Rarity from an essence bricks it) [4:34-5:44, 23:00].
-- Good prefixes: Spirit always, rarity, EV, ES, life. Price-check only suffixes + Spirit, not Mana/Accuracy [5:44-6:53].
-- Currency: Omen of Sinistral Necromancy (always on), Collarbone + Well of Souls, cheapest of Runic Alloy / Sovereign Alloy / Perfect Essence of Enhancement (removes the revealed mod, adds a prefix), "Orichalcum" (league currency, most expensive) [6:53-8:47].
-- Craft: Orichalcum on prefixes + reforge at bench, which fractures prefixes (random; run in video fractured only junk) and leaves one open slot; then desecrate that slot until Spirit, remove misses with alloy/essence (remove Global Defences too). Spirit weight ~500, common; T1 Spirit twice in a few minutes [8:47-18:57]. Exact bench mechanics are garbled in captions: unverified.
-- Prices 12-22: Spirit 50 + broach ~25 div; crit chance version 46 (listed 40); T1 Spirit + all attributes ~50; double rarity T1 ES + Dex T2 sold 120 (T1 ~200). List high, lower every few hours [19:19-22:40].
-- Caption fixes: "proge/brooch" = Projectile, "preserve collarbone" = Preserved/Ancient Collarbone, "sinister necromancy" = Sinistral Necromancy (poe2db checked). "Orichalcum" not found on poe2db: name unverified.
+## K. Amulet Spirit cycling (SaVeQ 76zbAAsFcRI 23:06; XTheFarmerX laE4-h21Fg4 12:07, 12-22)
+- SaVeQ pitch: 100-150 div capital, "made 400 div"; same loop on prefixes/suffixes, rings; any level type [0:00-1:10]. Base: +levels amulet + 2 decent suffixes (crit chance/damage, rarity, resists, attributes, Dex); avoid cast speed, life/mana regen, Int, Str(ok). No fractured, no essence suffix (Rarity from essence bricks it) [4:34-5:44]. Good prefixes: Spirit, rarity, EV, ES, life; price-check only suffixes + Spirit [5:44-6:53].
+- SaVeQ bench step is garbled in captions ("Orichalcum"); XTheFarmerX clarifies it is **Auric Gold** (amulet/ring Greater Forgemark; poe2db: "applies a Greater Forgemark in place of a modifier of your choice on an Amulet or Ring", 540 gold exchange, ~1.7 div each). Two Golds on two prefixes, reforge: two fractured prefixes. A Mana prefix on the base blocks Mana from rolling [laE4 1:51-2:43].
+- Cycle (laE4 6:06-8:00): Preserved Collarbone + Omen of Sinistral Necromancy; miss -> Runic Alloy (3 exalt) / Sovereign Alloy / Perfect Essence of Enhancement. These add a prefix so they can only remove the desecrated prefix (other prefixes fractured, suffixes can't be swapped). Not Essence of the Breach (quality is fractured). Omen of Light avoided (17 div). Remove Global Defences with an alloy (SaVeQ 14:13).
+- Base limits: no fracture, corruption, crafted/desecrated suffix. Not for +4: cycling alloy adds a crafted mod [laE4 0:00-0:34, 11:18].
+- Own base (laE4 3:24-5:52): magic amulet <3 div (attribute/life/ES implicit, not regen); Greater Essence of the Body, attribute catalyst (~5c), Omen of Catalysing + Greater + Dextral Exaltation with Greater Exalted (Perfect not worth). Finish with another attribute catalyst.
+- Odds (laE4 9:44-10:50): ~60k prefix weight, Spirit 500/400 weight -> 1/60; ~1 in 20-25 per reveal; ~0.5 div per cycle; ~10 div to hit Spirit. Total ~35 div in for ~50 div out on gold bases.
+- Prices 12-22: SaVeQ Spirit 50 + levels ~25 div; crit chance 46 (listed 40); T1 Spirit + all attrs ~50; double rarity T1 ES + Dex T2 sold 120 (T1 ~200). laE4: T2 45 Spirit +3 proj ~30-45 div. List high, lower every few hours.
+- Caption fixes: "proge/brooch" = Projectile, "preserve collarbone" = Preserved Collarbone, "sinister necromancy" = Sinistral Necromancy, "oric golds" = Auric Gold. "Orichalcum" in the SaVeQ captions = Auric Gold (inference).
 - Site guide: `amulet-spirit-cycling-profit.mdx`.
 
 ## H. Not covered (no transcript)

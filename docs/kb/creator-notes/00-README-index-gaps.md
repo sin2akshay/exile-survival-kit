@@ -35,6 +35,7 @@ Source: auto transcripts in `D:\Claude\poe2\yt-transcripts\<videoId>.txt` (33 fi
 | F5t722lnsGU | GhazzyTV | 12-18 | Castle league mechanic | farming 7 |
 | tclJRwqDLHM | Vascor | 12-21 | Tablet crafting for profit | crafting I |
 | 76zbAAsFcRI | SaVeQ | 12-22 | Amulet Spirit cycling ("400 div") | crafting K |
+| laE4-h21Fg4 | XTheFarmerX | 12-22 | +3 Spirit amulet, double fracture essence cycle | crafting K |
 | QBpjmvO_3sw | BawLoch | 12-21 | Irradiated tablet farm and crafting | farming 9, crafting J |
 | S7SbzomemL0 | The_Benderr (German) | 12-21 | Best tablet farming strat and mods | farming 9, crafting J |
 | (Maxroll page) | BawLoch | 1.0 | Tablet Farming Strategy | farming 9, crafting J |

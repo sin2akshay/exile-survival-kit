@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.24.0 (2026-12-22)
-- New crafting guide: Spirit cycling on level amulets (SaVeQ): snipe a +levels amulet with good suffixes, fracture the junk prefixes, desecrate the open prefix with the Sinistral Necromancy omen until Spirit, with the base and suffix checklist and example sale prices. Linked to the other amulet guides.
+- New crafting guide: Spirit cycling on +3 level amulets (SaVeQ, XTheFarmerX): Auric Gold fractures two prefixes, then desecrate with the Sinistral Necromancy omen and cycle with a cheap alloy until Spirit. Includes base checklist, building your own base, odds and cost, and pricing. Linked to the other amulet guides.
 - KB: creator notes crafting section K.
 
 ## 0.23.1 (2026-12-22)
