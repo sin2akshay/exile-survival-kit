@@ -1,9 +1,43 @@
 ---
+import { readFileSync } from "node:fs";
 import { url } from "../lib/site";
-interface Props { src: string; alt: string; credit?: string }
+interface Props { src: string; alt: string; credit?: string; inline?: boolean }
 const { src, alt, credit } = Astro.props;
+const isSvg = src.endsWith(".svg");
+const svg = isSvg ? readFileSync(`public${src}`, "utf8") : "";
 ---
-<figure class="treefig">
-  <img src={url(src)} alt={alt} loading="lazy" />
-  <figcaption><slot />{credit && <> <a href={credit} rel="noopener">Source sheet</a></>}</figcaption>
+<figure class={`treefig ${isSvg ? "interactive" : ""}`}>
+  {isSvg ? <div class="treesvg" set:html={svg} /> : <img src={url(src)} alt={alt} loading="lazy" />}
+  {isSvg && <div class="treetip" role="tooltip" hidden></div>}
+  {(credit || Astro.slots.has("default")) && <figcaption><slot />{credit && <> <a href={credit} rel="noopener">Source sheet</a></>}</figcaption>}
 </figure>
+<script>
+  document.querySelectorAll<HTMLElement>("figure.interactive").forEach((fig) => {
+    const tip = fig.querySelector<HTMLElement>(".treetip")!;
+    const nodes = fig.querySelectorAll<SVGGElement>(".tn");
+    let pinned: Element | null = null;
+    const show = (g: SVGGElement) => {
+      tip.innerHTML = "";
+      const b = document.createElement("b"); b.textContent = g.dataset.t ?? "";
+      const e = document.createElement("span"); e.textContent = g.dataset.e ?? "";
+      tip.append(b, e); tip.hidden = false;
+      const f = fig.getBoundingClientRect(), r = g.getBoundingClientRect();
+      const w = tip.offsetWidth, h = tip.offsetHeight;
+      let left = r.left - f.left + r.width / 2 - w / 2;
+      left = Math.max(0, Math.min(left, f.width - w));
+      let top = r.top - f.top - h - 8;
+      if (top < 0) top = r.bottom - f.top + 8;
+      tip.style.left = left + "px"; tip.style.top = top + "px";
+    };
+    const hide = () => { if (!pinned) tip.hidden = true; };
+    nodes.forEach((g) => {
+      g.addEventListener("mouseenter", () => show(g));
+      g.addEventListener("mouseleave", hide);
+      g.addEventListener("focus", () => show(g));
+      g.addEventListener("blur", () => { pinned = null; tip.hidden = true; });
+      g.addEventListener("click", (ev) => { ev.stopPropagation(); pinned = g; show(g); });
+      g.addEventListener("keydown", (ev) => { if ((ev as KeyboardEvent).key === "Escape") { pinned = null; tip.hidden = true; } });
+    });
+    document.addEventListener("click", () => { pinned = null; tip.hidden = true; });
+  });
+</script>

@@ -219,3 +219,11 @@ nav.top .brand{margin-right:.2rem}
 .treefig figcaption a{color:var(--amber)}
 .nodelist{columns:1;font-size:.95rem}
 .nodelist li{margin:.15rem 0}
+.treefig.interactive{position:relative}
+.treesvg svg{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.treesvg .tn{cursor:pointer;outline:none}
+.treesvg .tn:hover .nd,.treesvg .tn:focus .nd{fill:#5a3d0c;stroke:#fff1c9}
+.treesvg .tn:focus-visible .nd{stroke:#fff;stroke-width:3.5}
+.treetip{position:absolute;z-index:5;max-width:min(300px,90%);background:#0d141d;border:1px solid var(--amber);padding:.5rem .65rem;pointer-events:none;box-shadow:0 6px 18px #000a}
+.treetip b{display:block;font:700 1.05rem "Barlow Condensed";color:#fff}
+.treetip span{font-size:.88rem;color:#c8d3e0}

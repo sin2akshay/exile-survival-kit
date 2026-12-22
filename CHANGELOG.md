@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.18.1 (2026-12-22)
+- Breach guide: the Genesis Tree node lists are gone. Each node on the three diagrams now shows its name and effect on hover, tap or keyboard focus (Esc or a tap elsewhere closes it). The diagram captions are removed.
+
 ## 0.18.0 (2026-12-21)
 - Breach guide: Genesis Tree picks as named, numbered node lists for the Currency (Divines and Collarbone), Catalyst and Amulet branches, each with our own diagram drawn from poe2db tree data. The Breach Atlas tree is shown as the sheet author's screenshot with a credited caption.
 - KB: `docs/kb/genesis-tree.md`, full Genesis Tree data and the picks as JSON, and `scripts/kb/tree_svg.py` to redraw diagrams.

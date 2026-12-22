@@ -4,7 +4,7 @@ Source: poe2db tree data, `https://poe2db.tw/data/the-genesis-tree/1.0/data_us.j
 
 - `data/genesis-tree-1.0.json`: all 248 nodes with name, effect text, notable/keystone flag, computed position (`x`, `y`), neighbours (`to`) and, for choice nodes, the options (`choices`).
 - `data/genesis-breach-picks.json`: ordered node ids picked in the creator sheet's three screenshots (`currency`, `catalysts`, `amulets`), each starting at its womb. Matched to the screenshots by fitting the tree's edges to the lit lines (the nodes line up exactly).
-- `scripts/kb/tree_svg.py <key> <out.svg>` draws our own diagram of a set of picks (`public/img/trees/genesis-*.svg`).
+- `scripts/kb/tree_svg.py <key> <out.svg>` draws our own diagram of a set of picks (`public/img/trees/genesis-*.svg`, with hover and tap tooltips per node).
 
 ## Structure
 Five womb start nodes: Currency (-728, 173), Amulet (1601, 78), Ring (-1704, 3076), Breachstone (182, 3169), Belt (1808, 3040). Each branch grows from its womb. Points available: 123 (poe2db).
