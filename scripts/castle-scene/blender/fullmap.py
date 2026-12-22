@@ -1,0 +1,285 @@
+"""Whole-map render: procedural Wraeclast-style terrain + the three castle styles instanced at each castle.
+Usage: python fullmap.py <layout.json> <out.png> [width] [samples] [region x0 y0 x1 y1 as 0..1 fractions]
+Also writes <out>.layout.json with every castle's pixel position (for the page overlay)."""
+import sys, os, json, math, time
+import numpy as np
+import bpy
+from mathutils import Vector
+import valako as V            # materials, helpers, Valako (timber) builder; resets the scene on import
+import styles as S
+
+LAY = json.load(open(sys.argv[1]))
+OUT = sys.argv[2]
+WIDTH = int(sys.argv[3]) if len(sys.argv) > 3 else 1500
+SAMPLES = int(sys.argv[4]) if len(sys.argv) > 4 else 4
+REGION = [float(v) for v in sys.argv[5:9]] if len(sys.argv) >= 9 else None
+WW, WH = LAY["world"]
+rng = np.random.default_rng(5)
+T0 = time.time()
+def lap(s): print(f"[{time.time()-T0:6.1f}s] {s}", flush=True)
+
+sc = bpy.context.scene
+sc.render.resolution_x = WIDTH
+ELEV = 50.0
+# ---------- terrain fields (metres) ----------
+STEP = 2.5
+PADX, PADY = 150, 150
+gx = np.arange(-PADX, WW + PADX + 1, STEP)
+gy = np.arange(-PADY, WH + PADY + 1, STEP)
+X, Y = np.meshgrid(gx, gy)
+
+
+def vnoise(scale, seed):
+    r = np.random.default_rng(seed)
+    n = int(max(WW, WH) * 1.6 / scale) + 4
+    lat = r.random((n, n))
+    u = (X + PADX) / scale; v = (Y + PADY) / scale
+    iu, iv = u.astype(int), v.astype(int)
+    fu, fv = u - iu, v - iv
+    fu = fu * fu * (3 - 2 * fu); fv = fv * fv * (3 - 2 * fv)
+    a = lat[iv, iu]; b = lat[iv, iu + 1]; c = lat[iv + 1, iu]; d = lat[iv + 1, iu + 1]
+    return a * (1 - fu) * (1 - fv) + b * fu * (1 - fv) + c * (1 - fu) * fv + d * fu * fv
+
+
+def fbm(scale, seed, octs=4):
+    s, amp, tot, norm = 0, 1.0, 0, 0
+    for o in range(octs):
+        s += vnoise(scale / (2 ** o), seed + o) * amp; norm += amp; amp *= 0.5
+    return s / norm
+
+
+def smoothstep(a, b, x):
+    t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
+
+
+pos = {int(k): v for k, v in LAY["pos"].items()}
+# keep land around castles (no lakes / mountains under them)
+near = np.zeros_like(X)
+for k, (cx, cy) in pos.items():
+    d = np.hypot(X - cx, Y - cy)
+    near = np.maximum(near, 1 - smoothstep(15, 36, d))
+
+lake = fbm(240, 11, 3)
+lake_m = smoothstep(0.40, 0.31, lake) * (1 - near)
+mount = fbm(260, 23, 3)
+ridge = 1 - np.abs(2 * fbm(300, 31, 3) - 1)          # long ridgelines
+mount_m = smoothstep(0.80, 0.92, ridge) * smoothstep(0.38, 0.55, mount) * (1 - near * 0.98)
+dune_m = smoothstep(0.54, 0.62, fbm(210, 41, 3)) * (1 - lake_m)
+forest_m = smoothstep(0.42, 0.56, fbm(70, 53, 3)) * (1 - dune_m) * (1 - mount_m)
+Z = 6 * (fbm(150, 3, 4) - 0.5) + 2.0 * (fbm(18, 7, 3) - 0.5)
+Z += dune_m * (1.3 * np.sin(X / 6.0 + 4 * fbm(40, 9, 2)) * np.sin(Y / 9.0) + 1.8)
+Z += mount_m * (10 + 26 * ridge * ridge) + mount_m * 3.0 * (fbm(9, 17, 3) - 0.5)
+Z -= lake_m * 9
+# flatten plateaus under castles
+for k, (cx, cy) in pos.items():
+    d = np.hypot(X - cx, Y - cy)
+    m = d < 30
+    if not m.any():
+        continue
+    h0 = float(Z[(d < 10)].mean())
+    w = 1 - smoothstep(11, 30, d)
+    Z = np.where(m, Z * (1 - w) + h0 * w, Z)
+lap("fields")
+
+# ---------- terrain mesh ----------
+ny, nx = Z.shape
+verts = np.stack([X.ravel(), Y.ravel(), Z.ravel()], 1)
+idx = np.arange(nx * ny).reshape(ny, nx)
+faces = np.stack([idx[:-1, :-1].ravel(), idx[:-1, 1:].ravel(), idx[1:, 1:].ravel(), idx[1:, :-1].ravel()], 1)
+me = bpy.data.meshes.new("terrain")
+me.from_pydata(verts.tolist(), [], faces.tolist())
+me.update()
+sand = dune_m * (1 - mount_m)
+rockw = np.clip(mount_m * 1.2 + smoothstep(0.55, 1.2, np.hypot(*np.gradient(Z, STEP))), 0, 1)
+snow = smoothstep(30, 44, Z) * mount_m
+shore = smoothstep(-1.5, 0.6, Z)
+cw = np.stack([sand, 1 - sand, rockw, snow], 1 if False else -1).reshape(-1, 4)
+attr = me.color_attributes.new("cw", "FLOAT_COLOR", "POINT")
+attr.data.foreach_set("color", cw.ravel().astype(np.float32))
+ground = bpy.data.objects.new("ground", me)
+sc.collection.objects.link(ground)
+for p in me.polygons:
+    p.use_smooth = True
+V.ground = ground
+mt = bpy.data.materials.new("terrain")
+mt.use_nodes = True
+nt = mt.node_tree
+bsdf = nt.nodes["Principled BSDF"]
+coord = nt.nodes.new("ShaderNodeTexCoord")
+mapn = nt.nodes.new("ShaderNodeMapping"); mapn.inputs["Scale"].default_value = (0.05, 0.05, 0.05)
+nt.links.new(coord.outputs["Object"], mapn.inputs["Vector"])
+
+
+def timg(base, kind, cs):
+    n = nt.nodes.new("ShaderNodeTexImage")
+    n.image = bpy.data.images.load(os.path.join(V.TEX, f"{base}_{kind}.jpg"))
+    n.image.colorspace_settings.name = cs
+    nt.links.new(mapn.outputs["Vector"], n.inputs["Vector"])
+    return n
+
+
+def tinted(node, col, f=1.0):
+    m = nt.nodes.new("ShaderNodeMixRGB"); m.blend_type = "MULTIPLY"; m.inputs["Fac"].default_value = f
+    m.inputs["Color2"].default_value = col
+    nt.links.new(node.outputs["Color"], m.inputs["Color1"]); return m
+
+
+sandc = tinted(timg("coast_sand_rocks_02", "diff", "sRGB"), (0.98, 0.9, 0.72, 1))
+grassc = tinted(timg("forest_ground_04", "diff", "sRGB"), (0.26, 0.46, 0.16, 1))
+rockc = tinted(timg("rock_face", "diff", "sRGB"), (0.5, 0.52, 0.56, 1))
+attrn = nt.nodes.new("ShaderNodeVertexColor"); attrn.layer_name = "cw"
+sep = nt.nodes.new("ShaderNodeSeparateColor"); nt.links.new(attrn.outputs["Color"], sep.inputs["Color"])
+
+
+def mixc(a, b, fac):
+    m = nt.nodes.new("ShaderNodeMixRGB")
+    nt.links.new(fac, m.inputs["Fac"]); nt.links.new(a, m.inputs["Color1"]); nt.links.new(b, m.inputs["Color2"]); return m.outputs["Color"]
+
+
+c1 = mixc(grassc.outputs["Color"], sandc.outputs["Color"], sep.outputs[0])
+c2 = mixc(c1, rockc.outputs["Color"], sep.outputs[2])
+snowc = nt.nodes.new("ShaderNodeRGB"); snowc.outputs[0].default_value = (0.82, 0.86, 0.92, 1)
+c3 = mixc(c2, snowc.outputs[0], attrn.outputs["Alpha"])
+nt.links.new(c3, bsdf.inputs["Base Color"])
+bsdf.inputs["Roughness"].default_value = 0.92
+ground.data.materials.append(mt)
+lap("terrain mesh")
+
+
+def hz(x, y):
+    i = min(max(int(round((x + PADX) / STEP)), 0), nx - 1); j = min(max(int(round((y + PADY) / STEP)), 0), ny - 1)
+    return float(Z[j, i])
+
+
+def region(x, y):
+    i = min(max(int(round((x + PADX) / STEP)), 0), nx - 1); j = min(max(int(round((y + PADY) / STEP)), 0), ny - 1)
+    return dict(sand=float(sand[j, i]), mount=float(mount_m[j, i]), forest=float(forest_m[j, i]), lake=float(lake_m[j, i]))
+
+
+# water
+bpy.ops.mesh.primitive_plane_add(size=1, location=(WW / 2, WH / 2, -4.6))
+w = bpy.context.active_object; w.scale = (WW + 2 * PADX, WH + 2 * PADY, 1)
+V.make_water(); wm = bpy.data.materials["water"]; w.data.materials.clear(); w.data.materials.append(wm)
+bpy.data.objects.remove(bpy.context.scene.objects[-1]) if False else None
+lap("water")
+
+# ---------- castle masters ----------
+V.ground = None
+masters = {}
+
+
+def finish_master(name, parts):
+    # remove build-time lights, join into one mesh, hide
+    for o in list(sc.objects):
+        if o.type == "LIGHT":
+            bpy.data.objects.remove(o)
+    bpy.ops.object.select_all(action="DESELECT")
+    meshes = [o for o in parts if o.type == "MESH"]
+    for o in meshes:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = meshes[0]
+    bpy.ops.object.join()
+    m = bpy.context.active_object
+    m.name = f"master_{name}"
+    return m
+
+
+# flat build ground for height lookups inside builders
+bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 0, 0))
+flat = bpy.context.active_object
+V.ground = flat; V._BVH.clear()
+masters["palace"] = finish_master("palace", S.palace()); lap("palace")
+masters["fortress"] = finish_master("fortress", S.fortress()); lap("fortress")
+vparts = V.valako(0, 0, 0)
+masters["timber"] = finish_master("timber", vparts); lap("timber")
+bpy.data.objects.remove(flat)
+for m in masters.values():
+    m.hide_render = True; m.hide_viewport = True
+
+# ---------- place castles ----------
+STYLE_BY = {}
+placed = {}
+for k, (cx, cy) in pos.items():
+    r = region(cx, cy)
+    near_m = max(region(cx + dx, cy + dy)["mount"] for dx in (-45, 0, 45) for dy in (-45, 0, 45))
+    st = "palace" if r["sand"] > 0.5 else ("timber" if near_m > 0.25 else "fortress")
+    if k == 18:
+        st = "timber"
+    STYLE_BY[k] = st
+    o = masters[st].copy(); o.data = masters[st].data
+    o.hide_render = False; o.hide_viewport = False
+    sc.collection.objects.link(o)
+    z = hz(cx, cy)
+    o.location = (cx, cy, z)
+    o.rotation_euler = (0, 0, math.radians((k * 37) % 40 - 20) if st != "timber" else math.radians(((k * 29) % 30) - 15))
+    s = 1.0 + ((k * 13) % 7) * 0.03
+    o.scale = (s, s, s)
+    placed[k] = (cx, cy, z)
+    bpy.ops.object.light_add(type="POINT", location=(cx, cy - 6, z + 5))
+    L = bpy.context.active_object; L.data.energy = 7000; L.data.color = (1, 0.55, 0.22); L.data.shadow_soft_size = 2
+lap("castles placed")
+
+# ---------- trees, rocks, props ----------
+variants = V.build_tree_variants()
+for v in variants:
+    v.hide_render = True
+coll = bpy.data.collections.new("trees"); sc.collection.children.link(coll)
+n_trees = 0
+dens = forest_m * (1 - near) * (1 - lake_m) * (1 - snow) * (1 - sand * 0.9) * (1 - rockw * 0.9) + 0.03 * (1 - near) * (1 - lake_m)
+target = int(WW * WH / 17.0 * 1.2)
+pts = rng.random((target * 2, 2)) * [WW + 2 * PADX - 20, WH + 2 * PADY - 20] - [PADX - 10, PADY - 10]
+for x, y in pts:
+    i = min(max(int(round((x + PADX) / STEP)), 0), nx - 1); j = min(max(int(round((y + PADY) / STEP)), 0), ny - 1)
+    if rng.random() > dens[j, i] * 1.6:
+        continue
+    o = variants[int(rng.integers(0, len(variants)))].copy(); o.data = variants[0].data if False else o.data
+    o.location = (x, y, Z[j, i] - 0.1)
+    sc_ = 0.6 + rng.random() * 0.8
+    o.scale = (sc_, sc_, sc_ * (0.9 + rng.random() * 0.4)); o.rotation_euler = (0, 0, rng.random() * 6.28)
+    coll.objects.link(o); n_trees += 1
+for v in variants:
+    v.hide_viewport = True
+lap(f"trees {n_trees}")
+
+# ---------- lighting and camera ----------
+w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
+bg = w.node_tree.nodes["Background"]; sky = w.node_tree.nodes.new("ShaderNodeTexSky")
+sky.sky_type = "MULTIPLE_SCATTERING"; sky.sun_elevation = math.radians(26); sky.sun_rotation = math.radians(210)
+sky.air_density = 1.2
+w.node_tree.links.new(sky.outputs["Color"], bg.inputs["Color"]); bg.inputs["Strength"].default_value = 0.4
+bpy.ops.object.light_add(type="SUN"); sun = bpy.context.active_object
+sun.rotation_euler = (math.radians(64), 0, math.radians(35)); sun.data.energy = 3.4
+sun.data.color = (1.0, 0.84, 0.64); sun.data.angle = math.radians(1.5)
+V.sc.view_settings.exposure = -0.1
+
+bpy.ops.object.camera_add()
+cam = bpy.context.active_object
+cam.data.type = "ORTHO"
+cam.rotation_euler = (math.radians(90 - ELEV), 0, 0)
+ctr = Vector((WW / 2, WH / 2, 6))
+back = Vector((0, -1, 0)).rotated(cam.rotation_euler) if False else Vector((0, -math.cos(math.radians(ELEV)), math.sin(math.radians(ELEV))))
+cam.location = ctr + back * 900
+cam.data.ortho_scale = WW + 40
+cam.data.clip_end = 3000
+sc.camera = cam
+visible_h = (WH * math.sin(math.radians(ELEV)) + 70 * math.cos(math.radians(ELEV)))
+aspect = (WW + 40) / visible_h
+sc.render.resolution_y = int(WIDTH / aspect)
+sc.cycles.samples = SAMPLES
+sc.cycles.use_denoising = True
+if REGION:
+    sc.render.use_border = True; sc.render.use_crop_to_border = True
+    sc.render.border_min_x, sc.render.border_min_y, sc.render.border_max_x, sc.render.border_max_y = REGION
+
+# pixel positions for the page overlay
+bpy.context.view_layer.update()
+from bpy_extras.object_utils import world_to_camera_view
+pix = {}
+for k, (cx, cy, z) in placed.items():
+    c = world_to_camera_view(sc, cam, Vector((cx, cy, z + 4)))
+    pix[k] = [round(c.x, 5), round(1 - c.y, 5), STYLE_BY[k]]
+json.dump({"res": [sc.render.resolution_x, sc.render.resolution_y], "castles": pix}, open(OUT + ".layout.json", "w"))
+lap("setup done, rendering")
+sc.render.filepath = OUT
+bpy.ops.render.render(write_still=True)
+lap("done")

@@ -8,9 +8,10 @@ T0 = time.time()
 def lap(s): print(f'[{time.time()-T0:6.1f}s] {s}', flush=True)
 from mathutils import Vector, Euler
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp/valako.png"
-SAMPLES = int(sys.argv[2]) if len(sys.argv) > 2 else 48
-WIDTH = int(sys.argv[3]) if len(sys.argv) > 3 else 1280
+_main = __name__ == "__main__"
+OUT = sys.argv[1] if _main and len(sys.argv) > 1 else "/tmp/valako.png"
+SAMPLES = int(sys.argv[2]) if _main and len(sys.argv) > 2 else 48
+WIDTH = int(sys.argv[3]) if _main and len(sys.argv) > 3 else 1280
 TEX = os.environ.get("TEX", "/tmp/tex")
 rng = random.Random(18)
 
@@ -101,6 +102,8 @@ FOLIAGE = solid("foliage", (0.05, 0.11, 0.045, 1), 0.85)
 FOLIAGE2 = solid("foliage2", (0.1, 0.14, 0.04, 1), 0.85)
 BARK = solid("bark", (0.07, 0.045, 0.03, 1), 0.95)
 FIRE = solid("fire", (1, 0.45, 0.1, 1), 0.5, emit=(1, 0.42, 0.08, 1), strength=60)
+TENT = solid("tent", (0.45, 0.4, 0.3, 1), 0.9)
+WINDOW = solid("win", (1, .6, .25, 1), .4, emit=(1, .5, .15, 1), strength=6)
 BANNER = solid("banner", (0.1, 0.25, 0.65, 1), 0.7)
 
 
@@ -215,7 +218,7 @@ def tier(cx, cy, z0, w, d, h, roof_rise, label):
     # windows with warm glow
     for i in range(max(2, int(w / 2.6))):
         x = cx - w / 2 + (i + 0.5) * w / max(2, int(w / 2.6))
-        parts.append(box((x, cy - d / 2 - 0.07, z0 + h * 0.62), (0.55, 0.06, 0.8), solid("win", (1, .6, .25, 1), .4, emit=(1, .5, .15, 1), strength=6)))
+        parts.append(box((x, cy - d / 2 - 0.07, z0 + h * 0.62), (0.55, 0.06, 0.8), WINDOW))
     # overhanging balcony rail
     parts.append(box((cx, cy - d / 2 - 0.55, z0 + 0.5), (w * 0.8, 0.9, 0.12), WOOD_DARK))
     for i in range(int(w * 0.8 / 0.5)):
@@ -275,6 +278,7 @@ def make_terrain():
     return g
 
 
+ground = None
 _BVH = {}
 
 
@@ -368,7 +372,7 @@ def valako(cx, cy, z):
         x = cx + math.cos(a) * 24
         y = cy - 14 + math.sin(a) * 6
         zl = height_at(ground, x, y)
-        cone((x, y, zl + 1.4), 2.3, 0.05, 2.8, solid("tent", (0.45, 0.4, 0.3, 1), 0.9), 4)
+        cone((x, y, zl + 1.4), 2.3, 0.05, 2.8, TENT, 4)
     return parts
 
 
@@ -566,7 +570,7 @@ def lighting_and_camera(target):
     bg = nt.nodes["Background"]
     sky = nt.nodes.new("ShaderNodeTexSky")
     try:
-        sky.sky_type = "NISHITA"
+        sky.sky_type = "MULTIPLE_SCATTERING"
         sky.sun_elevation = math.radians(24)
         sky.sun_rotation = math.radians(210)
         sky.air_density = 1.2
@@ -591,16 +595,17 @@ def lighting_and_camera(target):
     sc.camera = c
 
 
-ground = make_terrain(); lap('terrain')
-CX, CY = 0, -8
-ZC = height_at(ground, CX, CY)
-make_water(); lap('water')
-castle_parts = valako(CX, CY, ZC); lap('castle')
-variants = build_tree_variants()
-scatter_trees(variants, (CX, CY)); lap('trees')
-scatter_rocks(); lap('rocks')
-props(CX, CY); lap('props')
-lighting_and_camera((CX, CY, ZC + 6))
-sc.render.filepath = OUT
-bpy.ops.render.render(write_still=True)
-print("done", OUT)
+if __name__ == "__main__":
+    ground = make_terrain(); lap('terrain')
+    CX, CY = 0, -8
+    ZC = height_at(ground, CX, CY)
+    make_water(); lap('water')
+    castle_parts = valako(CX, CY, ZC); lap('castle')
+    variants = build_tree_variants()
+    scatter_trees(variants, (CX, CY)); lap('trees')
+    scatter_rocks(); lap('rocks')
+    props(CX, CY); lap('props')
+    lighting_and_camera((CX, CY, ZC + 6))
+    sc.render.filepath = OUT
+    bpy.ops.render.render(write_still=True)
+    print("done", OUT)
