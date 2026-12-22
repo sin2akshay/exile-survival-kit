@@ -170,10 +170,10 @@ export default function CastleMap({ base, art, guide }: Props) {
             onPointerDown={down as any} onPointerMove={move as any} onPointerUp={up as any} onPointerCancel={up as any} onDblClick={(e: any) => { const [x, y] = toSvg(e); zoomAt(x, y, 1.8); }}>
             <defs><filter id="cmglow"><feGaussianBlur stdDeviation="1.2" /></filter><radialGradient id="cmvig" cx="50%" cy="50%" r="75%"><stop offset="55%" stop-color="#000" stop-opacity="0" /><stop offset="100%" stop-color="#000" stop-opacity=".65" /></radialGradient></defs>
             <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
-              <image href={`${art}/map-parchment.webp`} x="0" y="0" width={W} height={H} preserveAspectRatio="none" style="filter:brightness(1.3) contrast(1.08)" />
+              <image href={`${art}/terrain.webp`} x="0" y="0" width={W} height={H} preserveAspectRatio="none" />
               {cs.flatMap((c) => c.adjacent_castle_indices.filter((j) => j > c.index && g.by.has(j)).map((j) => {
                 const o = g.by.get(j)!, p = pos.get(c.index)!, q = pos.get(j)!, fr = o.faction !== c.faction && ov.front;
-                return <line x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke={fr ? "#ff5a3a" : "#e8d8b0"} stroke-opacity={fr ? 0.9 : 0.3} stroke-width={fr ? 0.7 : 0.4} stroke-dasharray={fr ? "2 1" : "1 1.2"} />;
+                return <line x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke={fr ? "#ff5a3a" : "#e8d8b0"} stroke-opacity={fr ? 0.95 : 0.5} stroke-width={fr ? 0.7 : 0.4} stroke-dasharray={fr ? "2 1" : "1 1.2"} />;
               }))}
               {cs.map((c) => {
                 const p = pos.get(c.index)!, h = hoursSince(c.captured, clock), dim = fac && c.faction !== fac;
@@ -195,7 +195,7 @@ export default function CastleMap({ base, art, guide }: Props) {
                     <image href={`${art}/castle.webp`} x="-3.5" y="-3.5" width="7" height="7" />
                     <image class="hov" href={`${art}/castle-hover.webp`} x="-3.5" y="-3.5" width="7" height="7" />
                     {sel === c.index && <circle r="5" fill="none" stroke="#fff" stroke-width=".5" />}
-                    <text y="6.4" text-anchor="middle" class="lbl">{c.index}</text>
+                    <text y="6.4" text-anchor="middle" class="lbl">{view.k >= 2.2 && nm(c.index) ? nm(c.index) : c.index}</text>
                   </g>
                 );
               })}

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.23.1 (2026-12-22)
+- Castles map: new terrain background (sand, forest, mountains, dark water, drawn by `scripts/make-castle-terrain.py`) in place of the plain parchment, stronger neighbour lines, and castle names on the map when zoomed in.
+
 ## 0.23.0 (2026-12-22)
 - Castles page: hover card now follows the in-game one (Faction, Owned by, Stationed commanders, estimated Enemy power). New "All castles" list like the Faction Influence Panel, with faction filter, search and sorting by name, owner, power, protected and time held, plus a rarity bonus note.
 - 18 Ezomyte castle names (Khatal Keep, Weylin Bastion and others) matched from in-game screenshots; the other castles show their number until Maraketh and Karui names are confirmed. Power is an estimate (strength x 910,000).
