@@ -3,6 +3,7 @@
 ## 0.20.0 (2026-12-22)
 - New farming guide: Tablet farming with Irradiated Tablets (setup, Jado, biome routes, Atlas picks, where each tablet type drops, batch selling). Linked both ways with the tablet crafting guide and Waystone crafting.
 - Tablet crafting guide: Forge Master reforge step, "use the lowest orbs" tip, and sections for Breach, Irradiated, Expedition, Temple and Overseer tablets.
+- Tablet crafting guide: the Maxroll search strings for Breach, Ritual, Temple, Expedition and Abyss, each with a copy button.
 - KB: creator notes farming section 9 and crafting section J.
 
 ## 0.19.2 (2026-12-22)

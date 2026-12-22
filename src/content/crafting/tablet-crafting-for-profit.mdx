@@ -10,6 +10,7 @@ checked: 2026-12-22
 confidence: draft
 sources:
   - { title: "Vascor: How to Get Rich With Tablets, Tablet Crafting Guide for PoE2 1.0 (YouTube)", url: "https://youtu.be/tclJRwqDLHM", note: "prices one week into the league; the creator keeps his search regexes in the video description" }
+  - { title: "Maxroll: Tablet Farming Strategy (BawLoch)", url: "https://maxroll.gg/poe2/currency/tablet-farming-strategy", note: "crafting steps, jackpot modifiers, search strings" }
   - { title: "BawLoch: How I made 500+ Divines Farming/Crafting Every Single Tablet (YouTube)", url: "https://youtu.be/QBpjmvO_3sw", note: "reforging, extra tablet types" }
   - { title: "The_Benderr: The BEST Tablet Farming Strat and the strongest mods (YouTube, German)", url: "https://youtu.be/S7SbzomemL0", note: "lowest orbs, per-type modifiers" }
   - { title: "poe2db: Tablet modifiers", url: "https://poe2db.tw/us/Tablet", note: "checked 2026-12-22: modifier wording, ranges and prefix or suffix for the cards" }
@@ -40,7 +41,7 @@ Tablets come from [Tablet farming with Irradiated Tablets](../../farming/tablet-
 On the trade site set the rarity filter to Normal or Magic, whichever is cheaper for that tablet type. An unidentified magic tablet counts as a normal one.
 </Step>
 <Step title="Make it Magic with two mods" icon="transmute">
-Use a <Currency slug="transmute" /> and then an <Currency slug="aug" />. Search the stash for the single modifiers and modifier pairs listed below for that tablet type.
+Identify the tablet with a <Currency slug="scroll-of-wisdom" /> if needed, then use a <Currency slug="transmute" /> and an <Currency slug="aug" />. Search the stash for the single modifiers and modifier pairs listed below for that tablet type.
 </Step>
 <Step title="Keep any single good modifier" icon="regal">
 <Currency slug="regal" /> the tablet, <Currency slug="exalted" /> it to four modifiers, and price it. Take out any tablet whose pair of modifiers is worth more than the base.
@@ -190,6 +191,20 @@ A normal Abyss tablet costs about 6 Chaos and a Magic one about 5. A Rare with n
 - **Overseer (Spirits):** additional Azmeri Spirits on both a prefix and a suffix is worth about 12 Divines, and about 18 with Strongboxes added. Strongboxes alone sell for nothing.
 - **Delirium:** sell uncrafted. Delirium tablets are rare, and crafting them had the lowest return.
 
+## Searches for the other tablet types
+Enter the first line, price check each hit, then enter the second line on the tablets that are left. The searches cover the main jackpot modifiers, not every valuable pair, so price check each highlighted tablet by its other modifiers too.
+<RegexList items={[
+ { label: "Breach: 2 rare monsters, 50%+ Hiveblood or Wombgifts", text: '"2\\(.*wh|(5\\d|60)\\(.*eb|(5\\d|60)\\(.*ts f"' },
+ { label: "Breach: Hiveblood and Wombgifts together", text: '"eb" "ts f"' },
+ { label: "Ritual: rerolls or Omen chance", text: '"allo|l fa"' },
+ { label: "Ritual: deferring and rerolling Tribute", text: '"rri" "^rer"' },
+ { label: "Temple: extra Crystal or extra Rare modifier", text: '"o g|^uniq"' },
+ { label: "Expedition: additional modifier or Verisium Remnant", text: '"ndo|ant$"' },
+ { label: "Expedition: Boss encased in ice with Rare modifier", text: '"nca|^uniq"' },
+ { label: "Abyss: depths, per-pit effectiveness, Rogue Exile", text: '"nh|t,|ead"' },
+ { label: "Abyss: rare monsters with monster rarity", text: '"rity$" "r of ra"' },
+]} />
+
 ## Extras
 - **Pre-generated tablets:** these lose about 60% of their value if you hit nothing. They are still a profit if priced right.
 - **Vaal good tablets:** a <Currency slug="vaal" /> can add extra uses or a fifth modifier, with about a 50% chance of breaking the tablet.
@@ -217,4 +232,5 @@ Result: about 70 Divines of listings plus about 13 Divines for the leftovers, cl
 - Prices dated 18 December, all search strings and the trade searches: the video description, as sent by the project owner (Delirium, Ritual and Abyss sections).
 - BawLoch, [How I made 500+ Divines Farming/Crafting Every Single Tablet](https://youtu.be/QBpjmvO_3sw) (YouTube): crafting route and Forge Master reforge [7:20](https://youtu.be/QBpjmvO_3sw?t=440), Breach, Temple, Expedition and Delirium notes [9:35](https://youtu.be/QBpjmvO_3sw?t=575), [10:19](https://youtu.be/QBpjmvO_3sw?t=619), [11:04](https://youtu.be/QBpjmvO_3sw?t=664), [12:35](https://youtu.be/QBpjmvO_3sw?t=755).
 - The_Benderr, [The BEST Tablet Farming Strat](https://youtu.be/S7SbzomemL0) (YouTube, German): lowest orbs and Forge Master reforge [11:38](https://youtu.be/S7SbzomemL0?t=698), batch crafting [14:20](https://youtu.be/S7SbzomemL0?t=860), Breach, Irradiated, Expedition and Overseer modifiers [15:18](https://youtu.be/S7SbzomemL0?t=918), [17:15](https://youtu.be/S7SbzomemL0?t=1035), [19:15](https://youtu.be/S7SbzomemL0?t=1155), [20:37](https://youtu.be/S7SbzomemL0?t=1237), Temple [21:13](https://youtu.be/S7SbzomemL0?t=1273).
+- Maxroll, [Tablet Farming Strategy](https://maxroll.gg/poe2/currency/tablet-farming-strategy) (BawLoch): the Identify, Transmute, Augment, Alchemy and Reforging Bench order, the jackpot modifiers per type, and the search strings under Searches for the other tablet types.
 - poe2db, [Tablet modifiers](https://poe2db.tw/us/Tablet): example card wording and ranges.

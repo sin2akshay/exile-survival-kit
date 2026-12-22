@@ -36,6 +36,7 @@ Source: auto transcripts in `D:\Claude\poe2\yt-transcripts\<videoId>.txt` (33 fi
 | tclJRwqDLHM | Vascor | 12-21 | Tablet crafting for profit | crafting I |
 | QBpjmvO_3sw | BawLoch | 12-21 | Irradiated tablet farm and crafting | farming 9, crafting J |
 | S7SbzomemL0 | The_Benderr (German) | 12-21 | Best tablet farming strat and mods | farming 9, crafting J |
+| (Maxroll page) | BawLoch | 1.0 | Tablet Farming Strategy | farming 9, crafting J |
 | (id unknown) | unknown | 0.5.5 | Gloves for Gemling Flameblast/Oil Grenade | crafting G (0.5.5, flagged for 1.0) |
 
 ## Missing transcripts: farming/crafting videos NOT in the folder (28 of the 95 absent; keyword match on title)
