@@ -5,7 +5,5 @@ import "../styles/castles.css";
 import { BASE, url } from "../lib/site";
 ---
 <Base title="Castles" nav="castles" description="Live castle map for the Conquerors of Wraeclast league: who holds what, the weakest castles, frontlines and recent captures." search={false}>
-  <h1>Castles</h1>
-  <p class="lead">Live map of the Conquerors of Wraeclast castles from GGG's public data, refreshed every 15 minutes. Find weak and contested castles, then plan the push with the <a href={url("/farming/castle-farming/")}><u>Castle farming guide</u></a>.</p>
   <CastleMap client:load base={BASE} art={url("/img/castles")} guide={url("/farming/castle-farming/")} />
 </Base>

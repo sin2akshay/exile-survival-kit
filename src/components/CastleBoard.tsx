@@ -7,7 +7,7 @@ import "../styles/castle-board.css";
 export interface BoardProps { cs: Castle[]; g: Graph; clock: number; art: string; me: Faction | null; sel: number | null; onShow: (i: number) => void }
 const SORTS = [["weak", "Weakest first"], ["strong", "Strongest"], ["garrison", "Biggest garrison"], ["new", "Newest"], ["old", "Longest held"], ["name", "Name"]] as const;
 type SortKey = (typeof SORTS)[number][0];
-const STEP = 24;
+const STEP = 16;
 
 export default function CastleBoard({ cs, g, clock, art, me, sel, onShow }: BoardProps) {
   const [f, setF] = useState<Faction | null>(null);
@@ -52,7 +52,7 @@ export default function CastleBoard({ cs, g, clock, art, me, sel, onShow }: Boar
         {rows.slice(0, shown).map((c) => {
           const t = tier(c), age = hoursSince(c.captured, clock), fo = foes(c);
           return (
-            <article class={`cc ${sel === c.index ? "sel" : ""} ${c.flags?.UnderAttack ? "atk" : ""}`} style={`--c:${COL[c.faction]}`}>
+            <article class={`cc ${sel === c.index ? "sel" : ""} ${c.flags?.UnderAttack ? "atk" : ""}`} style={`--c:${COL[c.faction]}`} tabIndex={0} role="button" aria-label={`Show ${castleName(c)} on the map`} onClick={() => onShow(c.index)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onShow(c.index)}>
               <Crest c={c} art={art} />
               <div class="cc-id">
                 <h3>{castleName(c)}</h3>
@@ -71,18 +71,20 @@ export default function CastleBoard({ cs, g, clock, art, me, sel, onShow }: Boar
                 <li><span>Held</span><b>{ago(age)}</b></li>
                 <li class={fo ? "hot" : ""}><span>Borders</span><b>{fo ? `${fo} foe${fo > 1 ? "s" : ""}` : "none"}</b></li>
               </ul>
-              <div class="cc-tags">
+              {(c.flags?.UnderAttack || age < 24 || c.flags?.BloodMoon) && <div class="cc-tags">
                 {c.flags?.UnderAttack && <span class="ctag atk">Under attack</span>}
                 {age < 24 && <span class="ctag new">New</span>}
                 {c.flags?.BloodMoon && <span class="ctag bm">Blood moon</span>}
-              </div>
-              <button class="cc-map" onClick={() => onShow(c.index)} aria-label={`Show ${castleName(c)} on the map`}>On map ↑</button>
+              </div>}
             </article>
           );
         })}
       </div>
       {!rows.length && <p class="cb-none">No castle matches.</p>}
-      {rows.length > shown && <button class="cb-more" onClick={() => setShown(shown + STEP)}>Show {Math.min(STEP, rows.length - shown)} more <small>({rows.length - shown} left)</small></button>}
+      {rows.length > STEP && <div class="cb-pg">
+        {rows.length > shown && <button class="cb-more" onClick={() => setShown(Math.min(rows.length, shown + STEP))}>Show {Math.min(STEP, rows.length - shown)} more <small>({rows.length - shown} left)</small></button>}
+        {shown > STEP && <button class="cb-more alt" onClick={() => { setShown(STEP); document.querySelector(".cb")?.scrollIntoView({ block: "start" }); }}>Show less</button>}
+      </div>}
     </section>
   );
 }

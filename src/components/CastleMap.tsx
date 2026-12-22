@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { HeightBy } from "./Castle3D";
 import CastleBoard from "./CastleBoard";
+import CastleHero from "./CastleHero";
 import CastleBriefing from "./CastleBriefing";
 import names from "../data/castle-names.json";
 import { COL, FACTIONS, ago, blocks, chokepoints, exposed, garrison, graph, holder, holders, hoursSince, momentum, power, softness, strikeTargets, type Castle, type Faction, type Hist } from "../lib/castles";
@@ -132,39 +133,7 @@ export default function CastleMap({ base, art, guide }: Props) {
 
   return (
     <div class="cm">
-      <section class="cm-top">
-        <div class="cm-fac">
-          {FACTIONS.map((f) => (
-            <button class={`cm-f ${fac === f ? "on" : ""}`} style={`--c:${COL[f]}`} onClick={() => setFac(fac === f ? null : f)} aria-pressed={fac === f} title="Click to spotlight this faction on the map">
-              <img src={`${art}/${f.toLowerCase()}-portrait.webp`} alt="" width="52" height="52" />
-              <span class="n">{f}<small>{new Set(cs.filter((c) => c.faction === f).map((c) => holder(c.account))).size} holders · {grabbed[f]} taken in 24 h</small></span>
-              <b>{counts[f]}</b>
-              <i class="bar"><u style={`width:${(counts[f] / cs.length) * 100}%`} /></i>
-            </button>
-          ))}
-        </div>
-        <div class="cm-me" role="group" aria-label="Your faction">
-          <span>I fight for</span>
-          {FACTIONS.map((f) => <button class={me === f ? "on" : ""} style={`--c:${COL[f]}`} aria-pressed={me === f} onClick={() => pick(me === f ? null : f)}>{f}</button>)}
-          <em>{me ? `Targets are ${me} neighbours' weak spots` : "Pick one to get your own attack and defence lists"}</em>
-        </div>
-      </section>
-
-      <section class="cm-war" aria-label="War report">
-        <div class="hd">
-          <div>
-            <p class="eyebrow">War report</p>
-            <h2>{lead ? `${lead} ${war[lead].took - war[lead].lost >= 0 ? "gained" : "lost"} ${Math.abs(war[lead].took - war[lead].lost)} castles` : `${topGrab} took the most castles, ${grabbed[topGrab]} in the last 24 hours`}</h2>
-            <p class="lede">{haveWar ? `${evs.length} castles changed hands in the last ${win === 24 ? "24 hours" : "7 days"}${evs.length > 1 ? `, one every ${ago((Math.min(win, tracked || win) / evs.length))}` : ""}.` : `${grabbedAll} castles were last captured in the last 24 hours (${FACTIONS.map((f) => `${f} ${grabbed[f]}`).join(", ")}). Who lost them, and the net gain, fill in from our own saved snapshots${tracked ? ` (tracking for ${ago(tracked)})` : " (tracking starts with the first snapshot)"}.`}</p>
-          </div>
-          <div class="win" role="group" aria-label="Time window"><button class={win === 24 ? "on" : ""} onClick={() => setWin(24)}>24 hours</button><button class={win === 168 ? "on" : ""} onClick={() => setWin(168)}>7 days</button></div>
-        </div>
-        <div class="cm-wf">{FACTIONS.map((f) => (
-          <div style={`--c:${COL[f]}`}><span class="f">{f}</span><b>{counts[f]}</b>
-            <span class="d">{haveWar ? <>took <em>{war[f].took}</em> · lost <em>{war[f].lost}</em> · net <em class={war[f].took - war[f].lost >= 0 ? "good" : "bad"}>{war[f].took - war[f].lost >= 0 ? "+" : ""}{war[f].took - war[f].lost}</em></> : <>{grabbed[f]} taken in 24 h</>}</span>
-          </div>
-        ))}</div>
-      </section>
+      <CastleHero cs={cs} clock={clock} art={art} guide={guide} hist={hist} live={live} updMin={updMin} fac={fac} setFac={setFac} me={me} pick={pick} />
 
       <section class="cm-bleed">
         <div class="cm-bar">
