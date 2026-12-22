@@ -3,6 +3,8 @@
 ## 0.27.0 (2026-12-22)
 - Castles page: new banner above the map (title, live counts, territory bar, faction plates with castles taken and an "I fight for" toggle, one-line war summary) replacing the old stat strip and war report.
 - Castle cards are smaller and show 4 across, 16 at a time (4x4); "Show more" adds 16 and "Show less" collapses; the whole card opens the castle on the map.
+## 0.26.1 (2026-12-22)
+- Castle snapshot workflow: GitHub ran the 15-minute cron hours late, so each run now snapshots every 5 minutes for about 50 minutes and then starts the next run itself; the cron stays as the restart.
 
 ## 0.26.0 (2026-12-22)
 - Castles page: "All castles" is now a grid of game-style cards (faction crest in a strength ring, name, owner, map sector, garrison bar, strength, time held, enemy borders, Weak / Guarded / Fortress tag, New and Under attack badges) with faction filter, search, sorting, frontline and own-faction filters. It works as a single column on phones.

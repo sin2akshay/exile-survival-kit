@@ -1,13 +1,16 @@
 name: Castle snapshot
 
 # Every 15 minutes: copy GGG's public castle endpoint (no CORS, so browsers can't read it) and keep a small history.
+# GitHub's cron is best effort and ran this one hours late, so each run takes a snapshot every 5 minutes for about
+# 50 minutes and then starts the next run itself (workflow_dispatch made with GITHUB_TOKEN is allowed). The cron
+# line stays as the restart if the chain ever breaks.
 # The result lives on the orphan `castle-data` branch (one commit, force-pushed so the repo doesn't grow) and the
 # Castles page reads it from raw.githubusercontent.com, so the site itself never needs a rebuild for fresh data.
 on:
   schedule: [{ cron: "*/15 * * * *" }]
   workflow_dispatch:
 
-permissions: { contents: write }
+permissions: { contents: write, actions: write }
 concurrency: { group: castles, cancel-in-progress: false }
 
 jobs:
@@ -24,13 +27,22 @@ jobs:
             git fetch --depth=1 origin castle-data
             git archive FETCH_HEAD | tar -x -C castle-data
           fi
-      - run: node scripts/castles-snapshot.mjs castle-data
-      - name: Publish to the castle-data branch
+      - name: Snapshot every 5 minutes, then start the next run
         run: |
-          cd castle-data
-          git init -q -b castle-data
-          git config user.name "castle-snapshot[bot]"
-          git config user.email "castle-snapshot@users.noreply.github.com"
-          git add now.json history.json
-          git commit -q -m "Castle snapshot $(date -u +%FT%TZ)"
-          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" castle-data
+          git config --global user.name "castle-snapshot[bot]"
+          git config --global user.email "castle-snapshot@users.noreply.github.com"
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            node scripts/castles-snapshot.mjs castle-data || echo "snapshot $i failed, keeping the last one"
+            (
+              cd castle-data
+              rm -rf .git && git init -q -b castle-data
+              git add now.json history.json
+              git commit -q -m "Castle snapshot $(date -u +%FT%TZ)"
+              git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" castle-data
+            ) || echo "publish $i failed"
+            if [ "$i" -lt 10 ]; then sleep 300; fi
+          done
+      - name: Start the next run
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh workflow run castles.yml --repo "${{ github.repository }}" --ref main
