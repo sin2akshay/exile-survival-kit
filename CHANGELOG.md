@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.29.1 (2026-12-23)
+- Castles page, rendered view: the round castle badges no longer cover the rendered castles. Each castle now has a small faction node in front of it, the same screen size at any zoom, with flames around the castle when you zoom in. Dashed links keep a steady thickness, and the zoom buttons moved to the top left so they hide no castle.
+
 ## 0.29.0 (2026-12-22)
 - Castles page: the map now has a rendered "3D view": a path-traced picture of the whole map (three castle styles with variants, forest, lakes, ridges, camps and firelight) that zooms in through tiles. It replaces the live three.js view, which was slow and plain. The "Game map" view stays.
 - Castles are spread on the real block grid with a clear strip of land around each, so they no longer overlap.

@@ -32,6 +32,8 @@ function layout(cs: Castle[]) {
   return pos;
 }
 
+const FLAMES: [number, number, number][] = [[-1.3, 0.2, 0.5], [1.2, 0.1, 0.45], [-0.3, 0.8, 0.55], [0.7, -0.7, 0.4], [-1.0, -0.7, 0.42], [0.1, -1.1, 0.35]];
+
 export default function CastleMap({ base, art, guide }: Props) {
   const [now, setNow] = useState<{ data: Castle[]; meta: { last_update: string; fetched?: string } } | null>(null);
   const [hist, setHist] = useState<Hist | null>(null);
@@ -49,6 +51,8 @@ export default function CastleMap({ base, art, guide }: Props) {
   const [scene, setScene] = useState<{ pos: Map<number, number[]>; style: Map<number, string> } | null>(null);
   const [win, setWin] = useState<24 | 168>(24);
   const [view, setView] = useState({ k: 1, x: 0, y: 0 });
+  const [pxu, setPxu] = useState(7);
+  useEffect(() => { const f = () => { const w = svgRef.current?.getBoundingClientRect().width; if (w) setPxu(w / W); }; f(); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f); }, []);
   const svgRef = useRef<SVGSVGElement>(null);
   const drag = useRef<{ pts: Map<number, [number, number]>; moved: number; d0: number; v0: typeof view } | null>(null);
 
@@ -173,7 +177,7 @@ export default function CastleMap({ base, art, guide }: Props) {
         <div class="cm-map" onMouseLeave={() => setTip(null)}>
           <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Map of the castles, coloured by faction"
             onPointerDown={down as any} onPointerMove={move as any} onPointerUp={up as any} onPointerCancel={up as any} onDblClick={(e: any) => { const [x, y] = toSvg(e); zoomAt(x, y, 1.8); }}>
-            <defs><radialGradient id="cmfire"><stop offset="0" stop-color="#ffd27a" stop-opacity=".95" /><stop offset=".35" stop-color="#ff8a2a" stop-opacity=".55" /><stop offset="1" stop-color="#ff5a10" stop-opacity="0" /></radialGradient><filter id="cmglow"><feGaussianBlur stdDeviation="1.2" /></filter><radialGradient id="cmvig" cx="50%" cy="50%" r="75%"><stop offset="55%" stop-color="#000" stop-opacity="0" /><stop offset="100%" stop-color="#000" stop-opacity=".65" /></radialGradient></defs>
+            <defs><linearGradient id="cmflg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e8420c" /><stop offset=".55" stop-color="#ff9a28" /><stop offset="1" stop-color="#ffe9a0" /></linearGradient><path id="cmflame" d="M.5 1C.15 .95 .05 .65 .2 .4C.28 .55 .38 .55 .42 .35C.45 .2 .4 .1 .5 0C.62 .12 .62 .3 .72 .42C.85 .6 .85 .95 .5 1Z" /><radialGradient id="cmfire"><stop offset="0" stop-color="#ffd27a" stop-opacity=".95" /><stop offset=".35" stop-color="#ff8a2a" stop-opacity=".55" /><stop offset="1" stop-color="#ff5a10" stop-opacity="0" /></radialGradient><filter id="cmglow"><feGaussianBlur stdDeviation="1.2" /></filter><radialGradient id="cmvig" cx="50%" cy="50%" r="75%"><stop offset="55%" stop-color="#000" stop-opacity="0" /><stop offset="100%" stop-color="#000" stop-opacity=".65" /></radialGradient></defs>
             <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
               {mode === "scene" ? <>
                 <image href={`${art}/scene/overview.webp`} x="0" y="0" width={W} height={H} preserveAspectRatio="none" />
@@ -187,42 +191,53 @@ export default function CastleMap({ base, art, guide }: Props) {
                 const o = g.by.get(j)!, p = pos.get(c.index)!, q = pos.get(j)!, fr = o.faction !== c.faction && ov.front;
                 const sc3 = mode === "scene";
                 const far = sc3 && Math.hypot(p[0] - q[0], p[1] - q[1]) > 13 && !fr;
-                return <g><line x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke={fr ? "#ff5a3a" : sc3 ? "#e2bd6a" : "#e8d8b0"} stroke-opacity={fr ? 0.95 : sc3 ? 0.8 : 0.5} stroke-width={fr ? 0.7 : sc3 ? 0.32 : 0.4} stroke-dasharray={fr ? "2 1" : sc3 ? "1.4 1" : "1 1.2"} />
-                  {far && <circle cx={(p[0] + q[0]) / 2} cy={(p[1] + q[1]) / 2} r=".6" fill="#b8903f" stroke="#1a1208" stroke-width=".18" />}</g>;
+                return <g><line x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke={fr ? "#ff5a3a" : sc3 ? "#e2bd6a" : "#e8d8b0"} stroke-opacity={fr ? 0.95 : sc3 ? 0.8 : 0.5} vector-effect={sc3 ? "non-scaling-stroke" : undefined} stroke-width={sc3 ? (fr ? 2.2 : 1.1) : fr ? 0.7 : 0.4} stroke-dasharray={sc3 ? (fr ? "8 4" : "6 5") : fr ? "2 1" :  "1 1.2"} />
+                  {far && <circle cx={(p[0] + q[0]) / 2} cy={(p[1] + q[1]) / 2} r={2.6 / (pxu * view.k)} fill="#b8903f" stroke="#1a1208" stroke-width={0.8 / (pxu * view.k)} />}</g>;
               }))}
               {cs.map((c) => {
                 const p = pos.get(c.index)!, h = hoursSince(c.captured, clock), dim = (fac && c.faction !== fac) || (hit && !hit.has(c.index)), found = !!hit && hit.has(c.index);
-                const k = 0.92 + Math.min(0.3, Math.log10(1 + c.commanders) * 0.13), r = 3.9, a = c.relative_strength * Math.PI * 2, hue = Math.round(120 * (1 - softness(c)));
+                const sc = mode === "scene";
+                const k = sc ? 1 : 0.92 + Math.min(0.3, Math.log10(1 + c.commanders) * 0.13), r = 3.9, a = c.relative_strength * Math.PI * 2, hue = Math.round(120 * (1 - softness(c)));
                 const tg = targetSet.has(c.index), mineHere = me && c.faction === me;
+                // Rendered view: markers keep one screen size at any zoom (counter-scale) and sit at the castle's foot, so the rendered castle stays visible.
+                const s = sc ? Math.min(8, Math.max(5.5, pxu * 0.9)) / (3.75 * pxu * view.k) : 1;
+                const fy = sc ? 1.2 / s : 0, ring = sc ? 2.2 : 1;
+                const flameOp = Math.min(1, Math.max(0, (view.k - 1.6) / 1.4)), haloOp = 1 - flameOp * 0.6;
                 return (
-                  <g class="node" transform={`translate(${p[0]} ${p[1]}) scale(${k * (mode === "scene" ? 0.52 : 1)})`} opacity={dim ? 0.18 : 1} tabIndex={0} role="button" aria-label={`Castle ${c.index}, ${c.faction}, strength ${Math.round(c.relative_strength * 100)} percent, ${c.commanders} commanders`}
+                  <g class="node" transform={`translate(${p[0]} ${p[1]}) scale(${k * s})`} opacity={dim ? 0.18 : 1} tabIndex={0} role="button" aria-label={`Castle ${c.index}, ${c.faction}, strength ${Math.round(c.relative_strength * 100)} percent, ${c.commanders} commanders`}
                     onClick={() => click(c.index)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setSel(c.index)}
                     onMouseMove={(e) => { const b = (e.currentTarget as SVGGElement).ownerSVGElement!.getBoundingClientRect(); setTip({ i: c.index, x: e.clientX - b.left, y: e.clientY - b.top }); }}>
-                    {ov.fresh && h < 24 && <circle r="6.6" fill="#ffd9a0" opacity={0.18 + 0.5 * (1 - h / 24)} filter="url(#cmglow)" />}
-                    {ov.attack && c.flags?.UnderAttack && <circle class="ping" r="4" fill="none" stroke="#ff8a3a" stroke-width=".6" />}
-                    {found && <circle class="ping" r="5.4" fill="none" stroke="#fff4c8" stroke-width=".8" />}
-                    {found && <circle r="4.6" fill="none" stroke="#ffd36a" stroke-width=".7" />}
-                    {tg && <circle r="6.2" fill="none" stroke="#ffe08a" stroke-width=".7" stroke-dasharray="1.6 1.2" class="spin" />}
-                    {ov.strength && c.relative_strength < 0.97 && <>
-                      <circle r={r} fill="none" stroke="#000" stroke-opacity=".55" stroke-width="1" />
-                      <path d={`M0 ${-r}A${r} ${r} 0 ${a > Math.PI ? 1 : 0} 1 ${(Math.sin(a) * r).toFixed(2)} ${(-Math.cos(a) * r).toFixed(2)}`} fill="none" stroke={`hsl(${hue} 72% 50%)`} stroke-width=".85" stroke-linecap="round" />
-                    </>}
-                    <circle r="4.4" fill="transparent" />
-                    {mode === "scene" ? <>
-                      <circle class="cm-fire" r="9" fill="url(#cmfire)" style={`animation-delay:${((c.index * 37) % 26) / 10}s`} />
-                      <circle r="5" fill={COL[c.faction]} opacity=".3" filter="url(#cmglow)" />
-                      <circle r="3.7" fill="#120d08" fill-opacity=".72" />
-                      <image href={`${art}/castle.webp`} x="-3.5" y="-3.5" width="7" height="7" />
-                      <circle r="3.75" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="1.5" />
-                      <circle r="3.75" fill="none" stroke={COL[c.faction]} stroke-width={mineHere ? 1.1 : 0.85} stroke-opacity=".98" />
-                    </> : <>
-                      <circle r="3.3" fill={COL[c.faction]} opacity=".32" filter="url(#cmglow)" />
-                      <circle r="2.78" fill="none" stroke={COL[c.faction]} stroke-width={mineHere ? 0.9 : 0.6} />
-                      <image href={`${art}/castle.webp`} x="-3.5" y="-3.5" width="7" height="7" />
-                      <image class="hov" href={`${art}/castle-hover.webp`} x="-3.5" y="-3.5" width="7" height="7" />
-                    </>}
-                    {sel === c.index && <circle r="5" fill="none" stroke="#fff" stroke-width=".5" />}
-                    <text y="6.4" text-anchor="middle" class="lbl">{view.k >= 2.2 && nm(c.index) ? nm(c.index) : c.index}</text>
+                    <circle r={sc ? 2 / s : 4.4} fill="transparent" />
+                    {sc && <g transform={`scale(${1 / s})`} class="cm-fx">
+                      <circle class="cm-fire" r="2.3" fill="url(#cmfire)" opacity={haloOp} style={`animation-delay:${((c.index * 37) % 26) / 10}s`} />
+                      {flameOp > 0.02 && <g opacity={flameOp}>{FLAMES.map((f, i) => <use key={i} href="#cmflame" x={f[0]} y={f[1]} width="1" height="1" fill="url(#cmflg)" class="cm-flame" style={`animation-delay:${((c.index * 7 + i * 3) % 10) / 10}s;transform:scale(${f[2]})`} />)}</g>}
+                    </g>}
+                    <g transform={sc ? `scale(${ring})` : undefined}>
+                      {ov.fresh && h < 24 && <circle r="6.6" fill="#ffd9a0" opacity={0.18 + 0.5 * (1 - h / 24)} filter="url(#cmglow)" />}
+                      {ov.attack && c.flags?.UnderAttack && <circle class="ping" r="4" fill="none" stroke="#ff8a3a" stroke-width=".6" />}
+                      {found && <circle class="ping" r="5.4" fill="none" stroke="#fff4c8" stroke-width=".8" />}
+                      {found && <circle r="4.6" fill="none" stroke="#ffd36a" stroke-width=".7" />}
+                      {tg && <circle r="6.2" fill="none" stroke="#ffe08a" stroke-width=".7" stroke-dasharray="1.6 1.2" class="spin" />}
+                      {sel === c.index && <circle r="5" fill="none" stroke="#fff" stroke-width=".5" />}
+                    </g>
+                    <g transform={fy ? `translate(0 ${fy})` : undefined}>
+                      {ov.strength && c.relative_strength < 0.97 && <>
+                        <circle r={r} fill="none" stroke="#000" stroke-opacity=".55" stroke-width="1" />
+                        <path d={`M0 ${-r}A${r} ${r} 0 ${a > Math.PI ? 1 : 0} 1 ${(Math.sin(a) * r).toFixed(2)} ${(-Math.cos(a) * r).toFixed(2)}`} fill="none" stroke={`hsl(${hue} 72% 50%)`} stroke-width=".85" stroke-linecap="round" />
+                      </>}
+                      {sc ? <>
+                        <circle r="3.4" fill="#120d08" fill-opacity=".8" />
+                        <circle r="3.4" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="1.4" />
+                        <circle r="3.4" fill="none" stroke={COL[c.faction]} stroke-width={mineHere ? 1.3 : 1} />
+                        <circle r="1.5" fill={COL[c.faction]} />
+                      </> : <>
+                        <circle r="3.3" fill={COL[c.faction]} opacity=".32" filter="url(#cmglow)" />
+                        <circle r="2.78" fill="none" stroke={COL[c.faction]} stroke-width={mineHere ? 0.9 : 0.6} />
+                        <image href={`${art}/castle.webp`} x="-3.5" y="-3.5" width="7" height="7" />
+                        <image class="hov" href={`${art}/castle-hover.webp`} x="-3.5" y="-3.5" width="7" height="7" />
+                      </>}
+                      <text y={sc ? 7.4 : 6.4} text-anchor="middle" class={sc ? "lbl lbl3" : "lbl"}>{view.k >= 2.2 && nm(c.index) ? nm(c.index) : c.index}</text>
+                    </g>
                   </g>
                 );
               })}
