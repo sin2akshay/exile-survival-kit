@@ -1,0 +1,107 @@
+---
+title: "Spirit cycling on level amulets (SaVeQ)"
+summary: "Snipe a +levels amulet with good suffixes, fracture the junk prefixes, then desecrate the last prefix until Spirit lands. Sells for 20 to 50 Divines, up to 200."
+group: technique
+slot: jewellery
+budget: endgame
+difficulty: advanced
+itemTypes: [Amulet, Ring]
+icon: gnawed-collarbone
+validFor: "1.0"
+checked: 2026-12-22
+confidence: draft
+sources:
+  - { title: "SaVeQ: PoE 2 1.0 Insane Amulet Crafting Tech That Made Me 400 Divines (YouTube)", url: "https://youtu.be/76zbAAsFcRI", note: "the whole method, prices and sales at 1:54 to 3:00 and 19:19 to 22:40" }
+  - { title: "poe2db: Omen of Sinistral Necromancy", url: "https://poe2db.tw/us/Omen_of_Sinistral_Necromancy", note: "checked" }
+  - { title: "poe2db: Runic Alloy, Sovereign Alloy, Perfect Essence of Enhancement", url: "https://poe2db.tw/us/Runic_Alloy", note: "checked: each removes a random mod and adds a guaranteed one" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+import ItemCard from "../../components/ItemCard.astro";
+
+**Target:** a +levels amulet with two or three good suffixes and **Spirit** on a prefix.
+
+**Capital:** 100 to 150 Divines, enough to craft a handful of amulets at once.
+
+**Why it pays:** Spirit is the prefix buyers pay for, and a desecration roll gives it often. The same loop works on any level type (Projectile, Melee, Minion, Spell, Trap) and on rings.
+
+## Pick the base
+Set a trade filter for amulets with **+levels** and decent suffixes. Buy ones that are **not fractured** and have **no essence-granted suffix**, because a Rarity suffix from an essence ruins the craft.
+
+| Suffixes to want | Suffixes to avoid |
+|---|---|
+| Critical hit chance, critical damage bonus, Rarity | Cast speed, life regeneration, mana regeneration |
+| All attributes, Dexterity, resistances | Intelligence, Strength (acceptable, not great) |
+
+Good prefixes already on the base are a bonus: Rarity, Evasion, Energy Shield, maximum Life. Avoid bases with junk like Mana, Accuracy or life regeneration on a prefix.
+
+<ItemCard rarity="rare" base="Lunar Amulet" ilvl={75} mods={[
+ { t: "+3 to Level of all Projectile Skills", k: "prefix", range: "(3)" },
+ { t: "+35% to Critical Damage Bonus", k: "suffix" },
+ { t: "+38% to Critical Hit Chance", k: "suffix" },
+ { t: "+12 to Dexterity", k: "suffix" },
+]} note="a base worth buying: levels plus two or three good suffixes" />
+
+## Currency per amulet
+- <Currency slug="omen-of-sinistral-necromancy" /> to make every desecration add a prefix only. Keep it active the whole time.
+- An <Currency slug="ancient-collarbone" /> or a cheaper Collarbone for desecrating, and a visit to the Well of Souls.
+- The cheapest of <Currency slug="runic-alloy" />, <Currency slug="sovereign-alloy" /> or <Currency slug="perfect-essence-of-enhancement" /> to remove a revealed mod you don't want.
+- Orichalcum from the new league mechanic, the dearest item in the craft.
+
+<CraftFlow>
+<Step title="Fracture the junk prefixes" icon="gnawed-collarbone">
+Apply Orichalcum to the prefixes at the reforging bench and reforge. This fixes some prefixes in place as fractured mods and leaves a prefix slot open. Leave the worst prefix (Mana is the worst, then Spell Damage) as the one that can still roll, so the bench cannot land on a better-looking prefix and ruin the slot.
+<Branch when="The reforge fractures junk (Mana, Accuracy, life regeneration)">it is still sellable. Spirit in the last slot carries the price.</Branch>
+<Branch when="The reforge fractures Rarity, Energy Shield or Life">the amulet is worth far more. Top rolls here are what reach 100 to 200 Divines.</Branch>
+</Step>
+<Step title="Desecrate the open prefix" icon="preserved-jawbone">
+Switch on <Currency slug="omen-of-sinistral-necromancy" />, apply the bone and reveal at the Well of Souls. Look only for **Spirit**.
+<ItemCard rarity="rare" base="Lunar Amulet" ilvl={75} mods={[
+ { t: "+3 to Level of all Projectile Skills", k: "prefix", range: "(3)" },
+ { t: "+49 to Spirit", k: "desecrated", range: "(47–50)", tier: 1 },
+ { t: "+35% to Critical Damage Bonus", k: "suffix" },
+ { t: "+38% to Critical Hit Chance", k: "suffix" },
+]} note="Spirit revealed on the open prefix: stop here and list it" />
+</Step>
+<Step title="No Spirit? Clear and repeat" icon="perfect-essence-of-enhancement">
+Apply the cheapest alloy or <Currency slug="perfect-essence-of-enhancement" />. With the suffixes full and the other prefixes fractured, it can only remove the revealed mod. Desecrate again.
+<Branch when="You reveal Global Defences">remove it with an alloy before moving on.</Branch>
+<Branch when="You hit a good Spirit tier">keep it. Spirit is roughly a 500-weight mod and common here, so expect one in a few reveals, with unlucky streaks.</Branch>
+</Step>
+<Step title="Price it and list high" icon="divine">
+Check the price with only the suffixes and Spirit selected. Leave out Mana, Accuracy and other dead prefixes, or the search returns nothing.
+</Step>
+</CraftFlow>
+
+<Callout kind="warn" title="Never switch the omen off">
+Without the Sinistral Necromancy omen a desecration can add a suffix and ruin the craft.
+</Callout>
+
+## What they sold for
+Prices from the video (22 Dec 2026), all with Spirit and +levels:
+
+| Extra modifiers | Price |
+|---|---|
+| Spirit 50, +levels, plain suffixes | about 25 Divines |
+| T1 Spirit, +levels, All Attributes | about 50 Divines |
+| Spirit, +levels, Dexterity, Rarity | about 30 to 35 Divines |
+| Spirit, +levels, Evasion, All Attributes, Dexterity | 40 to 45 Divines |
+| Critical hit chance with three dead prefixes | about 40 Divines |
+| T2 with double Rarity, T1 Energy Shield, Dexterity | about 120 Divines (near 200 as T1) |
+
+## Tips
+- List high and lower the price every few hours. Sellers undervalue these by half.
+- Buy better bases. Spirit plus levels alone sells for about 16 Divines at minimum, and good suffixes add the rest.
+- Do not start from a magic base. Sniping a decent base is better value than crafting from scratch.
+- Do not whittle the revealed mod off a good item to chase more. Keep a proper base for the next try.
+
+## Related
+- [4-spell-level Spirit amulet](../spirit-spell-amulet/) for the +4 spell route.
+- [Budget +2 skill Spirit amulet](../budget-spirit-amulet-ssf/) for a cheap version without trading.
+
+## References
+- SaVeQ, [PoE 2 1.0 Insane Amulet Crafting Tech That Made Me 400 Divines](https://youtu.be/76zbAAsFcRI): method 4:11 to 8:47, craft 8:47 to 19:19, price checks 19:19 to 22:40. The captions garble names (Projectile written as "proge" and "brooch"; Orichalcum, Preserved Collarbone and Sinistral Necromancy checked or guessed from sound). The exact fracture step and the Orichalcum item name were not confirmed against the game.
+- poe2db pages linked in the front matter.

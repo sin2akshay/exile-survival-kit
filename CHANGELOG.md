@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.24.0 (2026-12-22)
+- New crafting guide: Spirit cycling on level amulets (SaVeQ): snipe a +levels amulet with good suffixes, fracture the junk prefixes, desecrate the open prefix with the Sinistral Necromancy omen until Spirit, with the base and suffix checklist and example sale prices. Linked to the other amulet guides.
+- KB: creator notes crafting section K.
+
 ## 0.23.1 (2026-12-22)
 - Castles map: new terrain background (sand, forest, mountains, dark water, drawn by `scripts/make-castle-terrain.py`) in place of the plain parchment, stronger neighbour lines, and castle names on the map when zoomed in.
 

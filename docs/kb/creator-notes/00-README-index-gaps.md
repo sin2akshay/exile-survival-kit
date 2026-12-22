@@ -34,6 +34,7 @@ Source: auto transcripts in `D:\Claude\poe2\yt-transcripts\<videoId>.txt` (33 fi
 | bnM6vFfedGY | Mattjestic | 12-20 | Week 1-4 Vaal/Divine gamble flips | investing |
 | F5t722lnsGU | GhazzyTV | 12-18 | Castle league mechanic | farming 7 |
 | tclJRwqDLHM | Vascor | 12-21 | Tablet crafting for profit | crafting I |
+| 76zbAAsFcRI | SaVeQ | 12-22 | Amulet Spirit cycling ("400 div") | crafting K |
 | QBpjmvO_3sw | BawLoch | 12-21 | Irradiated tablet farm and crafting | farming 9, crafting J |
 | S7SbzomemL0 | The_Benderr (German) | 12-21 | Best tablet farming strat and mods | farming 9, crafting J |
 | (Maxroll page) | BawLoch | 1.0 | Tablet Farming Strategy | farming 9, crafting J |
@@ -41,7 +42,7 @@ Source: auto transcripts in `D:\Claude\poe2\yt-transcripts\<videoId>.txt` (33 fi
 
 ## Missing transcripts: farming/crafting videos NOT in the folder (28 of the 95 absent; keyword match on title)
 Full absent list = creator-videos-1.0.txt minus the 24 ids above. Most relevant:
-- Crafting: ElektroPOE 1XaflUScR3k (150+ div day 1); GhazzyTV 4CswK7P6aQs (new crafting currency), KUCjr02v9jI (breach minion crafting); Lolcohol zAFe1QGcxr0 (forgemarks daggers); Mattjestic 7UXU-WAddgg (2-socket gems); SaVeQ 76zbAAsFcRI (amulet tech, 400 div), 1f372lsqgX0 (minion belts 500 div); animeprincess RcVILpCdxKU, xjriCSlfDe0, Ro_Hyttxlrg.
+- Crafting: ElektroPOE 1XaflUScR3k (150+ div day 1); GhazzyTV 4CswK7P6aQs (new crafting currency), KUCjr02v9jI (breach minion crafting); Lolcohol zAFe1QGcxr0 (forgemarks daggers); Mattjestic 7UXU-WAddgg (2-socket gems); SaVeQ 76zbAAsFcRI (done, crafting K; amulet tech, 400 div), 1f372lsqgX0 (minion belts 500 div); animeprincess RcVILpCdxKU, xjriCSlfDe0, Ro_Hyttxlrg.
 - Farming: Mattjestic FgQUBayXh7s (week 1 farming); animeprincess w0Pw2ftZ3N0; GhazzyTV J8eQQMGDiXo (atlas guide).
 - Whole creators with no transcript at all in the folder: Lolcohol (only 1 video listed), animeprincess, pohx (build only). Diztoh, GhazzyTV and Mattjestic now have 1-2 transcripts each. Also unread: redviles ignite Gemling sAtE28mheuk and Oil Grenade I4kodonjdi0 (relevant to the gloves note). redviles, MisoxShiru, dslily, Belton, ronarray covered by 1-4 videos each.
 - Other absent videos are builds/leveling (Mattjestic, XTheFarmerX builds, fubgun Gas Arrow, dslily builds, pohx RF) and Belton F6g8WnzM5LQ (werewolf demo).

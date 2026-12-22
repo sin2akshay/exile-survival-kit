@@ -104,5 +104,15 @@ Added to the site tablet crafting guide on 2026-12-22.
 - **Conflict:** BawLoch says Delirium tablets are almost a divine uncrafted (drop rate gutted) and not worth crafting; Vascor (18 Dec) priced normal Delirium at ~14c. Prices differ by date; the guide says to sell Delirium uncrafted and check the trade site.
 - Not verified: the Overseer tablet name in 1.0 (caption), and prices from 20-22 Dec.
 
+## K. Amulet Spirit cycling (SaVeQ 76zbAAsFcRI, 23:06, 12-22)
+- Pitch: 100-150 div capital, "made 400 div"; works on prefixes or suffixes, rings too; level types Projectile/Melee/Minion/Spell/Trap [0:00-1:10, 12:34].
+- Base: +levels amulet plus 2 decent suffixes: crit chance, crit damage, rarity, resists, attributes, Dex. Avoid cast speed, life/mana regen, Int, Str (ok). Not fractured, no essence suffix (Rarity from an essence bricks it) [4:34-5:44, 23:00].
+- Good prefixes: Spirit always, rarity, EV, ES, life. Price-check only suffixes + Spirit, not Mana/Accuracy [5:44-6:53].
+- Currency: Omen of Sinistral Necromancy (always on), Collarbone + Well of Souls, cheapest of Runic Alloy / Sovereign Alloy / Perfect Essence of Enhancement (removes the revealed mod, adds a prefix), "Orichalcum" (league currency, most expensive) [6:53-8:47].
+- Craft: Orichalcum on prefixes + reforge at bench, which fractures prefixes (random; run in video fractured only junk) and leaves one open slot; then desecrate that slot until Spirit, remove misses with alloy/essence (remove Global Defences too). Spirit weight ~500, common; T1 Spirit twice in a few minutes [8:47-18:57]. Exact bench mechanics are garbled in captions: unverified.
+- Prices 12-22: Spirit 50 + broach ~25 div; crit chance version 46 (listed 40); T1 Spirit + all attributes ~50; double rarity T1 ES + Dex T2 sold 120 (T1 ~200). List high, lower every few hours [19:19-22:40].
+- Caption fixes: "proge/brooch" = Projectile, "preserve collarbone" = Preserved/Ancient Collarbone, "sinister necromancy" = Sinistral Necromancy (poe2db checked). "Orichalcum" not found on poe2db: name unverified.
+- Site guide: `amulet-spirit-cycling-profit.mdx`.
+
 ## H. Not covered (no transcript)
-Lolcohol forgemark daggers, Mattjestic 2-socket gem crafts, GhazzyTV breach minion crafting, SaVeQ amulet/minion belt crafts, animeprincess caster crafts. See 00-README for ids. The Vaal-socket gamble from Mattjestic bnM6vFfedGY is in the investing notes.
+Lolcohol forgemark daggers, Mattjestic 2-socket gem crafts, GhazzyTV breach minion crafting, SaVeQ minion belt crafts, animeprincess caster crafts. See 00-README for ids. The Vaal-socket gamble from Mattjestic bnM6vFfedGY is in the investing notes.
