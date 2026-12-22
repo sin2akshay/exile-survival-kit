@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.19.0 (2026-12-22)
+- New crafting guide: Tablet crafting for profit (Delirium, Ritual and Abyss). Requirements, the buy-augment-alchemy loop, valuable single modifiers and pairs per tablet type, listing prices, and a 100-tablet worked example, with item cards. Linked from Waystone crafting.
+- KB: creator notes section I with the video timestamps and what is unverified.
+
 ## 0.18.1 (2026-12-22)
 - Breach guide: the Genesis Tree node lists are gone. Each node on the three diagrams now shows its name and effect on hover, tap or keyboard focus (Esc or a tap elsewhere closes it). The diagram captions are removed.
 

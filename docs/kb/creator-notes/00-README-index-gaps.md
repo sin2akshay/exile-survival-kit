@@ -1,7 +1,7 @@
 # PoE2 1.0 creator research: index and gaps
-Source: auto transcripts in `D:\Claude\poe2\yt-transcripts\<videoId>.txt` (30 files; the five newest and the gloves video are in D:\Claude\poe2\yt-transcripts under their video titles). Video URL = `https://youtu.be/<id>`; add `?t=<seconds>` for a timestamp. Timestamps below are mm:ss. Claims are creator statements as of 11-20 Dec 2026, not verified in game. Prices are snapshots and will have moved.
+Source: auto transcripts in `D:\Claude\poe2\yt-transcripts\<videoId>.txt` (31 files; the six newest and the gloves video are in D:\Claude\poe2\yt-transcripts under their video titles). Video URL = `https://youtu.be/<id>`; add `?t=<seconds>` for a timestamp. Timestamps below are mm:ss. Claims are creator statements as of 11-20 Dec 2026, not verified in game. Prices are snapshots and will have moved.
 
-## Transcripts read (29 of 119 listed, plus 1 unlisted 0.5.5 gloves video)
+## Transcripts read (31: 30 from the 1.0 creator list or newer uploads, plus 1 unlisted 0.5.5 gloves video)
 | id | creator | date | topic | notes file |
 |---|---|---|---|---|
 | HwzXFKAIh_g | fubgun | 12-13 | Grand Expedition alch-and-go | farming |
@@ -33,6 +33,7 @@ Source: auto transcripts in `D:\Claude\poe2\yt-transcripts\<videoId>.txt` (30 fi
 | Z3SUGNgGlSk | Diztoh | 12-20 | 2H mace (great hammer) craft | crafting F2 |
 | bnM6vFfedGY | Mattjestic | 12-20 | Week 1-4 Vaal/Divine gamble flips | investing |
 | F5t722lnsGU | GhazzyTV | 12-18 | Castle league mechanic | farming 7 |
+| tclJRwqDLHM | Vascor | 12-21 | Tablet crafting for profit | crafting I |
 | (id unknown) | unknown | 0.5.5 | Gloves for Gemling Flameblast/Oil Grenade | crafting G (0.5.5, flagged for 1.0) |
 
 ## Missing transcripts: farming/crafting videos NOT in the folder (28 of the 95 absent; keyword match on title)

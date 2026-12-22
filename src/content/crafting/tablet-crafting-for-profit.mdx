@@ -1,0 +1,140 @@
+---
+title: "Tablet crafting for profit (Delirium, Ritual, Abyss)"
+summary: "Buy cheap tablets for 5 to 14 Chaos, roll them to four mods, and sell the ones with valuable modifier pairs. Delirium is the safest, Ritual has the biggest jackpots."
+group: general
+difficulty: intermediate
+itemTypes: [Tablet]
+icon: precursor-tablet
+validFor: "1.0"
+checked: 2026-12-22
+confidence: draft
+sources:
+  - { title: "Vascor: How to Get Rich With Tablets, Tablet Crafting Guide for PoE2 1.0 (YouTube)", url: "https://youtu.be/tclJRwqDLHM", note: "prices one week into the league; the creator keeps his search regexes in the video description" }
+  - { title: "poe2db: Tablet modifiers", url: "https://poe2db.tw/us/Tablet", note: "checked 2026-12-22: modifier wording, ranges and prefix or suffix for the cards" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+import ItemCard from "../../components/ItemCard.astro";
+
+<Callout kind="warn" title="Prices move">
+All prices here were seen one week after the league started. Open the trade site and check each modifier pair before you buy. Some good modifiers sell slowly, so keep some currency spare.
+</Callout>
+
+## Before you start
+1. Kill the Arbiter of the Trinity. The Atlas passive at the top of the tree that lets tablets become Rare with four modifiers is locked behind it.
+2. Take the second Atlas passive, a little further down the tree, that adds one more tablet modifier.
+3. Bring starting currency. Tablets cost 5 to 14 Chaos each, and the gold cost is under 1,000 per normal tablet. You also need <Currency slug="transmute" />, <Currency slug="aug" />, <Currency slug="alch" />, <Currency slug="regal" /> and <Currency slug="exalted" /> from the currency exchange.
+4. Use a trade price-check overlay such as Exiled Exchange 2. It makes pricing each tablet much faster.
+
+## The loop for every tablet
+<CraftFlow>
+<Step title="Buy normal or magic tablets" icon="precursor-tablet">
+On the trade site set the rarity filter to Normal or Magic, whichever is cheaper for that tablet type. An unidentified magic tablet counts as a normal one.
+</Step>
+<Step title="Make it Magic with two mods" icon="transmute">
+Use a <Currency slug="transmute" /> and then an <Currency slug="aug" />. Search the stash for the single modifiers and modifier pairs listed below for that tablet type.
+</Step>
+<Step title="Keep any single good modifier" icon="regal">
+<Currency slug="regal" /> the tablet, <Currency slug="exalted" /> it to four modifiers, and price it. Take out any tablet whose pair of modifiers is worth more than the base.
+</Step>
+<Step title="Reroll the rest as Rare" icon="alch">
+Use an <Currency slug="alch" /> on the remaining tablets. This gives four new modifiers. Search again for the same singles and pairs, price what hits, and list the rest.
+</Step>
+</CraftFlow>
+
+<Callout kind="note" title="Do not spam Chaos">
+A normal tablet shows up to six different modifiers (two from Transmute and Augment, four from Alchemy) for at most one Chaos of loss when you resell the junk. Spamming <Currency slug="chaos" /> orbs costs more than it returns. Magic tablets that already have two modifiers are worse value, because turning them Rare only shows four more.
+</Callout>
+
+## Delirium tablets (safest, most profit)
+A normal Delirium tablet costs 14 Chaos, the most of the three types. A Magic one costs the same, and a Rare with no good modifiers resells for 13 Chaos.
+
+**Single modifiers worth selling**
+- Extra Rogue Exiles.
+- Delirium Encounters more likely to spawn Unique Bosses.
+- Increased Mirror Shards from Delirium Fog.
+- Map has 1 additional random Modifiers. This is the rarest one and sells for about 30 Chaos alone.
+
+**Prefix pairs**
+- Monster Effectiveness with increased rare monsters, or with increased Rarity of Items. These sell for 20 to 50 Chaos.
+
+**Suffix pairs**
+- Any Delirium combination that is not about Delirium duration. These can sell for several Divines depending on the rolls.
+
+<ItemCard rarity="rare" name="Delirium Precursor Tablet" base="Delirium Precursor Tablet" mods={[
+ { t: "Monsters have 13% increased Effectiveness", k: "prefix", range: "(10–15)" },
+ { t: "Map has 30% increased number of Rare Monsters", k: "prefix", range: "(25–35)" },
+ { t: "Map has 1 additional random Modifiers", k: "suffix" },
+ { t: "Delirium Fog in Map spawns 20% increased Mirror Shards", k: "suffix", range: "(12–26)" },
+]} note="a good pair plus two singles" />
+
+**Pricing the rest:** list unsorted Rares at 20 Chaos, then lower the price to the generic Rare price in two steps. Do not check every one of them, because you will be rate limited.
+
+## Ritual tablets (riskier, biggest jackpots)
+A normal Ritual tablet costs 6 Chaos and a Magic one 5. Only suffixes set the price here, so a Magic tablet with just a prefix is the same as a normal one and usually cheaper. Rares with nothing resell for 3 Chaos, but slowly.
+
+**What sells**
+- **Additional rerolls** (Ritual Altars allow rerolling Favours 1 to 3 additional times): 7 to 10 Divines, and much more with a good second Ritual suffix.
+- **Increased Omens** (Ritual Favours have increased chance to be Omens), alone: 8 to 18 Chaos.
+- **Suffix pairs:** deferring and rerolling costing reduced Tribute, together with increased Tribute gained: 9 to 26 Chaos. Prefixes barely matter.
+
+<ItemCard rarity="magic" name="Ritual Precursor Tablet" base="Ritual Precursor Tablet" mods={[
+ { t: "Ritual Altars in Map allow rerolling Favours 3 additional times", k: "suffix", range: "(1–3)" },
+ { t: "Ritual Favours in Map have 55% increased chance to be Omens", k: "suffix", range: "(35–70)" },
+]} note="the best Magic result" />
+
+**Checking Magic tablets:** search for additional rerolls and for Omen chance above 50%, take those out, then <Currency slug="regal" /> and <Currency slug="exalted" />. For the rest, make them Rare and search the single modifiers and suffix pairs. Copy each search with its quotation marks.
+
+**Pricing the rest:** list a bit over what you paid, then drop to the minimum with any modifiers after about an hour.
+
+**Gamble:** if a tablet has additional rerolls but not the full 3, a <Currency slug="divine" /> can raise it. A full 3 is worth about 3 Divines more.
+
+## Abyss tablets
+Abyss tablets are hard to lose money on, because the base and a tablet with a prefix cost about the same.
+
+**Single modifiers worth selling**
+- Extra Rogue Exiles.
+- Abysses have increased chance to lead to an Abyssal Depths.
+- Map has 1 additional random Modifiers.
+
+**Prefix pairs:** the same as Delirium (Effectiveness with rare monsters or item Rarity). They also pair with Abyssal Depths and abyss Effectiveness.
+
+**Suffix pairs:** Map has 1 additional random Modifiers combined with other Abyss modifiers (very rare), and a chance to contain four additional Abysses combined with Effectiveness per closed Pit, rare monsters spawned from Abysses, or Abyssal Depths.
+
+<ItemCard rarity="rare" name="Abyss Precursor Tablet" base="Abyss Precursor Tablet" mods={[
+ { t: "Monsters have 13% increased Effectiveness", k: "prefix", range: "(10–15)" },
+ { t: "Map has 30% increased number of Rare Monsters", k: "prefix", range: "(25–35)" },
+ { t: "Map has 30% chance to contain four additional Abysses", k: "suffix", range: "(20–40)" },
+ { t: "Abysses in Map have 15% increased chance to lead to an Abyssal Depths", k: "suffix", range: "(10–20)" },
+]} note="a good prefix pair plus two suffixes" />
+
+**Process:** search the single modifiers and the prefix and suffix pairs on the Magic tablets, then check again once a tablet has four modifiers. Make the rest Rare and check them with all the pair searches. List the leftovers at about 50% over the buying price, to cover high rolls, and go down over time.
+
+## Extras
+- **Pre-generated tablets:** these lose about 60% of their value if you hit nothing. They are still a profit if priced right.
+- **Vaal good tablets:** a <Currency slug="vaal" /> can add extra uses or a fifth modifier, with about a 50% chance of breaking the tablet.
+- **Sanctify** Ritual tablets that have three rerolls to try for a fourth.
+
+## Worked example: 100 Ritual tablets
+1. Buy 100 Ritual tablets for 600 to 700 Chaos, mostly normal ones and Magic ones with only a prefix.
+2. Make all of them Magic with two mods using <Currency slug="transmute" /> and <Currency slug="aug" />.
+3. Search for Omen chance and additional rerolls over 50%. This found 11 tablets with Omen chance and no rerolls.
+4. Use an <Currency slug="alch" /> on the rest. One of them rolled additional rerolls with another good stat, worth 12 Divines.
+5. Search for Omens and additional rerolls again, then the three suffix-pair searches. Price the hits. A tablet with one reroll alone sold for over 7 Divines, and an Omen tablet with another Ritual suffix sold for over 3 Divines. The best, a Magic tablet that took an <Currency slug="exalted" /> and got additional rerolls, was worth 16 Divines.
+6. List the rest at 8 Chaos, relist unsold ones at 5 to 6, then 3 Chaos.
+
+Result: about 70 Divines of listings plus about 13 Divines for the leftovers, close to 50 Divines of profit after the tablet cost. Hitting additional rerolls twice in 100 tablets was lucky. Expect about one per 150.
+
+## References
+- Vascor, [How to Get Rich With Tablets, Tablet Crafting Guide for PoE2 1.0](https://youtu.be/tclJRwqDLHM) (YouTube, 11:12).
+  - Requirements and starting capital: [0:30](https://youtu.be/tclJRwqDLHM?t=30), [0:44](https://youtu.be/tclJRwqDLHM?t=44), price-check overlay [1:02](https://youtu.be/tclJRwqDLHM?t=62), buying rarity [1:31](https://youtu.be/tclJRwqDLHM?t=91).
+  - The loop and the Chaos warning: [1:49](https://youtu.be/tclJRwqDLHM?t=109), [2:20](https://youtu.be/tclJRwqDLHM?t=140), search order [3:36](https://youtu.be/tclJRwqDLHM?t=216).
+  - Delirium prices and modifiers: [1:43](https://youtu.be/tclJRwqDLHM?t=103), [2:46](https://youtu.be/tclJRwqDLHM?t=166), [3:01](https://youtu.be/tclJRwqDLHM?t=181), pricing the rest [4:00](https://youtu.be/tclJRwqDLHM?t=240).
+  - Ritual: [4:17](https://youtu.be/tclJRwqDLHM?t=257), [5:07](https://youtu.be/tclJRwqDLHM?t=307), listing and the Divine gamble [5:21](https://youtu.be/tclJRwqDLHM?t=321).
+  - Abyss: [5:38](https://youtu.be/tclJRwqDLHM?t=338), process [6:29](https://youtu.be/tclJRwqDLHM?t=389).
+  - Extras: [6:51](https://youtu.be/tclJRwqDLHM?t=411).
+  - Worked example: [7:20](https://youtu.be/tclJRwqDLHM?t=440), results [9:54](https://youtu.be/tclJRwqDLHM?t=594) and [10:22](https://youtu.be/tclJRwqDLHM?t=622).
+- poe2db, [Tablet modifiers](https://poe2db.tw/us/Tablet): example card wording and ranges.

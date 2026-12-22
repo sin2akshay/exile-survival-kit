@@ -83,5 +83,17 @@ Source: "Crafting Gloves for Gemling Flameblast Oil Grenade - POE2 0.5.5" (video
 - Not verified for 1.0: the desecrated glove mod pool and whether the Omen of Putrefaction / Abyssal Echoes behave identically. A 1.0 test craft or poe2db check is needed.
 
 
+## I. Tablet crafting for profit (Vascor tclJRwqDLHM, 12-21, 11:12)
+Guide on the site: crafting/tablet-crafting-for-profit. Creator claims he made 500+ div for a Headhunter by rolling tablets [tclJ 00:00-00:06]. Prices are from one week into the league. His search regexes are in the video description, which we cannot read.
+- Requirements: kill the Arbiter of the Trinity (unlocks four-mod rare tablets, an Atlas point at the top of the tree), plus a second Atlas node further down for one more modifier; tablets cost 5-14c, gold under 1,000 per normal tablet [tclJ 00:28-00:58].
+- Loop: Augment + Transmute a normal tablet, check, then Alchemy for four new mods, so six mods for at most 1c of loss; chaos spam is not worth it; two-mod magic tablets are worse because Alchemy shows only four more [01:49-02:26]. Regal + Exalt single-mod hits [03:36-03:46].
+- Delirium (normal 14c, magic same, junk rare resells 13c): singles = Rogue Exiles, unique-boss chance, Mirror Shards, additional random modifier (~30c alone); prefix pair = effectiveness + rare monsters or item rarity, 20-50c; suffix pairs not about Delirium duration, several div [01:43-03:26]. List leftovers at 20c then drop in two steps [04:00-04:15].
+- Ritual (normal 6c, magic 5c, junk 3c): only suffixes matter; additional rerolls (1-3) 7-10 div, more with a good second Ritual suffix; Omen chance alone 8-18c; reduced-Tribute deferring/rerolling + more Tribute gained 9-26c [04:17-05:08]. Divine rerolls not yet at 3: +3 div [05:31-05:38].
+- Abyss: base and prefix price close, hard to lose. Singles: Rogue Exiles, Abyssal Depths, additional random modifier; pairs as Delirium plus four additional abysses with effectiveness per pit, rare monsters from abysses, depths [05:38-06:49]. Leftovers 50% over buy price.
+- Precursor (pre-generated) tablets lose ~60% when nothing hits; Vaal gives extra uses, a fifth mod or ~50% brick; Sanctify Ritual tablets with three rerolls to try for four [06:51-07:20].
+- Showcase: 100 Ritual tablets for 600-700c gave ~70 div of listings plus ~13 div of leftovers, ~50 div profit; two reroll hits was lucky (expected about 1 per 150) [07:20-10:28].
+- Mod wording and ranges were checked on poe2db's Tablet page on 2026-12-22 (one pool for all tablet types, with prefix or suffix per row). "Increased omens" = Ritual Favours have increased chance to be Omens; "additional rerolls" = allow rerolling Favours additional times.
+- Not verified: how many of these Delirium/Abyss mod pairs are priced the same in later weeks; the Atlas passive names for the two requirement nodes.
+
 ## H. Not covered (no transcript)
 Lolcohol forgemark daggers, Mattjestic 2-socket gem crafts, GhazzyTV breach minion crafting, SaVeQ amulet/minion belt crafts, animeprincess caster crafts. See 00-README for ids. The Vaal-socket gamble from Mattjestic bnM6vFfedGY is in the investing notes.
