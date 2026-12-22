@@ -52,7 +52,7 @@ export default function CastleBoard({ cs, g, clock, art, me, sel, onShow }: Boar
         {rows.slice(0, shown).map((c) => {
           const t = tier(c), age = hoursSince(c.captured, clock), fo = foes(c);
           return (
-            <article class={`cc ${sel === c.index ? "sel" : ""} ${c.flags?.UnderAttack ? "atk" : ""}`} style={`--c:${COL[c.faction]}`} tabIndex={0} role="button" aria-label={`Show ${castleName(c)} on the map`} onClick={() => onShow(c.index)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onShow(c.index)}>
+            <div class={`cc ${sel === c.index ? "sel" : ""} ${c.flags?.UnderAttack ? "atk" : ""}`} style={`--c:${COL[c.faction]}`} tabIndex={0} role="button" aria-label={`Show ${castleName(c)} on the map`} onClick={() => onShow(c.index)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onShow(c.index)}>
               <Crest c={c} art={art} />
               <div class="cc-id">
                 <h3>{castleName(c)}</h3>
@@ -76,7 +76,7 @@ export default function CastleBoard({ cs, g, clock, art, me, sel, onShow }: Boar
                 {age < 24 && <span class="ctag new">New</span>}
                 {c.flags?.BloodMoon && <span class="ctag bm">Blood moon</span>}
               </div>}
-            </article>
+            </div>
           );
         })}
       </div>
