@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.26.0 (2026-12-22)
+- Castles page: "All castles" is now a grid of game-style cards (faction crest in a strength ring, name, owner, map sector, garrison bar, strength, time held, enemy borders, Weak / Guarded / Fortress tag, New and Under attack badges) with faction filter, search, sorting, frontline and own-faction filters. It works as a single column on phones.
+- "What the data says" is now a battle briefing: Strike next and Defend first with crests, captures over 48 hours, garrison growth, front lines and chokepoints, latest captures and who holds the map.
+- Removed the estimate and missing-names notes and the repeated power figure from the page.
+
 ## 0.24.0 (2026-12-22)
 - Castles page: 2D / 3D switch. The 3D view stands each castle on the terrain as a tower in its faction colour, with orbit, zoom and pan, hover cards and click-to-select like the 2D map. Tower height can show garrison, strength or softness. Overlays (strength rings, frontlines, fresh captures, attacks, strike targets) carry over. Built with three.js, loaded only when 3D is opened.
 

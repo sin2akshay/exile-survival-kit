@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { HeightBy } from "./Castle3D";
+import CastleBoard from "./CastleBoard";
+import CastleBriefing from "./CastleBriefing";
 import names from "../data/castle-names.json";
 import { COL, FACTIONS, ago, blocks, chokepoints, exposed, garrison, graph, holder, holders, hoursSince, momentum, power, softness, strikeTargets, type Castle, type Faction, type Hist } from "../lib/castles";
 
@@ -88,6 +90,7 @@ export default function CastleMap({ base, art, guide }: Props) {
   const click = (i: number) => { if (!drag.current || drag.current.moved <= 6) setSel(i); };
 
   if (!now) return <p class="cm-load">Loading castles…</p>;
+  const showOnMap = (i: number) => { setSel(i); document.querySelector(".cm-map")?.scrollIntoView({ behavior: "smooth", block: "center" }); };
   const clock = Date.parse(now.meta.fetched ?? now.meta.last_update) || Date.now();
   const counts = Object.fromEntries(FACTIONS.map((f) => [f, cs.filter((c) => c.faction === f).length])) as Record<Faction, number>;
   const hold = holders(cs);
@@ -237,92 +240,8 @@ export default function CastleMap({ base, art, guide }: Props) {
         <div class="cm-legend"><span><i style="background:#e0b341" />Maraketh</span><span><i style="background:#5b9fe0" />Ezomyte</span><span><i style="background:#4fbf6a" />Karui</span><span class="g"><i />Gauge: strength (green soft, red strong)</span><span class="f"><i />Red dashes: two factions meet</span>{me && <span class="t"><i />Gold ring: strike target for {me}</span>}</div>
       </section>
 
-      <section class="cm-list" aria-label="Castle list">
-        <div class="lh">
-          <div><p class="eyebrow">Faction influence</p><h2>All castles</h2></div>
-          <div class="lc">
-            {FACTIONS.map((f) => <button class={lf === f ? "on" : ""} style={`--c:${COL[f]}`} aria-pressed={lf === f} onClick={() => setLf(lf === f ? null : f)}>{f} · {counts[f]}</button>)}
-            <input type="search" placeholder="Search name or owner" value={q} onInput={(e) => setQ((e.target as HTMLInputElement).value)} aria-label="Search castles" />
-          </div>
-        </div>
-        <p class="ln">Rarity bonus is about 1% per castle held (the game shows 33% for Ezomyte's 33): {FACTIONS.map((f) => `${f} ${rarity(f)}%`).join(", ")}. {named} of {cs.length} castle names are known so far; the rest show their number. Power is an estimate: strength × 910,000.</p>
-        <div class="lt" role="table">
-          <div class="tr th" role="row">
-            {([["name", "Castle name"], ["owner", "Owner"], ["power", "Power"], ["cmdr", "Protected"], ["held", "Held"]] as const).map(([k, n]) => <button class={sortBy === k ? "on" : ""} onClick={() => sortTo(k)}>{n}{sortBy === k ? (asc ? " ▲" : " ▼") : ""}</button>)}
-          </div>
-          <div class="body">{rows.map((c) => (
-            <div class={`tr ${sel === c.index ? "sel" : ""}`} role="row" tabIndex={0} onClick={() => setSel(c.index)} onKeyDown={(e) => e.key === "Enter" && setSel(c.index)}>
-              <span class="nm" style={`--c:${COL[c.faction]}`}>{title(c.index)}{nm(c.index) ? "" : ""}</span>
-              <span class="ow">{c.account}</span>
-              <span class="pw" style={`color:${c.relative_strength > 0.97 ? "#e8e0cc" : "hsl(" + Math.round(120 * (1 - softness(c))) + " 60% 62%)"}`}>≈{power(c).toLocaleString("en-US")}</span>
-              <span class="pr">{c.commanders ? `x${c.commanders.toLocaleString("en-US")}` : ""}</span>
-              <span class="hd">{ago(hoursSince(c.captured, clock))}</span>
-            </div>
-          ))}{!rows.length && <p class="mute">No castle matches.</p>}</div>
-        </div>
-      </section>
-
-      <section class="cm-ins">
-        <h2>What the data says</h2>
-        <div class="cm-cards">
-          <article class="card wide">
-            <h3>{me ? `Strike next, as ${me}` : "Softest castles on a frontline"}</h3>
-            <p class="means">{me ? `Enemy castles linked to one of yours, softest first. Gold rings on the map.` : "Pick your faction above to see only the castles you can actually reach."}</p>
-            <ul class="rows">{strike.map(({ c, links }) => (
-              <li onClick={() => { setSel(c.index); }}><b style={`color:${COL[c.faction]}`}>#{c.index} {c.faction}</b>
-                <span>{Math.round(c.relative_strength * 100)}% strength · {c.commanders} commanders · held {ago(hoursSince(c.captured, clock))}{me ? ` · touches ${links} of yours` : ""}</span></li>
-            ))}</ul>
-          </article>
-          {me && (
-            <article class="card">
-              <h3>Defend first</h3>
-              <p class="means">Your own castles that border an enemy and have the thinnest garrisons.</p>
-              <ul class="rows">{mine.slice(0, 5).map(({ c, foes }) => <li onClick={() => setSel(c.index)}><b style={`color:${COL[c.faction]}`}>#{c.index}</b><span>{Math.round(c.relative_strength * 100)}% · {c.commanders} cmdr · {foes} hostile link{foes > 1 ? "s" : ""}</span></li>)}{!mine.length && <li><span>None of your castles touch an enemy.</span></li>}</ul>
-            </article>
-          )}
-          <article class="card">
-            <h3>Garrisons harden with time</h3>
-            <p class="means">Median commanders by how long a castle has been held. Hit new captures before they fill up.</p>
-            <div class="hbars">{gar.map((x) => (
-              <div><span>{x.label}</span><i><u style={`width:${Math.max(3, (Math.sqrt(x.cmdr) / Math.sqrt(garMax)) * 100)}%`} /></i><b>{x.cmdr}</b><small>{x.n} castles</small></div>
-            ))}</div>
-          </article>
-          <article class="card">
-            <h3>Who is taking castles</h3>
-            <p class="means">Latest capture of every castle, in 4-hour steps over the last 48 hours. A castle taken twice shows once.</p>
-            <svg class="mom" viewBox="0 0 120 50" preserveAspectRatio="none">{mom.map((b, i) => { let y = 48; return FACTIONS.map((f) => { const h = (b[f] / momMax) * 44; y -= h; return <rect x={i * 10 + 1} y={y} width="8" height={h} fill={COL[f]} />; }); })}</svg>
-            <div class="axis"><span>48 h ago</span><span>now</span></div>
-            <p class="foot">{FACTIONS.map((f) => `${f} ${grabbed[f]}`).join(" · ")} taken in the last 24 h</p>
-          </article>
-          <article class="card">
-            <h3>Chokepoints</h3>
-            <p class="means">Castles whose loss would cut part of a faction's linked block off from the rest.</p>
-            <ul class="rows">{choke.map(({ c, cut, block }) => <li onClick={() => setSel(c.index)}><b style={`color:${COL[c.faction]}`}>#{c.index} {c.faction}</b><span>cuts off {cut} of {block} castles · {Math.round(c.relative_strength * 100)}% strength</span></li>)}{!choke.length && <li><span>No single castle splits a block right now.</span></li>}</ul>
-          </article>
-          <article class="card">
-            <h3>Territory blocks</h3>
-            <p class="means">How connected each faction is. Scattered outposts have no neighbours to lean on.</p>
-            <ul class="rows plain">{FACTIONS.map((f) => { const b = blocks(g, cs, f); const lone = b.filter((x) => x.length === 1).length; return <li><b style={`color:${COL[f]}`}>{f}</b><span>largest block {b[0]?.length ?? 0} of {counts[f]} · {b.length} blocks · {lone} lone castles</span></li>; })}</ul>
-          </article>
-          <article class="card">
-            <h3>Who holds the map</h3>
-            <p class="means">{hold[0].name} holds {hold[0].list.length} castles. The top five players hold {topShare} of {cs.length}; {singles} players hold exactly one.</p>
-            <ul class="rows plain">{hold.slice(0, 6).map((h) => <li><b>{h.name}</b><span>{h.list.length} castles · {[...new Set(h.list.map((c) => c.faction))].join(", ")}</span></li>)}</ul>
-          </article>
-          <article class="card">
-            <h3>Under attack and oldest strongholds</h3>
-            <p class="means">{attacked.length ? "Fights happening now." : "No castle is flagged under attack right now."}</p>
-            <ul class="rows plain">{attacked.map((c) => <li onClick={() => setSel(c.index)}><b class="bad">#{c.index} {c.faction}</b><span>{Math.round(c.relative_strength * 100)}% strength</span></li>)}
-              {oldest && <li onClick={() => setSel(oldest.index)}><b style={`color:${COL[oldest.faction]}`}>#{oldest.index} {oldest.faction}</b><span>untouched for {ago(hoursSince(oldest.captured, clock))}, {oldest.commanders} commanders</span></li>}</ul>
-          </article>
-          <article class="card wide">
-            <h3>Trend and capture log</h3>
-            <p class="means">Saved every 15 minutes. These fill in as snapshots build up.</p>
-            <div class="cm-spark">{FACTIONS.map((f) => <div style={`--c:${COL[f]}`}><span>{f}</span><b>{counts[f]}</b>{series.length > 1 ? <svg viewBox="0 0 100 24" preserveAspectRatio="none"><polyline points={spark(f)} fill="none" stroke={COL[f]} stroke-width="1.6" vector-effect="non-scaling-stroke" /></svg> : <svg viewBox="0 0 100 24"><line x1="0" y1="12" x2="100" y2="12" stroke={COL[f]} stroke-opacity=".3" stroke-dasharray="2 3" /></svg>}</div>)}</div>
-            <ul class="rows plain">{events.length ? events.map((e) => <li onClick={() => setSel(e.i)}><b style={`color:${COL[e.to!]}`}>#{e.i}</b><span>{e.from} to {e.to} · {ago(hoursSince(e.t, clock))} ago{e.by ? ` · ${e.by}` : ""}</span></li>) : <li><span>No captures recorded yet.</span></li>}</ul>
-          </article>
-        </div>
-      </section>
+      <CastleBoard cs={cs} g={g} clock={clock} art={art} me={me} sel={sel} onShow={showOnMap} />
+      <CastleBriefing cs={cs} g={g} clock={clock} art={art} me={me} hist={hist} pick={pick} onShow={showOnMap} guide={guide} />
     </div>
   );
 }
