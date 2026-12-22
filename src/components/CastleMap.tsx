@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import names from "../data/castle-names.json";
 import { COL, FACTIONS, ago, blocks, chokepoints, exposed, garrison, graph, holder, holders, hoursSince, momentum, softness, strikeTargets, type Castle, type Faction, type Hist } from "../lib/castles";
 
 // Where the Castle snapshot workflow publishes (see .github/workflows/castles.yml). The sample is the fallback until it has run.
@@ -7,6 +8,8 @@ interface Props { base: string; art: string; guide: string }
 const OV = [["strength", "Strength gauges"], ["front", "Frontlines"], ["fresh", "Fresh captures"], ["attack", "Under attack"]] as const;
 type OvKey = (typeof OV)[number][0];
 const W = 200, H = 112;
+const nm = (i: number) => (names as Record<string, string>)[String(i)];
+const title = (i: number) => nm(i) ?? `Castle ${i}`;
 
 // Keeps the game's own castle coordinates but spreads overlapping castles apart so every badge has room.
 function layout(cs: Castle[]) {
@@ -197,7 +200,7 @@ export default function CastleMap({ base, art, guide }: Props) {
           {selC && (
             <div class="cm-det">
               <button class="x" aria-label="Close" onClick={() => setSel(null)}>×</button>
-              <h3 style={`color:${COL[selC.faction]}`}>Castle {selC.index}</h3>
+              <h3 style={`color:${COL[selC.faction]}`}>{title(selC.index)}</h3>
               <p class="sub">{selC.faction} · held by {holder(selC.account)}</p>
               <div class="meter"><i style={`width:${selC.relative_strength * 100}%;background:hsl(${Math.round(120 * (1 - softness(selC)))} 70% 42%)`} /><span>{Math.round(selC.relative_strength * 100)}% strength</span></div>
               <p>Commanders <b>{selC.commanders}</b> · held <b>{ago(hoursSince(selC.captured, clock))}</b></p>
@@ -289,11 +292,12 @@ function verdict(c: Castle, hostile: number, clock: number) {
 function Tip({ c, x, y, clock, hostile }: { c: Castle; x: number; y: number; clock: number; hostile: number }) {
   return (
     <div class="cm-tip" style={`left:${x + 14}px;top:${y + 14}px`}>
-      <h3 style={`color:${COL[c.faction]}`}>Castle {c.index}</h3>
-      <div class="sub">{c.faction} stronghold · {holder(c.account)}</div>
-      <p>Strength <b>{Math.round(c.relative_strength * 100)}%</b></p>
-      <p>Commanders <b>{c.commanders}</b></p>
-      <p>Held for <b>{ago(hoursSince(c.captured, clock))}</b></p>
+      <h3>{title(c.index)}{nm(c.index) && <small> · #{c.index}</small>}</h3>
+      <p class="g">Faction: <span style={`color:${COL[c.faction]}`}>{c.faction}</span></p>
+      <p class="g">Owned by: <span class="own">{c.account}</span></p>
+      <p class="g">Stationed commanders: <span>{c.commanders}</span></p>
+      <div class="sep" />
+      <p>Strength <b>{Math.round(c.relative_strength * 100)}%</b> · held <b>{ago(hoursSince(c.captured, clock))}</b></p>
       <p>Hostile links <b class={hostile ? "bad" : "good"}>{hostile}</b></p>
       {c.flags?.UnderAttack && <p class="bad">Under attack</p>}
       {c.flags?.BloodMoon && <p class="bad">Blood Moon</p>}

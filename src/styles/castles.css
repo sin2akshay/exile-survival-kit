@@ -60,3 +60,9 @@
 .mom{width:100%;height:96px;display:block;background:#0a0806;border:1px solid #2a2117}.axis{display:flex;justify-content:space-between;color:var(--mutec);font-size:.72rem}.card .foot{margin:.5rem 0 0;font-size:.82rem;color:var(--ink)}
 .cm-spark{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-bottom:.5rem}@media(max-width:700px){.cm-spark{grid-template-columns:1fr}}
 .cm-spark>div{background:#ffffff06;padding:.4rem .6rem;display:grid;grid-template-columns:1fr auto;align-items:center}.cm-spark span{color:var(--c);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}.cm-spark b{font:700 1.3rem "Barlow Condensed",serif;color:var(--c)}.cm-spark svg{grid-column:1/-1;width:100%;height:32px}
+
+/* tooltip laid out like the in-game castle card: title plate, then Faction / Owned by / Stationed commanders */
+.cm-tip{min-width:250px;padding:.4rem .9rem .6rem;border-image:none}
+.cm-tip h3{font:600 1.05rem Georgia,serif;font-variant:small-caps;letter-spacing:.08em;color:var(--gilt2);padding:.25rem 0 .35rem;border-bottom:1px solid #5a4528;margin-bottom:.4rem}.cm-tip h3 small{color:var(--mutec);font-size:.75rem}
+.cm-tip .g{text-align:center;font-variant:small-caps;letter-spacing:.05em;color:#a69c88;margin:.1rem 0}.cm-tip .g span{color:#e8e0cc}.cm-tip .g .own{color:#8fd0ff}
+.cm-tip .sep{height:1px;background:linear-gradient(90deg,transparent,#c9a35a,transparent);margin:.4rem 0}
