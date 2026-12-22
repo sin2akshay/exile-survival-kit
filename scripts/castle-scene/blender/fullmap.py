@@ -57,27 +57,27 @@ pos = {int(k): v for k, v in LAY["pos"].items()}
 near = np.zeros_like(X)
 for k, (cx, cy) in pos.items():
     d = np.hypot(X - cx, Y - cy)
-    near = np.maximum(near, 1 - smoothstep(15, 36, d))
+    near = np.maximum(near, 1 - smoothstep(22, 52, d))
 
 lake = fbm(240, 11, 3)
-lake_m = smoothstep(0.40, 0.31, lake) * (1 - near)
+lake_m = smoothstep(0.38, 0.30, lake) * (1 - near)
 mount = fbm(260, 23, 3)
 ridge = 1 - np.abs(2 * fbm(300, 31, 3) - 1)          # long ridgelines
-mount_m = smoothstep(0.80, 0.92, ridge) * smoothstep(0.38, 0.55, mount) * (1 - near * 0.98)
-dune_m = smoothstep(0.54, 0.62, fbm(210, 41, 3)) * (1 - lake_m)
+mount_m = smoothstep(0.86, 0.95, ridge) * smoothstep(0.45, 0.6, mount) * (1 - near * 0.98)
+dune_m = smoothstep(0.50, 0.58, fbm(260, 41, 3)) * (1 - lake_m)
 forest_m = smoothstep(0.42, 0.56, fbm(70, 53, 3)) * (1 - dune_m) * (1 - mount_m)
 Z = 6 * (fbm(150, 3, 4) - 0.5) + 2.0 * (fbm(18, 7, 3) - 0.5)
 Z += dune_m * (1.3 * np.sin(X / 6.0 + 4 * fbm(40, 9, 2)) * np.sin(Y / 9.0) + 1.8)
-Z += mount_m * (10 + 26 * ridge * ridge) + mount_m * 3.0 * (fbm(9, 17, 3) - 0.5)
+Z += mount_m * (7 + 16 * ridge * ridge) + mount_m * 3.0 * (fbm(9, 17, 3) - 0.5)
 Z -= lake_m * 9
 # flatten plateaus under castles
 for k, (cx, cy) in pos.items():
     d = np.hypot(X - cx, Y - cy)
-    m = d < 30
+    m = d < 34
     if not m.any():
         continue
     h0 = float(Z[(d < 10)].mean())
-    w = 1 - smoothstep(11, 30, d)
+    w = 1 - smoothstep(9, 34, d)
     Z = np.where(m, Z * (1 - w) + h0 * w, Z)
 lap("fields")
 
@@ -91,7 +91,7 @@ me.from_pydata(verts.tolist(), [], faces.tolist())
 me.update()
 sand = dune_m * (1 - mount_m)
 rockw = np.clip(mount_m * 1.2 + smoothstep(0.55, 1.2, np.hypot(*np.gradient(Z, STEP))), 0, 1)
-snow = smoothstep(30, 44, Z) * mount_m
+snow = smoothstep(18, 28, Z) * mount_m
 shore = smoothstep(-1.5, 0.6, Z)
 cw = np.stack([sand, 1 - sand, rockw, snow], 1 if False else -1).reshape(-1, 4)
 attr = me.color_attributes.new("cw", "FLOAT_COLOR", "POINT")
@@ -124,9 +124,9 @@ def tinted(node, col, f=1.0):
     nt.links.new(node.outputs["Color"], m.inputs["Color1"]); return m
 
 
-sandc = tinted(timg("coast_sand_rocks_02", "diff", "sRGB"), (0.98, 0.9, 0.72, 1))
-grassc = tinted(timg("forest_ground_04", "diff", "sRGB"), (0.26, 0.46, 0.16, 1))
-rockc = tinted(timg("rock_face", "diff", "sRGB"), (0.5, 0.52, 0.56, 1))
+sandc = tinted(timg("coast_sand_rocks_02", "diff", "sRGB"), (0.8, 0.66, 0.46, 1))
+grassc = tinted(timg("forest_ground_04", "diff", "sRGB"), (0.17, 0.3, 0.1, 1))
+rockc = tinted(timg("rock_face", "diff", "sRGB"), (0.4, 0.4, 0.43, 1))
 attrn = nt.nodes.new("ShaderNodeVertexColor"); attrn.layer_name = "cw"
 sep = nt.nodes.new("ShaderNodeSeparateColor"); nt.links.new(attrn.outputs["Color"], sep.inputs["Color"])
 
@@ -140,7 +140,13 @@ c1 = mixc(grassc.outputs["Color"], sandc.outputs["Color"], sep.outputs[0])
 c2 = mixc(c1, rockc.outputs["Color"], sep.outputs[2])
 snowc = nt.nodes.new("ShaderNodeRGB"); snowc.outputs[0].default_value = (0.82, 0.86, 0.92, 1)
 c3 = mixc(c2, snowc.outputs[0], attrn.outputs["Alpha"])
-nt.links.new(c3, bsdf.inputs["Base Color"])
+nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.012; nz.inputs["Detail"].default_value = 4
+nt.links.new(coord.outputs["Object"], nz.inputs["Vector"])
+var = nt.nodes.new("ShaderNodeMixRGB"); var.blend_type = "MULTIPLY"; var.inputs["Fac"].default_value = 0.8
+cr = nt.nodes.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (0.55, 0.62, 0.45, 1); cr.color_ramp.elements[1].color = (1.25, 1.2, 1.05, 1)
+nt.links.new(nz.outputs["Fac"], cr.inputs["Fac"])
+nt.links.new(c3, var.inputs["Color1"]); nt.links.new(cr.outputs["Color"], var.inputs["Color2"])
+nt.links.new(var.outputs["Color"], bsdf.inputs["Base Color"])
 bsdf.inputs["Roughness"].default_value = 0.92
 ground.data.materials.append(mt)
 lap("terrain mesh")
@@ -202,7 +208,7 @@ placed = {}
 for k, (cx, cy) in pos.items():
     r = region(cx, cy)
     near_m = max(region(cx + dx, cy + dy)["mount"] for dx in (-45, 0, 45) for dy in (-45, 0, 45))
-    st = "palace" if r["sand"] > 0.5 else ("timber" if near_m > 0.25 else "fortress")
+    st = "palace" if r["sand"] > 0.7 else ("timber" if near_m > 0.5 else "fortress")
     if k == 18:
         st = "timber"
     STYLE_BY[k] = st
@@ -212,11 +218,11 @@ for k, (cx, cy) in pos.items():
     z = hz(cx, cy)
     o.location = (cx, cy, z)
     o.rotation_euler = (0, 0, math.radians((k * 37) % 40 - 20) if st != "timber" else math.radians(((k * 29) % 30) - 15))
-    s = 1.0 + ((k * 13) % 7) * 0.03
+    s = 0.8 + ((k * 13) % 7) * 0.035
     o.scale = (s, s, s)
     placed[k] = (cx, cy, z)
     bpy.ops.object.light_add(type="POINT", location=(cx, cy - 6, z + 5))
-    L = bpy.context.active_object; L.data.energy = 7000; L.data.color = (1, 0.55, 0.22); L.data.shadow_soft_size = 2
+    L = bpy.context.active_object; L.data.energy = 9000; L.data.color = (1, 0.55, 0.22); L.data.shadow_soft_size = 2
 lap("castles placed")
 
 # ---------- trees, rocks, props ----------
@@ -233,7 +239,7 @@ for x, y in pts:
     if rng.random() > dens[j, i] * 1.6:
         continue
     o = variants[int(rng.integers(0, len(variants)))].copy(); o.data = variants[0].data if False else o.data
-    o.location = (x, y, Z[j, i] - 0.1)
+    o.hide_render = False; o.location = (x, y, Z[j, i] - 0.1)
     sc_ = 0.6 + rng.random() * 0.8
     o.scale = (sc_, sc_, sc_ * (0.9 + rng.random() * 0.4)); o.rotation_euler = (0, 0, rng.random() * 6.28)
     coll.objects.link(o); n_trees += 1
@@ -246,11 +252,11 @@ w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
 bg = w.node_tree.nodes["Background"]; sky = w.node_tree.nodes.new("ShaderNodeTexSky")
 sky.sky_type = "MULTIPLE_SCATTERING"; sky.sun_elevation = math.radians(26); sky.sun_rotation = math.radians(210)
 sky.air_density = 1.2
-w.node_tree.links.new(sky.outputs["Color"], bg.inputs["Color"]); bg.inputs["Strength"].default_value = 0.4
+w.node_tree.links.new(sky.outputs["Color"], bg.inputs["Color"]); bg.inputs["Strength"].default_value = 0.22
 bpy.ops.object.light_add(type="SUN"); sun = bpy.context.active_object
-sun.rotation_euler = (math.radians(64), 0, math.radians(35)); sun.data.energy = 3.4
+sun.rotation_euler = (math.radians(64), 0, math.radians(35)); sun.data.energy = 2.6
 sun.data.color = (1.0, 0.84, 0.64); sun.data.angle = math.radians(1.5)
-V.sc.view_settings.exposure = -0.1
+V.sc.view_settings.exposure = -0.6
 
 bpy.ops.object.camera_add()
 cam = bpy.context.active_object
