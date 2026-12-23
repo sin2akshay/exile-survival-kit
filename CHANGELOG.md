@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.44.0 (2026-12-23)
+- Castles: all 40 Maraketh castles show their in-game names. Power estimates now depend on how many castles a faction holds (940,000 full at 32, 700,000 at 40).
+
 ## 0.43.1 (2026-12-23)
 - Castle farming guide: low army power farm (Explosive Paddle) with army setup, Waystone and tablet choices, and one run's sale prices (about 34 Divines in an hour).
 - KB: creator notes farming section 10.

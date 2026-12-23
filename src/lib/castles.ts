@@ -77,8 +77,15 @@ export function holders(cs: Castle[]) {
   return [...m.entries()].map(([name, list]) => ({ name, list })).sort((a, b) => b.list.length - a.list.length);
 }
 
-/** The game shows 940,000 as full power (Akshay's list, 2026-12-23); the endpoint's relative_strength looks like power / 940,000, so this is an estimate (within about 5 percent in the cases we checked). */
-export const FULL_POWER = 940000;
-export const power = (c: Castle) => Math.round(c.relative_strength * FULL_POWER);
+/**
+ * Full power depends on how many castles the faction holds: read in game as 940,000 with 32, 910,000 with 33 and
+ * 700,000 with 40 castles, which is 30,000 less per extra castle. relative_strength is the share of that full power,
+ * so the figure is an estimate; below 32 castles it is extrapolated and not checked in game.
+ */
+export const fullPower = (held: number) => 1_900_000 - 30_000 * held;
+let held: Partial<Record<Faction, number>> = {};
+/** Call with the current castles before drawing anything that shows power. */
+export const countCastles = (cs: Castle[]) => { held = {}; for (const c of cs) held[c.faction] = (held[c.faction] ?? 0) + 1; };
+export const power = (c: Castle) => Math.round(c.relative_strength * fullPower(held[c.faction] ?? 33));
 
 export const MAP_W = 200, MAP_H = 112;

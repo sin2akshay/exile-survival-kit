@@ -28,3 +28,7 @@ Update 2026-12-23 (about 09:28 UTC): Akshay sent the whole Ezomyte list (32 cast
 - Castles with no enemy neighbour heal faster the more commanders they have (about +0.05 points an hour each), but many border castles with commanders show no such boost. Unsettled; not claimed on the page.
 - The same +0.5 / -1 rule is on poe2wiki. Mark of Silas drain rate: not known (poe2db gives the item text only).
 - Item rarity: about 1% per castle the faction holds, after the faction questline (player reports via poexile.com/factions/guide/take-a-castle/; panel showed 33% at 33 castles). Holder gets more (said on stage before release, amount unknown). "Smaller factions get relatively more" is from conquestcapped.com without a source. A holder's rarity bonus screenshot would settle the holder amount.
+
+## Maraketh names and full power (2026-12-23, about 17:10 UTC)
+- All 40 Maraketh castles matched (owner and commander count). The in-game list runs in castle index order, which settled Lundara Keep (36) and Tukohama Palace (88).
+- Full power by castles held, from the panel: 32 = 940,000, 33 = 910,000, 40 = 700,000, so 1,900,000 - 30,000 x held. This replaces the single 910,000 / 940,000 figure above. Not checked below 32 (Karui); a Karui list would settle it and give their names.

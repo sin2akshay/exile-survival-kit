@@ -3,7 +3,7 @@ import CastleBoard from "./CastleBoard";
 import CastleHero from "./CastleHero";
 import CastleBriefing from "./CastleBriefing";
 import names from "../data/castle-names.json";
-import { COL, FACTIONS, ago, blocks, chokepoints, exposed, garrison, graph, holder, holders, hoursSince, momentum, power, softness, strikeTargets, type Castle, type Faction, type Hist } from "../lib/castles";
+import { COL, FACTIONS, ago, countCastles, blocks, chokepoints, exposed, garrison, graph, holder, holders, hoursSince, momentum, power, softness, strikeTargets, type Castle, type Faction, type Hist } from "../lib/castles";
 
 // Where the Castle snapshot workflow publishes (see .github/workflows/castles.yml). The sample is the fallback until it has run.
 const DATA = "https://raw.githubusercontent.com/sin2akshay/exile-survival-kit/castle-data";
@@ -107,6 +107,7 @@ function CastleView({ base, art, guide }: Props) {
   const pick = (f: Faction | null) => { setMe(f); try { f ? localStorage.setItem("ck-castle-faction", f) : localStorage.removeItem("ck-castle-faction"); } catch {} };
 
   const cs = now?.data ?? [];
+  countCastles(cs);
   const g = useMemo(() => graph(cs), [now]);
   const flatPos = useMemo(() => (cs.length ? layout(cs) : new Map<number, number[]>()), [now]);
   const pos = mode === "scene" && scene ? scene.pos : flatPos;

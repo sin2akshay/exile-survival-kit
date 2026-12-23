@@ -67,7 +67,7 @@ export default function CastleBoard({ cs, g, clock, art, me, sel, onShow }: Boar
                 <b class="num">{c.commanders.toLocaleString("en-US")}</b>
               </div>
               <ul class="cc-ft">
-                <li title="Estimated from the garrison strength; 940,000 is full"><span><img src={`${art}/icon-power.webp`} alt="" width="13" height="13" />Power</span><b>≈{power(c).toLocaleString("en-US")} <small>{pct(c)}%</small></b></li>
+                <li title="Estimated from the castle's strength and how many castles its faction holds"><span><img src={`${art}/icon-power.webp`} alt="" width="13" height="13" />Power</span><b>≈{power(c).toLocaleString("en-US")} <small>{pct(c)}%</small></b></li>
                 <li><span>Held</span><b>{ago(age)}</b></li>
                 <li class={fo ? "hot" : ""}><span>Borders</span><b>{fo ? `${fo} foe${fo > 1 ? "s" : ""}` : "none"}</b></li>
               </ul>
