@@ -10,6 +10,9 @@
 ## 0.35.1 (2026-12-23)
 - Factions page: troop cards show the game's icons for kind (Human, Beast, Melee, Ranged and so on) and for fire, cold or lightning weakness and resistance, in place of written tags. Hover or tap one for its name; a legend sits above the cards.
 
+## 0.36.0 (2026-12-23)
+- Castle map: opens zoomed in on the busiest front, with a minimap to move around. Strike targets are marked by soft gold beams instead of dashed circles. The hover card stays on screen at every edge. Fresh captures are a thin ring, no longer a large pale disc.
+
 ## 0.35.0 (2026-12-23)
 - Factions page: new tabs for the factions you can't join. 18 troops of no faction and 12 Sanguar troops with stats, outpost prices and campaign recruit spots, plus the 5 enemy-only Twilight Order troops.
 
