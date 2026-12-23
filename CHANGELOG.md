@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.31.0 (2026-12-23)
+- Home board and Farming page are ranked by live prices: the average price of each strategy's three priciest regular drops (chase, unconfirmed and consumed items left out). Fewer than three priced drops shows a dash. Both pages say how old the prices are, warn after two hours, can be switched back to tier order, and fall back to it if the price feed fails.
+- The "best low-risk pick" card follows that ranking.
+- Search finds castles by name; picking one opens the map with that castle selected (`/castles/?find=name`). One Esc now closes search.
+- The price ticker no longer shows an orb priced in itself ("Divine 1 div", "Exalted 1 ex").
+
 ## 0.30.0 (2026-12-23)
 - Castles page, rendered view: every castle is now a large, separately rendered castle sprite (palace, fortress or timber keep, three variants each, with its own shadow and braziers) drawn over a terrain render with no castles, so the castles read clearly on the whole map and ease to their natural size as you zoom in. A small faction node sits in front of each castle, and the gold links now end at the nodes. Castle numbers show only on hover, selection, search or zoom, and the label font is the site's.
 - Render pipeline: `fullmap.py` has two new modes (`CUTOUTS=1` for sprites, `NOCASTLES=1` for the empty terrain) and `make-cutouts.py` crops the sprites; see `docs/kb/castle-render.md`.

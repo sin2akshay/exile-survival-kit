@@ -2,19 +2,57 @@
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import DropIcons from "../../components/DropIcons.astro";
-import { bySort, dropIcons, farmHref, meters } from "../../lib/guides";
+import { bySort, dropIcons, farmHref, meters, valueSlugs } from "../../lib/guides";
 const farming = (await getCollection("farming")).sort(bySort);
 ---
 <Base title="Farming strategies" nav="farming">
   <h1>Farming <span>strategies</span></h1>
-  <p class="lead">Each card shows what the strategy can drop. Purple-framed icons are chase items. Tiers are launch-week creator consensus, not measured profit.</p>
-  <div class="grid3" style="margin-top:1.6rem">{farming.map((e) => (
-    <a class={`tcard ${e.data.tier}`} href={farmHref(e)}>
+  <p class="lead">Ranked by what each strategy's drops sell for now. Purple-framed icons are chase items. Tiers are launch-week creator consensus.</p>
+  <div class="filters" role="group" aria-label="Sort strategies">
+    <span>Sort by</span>
+    <button type="button" class="chip on" aria-pressed="true" data-sort="value">Live value</button>
+    <button type="button" class="chip" aria-pressed="false" data-sort="tier">Tier</button>
+  </div>
+  <p class="asof" id="asof" aria-live="polite">Loading live prices…</p>
+  <div class="grid3" id="cards" style="margin-top:1rem">{farming.map((e) => (
+    <a class={`tcard ${e.data.tier}`} href={farmHref(e)} data-slugs={valueSlugs(e.data).join(",")}>
       <div class="top"><span class={`tier ${e.data.tier}`}>{e.data.tier}</span><h3>{e.data.title}</h3></div>
       {e.data.status === "incomplete" && <span class="wip" title="This guide has no setup steps yet">Not finished</span>}
       <DropIcons icons={dropIcons(e.data)} />
+      <div class="cardval" hidden><b></b> average of the top three drops</div>
       <p>{e.data.summary}</p>
       <div class="meters">{meters(e.data).map((m) => <span class={`pm ${m.tone}`}><small>{m.label}</small> {m.value}</span>)}</div>
     </a>
   ))}</div>
 </Base>
+<script>
+  import { formatPrice, getUnit, loadPrices, type Prices } from "../../lib/prices";
+  import { dropValue, priceNote } from "../../lib/rank";
+
+  const box = document.getElementById("cards")!;
+  const cards = [...box.querySelectorAll<HTMLElement>(".tcard")]; // in tier order
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-sort]")];
+  const asof = document.getElementById("asof")!;
+  let prices: Prices | null | undefined, sort = "value";
+
+  const render = () => {
+    const rows = cards.map((el) => ({ el, v: dropValue((el.dataset.slugs ?? "").split(","), prices) }));
+    for (const { el, v } of rows) {
+      const line = el.querySelector<HTMLElement>(".cardval")!;
+      line.hidden = v === null;
+      if (v !== null) line.querySelector("b")!.textContent = formatPrice(v, prices!, getUnit());
+    }
+    if (sort === "value") rows.sort((a, b) => (b.v ?? -1) - (a.v ?? -1));
+    box.append(...rows.map((r) => r.el));
+    const note = priceNote(prices);
+    asof.textContent = note.text;
+    asof.classList.toggle("stale", note.stale);
+  };
+  buttons.forEach((b) => b.addEventListener("click", () => {
+    sort = b.dataset.sort!;
+    buttons.forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", String(x === b)); });
+    render();
+  }));
+  window.addEventListener("esk-unit", render);
+  loadPrices().then((p) => { prices = p; render(); });
+</script>

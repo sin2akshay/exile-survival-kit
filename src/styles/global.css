@@ -252,3 +252,8 @@ dialog#spal::backdrop{background:#000a;backdrop-filter:blur(3px)}
 .sp-hint{color:var(--mute);padding:1rem}
 @media(max-width:860px){nav.top .sbtn{order:2;font-size:1.15rem;padding:.35rem 0}.sbtn kbd{display:none}dialog#spal{margin-top:4vh}}
 .sp-in input::-webkit-search-cancel-button{display:none}
+.asof{color:var(--mute);font-size:.85rem;margin:.2rem 0 .4rem}.asof.stale{color:#e8b25a}
+.filters .sortlbl{margin-left:.8rem}
+.valcell{white-space:nowrap}.valcell .val{display:block;font:700 1.25rem "Barlow Condensed";color:var(--amber);margin-bottom:.3rem}
+.cardval{color:var(--mute);font-size:.85rem}.cardval b{font:700 1.15rem "Barlow Condensed";color:var(--amber);margin-right:.2rem}
+@media(max-width:700px){tr.row td.valcell{text-align:right}.valcell .val{margin-bottom:.35rem}}

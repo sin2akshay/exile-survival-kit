@@ -20,6 +20,8 @@ export function dropIcons(d: Farm["data"]): DropIcon[] {
       flag: x.flag,
     }));
 }
+/** Drops that count toward a strategy's live value: not chase or unconfirmed ones, and not items the run consumes. */
+export const valueSlugs = (d: Farm["data"]) => d.drops.filter((x) => !x.flag && x.group !== "Used").map((x) => x.slug);
 export const iconSlug = (d: Farm["data"]) => d.icon ?? d.drops[0]?.slug;
 export const farmHref = (e: Farm) => url(`/farming/${e.id}/`);
 

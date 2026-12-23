@@ -4,6 +4,8 @@ Farming and crafting guides for Path of Exile 2 1.0, built to replace creator sp
 
 Live site: https://sin2akshay.github.io/exile-survival-kit/ (Pages source is GitHub Actions).
 
+The home board and `/farming/` rank strategies by live prices (`src/lib/rank.ts`): the average of the three priciest regular drops. It is not profit per hour, since drop rates are unknown. Search also matches castle names and links to `/castles/?find=<name>`.
+
 ## Stack
 Astro 7 (static) + MDX content + Preact islands + Pagefind. Prices load in the browser from [poe-market-helper](https://github.com/sin2akshay/poe-market-helper)'s Pages JSON (under /data/); if that fails the page shows the guide's own price or a dash.
 

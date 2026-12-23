@@ -3,8 +3,8 @@ import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import BoardTable from "../components/BoardTable.tsx";
 import Tile from "../components/Tile.astro";
-import DropIcons from "../components/DropIcons.astro";
-import { bySort, dropIcons, farmHref, iconSlug, meters } from "../lib/guides";
+import FeaturedPick from "../components/FeaturedPick.tsx";
+import { bySort, dropIcons, farmHref, iconSlug, meters, valueSlugs } from "../lib/guides";
 import { currencyIcon, url } from "../lib/site";
 const farming = (await getCollection("farming")).sort(bySort);
 const crafting = (await getCollection("crafting")).sort((a, b) => a.data.title.localeCompare(b.data.title));
@@ -15,6 +15,7 @@ const rows = farming.map((e) => ({
   invest: lvl(e.data.investment), speed: e.data.speed === "medium" ? 2 : lvl(e.data.speed), risk: lvl(e.data.risk),
   meters: meters(e.data), build: e.data.build, icon: iconSlug(e.data) ? currencyIcon(iconSlug(e.data)!) : "", drops: dropIcons(e.data),
   incomplete: e.data.status === "incomplete",
+  valueSlugs: valueSlugs(e.data),
   methods: e.data.methods.map((m) => ({ title: m.title, href: `${farmHref(e)}#${m.id}` })),
 }));
 ---
@@ -22,13 +23,9 @@ const rows = farming.map((e) => ({
   <div class="hero">
     <div>
       <h1>What's worth farming <span>right now</span></h1>
-      <p class="lead">Every strategy with the things it can drop, from chase items to staples. Pick a filter, click a row for the full setup.</p>
+      <p class="lead">Strategies ranked by what their drops sell for now. Pick a filter, click a row for the full setup.</p>
     </div>
-    <a class="feat" href={farmHref(featured)}>
-      <span class="lbl">BEST LOW-RISK PICK</span>
-      <Tile slug={iconSlug(featured.data)} tier={featured.data.tier} size="lg" />
-      <div><h3>{featured.data.title}</h3><p>{featured.data.summary.split(/(?<=\.)\s/)[0]}</p><div style="margin-bottom:.7rem"><DropIcons icons={dropIcons(featured.data)} max={4} /></div><span class="btn">Open guide</span></div>
-    </a>
+    <FeaturedPick client:load rows={rows} fallback={farming.indexOf(featured)} />
   </div>
   <BoardTable client:load rows={rows} />
   <h2>Crafting guides <small>step by step, with the orbs to use</small></h2>
