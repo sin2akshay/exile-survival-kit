@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.33.1 (2026-12-23)
+- Forge marks only take effect when you reforge at the bench. Reworked the budget boots steps to match and fixed the same mistake in the Heart of Ice, greatsword, physical bow, caster staff, crossbow and SSF Spirit amulet guides.
+
 ## 0.33.0 (2026-12-23)
 - Castle map: the timber keep is redrawn as a broad, warm wooden stronghold (the old one rendered twisted and was hard to see), the terrain is graded a deeper green with pools of light, and the braziers burn with drawn flames, animated when zoomed in.
 - Nodes are plain faction dots; strength gauges are off by default. The hover card opens after the pointer rests, and the house button is now a "show whole map" icon.

@@ -41,5 +41,8 @@ Sources: poe2db item pages (drop level, text, gold price), outputlag, poe2crafti
 ## Quality, sockets, runes
 - Currencies improve quality per item type; sockets and runes: see `quality-sockets-and-runes` guide. 50 percent quality cap in 1.0 (single source).
 
+## Confirmed by Akshay (2026-12-23)
+All the new league currency (Forgemarks, upgrading marks, Bloodvials) only adds a mark. Nothing changes until the item is reforged at the bench. Guide steps must show marking and reforging separately.
+
 ## Warping runes
 Astri's Creativity is a Warping rune: an extra crafted mod in an Augment Socket, replaceable. Katla's Gloom, Kolr's Hunt, Uhtred's Sidereus, Vorana's Carnage, Thrud's Might and Medved's Tending unlock extra mod pools. See `warping-runes.md`.

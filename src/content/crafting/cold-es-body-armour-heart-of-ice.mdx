@@ -45,14 +45,14 @@ Use <Currency slug="omen-of-greater-exaltation" /> and <Currency slug="omen-of-d
 ]} note="suffix types vary" />
 </Step>
 <Step title="Roll Heart of Ice" icon="vaal">
-Use a Bloodvial of Eldra to replace your weakest suffix with a Bloodmark, then reforge at the Forgemaster's Bench until Heart of Ice appears.
+Use a Bloodvial of Eldra on your weakest suffix. It puts a Bloodmark there. Reforge at the Reforging Bench to turn the mark into a random Bloodforged mod.
 <ItemCard rarity="rare" base="Vile Robe" ilvl={82} mods={[
  { t: "+58 to Spirit", k: "prefix" },
  { t: "74% increased Energy Shield", k: "prefix" },
  { t: "+42% to Fire Resistance", k: "suffix" },
  { t: "Heart of Ice", k: "bloodmark" },
 ]} note="a Bloodmark replaced the weakest suffix" />
-<Branch when="No Heart of Ice">repeat the reforge. This is the main random step.</Branch>
+<Branch when="No Heart of Ice">this is the main random step. A reforged item can't be marked again, so start on another base.</Branch>
 </Step>
 <Step title="Desecrate flat Energy Shield" icon="ancient-rib">
 Use an <Currency slug="ancient-rib" /> with <Currency slug="omen-of-abyssal-echoes" />, reveal at the Well of Souls and pick high-tier flat ES. Do this only after Heart of Ice, so a failed reforge does not waste bones.

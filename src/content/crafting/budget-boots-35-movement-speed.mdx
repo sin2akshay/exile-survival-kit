@@ -11,7 +11,7 @@ validFor: "1.0"
 checked: 2026-12-23
 confidence: draft
 sources:
-  - { title: "r/Poe2BudgetCraftGuide: Most budget way to craft 35% MS any boots with resist (1.0 launch)", url: "https://www.reddit.com/r/Poe2BudgetCraftGuide/comments/1ynsznq/most_budget_way_to_craft_35_ms_any_boots_with/", note: "by u/Exoskeleton78, 18 Dec 2026. Steps restated; the author's screenshots are not reproduced" }
+  - { title: "r/Poe2BudgetCraftGuide: Most budget way to craft 35% MS any boots with resist (1.0 launch)", url: "https://www.reddit.com/r/Poe2BudgetCraftGuide/comments/1ynsznq/most_budget_way_to_craft_35_ms_any_boots_with/", note: "by u/Exoskeleton78, 18 Dec 2026. Steps restated, with both mods marked before the one reforge; the author's screenshots are not reproduced" }
   - { title: "poe2db: Essence of Hysteria", url: "https://poe2db.tw/us/Essence_of_Hysteria", note: "checked: boots get an increased Movement Speed prefix, and it removes one random mod" }
   - { title: "poe2db: Sanguar Thread", url: "https://poe2db.tw/us/Sanguar_Thread", note: "checked: an Upgrading Forgemark for armour and belts" }
   - { title: "poe2db: Omen of Sinistral Crystallisation", url: "https://poe2db.tw/us/Omen_of_Sinistral_Crystallisation", note: "checked: makes the next Alloy, Perfect or Corrupted Essence remove only prefixes" }
@@ -27,10 +27,6 @@ import ItemCard from "../../components/ItemCard.astro";
 
 **Base:** any boots with **one modifier**, item level **33 to 35**, bought from a vendor in Act 3 on a level 33 character. The modifier doesn't matter, but it **must not be Movement Speed**.
 
-<Callout kind="warn" title="Check the Sanguar Thread steps before you spend">
-poe2db says a Forgemark only marks a mod. The upgrade happens when you reforge the item at the bench, and an item can be reforged once. The steps below follow the original post, which treats the upgrade as immediate and uses the Thread more than once.
-</Callout>
-
 <CraftFlow>
 <Step title="Buy the base" icon="transmute">
 One mod, item level between 33 and 35.
@@ -45,40 +41,38 @@ Apply a <Currency slug="greater-essence-of-ruin" /> (Chaos resistance in this ex
  { t: "+17% to Chaos Resistance", k: "suffix" },
 ]} />
 </Step>
-<Step title="Mark the resistance with Sanguar Thread" icon="scroll-of-wisdom">
-Use Sanguar Thread and select the Chaos Resistance mod. The mod becomes marked (covered) so the next step doesn't remove it.
-<ItemCard rarity="rare" base="Rawhide Boots" ilvl={34} mods={[
- { t: "+34 to maximum Life", k: "prefix" },
- { t: "+17% to Chaos Resistance", k: "marked" },
-]} note="marked mods are covered in game" />
-</Step>
 <Step title="Add Movement Speed with Essence of Hysteria" icon="essence-of-hysteria">
-Apply <Currency slug="essence-of-hysteria" /> (about 30 Chaos Orbs at the time). It removes one random mod and adds an increased Movement Speed prefix. Use <Currency slug="omen-of-sinistral-crystallisation" /> first to make it remove a prefix, or <Currency slug="omen-of-dextral-crystallisation" /> for a suffix. Sinistral was used in the original craft.
-<Branch when="Hysteria removed the marked mod">without an omen, readers report the marked Chaos Resistance was replaced. Do not skip the omen.</Branch>
+Use <Currency slug="omen-of-sinistral-crystallisation" />, then apply <Currency slug="essence-of-hysteria" /> (about 30 Chaos Orbs at the time). The omen makes it remove a prefix, so Life goes and the resistance stays. It adds an increased Movement Speed prefix.
+<Branch when="You skip the omen">Hysteria can remove the resistance instead. Do not skip it.</Branch>
 <ItemCard rarity="rare" base="Rawhide Boots" ilvl={34} mods={[
  { t: "30% increased Movement Speed", k: "prefix" },
+ { t: "+17% to Chaos Resistance", k: "suffix" },
+]} />
+</Step>
+<Step title="Mark both mods with Sanguar Thread" icon="scroll-of-wisdom">
+Use one Sanguar Thread on the Movement Speed and another on the resistance. This only adds the marks. Nothing changes until you reforge, and you reforge once, so mark both first.
+<ItemCard rarity="rare" base="Rawhide Boots" ilvl={34} mods={[
+ { t: "30% increased Movement Speed", k: "marked" },
  { t: "+17% to Chaos Resistance", k: "marked" },
 ]} />
 </Step>
-<Step title="Upgrade the Movement Speed" icon="scroll-of-wisdom">
-Use Sanguar Thread on the Movement Speed mod to raise it to **35%**.
+<Step title="Reforge at the bench" icon="scroll-of-wisdom">
+Reforge the boots at the Reforging Bench. Both marked mods go up one tier and become fractured: Movement Speed is now **35%**.
 <ItemCard rarity="rare" base="Rawhide Boots" ilvl={34} mods={[
- { t: "35% increased Movement Speed", k: "marked", range: "(top tier)" },
- { t: "+17% to Chaos Resistance", k: "marked" },
+ { t: "35% increased Movement Speed", k: "fractured" },
+ { t: "+21% to Chaos Resistance", k: "fractured", range: "(20–23)" },
 ]} />
 </Step>
 <Step title="Desecrate with a Gnawed Rib" icon="gnawed-rib">
 Use a <Currency slug="gnawed-rib" />. The new mod can be a prefix or a suffix. Reveal at the Well of Souls and pick one of three options. You can get unlucky.
 <ItemCard rarity="rare" base="Rawhide Boots" ilvl={34} mods={[
- { t: "35% increased Movement Speed", k: "marked" },
- { t: "+17% to Chaos Resistance", k: "marked" },
+ { t: "35% increased Movement Speed", k: "fractured" },
+ { t: "+21% to Chaos Resistance", k: "fractured" },
  { t: "Unrevealed Desecrated Modifier", k: "unrevealed" },
 ]} />
-<Branch when="The pick is good">use Sanguar Thread on it and repeat the Rib step for the next open slot.</Branch>
-<Branch when="Your last desecration is bad">don't mark it. Use the reforge fix below.</Branch>
 </Step>
 <Step title="Fix a bad last mod" icon="chaos">
-Put the item on the reforging bench so the marked mods become fractured. Then:
+The two fractured mods can't be removed, so only the last mod changes:
 1. Use one <Currency slug="chaos" />. If the new mod is good, stop.
 2. If not, use a <Currency slug="gnawed-rib" />, reveal, and pick again.
 3. If it's bad, repeat from the Chaos Orb.
@@ -87,7 +81,7 @@ Put the item on the reforging bench so the marked mods become fractured. Then:
 Add quality, then decide whether to <Currency slug="vaal" /> it.
 <ItemCard rarity="rare" base="Rawhide Boots" ilvl={34} quality={20} mods={[
  { t: "35% increased Movement Speed", k: "fractured" },
- { t: "+17% to Chaos Resistance", k: "fractured" },
+ { t: "+21% to Chaos Resistance", k: "fractured" },
  { t: "A revealed desecrated mod", k: "desecrated" },
 ]} note="the author's own result isn't reproduced" />
 </Step>
