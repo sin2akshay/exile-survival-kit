@@ -63,7 +63,7 @@ const portrait = (f: string, name: string | null) => factions[f].troops.find((t)
   <h1>Factions of <span>Wraeclast</span></h1>
   <p class="lead">Every stronghold building and troop, what they cost, and what to know before you pick a side or betray it.</p>
 
-  <div class="fx">
+  <div class="fx" data-view="build">
     <h2 id="cost">Supplies to max a faction</h2>
     <div class="fx-scroll"><table class="fx-cost">
       <thead><tr><th>Goal</th>{names.map((f) => <th style={`--c:${BLURB[f].colour}`}>{f}</th>)}</tr></thead>
@@ -89,6 +89,11 @@ const portrait = (f: string, name: string | null) => factions[f].troops.find((t)
       ))}
     </div>
 
+    <div class="fx-view" role="group" aria-label="Show">
+      <button type="button" data-view="build" aria-pressed="true">Buildings</button>
+      <button type="button" data-view="troops" aria-pressed="false">Troops</button>
+    </div>
+
     <ul class="fx-legend" aria-label="Card icons">
       {legend.map((m) => <li><img src={img(m.icon)} alt="" width="20" height="20" />{m.name}</li>)}
     </ul>
@@ -99,31 +104,40 @@ const portrait = (f: string, name: string | null) => factions[f].troops.find((t)
         <section class="fx-faction" data-f={slug(f)} data-on={i === 0 ? "" : undefined} style={`--c:${BLURB[f].colour}`} aria-labelledby={`tab-${slug(f)}`}>
           <p class="fx-blurb">{BLURB[f].style} <b>Only here:</b> {BLURB[f].own}</p>
 
-          <h2>{f} buildings</h2>
-          <p class="fx-note">A line between two cards means the lower one needs the one above it.</p>
-          <div class="fx-board">
-            {F.grid.map((col) => (
-              <div class="fx-col">
-                {col.map((name, j) => {
-                  if (!name) return <div class="fx-gap"></div>;
-                  const b = F.buildings[name], linked = b.needs !== null && col[j - 1] === b.needs;
-                  const face = portrait(f, b.troop ?? (name === "Spearfighter Garrison II" ? "Faridun Spearwoman" : null));
-                  return (
-                    <article class:list={["fx-b", { linked }]} title={b.needs ? `Needs ${b.needs}` : undefined}>
-                      <h4>{name}</h4>
-                      {f === "Ezomyte"
-                        ? <div class="art"><img src={img(`build/${slug(name)}.webp`)} alt="" loading="lazy" width="186" height="80" /></div>
-                        : <div class="art plain"><img src={face ? img(face) : medal(f)} alt="" loading="lazy" width="59" height="59" /></div>}
-                      <p class="cost">{b.cost ? <><b>{n(b.cost)}</b> Supplies</> : <b>Free</b>}</p>
-                      <p class="does">{what(f, b)}</p>
-                      {b.needs && !linked && <p class="needs">Needs {b.needs}</p>}
-                    </article>
-                  );
-                })}
-              </div>
-            ))}
+          <div class="v-build">
+            <h2>{f} buildings</h2>
+            <p class="fx-note">Supplies cost is on each picture. A line between two buildings means the lower one needs the one above it.</p>
+            <div class="fx-board">
+              {[0, 1].map((row) => F.grid.map((col) => {
+                const cut = col.indexOf(null);
+                const list = (cut < 0 ? [col, []] : [col.slice(0, cut), col.slice(cut + 1)])[row] as string[];
+                if (!list.length) return <div class="fx-none"></div>;
+                return (
+                  <div class="fx-col">
+                    {list.map((name, j) => {
+                      const b = F.buildings[name], linked = j > 0 && list[j - 1] === b.needs;
+                      const face = portrait(f, b.troop ?? (name === "Spearfighter Garrison II" ? "Faridun Spearwoman" : null));
+                      return (
+                        <article class:list={["fx-b", { linked }]} title={b.needs ? `Needs ${b.needs}` : undefined}>
+                          <h4>{name}</h4>
+                          <div class:list={["art", { plain: f !== "Ezomyte" }]}>
+                            {f === "Ezomyte"
+                              ? <img class="shot" src={img(`build/${slug(name)}.webp`)} alt="" loading="lazy" width="186" height="80" />
+                              : <img class="shot" src={face ? img(face) : medal(f)} alt="" loading="lazy" width="59" height="59" />}
+                            <span class="cost">{b.cost ? <><img src={img("icons/supplies.webp")} alt="Supplies" width="18" height="16" />{n(b.cost)}</> : "Free"}</span>
+                          </div>
+                          <p class="does">{what(f, b).replace(/(Ezomyte|Faridun) (?=[A-Z].* an hour)/, "")}</p>
+                          {b.needs && !linked && <p class="needs">Needs {b.needs}</p>}
+                        </article>
+                      );
+                    })}
+                  </div>
+                );
+              }))}
+            </div>
           </div>
 
+          <div class="v-troops">
           <h2>{f} troops <small>Gold each, at your own stronghold</small></h2>
           <div class="fx-units">
             {F.troops.map((t) => (
@@ -149,6 +163,7 @@ const portrait = (f: string, name: string | null) => factions[f].troops.find((t)
                 <p class="from">{t.from ? <>Upgraded from <b>{t.from}</b> at {t.building}</> : <>Recruited at <b>{t.building}</b>, up to {t.perHour} an hour</>}</p>
               </article>
             ))}
+          </div>
           </div>
         </section>
       );
@@ -281,10 +296,18 @@ const portrait = (f: string, name: string | null) => factions[f].troops.find((t)
 </Base>
 
 <script>
+  const root = document.querySelector<HTMLElement>(".fx")!;
+  const views = [...document.querySelectorAll<HTMLButtonElement>(".fx-view button")];
+  views.forEach((v) => v.addEventListener("click", () => {
+    root.dataset.view = v.dataset.view;
+    views.forEach((x) => x.setAttribute("aria-pressed", String(x === v)));
+  }));
   const tabs = [...document.querySelectorAll<HTMLButtonElement>(".fx-tabs button")];
   const show = (f: string) => {
     if (!tabs.some((t) => t.dataset.f === f)) return;
     tabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.f === f)));
+    // the factions nobody can join have troops only
+    root.toggleAttribute("data-troops-only", ["neutral", "sanguar", "twilight"].includes(f));
     document.querySelectorAll<HTMLElement>(".fx-faction").forEach((s) => s.toggleAttribute("data-on", s.dataset.f === f));
   };
   tabs.forEach((t) => t.addEventListener("click", () => { show(t.dataset.f!); history.replaceState(null, "", `#${t.dataset.f}`); }));
