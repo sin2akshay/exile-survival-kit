@@ -21,6 +21,41 @@ const unitIcons = { exalted: currencyIcon("exalted"), chaos: currencyIcon("chaos
 <html lang="en">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <!-- A browser can hold an old copy of a page whose script files a newer deploy has removed. Reload once with a
+       fresh copy; if something still fails, say so instead of leaving the page half loaded. -->
+  <script is:inline>
+    (function () {
+      var KEY = "ck-reload:" + location.pathname;
+      function tell() {
+        if (document.getElementById("ck-stale")) return;
+        var d = document.createElement("div"); d.id = "ck-stale"; d.setAttribute("role", "alert");
+        d.style.cssText = "position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:999;background:#17120c;color:#dbd8ce;border:1px solid #c9a35a;padding:10px 14px;font:15px Georgia,serif;width:max-content;max-width:92vw;box-shadow:0 6px 24px #000";
+        d.textContent = "Part of this page didn't load. ";
+        var b = document.createElement("button"); b.textContent = "Reload"; b.style.cssText = "margin-left:8px;cursor:pointer;font:inherit";
+        b.onclick = function () { fresh(); };
+        d.appendChild(b); document.body.appendChild(d);
+      }
+      function fresh() { fetch(location.href, { cache: "reload" }).catch(function () {}).then(function () { location.reload(); }); }
+      function recover() {
+        var last = 0;
+        try { last = +sessionStorage.getItem(KEY) || 0; sessionStorage.setItem(KEY, String(Date.now())); } catch (e) { return tell(); }
+        if (Date.now() - last > 120000) fresh(); else tell();
+      }
+      addEventListener("error", function (e) {
+        var t = e.target, u = t && (t.src || t.href);
+        if (u && /\/_astro\//.test(u) && /^(SCRIPT|LINK)$/.test(t.tagName)) recover();
+      }, true);
+      addEventListener("vite:preloadError", recover);
+      // interactive parts load by import(), which raises no error event: check the ones still not started
+      addEventListener("load", function () {
+        setTimeout(function () {
+          var urls = [];
+          document.querySelectorAll('astro-island[ssr][client="load"]').forEach(function (i) { urls.push(i.getAttribute("component-url"), i.getAttribute("renderer-url")); });
+          urls.filter(Boolean).forEach(function (u) { fetch(u, { method: "HEAD" }).then(function (r) { if (r.status === 404) recover(); }, function () { tell(); }); });
+        }, 4000);
+      });
+    })();
+  </script>
   <title>{title ? `${title} · Exile Survival Kit` : "Exile Survival Kit"}</title><meta name="description" content={description} />
   <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} /><link rel="icon" type="image/png" sizes="64x64" href={url("/favicon.png")} /><link rel="apple-touch-icon" href={url("/favicon.png")} /><meta name="application-name" content="Exile Survival Kit" /><meta property="og:site_name" content="Exile Survival Kit" />
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

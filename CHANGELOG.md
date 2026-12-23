@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.39.1 (2026-12-23)
+- Every page: if a browser holds an old copy whose script files a newer deploy removed, the page reloads itself once with a fresh copy, and shows a Reload button if that fails.
+- Castles: instead of staying on "Loading", the map now shows a message with a retry, or the copy saved on your last visit, when the data or the map fails.
+
 ## 0.39.0 (2026-12-23)
 - Factions page: troop names fit on one line in a narrower small-caps face, and troop and building cards have game-style frames with ornamented corners (our own drawing). The other panels on the page are framed to match, and building cards now follow the in-game build window: brass name plates, a notched outline around each building line, tier numerals on the pictures and a marble ground.
 

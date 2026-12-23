@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "preact/hooks";
+import { useEffect, useErrorBoundary, useLayoutEffect, useMemo, useRef, useState } from "preact/hooks";
 import CastleBoard from "./CastleBoard";
 import CastleHero from "./CastleHero";
 import CastleBriefing from "./CastleBriefing";
@@ -35,10 +35,20 @@ function layout(cs: Castle[]) {
 type Cuts = { upm: number; cs: number; items: Record<string, { w: number; h: number; ox: number; oy: number; body: number; mpp: number; fires?: [number, number, number][] }> };
 const CSC = (i: number) => 1.34 + ((i * 13) % 7) * 0.035;   // per-castle model scale used in the render
 
-export default function CastleMap({ base, art, guide }: Props) {
+// A crash while drawing shows a message with a retry instead of leaving "Loading" on screen for ever.
+export default function CastleMap(props: Props) {
+  const [error, reset] = useErrorBoundary();
+  if (error) return <p class="cm-load" role="alert">The castle map hit an error. <button onClick={() => { try { localStorage.removeItem("ck-castles"); } catch {} reset(); }}>Try again</button></p>;
+  return <CastleView {...props} />;
+}
+
+function CastleView({ base, art, guide }: Props) {
   const [now, setNow] = useState<{ data: Castle[]; meta: { last_update: string; fetched?: string } } | null>(null);
   const [hist, setHist] = useState<Hist | null>(null);
   const [live, setLive] = useState(false);
+  const [saved, setSaved] = useState(false);     // showing the copy kept from an earlier visit
+  const [failed, setFailed] = useState(false);
+  const [tries, setTries] = useState(0);
   const [ov, setOv] = useState<Record<OvKey, boolean>>({ strength: false, front: true, fresh: false, attack: false });
   const [me, setMe] = useState<Faction | null>(null);
   const [fac, setFac] = useState<Faction | null>(null);
@@ -68,10 +78,16 @@ export default function CastleMap({ base, art, guide }: Props) {
 
   useEffect(() => {
     try { const s = localStorage.getItem("ck-castle-faction"); if (s && FACTIONS.includes(s as Faction)) setMe(s as Faction); } catch {}
-    const get = (u: string) => fetch(u, { cache: "no-cache" }).then((r) => { if (!r.ok) throw 0; return r.json(); });
-    get(`${DATA}/now.json`).then((d) => { setNow(d); setLive(true); }).catch(() => get(`${base}/data/castles-sample.json`).then(setNow).catch(() => {}));
+    const get = (u: string) => fetch(u, { cache: "no-cache", signal: AbortSignal.timeout?.(12000) }).then((r) => { if (!r.ok) throw 0; return r.json(); });
+    setFailed(false);
+    // live data first, then the copy from the last visit, then the sample shipped with the site
+    get(`${DATA}/now.json`).then((d) => { setNow(d); setLive(true); setSaved(false); try { localStorage.setItem("ck-castles", JSON.stringify(d)); } catch {} })
+      .catch(() => {
+        try { const d = JSON.parse(localStorage.getItem("ck-castles") || "null"); if (d?.data?.length) { setNow(d); setSaved(true); return; } } catch {}
+        get(`${base}/data/castles-sample.json`).then(setNow).catch(() => setFailed(true));
+      });
     get(`${DATA}/history.json`).then(setHist).catch(() => {});
-  }, []);
+  }, [tries]);
   // /castles/?find=Khatal%20Keep (used by the site search) fills the map's find box and opens a single match
   useEffect(() => {
     const f = new URLSearchParams(location.search).get("find")?.trim();
@@ -189,7 +205,9 @@ export default function CastleMap({ base, art, guide }: Props) {
   const up = (e: PointerEvent) => { const d = drag.current; if (!d) return; d.pts.delete(e.pointerId); if (!d.pts.size) setTimeout(() => { if (drag.current && !drag.current.pts.size) drag.current = null; }, 0); };
   const click = (i: number) => { if (!drag.current || drag.current.moved <= 6) setSel(i); };
 
-  if (!now) return <p class="cm-load">Loading castles…</p>;
+  if (!now) return failed
+    ? <p class="cm-load" role="alert">The castle data didn't load. <button onClick={() => setTries(tries + 1)}>Try again</button></p>
+    : <p class="cm-load">Loading castles…</p>;
   const showOnMap = (i: number) => { setSel(i); document.querySelector(".cm-map")?.scrollIntoView({ behavior: "smooth", block: "center" }); };
   const clock = Date.parse(now.meta.fetched ?? now.meta.last_update) || Date.now();
   const counts = Object.fromEntries(FACTIONS.map((f) => [f, cs.filter((c) => c.faction === f).length])) as Record<Faction, number>;
@@ -201,7 +219,7 @@ export default function CastleMap({ base, art, guide }: Props) {
   // "Under attack" and "Fresh captures" also pick castles out: bring them into view, dim the rest, and say so when there are none.
   const picked = [...(ov.attack ? attacked : []), ...(ov.fresh ? freshCaps : [])];
   const focus = picked.length ? new Set(picked.map((c) => c.index)) : null;
-  const age = live ? `data from ${updMin} min ago` : "sample snapshot";
+  const age = live ? `data from ${updMin} min ago` : saved ? `saved copy, ${updMin} min old` : "sample snapshot";
   const notes = [
     ov.attack && (attacked.length ? `${attacked.length} castle${attacked.length > 1 ? "s" : ""} under attack` : `No castle is under attack right now (${age})`),
     ov.fresh && (freshCaps.length ? `${freshCaps.length} castle${freshCaps.length > 1 ? "s" : ""} captured in the last 24 hours` : `No castle changed hands in the last 24 hours (${age})`),
@@ -286,7 +304,7 @@ export default function CastleMap({ base, art, guide }: Props) {
             {hit && hit.size > 0 && <button type="button" onClick={fitHits}>Show</button>}
             {hit && <button type="button" aria-label="Clear search" onClick={() => setQ("")}>×</button>}
           </div>
-          <div class="cm-meta">{cs.length} castles · {attacked.length} under attack · {live ? `updated ${updMin} min ago` : "sample snapshot"}</div>
+          <div class="cm-meta">{cs.length} castles · {attacked.length} under attack · {live ? `updated ${updMin} min ago` : saved ? <>saved copy, {updMin} min old · <button class="lnk" onClick={() => setTries(tries + 1)}>retry</button></> : "sample snapshot"}</div>
         </div>
         <div class="cm-map" onMouseLeave={hoverOff}>
           {notes.length > 0 && <p class="cm-note" role="status">{notes.join(" · ")}</p>}
