@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.33.2 (2026-12-23)
+- Castles: the page now opens on the map on desktop too. All castles sits under it, then the faction standings and the battle briefing. The map legend shows each faction's castle count.
+
 ## 0.33.1 (2026-12-23)
 - Forge marks only take effect when you reforge at the bench. Reworked the budget boots steps to match and fixed the same mistake in the Heart of Ice, greatsword, physical bow, caster staff, crossbow and SSF Spirit amulet guides.
 

@@ -218,7 +218,6 @@ export default function CastleMap({ base, art, guide }: Props) {
 
   return (
     <div class="cm">
-      <CastleHero cs={cs} clock={clock} art={art} guide={guide} hist={hist} live={live} updMin={updMin} fac={fac} setFac={setFac} me={me} pick={pick} />
 
       <section class="cm-bleed">
         <div class="cm-bar">
@@ -341,10 +340,11 @@ export default function CastleMap({ base, art, guide }: Props) {
             </div>
           )}
         </div>
-        <div class="cm-legend"><span><i style="background:#e0b341" />Maraketh</span><span><i style="background:#5b9fe0" />Ezomyte</span><span><i style="background:#4fbf6a" />Karui</span><span class="g"><i />Gauge: strength (green soft, red strong)</span><span class="f"><i />Red dashes: two factions meet</span>{me && <span class="t"><i />Gold ring: strike target for {me}</span>}</div>
+        <div class="cm-legend"><span><i style="background:#e0b341" />Maraketh {cs.filter((c) => c.faction === "Maraketh").length}</span><span><i style="background:#5b9fe0" />Ezomyte {cs.filter((c) => c.faction === "Ezomyte").length}</span><span><i style="background:#4fbf6a" />Karui {cs.filter((c) => c.faction === "Karui").length}</span><span class="g"><i />Gauge: strength (green soft, red strong)</span><span class="f"><i />Red dashes: two factions meet</span>{me && <span class="t"><i />Gold ring: strike target for {me}</span>}</div>
       </section>
 
       <CastleBoard cs={cs} g={g} clock={clock} art={art} me={me} sel={sel} onShow={showOnMap} />
+      <CastleHero cs={cs} clock={clock} art={art} guide={guide} hist={hist} live={live} updMin={updMin} fac={fac} setFac={setFac} me={me} pick={pick} />
       <CastleBriefing cs={cs} g={g} clock={clock} art={art} me={me} hist={hist} pick={pick} onShow={showOnMap} guide={guide} />
     </div>
   );
