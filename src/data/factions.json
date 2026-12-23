@@ -4,8 +4,20 @@
    {
     "name": "Ezomyte Soldier",
     "tags": [
-     "Human",
-     "Melee"
+     {
+      "name": "Human",
+      "icon": "icons/IconTagHuman.webp"
+     },
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to fire",
+      "icon": "icons/IconEnemyResistanceFireWeak.webp"
+     }
     ],
     "power": 4,
     "life": 512,
@@ -26,8 +38,20 @@
    {
     "name": "Ezomyte Champion",
     "tags": [
-     "Human",
-     "Melee"
+     {
+      "name": "Human",
+      "icon": "icons/IconTagHuman.webp"
+     },
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to fire",
+      "icon": "icons/IconEnemyResistanceFireWeak.webp"
+     }
     ],
     "power": 8,
     "life": 1024,
@@ -48,8 +72,20 @@
    {
     "name": "Ezomyte Sharpshooter",
     "tags": [
-     "Human",
-     "Ranged"
+     {
+      "name": "Human",
+      "icon": "icons/IconTagHuman.webp"
+     },
+     {
+      "name": "Ranged",
+      "icon": "icons/IconTagRanged.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to fire",
+      "icon": "icons/IconEnemyResistanceFireWeak.webp"
+     }
     ],
     "power": 4,
     "life": 160,
@@ -70,8 +106,20 @@
    {
     "name": "Hedge Knight",
     "tags": [
-     "Human",
-     "Melee"
+     {
+      "name": "Human",
+      "icon": "icons/IconTagHuman.webp"
+     },
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to fire",
+      "icon": "icons/IconEnemyResistanceFireWeak.webp"
+     }
     ],
     "power": 8,
     "life": 608,
@@ -92,8 +140,20 @@
    {
     "name": "Royal Knight",
     "tags": [
-     "Human",
-     "Melee"
+     {
+      "name": "Human",
+      "icon": "icons/IconTagHuman.webp"
+     },
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to fire",
+      "icon": "icons/IconEnemyResistanceFireWeak.webp"
+     }
     ],
     "power": 12,
     "life": 912,
@@ -118,8 +178,20 @@
    {
     "name": "Ezomyte Longbowman",
     "tags": [
-     "Human",
-     "Melee"
+     {
+      "name": "Human",
+      "icon": "icons/IconTagHuman.webp"
+     },
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to fire",
+      "icon": "icons/IconEnemyResistanceFireWeak.webp"
+     }
     ],
     "power": 9,
     "life": 144,
@@ -144,9 +216,24 @@
    {
     "name": "Cultist Archer",
     "tags": [
-     "Human",
-     "Lightweight",
-     "Ranged"
+     {
+      "name": "Human",
+      "icon": "icons/IconTagHuman.webp"
+     },
+     {
+      "name": "Lightweight",
+      "icon": "icons/IconTagLightweight.webp"
+     },
+     {
+      "name": "Ranged",
+      "icon": "icons/IconTagRanged.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to fire",
+      "icon": "icons/IconEnemyResistanceFireWeak.webp"
+     }
     ],
     "power": 7,
     "life": 64,
@@ -167,8 +254,20 @@
    {
     "name": "Ezomyte Cleaver",
     "tags": [
-     "Human",
-     "Melee"
+     {
+      "name": "Human",
+      "icon": "icons/IconTagHuman.webp"
+     },
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to fire",
+      "icon": "icons/IconEnemyResistanceFireWeak.webp"
+     }
     ],
     "power": 6,
     "life": 736,
@@ -184,8 +283,20 @@
    {
     "name": "Adventurer",
     "tags": [
-     "Human",
-     "Melee"
+     {
+      "name": "Human",
+      "icon": "icons/IconTagHuman.webp"
+     },
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to fire",
+      "icon": "icons/IconEnemyResistanceFireWeak.webp"
+     }
     ],
     "power": 9,
     "life": 1208,
@@ -206,8 +317,20 @@
    {
     "name": "Iron Thaumaturgist",
     "tags": [
-     "Human",
-     "Ranged"
+     {
+      "name": "Human",
+      "icon": "icons/IconTagHuman.webp"
+     },
+     {
+      "name": "Ranged",
+      "icon": "icons/IconTagRanged.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to fire",
+      "icon": "icons/IconEnemyResistanceFireWeak.webp"
+     }
     ],
     "power": 8,
     "life": 176,
@@ -228,8 +351,20 @@
    {
     "name": "Iron Pyromancer",
     "tags": [
-     "Human",
-     "Ranged"
+     {
+      "name": "Human",
+      "icon": "icons/IconTagHuman.webp"
+     },
+     {
+      "name": "Ranged",
+      "icon": "icons/IconTagRanged.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Resistance to fire",
+      "icon": "icons/IconEnemyResistanceFireStrong.webp"
+     }
     ],
     "power": 13,
     "life": 298,
@@ -250,8 +385,12 @@
    {
     "name": "Seraph of Blind Devotion",
     "tags": [
-     "Melee"
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
     ],
+    "resists": [],
     "power": 40,
     "life": 9000,
     "damage": 200,
@@ -271,7 +410,16 @@
    {
     "name": "Skeleton Spriggan",
     "tags": [
-     "Ranged"
+     {
+      "name": "Ranged",
+      "icon": "icons/IconTagRanged.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to fire",
+      "icon": "icons/IconEnemyResistanceFireWeak.webp"
+     }
     ],
     "power": 6,
     "life": 192,
@@ -287,7 +435,16 @@
    {
     "name": "Druidic Spriggans",
     "tags": [
-     "Ranged"
+     {
+      "name": "Ranged",
+      "icon": "icons/IconTagRanged.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to fire",
+      "icon": "icons/IconEnemyResistanceFireWeak.webp"
+     }
     ],
     "power": 9,
     "life": 192,
@@ -303,8 +460,20 @@
    {
     "name": "Cultist Witch",
     "tags": [
-     "Human",
-     "Ranged"
+     {
+      "name": "Human",
+      "icon": "icons/IconTagHuman.webp"
+     },
+     {
+      "name": "Ranged",
+      "icon": "icons/IconTagRanged.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to fire",
+      "icon": "icons/IconEnemyResistanceFireWeak.webp"
+     }
     ],
     "power": 6,
     "life": 96,
@@ -320,8 +489,20 @@
    {
     "name": "Cultist Soothsayer",
     "tags": [
-     "Human",
-     "Ranged"
+     {
+      "name": "Human",
+      "icon": "icons/IconTagHuman.webp"
+     },
+     {
+      "name": "Ranged",
+      "icon": "icons/IconTagRanged.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to fire",
+      "icon": "icons/IconEnemyResistanceFireWeak.webp"
+     }
     ],
     "power": 10,
     "life": 128,
@@ -587,9 +768,24 @@
    {
     "name": "Faridun Spearwoman",
     "tags": [
-     "Human",
-     "Lightweight",
-     "Melee"
+     {
+      "name": "Human",
+      "icon": "icons/IconTagHuman.webp"
+     },
+     {
+      "name": "Lightweight",
+      "icon": "icons/IconTagLightweight.webp"
+     },
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to fire",
+      "icon": "icons/IconEnemyResistanceFireWeak.webp"
+     }
     ],
     "power": 5,
     "life": 464,
@@ -610,8 +806,20 @@
    {
     "name": "Faridun Javelineer",
     "tags": [
-     "Human",
-     "Melee"
+     {
+      "name": "Human",
+      "icon": "icons/IconTagHuman.webp"
+     },
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to fire",
+      "icon": "icons/IconEnemyResistanceFireWeak.webp"
+     }
     ],
     "power": 5,
     "life": 464,
@@ -632,8 +840,20 @@
    {
     "name": "Faridun Impaler",
     "tags": [
-     "Human",
-     "Melee"
+     {
+      "name": "Human",
+      "icon": "icons/IconTagHuman.webp"
+     },
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to fire",
+      "icon": "icons/IconEnemyResistanceFireWeak.webp"
+     }
     ],
     "power": 11,
     "life": 752,
@@ -654,8 +874,20 @@
    {
     "name": "Faridun Heavy Infantry",
     "tags": [
-     "Human",
-     "Melee"
+     {
+      "name": "Human",
+      "icon": "icons/IconTagHuman.webp"
+     },
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to fire",
+      "icon": "icons/IconEnemyResistanceFireWeak.webp"
+     }
     ],
     "power": 7,
     "life": 1163,
@@ -676,8 +908,20 @@
    {
     "name": "Faridun Swordsman",
     "tags": [
-     "Human",
-     "Melee"
+     {
+      "name": "Human",
+      "icon": "icons/IconTagHuman.webp"
+     },
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to fire",
+      "icon": "icons/IconEnemyResistanceFireWeak.webp"
+     }
     ],
     "power": 6,
     "life": 352,
@@ -698,8 +942,20 @@
    {
     "name": "Faridun Butcher",
     "tags": [
-     "Human",
-     "Melee"
+     {
+      "name": "Human",
+      "icon": "icons/IconTagHuman.webp"
+     },
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to fire",
+      "icon": "icons/IconEnemyResistanceFireWeak.webp"
+     }
     ],
     "power": 13,
     "life": 400,
@@ -720,9 +976,16 @@
    {
     "name": "Faridun Corpse Strider",
     "tags": [
-     "Undead",
-     "Melee"
+     {
+      "name": "Undead",
+      "icon": "icons/IconTagUndead.webp"
+     },
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
     ],
+    "resists": [],
     "power": 21,
     "life": 2448,
     "damage": 62,
@@ -746,9 +1009,16 @@
    {
     "name": "Faridun Tormentor",
     "tags": [
-     "Undead",
-     "Ranged"
+     {
+      "name": "Undead",
+      "icon": "icons/IconTagUndead.webp"
+     },
+     {
+      "name": "Ranged",
+      "icon": "icons/IconTagRanged.webp"
+     }
     ],
+    "resists": [],
     "power": 7,
     "life": 80,
     "damage": 10,
@@ -772,9 +1042,16 @@
    {
     "name": "Faridun Plaguebringer",
     "tags": [
-     "Undead",
-     "Ranged"
+     {
+      "name": "Undead",
+      "icon": "icons/IconTagUndead.webp"
+     },
+     {
+      "name": "Ranged",
+      "icon": "icons/IconTagRanged.webp"
+     }
     ],
+    "resists": [],
     "power": 11,
     "life": 144,
     "damage": 18,
@@ -798,8 +1075,20 @@
    {
     "name": "Serpent Clan",
     "tags": [
-     "Beast",
-     "Melee"
+     {
+      "name": "Beast",
+      "icon": "icons/IconTagBeast.webp"
+     },
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to lightning",
+      "icon": "icons/IconEnemyResistanceLightningWeak.webp"
+     }
     ],
     "power": 6,
     "life": 704,
@@ -820,8 +1109,20 @@
    {
     "name": "Bewitching Serpent",
     "tags": [
-     "Beast",
-     "Melee"
+     {
+      "name": "Beast",
+      "icon": "icons/IconTagBeast.webp"
+     },
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to lightning",
+      "icon": "icons/IconEnemyResistanceLightningWeak.webp"
+     }
     ],
     "power": 11,
     "life": 1360,
@@ -842,9 +1143,24 @@
    {
     "name": "Chained Chimera",
     "tags": [
-     "Beast",
-     "Gargantuan",
-     "Melee"
+     {
+      "name": "Beast",
+      "icon": "icons/IconTagBeast.webp"
+     },
+     {
+      "name": "Gargantuan",
+      "icon": "icons/IconTagGargantuan.webp"
+     },
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to lightning",
+      "icon": "icons/IconEnemyResistanceLightningWeak.webp"
+     }
     ],
     "power": 31,
     "life": 4912,
@@ -1108,8 +1424,20 @@
    {
     "name": "Tasalio Trawler",
     "tags": [
-     "Human",
-     "Melee"
+     {
+      "name": "Human",
+      "icon": "icons/IconTagHuman.webp"
+     },
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to fire",
+      "icon": "icons/IconEnemyResistanceFireWeak.webp"
+     }
     ],
     "power": 7,
     "life": 592,
@@ -1134,7 +1462,16 @@
    {
     "name": "Honoured Warmaster",
     "tags": [
-     "Melee"
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Resistance to lightning",
+      "icon": "icons/IconEnemyResistanceLightningStrong.webp"
+     }
     ],
     "power": 13,
     "life": 1568,
@@ -1155,8 +1492,20 @@
    {
     "name": "Spearfisher",
     "tags": [
-     "Human",
-     "Melee"
+     {
+      "name": "Human",
+      "icon": "icons/IconTagHuman.webp"
+     },
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to fire",
+      "icon": "icons/IconEnemyResistanceFireWeak.webp"
+     }
     ],
     "power": 7,
     "life": 304,
@@ -1181,7 +1530,16 @@
    {
     "name": "Jade Spearwoman",
     "tags": [
-     "Melee"
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Resistance to lightning",
+      "icon": "icons/IconEnemyResistanceLightningStrong.webp"
+     }
     ],
     "power": 15,
     "life": 587,
@@ -1206,8 +1564,20 @@
    {
     "name": "Karui Warrior",
     "tags": [
-     "Human",
-     "Melee"
+     {
+      "name": "Human",
+      "icon": "icons/IconTagHuman.webp"
+     },
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to fire",
+      "icon": "icons/IconEnemyResistanceFireWeak.webp"
+     }
     ],
     "power": 6,
     "life": 1376,
@@ -1223,7 +1593,16 @@
    {
     "name": "Jade Warrior",
     "tags": [
-     "Melee"
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Resistance to lightning",
+      "icon": "icons/IconEnemyResistanceLightningStrong.webp"
+     }
     ],
     "power": 11,
     "life": 1995,
@@ -1244,8 +1623,20 @@
    {
     "name": "Ancestral Hornbearer",
     "tags": [
-     "Human",
-     "Melee"
+     {
+      "name": "Human",
+      "icon": "icons/IconTagHuman.webp"
+     },
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to fire",
+      "icon": "icons/IconEnemyResistanceFireWeak.webp"
+     }
     ],
     "power": 7,
     "life": 720,
@@ -1266,8 +1657,20 @@
    {
     "name": "Ancestral Warrior",
     "tags": [
-     "Human",
-     "Melee"
+     {
+      "name": "Human",
+      "icon": "icons/IconTagHuman.webp"
+     },
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to fire",
+      "icon": "icons/IconEnemyResistanceFireWeak.webp"
+     }
     ],
     "power": 9,
     "life": 1760,
@@ -1288,8 +1691,12 @@
    {
     "name": "Blackbark Demolisher",
     "tags": [
-     "Melee"
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
     ],
+    "resists": [],
     "power": 16,
     "life": 2928,
     "damage": 64,
@@ -1313,7 +1720,24 @@
    {
     "name": "Ancestral Channeler",
     "tags": [
-     "Ranged"
+     {
+      "name": "Ranged",
+      "icon": "icons/IconTagRanged.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to fire",
+      "icon": "icons/IconEnemyResistanceFireWeak.webp"
+     },
+     {
+      "name": "Vulnerable to cold",
+      "icon": "icons/IconEnemyResistanceColdWeak.webp"
+     },
+     {
+      "name": "Vulnerable to lightning",
+      "icon": "icons/IconEnemyResistanceLightningWeak.webp"
+     }
     ],
     "power": 8,
     "life": 224,
@@ -1338,7 +1762,24 @@
    {
     "name": "Ancestral Guide",
     "tags": [
-     "Ranged"
+     {
+      "name": "Ranged",
+      "icon": "icons/IconTagRanged.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to fire",
+      "icon": "icons/IconEnemyResistanceFireWeak.webp"
+     },
+     {
+      "name": "Vulnerable to cold",
+      "icon": "icons/IconEnemyResistanceColdWeak.webp"
+     },
+     {
+      "name": "Vulnerable to lightning",
+      "icon": "icons/IconEnemyResistanceLightningWeak.webp"
+     }
     ],
     "power": 14,
     "life": 480,
@@ -1367,8 +1808,20 @@
    {
     "name": "Primal Spirit",
     "tags": [
-     "Beast",
-     "Melee"
+     {
+      "name": "Beast",
+      "icon": "icons/IconTagBeast.webp"
+     },
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to lightning",
+      "icon": "icons/IconEnemyResistanceLightningWeak.webp"
+     }
     ],
     "power": 10,
     "life": 1560,
@@ -1389,8 +1842,20 @@
    {
     "name": "Ngamahu Ravager",
     "tags": [
-     "Beast",
-     "Melee"
+     {
+      "name": "Beast",
+      "icon": "icons/IconTagBeast.webp"
+     },
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to lightning",
+      "icon": "icons/IconEnemyResistanceLightningWeak.webp"
+     }
     ],
     "power": 16,
     "life": 1880,
@@ -1415,8 +1880,24 @@
    {
     "name": "Ngamahu Devastator",
     "tags": [
-     "Beast",
-     "Melee"
+     {
+      "name": "Beast",
+      "icon": "icons/IconTagBeast.webp"
+     },
+     {
+      "name": "Melee",
+      "icon": "icons/IconTagMelee.webp"
+     }
+    ],
+    "resists": [
+     {
+      "name": "Vulnerable to lightning",
+      "icon": "icons/IconEnemyResistanceLightningWeak.webp"
+     },
+     {
+      "name": "Resistance to fire",
+      "icon": "icons/IconEnemyResistanceFireStrong.webp"
+     }
     ],
     "power": 26,
     "life": 1936,

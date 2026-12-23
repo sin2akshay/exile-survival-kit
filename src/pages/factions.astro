@@ -5,8 +5,9 @@ import otherTroops from "../data/other-troops.json";
 import "../styles/factions.css";
 import { url } from "../lib/site";
 
+type Mark = { name: string; icon: string };
 type Building = { name: string; cost: number; needs: string | null; troop: string | null; kind: string; perHour?: number; effect: string | null };
-type Troop = { name: string; tags: string[]; power: number; life: number; damage: number; gold: number | null; portrait: string; lines: { text: string; icon: string | null }[]; from: string | null; building: string | null; perHour: number };
+type Troop = { name: string; tags: Mark[]; resists: Mark[]; power: number; life: number; damage: number; gold: number | null; portrait: string; lines: { text: string; icon: string | null }[]; from: string | null; building: string | null; perHour: number };
 const factions = data as unknown as Record<string, { troops: Troop[]; buildings: Record<string, Building>; grid: (string | null)[][] }>;
 
 const BLURB: Record<string, { home: string; style: string; own: string; colour: string }> = {
@@ -54,6 +55,8 @@ const OTHERS = [
   { id: "twilight", name: "Twilight Order", sub: "Enemy only", colour: "#8c8fd6", face: "Twilight Order Officer",
     note: "You fight these but cannot recruit them." },
 ].map((g) => ({ ...g, troops: (otherTroops as unknown as Other[]).filter((t) => t.group === g.id) }));
+const allTroops = [...Object.values(factions).flatMap((f) => f.troops), ...OTHERS.flatMap((g) => g.troops)];
+const legend = [...new Map(allTroops.flatMap((t) => [...t.tags, ...t.resists]).map((m) => [m.name, m])).values()];
 const portrait = (f: string, name: string | null) => factions[f].troops.find((t) => t.name === name)?.portrait;
 ---
 <Base title="Factions" nav="factions" description="Ezomyte, Maraketh and Karui in Conquerors of Wraeclast, plus the Sanguar and neutral troops: every stronghold building and troop with its cost, how much it takes to max each faction, and how to betray your faction.">
@@ -85,6 +88,10 @@ const portrait = (f: string, name: string | null) => factions[f].troops.find((t)
         </button>
       ))}
     </div>
+
+    <ul class="fx-legend" aria-label="Card icons">
+      {legend.map((m) => <li><img src={img(m.icon)} alt="" width="20" height="20" />{m.name}</li>)}
+    </ul>
 
     {names.map((f, i) => {
       const F = factions[f];
@@ -121,9 +128,15 @@ const portrait = (f: string, name: string | null) => factions[f].troops.find((t)
           <div class="fx-units">
             {F.troops.map((t) => (
               <article class="fx-u">
-                <h4>{t.name}</h4>
+                <header>
+                  <span class="marks">{t.tags.map((m) => <span class="mk" tabindex="0" role="img" aria-label={m.name} data-tip={m.name}><img src={img(m.icon)} alt="" loading="lazy" width="22" height="22" /></span>)}</span>
+                  <h4>{t.name}</h4>
+                </header>
                 <div class="top">
-                  <img class="face" src={img(t.portrait)} alt="" loading="lazy" width="72" height="72" />
+                  <div class="pic">
+                    <img class="face" src={img(t.portrait)} alt="" loading="lazy" width="72" height="72" />
+                    <span class="resists">{t.resists.map((m) => <span class="mk" tabindex="0" role="img" aria-label={m.name} data-tip={m.name}><img src={img(m.icon)} alt="" loading="lazy" width="20" height="20" /></span>)}</span>
+                  </div>
                   <dl>
                     <div><dt>Power</dt><dd>{t.power}</dd></div>
                     <div><dt>Cost</dt><dd class="gold">{t.gold ? n(t.gold) + " Gold" : "Jade"}</dd></div>
@@ -131,7 +144,6 @@ const portrait = (f: string, name: string | null) => factions[f].troops.find((t)
                     <div><dt>Damage</dt><dd>{t.damage}</dd></div>
                   </dl>
                 </div>
-                <p class="tags">{t.tags.join(" · ")}</p>
                 {t.lines.length > 0 && <ul>{t.lines.map((l) => <li>{l.icon && <img src={img(l.icon)} alt="" loading="lazy" width="24" height="24" />}{l.text}</li>)}</ul>}
                 {GOOD[t.name] && <p class="good">Good against {GOOD[t.name]}</p>}
                 <p class="from">{t.from ? <>Upgraded from <b>{t.from}</b> at {t.building}</> : <>Recruited at <b>{t.building}</b>, up to {t.perHour} an hour</>}</p>
@@ -149,9 +161,15 @@ const portrait = (f: string, name: string | null) => factions[f].troops.find((t)
         <div class="fx-units">
           {g.troops.map((t) => (
             <article class="fx-u other">
-              <h4>{t.name}</h4>
+              <header>
+                  <span class="marks">{t.tags.map((m) => <span class="mk" tabindex="0" role="img" aria-label={m.name} data-tip={m.name}><img src={img(m.icon)} alt="" loading="lazy" width="22" height="22" /></span>)}</span>
+                  <h4>{t.name}</h4>
+                </header>
               <div class="top">
-                <img class="face" src={img(t.portrait)} alt="" loading="lazy" width="72" height="72" />
+                <div class="pic">
+                    <img class="face" src={img(t.portrait)} alt="" loading="lazy" width="72" height="72" />
+                    <span class="resists">{t.resists.map((m) => <span class="mk" tabindex="0" role="img" aria-label={m.name} data-tip={m.name}><img src={img(m.icon)} alt="" loading="lazy" width="20" height="20" /></span>)}</span>
+                  </div>
                 <dl>
                   <div><dt>Power</dt><dd>{t.power}</dd></div>
                   {t.outpost && <div><dt>Cost</dt><dd class="gold">{n(t.outpost)} Gold</dd></div>}
@@ -159,7 +177,6 @@ const portrait = (f: string, name: string | null) => factions[f].troops.find((t)
                   <div><dt>Damage</dt><dd>{t.damage}</dd></div>
                 </dl>
               </div>
-              <p class="tags">{t.tags.join(" · ")}</p>
               {t.lines.length > 0 && <ul>{t.lines.map((l) => <li>{l.icon && <img src={img(l.icon)} alt="" loading="lazy" width="24" height="24" />}{l.text}</li>)}</ul>}
               {GOOD[t.name] && <p class="good">Good against {GOOD[t.name]}</p>}
               {g.id !== "twilight" && (

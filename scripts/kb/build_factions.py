@@ -64,12 +64,17 @@ def parse_troops(cols):
         for p in col.select("div.property"):
             k, _, v = p.get_text(" ", strip=True).partition(":")
             props[k] = v.strip()
-        tags = [t for t in col.select("div.property")[0].get_text(" ", strip=True).split() ]
+        # the card's small icons: kind of troop (Human, Melee...) and elemental weaknesses or resistances
+        tags, resists = [], []
+        for i in col.select("div.property")[0].select("img"):
+            label = i.get("data-bs-title")
+            if label: resists.append({"name": label, "icon": art(i["src"], "icons")})
+            else: tags.append({"name": i["src"].rsplit("IconTag", 1)[1].split(".")[0], "icon": art(i["src"], "icons")})
         lines = []
         for m in col.select("div.explicitMod > div"):
             icon = m.find("img"); text = re.sub(r"\s+", " ", m.get_text(" ", strip=True))
             lines.append({"text": text, "icon": art(icon["src"], "icons") if icon else None})
-        t = troops.setdefault(name, {"name": name, "tags": tags, "power": int(props["Power"]), "life": int(props["Life"]), "damage": int(props["Damage"]),
+        t = troops.setdefault(name, {"name": name, "tags": tags, "resists": resists, "power": int(props["Power"]), "life": int(props["Life"]), "damage": int(props["Damage"]),
               "gold": None, "outpost": None, "portrait": art(col.find("img")["src"], "troops"), "lines": lines, "from": None, "building": None, "perHour": 0})
         # the same troop is listed once per rank; only one of them carries the stronghold price
         if props.get("Bastion Cost"): t["gold"] = int(props["Bastion Cost"].split()[0])
