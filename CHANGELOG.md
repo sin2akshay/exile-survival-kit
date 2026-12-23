@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.38.0 (2026-12-23)
+- Castle map: new landscape with broad blue-grey mountains, teal water with sandy shores and mixed woodland with autumn patches. Castles are spread over the whole map with open land between them.
+
 ## 0.37.1 (2026-12-23)
 - Factions page: words such as Endurance, Invigorated, Adjacent and Intangible in troop abilities explain themselves on hover or tap. Tooltips stay inside the screen.
 

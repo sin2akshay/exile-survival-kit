@@ -78,7 +78,7 @@ export default function CastleMap({ base, art, guide }: Props) {
     if (m.length === 1) { setSel(m[0].index); setTimeout(() => document.querySelector(".cm-map")?.scrollIntoView({ block: "center" }), 100); }
   }, [now]);
   useEffect(() => {
-    fetch(`${base}/data/scene-layout.json`).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => {
+    fetch(`${base}/data/scene-layout.json?v=3`).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => {
       const pos = new Map<number, number[]>(), style = new Map<number, string>();
       for (const [k, v] of Object.entries(d.castles as Record<string, [number, number, string]>)) { pos.set(+k, [v[0] * W, v[1] * H]); style.set(+k, v[2]); }
       setScene({ pos, style }); setMode("scene");
@@ -265,11 +265,11 @@ export default function CastleMap({ base, art, guide }: Props) {
             <defs><linearGradient id="cmbeam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff3c0" stop-opacity=".55" /><stop offset=".35" stop-color="#ffd860" stop-opacity=".3" /><stop offset="1" stop-color="#ffd860" stop-opacity="0" /></linearGradient><radialGradient id="cmfoot"><stop offset="0" stop-color="#fff0b0" stop-opacity=".85" /><stop offset=".55" stop-color="#ffd050" stop-opacity=".4" /><stop offset="1" stop-color="#ffd050" stop-opacity="0" /></radialGradient><linearGradient id="cmflg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e8420c" /><stop offset=".55" stop-color="#ff9a28" /><stop offset="1" stop-color="#ffe9a0" /></linearGradient><path id="cmflame" d="M.5 1C.15 .95 .05 .65 .2 .4C.28 .55 .38 .55 .42 .35C.45 .2 .4 .1 .5 0C.62 .12 .62 .3 .72 .42C.85 .6 .85 .95 .5 1Z" /><radialGradient id="cmfire"><stop offset="0" stop-color="#ffd27a" stop-opacity=".95" /><stop offset=".35" stop-color="#ff8a2a" stop-opacity=".55" /><stop offset="1" stop-color="#ff5a10" stop-opacity="0" /></radialGradient><filter id="cmglow"><feGaussianBlur stdDeviation="1.2" /></filter><radialGradient id="cmvig" cx="50%" cy="50%" r="75%"><stop offset="55%" stop-color="#000" stop-opacity="0" /><stop offset="100%" stop-color="#000" stop-opacity=".65" /></radialGradient></defs>
             <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
               {mode === "scene" ? <>
-                <image href={`${art}/scene/overview.webp`} x="0" y="0" width={W} height={H} preserveAspectRatio="none" />
+                <image href={`${art}/scene/overview.webp?v=3`} x="0" y="0" width={W} height={H} preserveAspectRatio="none" />
                 {view.k >= 1.8 && Array.from({ length: TR * TC }, (_, n) => {
                   const r = Math.floor(n / TC), c = n % TC, x = (c * W) / TC, y = (r * H) / TR, w = W / TC, h = H / TR;
                   const vx0 = -view.x / view.k, vy0 = -view.y / view.k, vx1 = vx0 + W / view.k, vy1 = vy0 + H / view.k;
-                  return x + w > vx0 && x < vx1 && y + h > vy0 && y < vy1 ? <image key={n} href={`${art}/scene/t_${r}_${c}.webp`} x={x} y={y} width={w + 0.05} height={h + 0.05} preserveAspectRatio="none" /> : null;
+                  return x + w > vx0 && x < vx1 && y + h > vy0 && y < vy1 ? <image key={n} href={`${art}/scene/t_${r}_${c}.webp?v=3`} x={x} y={y} width={w + 0.05} height={h + 0.05} preserveAspectRatio="none" /> : null;
                 })}
               </> : <image href={`${art}/terrain.webp`} x="0" y="0" width={W} height={H} preserveAspectRatio="none" />}
               {cs.flatMap((c) => c.adjacent_castle_indices.filter((j) => j > c.index && g.by.has(j)).map((j) => {
@@ -360,7 +360,7 @@ export default function CastleMap({ base, art, guide }: Props) {
           {sceneOn && view.k > (vbw.current / W) * 1.08 && (
             <svg class="cm-mini" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Minimap: click or drag to move the map"
               onPointerDown={(e: any) => { e.currentTarget.setPointerCapture(e.pointerId); hoverOff(); lookAt(e); }} onPointerMove={(e: any) => { if (e.buttons & 1) lookAt(e); }}>
-              <image href={`${art}/scene/overview.webp`} x="0" y="0" width={W} height={H} preserveAspectRatio="none" />
+              <image href={`${art}/scene/overview.webp?v=3`} x="0" y="0" width={W} height={H} preserveAspectRatio="none" />
               {cs.map((c) => { const p = pos.get(c.index)!; return <circle key={c.index} cx={p[0]} cy={p[1]} r={hit?.has(c.index) || sel === c.index ? 4.2 : 2.4} fill={sel === c.index ? "#fff" : COL[c.faction]} opacity={hit && !hit.has(c.index) ? 0.2 : 1} />; })}
               <rect x={((W - vbw.current) / 2 - view.x) / view.k} y={-view.y / view.k} width={vbw.current / view.k} height={H / view.k} fill="#fff" fill-opacity=".08" stroke="#ffe9a8" stroke-width="1.6" />
             </svg>

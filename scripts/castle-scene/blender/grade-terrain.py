@@ -24,6 +24,9 @@ light *= 0.66 + 0.34 * np.clip(edge / 0.16, 0, 1)
 LIGHT = Image.fromarray(np.clip(light * 160, 0, 255).astype(np.uint8))
 
 
+LIGHT_ONLY = "--light-only" in sys.argv   # the render already has the colours; only add the light pools and shaded edges
+
+
 def grade(path, x0, y0, x1, y1):
     im = Image.open(path).convert("RGB")
     a = np.asarray(im).astype(np.float32) / 255
@@ -37,6 +40,8 @@ def grade(path, x0, y0, x1, y1):
     rock = np.stack([l * 1.22, l * 1.38, l * 1.62], -1)                             # lit blue-grey faces
     out = out * (1 - snow) + rock * snow
     out = np.clip((out - 0.17) * 1.22 + 0.165, 0, 1)                                # a little more contrast
+    if LIGHT_ONLY:
+        out = np.clip((a - 0.17) * 1.08 + 0.17, 0, 1)
     W, H = im.size
     m = LIGHT.transform((W, H), Image.EXTENT, (x0 * 400, y0 * 224, x1 * 400, y1 * 224), Image.BILINEAR)
     out *= (np.asarray(m, dtype=np.float32) / 160)[..., None]

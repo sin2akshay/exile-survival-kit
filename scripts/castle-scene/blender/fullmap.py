@@ -59,17 +59,44 @@ for k, (cx, cy) in pos.items():
     d = np.hypot(X - cx, Y - cy)
     near = np.maximum(near, 1 - smoothstep(22, 52, d))
 
-lake = fbm(240, 11, 3)
-lake_m = smoothstep(0.38, 0.30, lake) * (1 - near)
-mount = fbm(260, 23, 3)
-ridge = 1 - np.abs(2 * fbm(300, 31, 3) - 1)          # long ridgelines
-mount_m = smoothstep(0.86, 0.95, ridge) * smoothstep(0.45, 0.6, mount) * (1 - near * 0.98)
-dune_m = smoothstep(0.50, 0.58, fbm(260, 41, 3)) * (1 - lake_m)
-forest_m = smoothstep(0.42, 0.56, fbm(70, 53, 3)) * (1 - dune_m) * (1 - mount_m)
+# Land like the game's atlas: broad massifs of overlapping peaks, teal lakes with sandy shores, clear dark-green ground.
+# castle clearings get a ragged edge so lakes and rock don't form neat circles around them
+wob = 16 * (fbm(34, 71, 3) - 0.5)
+near = np.zeros_like(X)
+for k, (cx, cy) in pos.items():
+    d = np.hypot(X - cx, Y - cy)
+    near = np.maximum(near, 1 - smoothstep(20, 46, d + wob * 2))
+
+lake = fbm(230, 11, 3) + 0.10 * (fbm(48, 12, 3) - 0.5)
+lake_m = smoothstep(0.40, 0.32, lake) * (1 - near)
+ridge = 1 - np.abs(2 * fbm(330, 31, 3) - 1)          # long ridgelines carry the massifs
+massif = smoothstep(0.785, 0.94, ridge + 0.14 * (fbm(60, 33, 3) - 0.5)) * smoothstep(0.40, 0.55, fbm(260, 23, 3)) * (1 - near) * (1 - lake_m)
+# many overlapping peaks inside the massif mask
+peaks = np.zeros_like(X)
+prng_m = np.random.default_rng(91)
+facet = fbm(11, 17, 3) - 0.5
+crag = 1 - np.abs(2 * fbm(9, 19, 3) - 1)
+for gx_ in np.arange(-PADX, WW + PADX, 30.0):
+    for gy_ in np.arange(-PADY, WH + PADY, 30.0):
+        px_, py_ = gx_ + prng_m.uniform(-11, 11), gy_ + prng_m.uniform(-11, 11)
+        i = min(max(int(round((px_ + PADX) / STEP)), 0), X.shape[1] - 1); j = min(max(int(round((py_ + PADY) / STEP)), 0), X.shape[0] - 1)
+        m_ = massif[j, i]
+        if m_ < 0.25:
+            continue
+        r_ = prng_m.uniform(34, 62) * (0.6 + 0.4 * m_); h_ = prng_m.uniform(26, 52) * (0.45 + 0.55 * m_)
+        i0, i1 = max(0, i - int(r_ * 1.5 / STEP)), min(X.shape[1], i + int(r_ * 1.5 / STEP) + 1)
+        j0, j1 = max(0, j - int(r_ * 1.5 / STEP)), min(X.shape[0], j + int(r_ * 1.5 / STEP) + 1)
+        sx = X[j0:j1, i0:i1] - px_; sy = Y[j0:j1, i0:i1] - py_
+        ang = np.arctan2(sy, sx); arms = prng_m.integers(4, 7); ph = prng_m.uniform(0, 6.28)
+        d_ = np.hypot(sx, sy) * (1 + 0.55 * np.abs(np.sin(ang * arms / 2 + ph)) + 0.45 * facet[j0:j1, i0:i1])   # spurs and gullies
+        peaks[j0:j1, i0:i1] = np.maximum(peaks[j0:j1, i0:i1], h_ * np.clip(1 - d_ / r_, 0, 1) ** 1.05)
+mount_m = np.clip(peaks / 9.0, 0, 1) * (1 - near * 0.98)
+dune_m = smoothstep(0.60, 0.68, fbm(260, 41, 3)) * (1 - lake_m) * (1 - mount_m)
+forest_m = smoothstep(0.44, 0.54, fbm(62, 53, 4)) * (1 - dune_m) * (1 - mount_m)
 Z = 6 * (fbm(150, 3, 4) - 0.5) + 2.0 * (fbm(18, 7, 3) - 0.5)
-Z += dune_m * (1.3 * np.sin(X / 6.0 + 4 * fbm(40, 9, 2)) * np.sin(Y / 9.0) + 1.8)
-Z += mount_m * (9 + 20 * ridge * ridge) + mount_m * 7.0 * (fbm(11, 17, 4) - 0.5) + mount_m * 5.0 * (1 - np.abs(2 * fbm(16, 19, 3) - 1)) + mount_m * 2.2 * (fbm(5, 23, 3) - 0.5)
-Z -= lake_m * 9
+Z += dune_m * (1.0 * np.sin(X / 6.0 + 4 * fbm(40, 9, 2)) * np.sin(Y / 9.0) + 1.0)
+Z += (peaks + mount_m * (5.0 * (crag - 0.6))) * (1 - near * 0.98)
+Z -= lake_m * 10
 # flatten plateaus under castles
 for k, (cx, cy) in pos.items():
     d = np.hypot(X - cx, Y - cy)
@@ -89,19 +116,23 @@ faces = np.stack([idx[:-1, :-1].ravel(), idx[:-1, 1:].ravel(), idx[1:, 1:].ravel
 me = bpy.data.meshes.new("terrain")
 me.from_pydata(verts.tolist(), [], faces.tolist())
 me.update()
-shore_band = smoothstep(-6.0, -4.4, Z) * (1 - smoothstep(-3.6, -2.2, Z)) * (1 - mount_m)
+wn = 0.02 * (fbm(26, 77, 3) - 0.5)
+shore_band = smoothstep(0.425 + wn, 0.395 + wn, lake) * (1 - smoothstep(0.1, 0.35, near)) * (1 - mount_m)
 dune_only = dune_m * (1 - mount_m)
 sand = np.maximum(dune_m * (1 - mount_m), shore_band)
-rockw = np.clip(mount_m * 1.4 + smoothstep(0.55, 1.2, np.hypot(*np.gradient(Z, STEP))), 0, 1)
-snow = smoothstep(17, 26, Z) * mount_m * smoothstep(0.50, 0.62, fbm(13, 61, 3)) * smoothstep(0.35, 0.65, np.hypot(*np.gradient(Z, STEP)) * -1 + 1.3)
+slope = np.hypot(*np.gradient(Z, STEP))
+rockw = np.clip(mount_m * 1.6 - 0.15 + smoothstep(0.7, 1.4, slope), 0, 1)
+# pale faces: high ground and crests, broken into streaks
+snow = np.clip(smoothstep(14, 36, peaks) * smoothstep(0.36, 0.68, fbm(16, 61, 3)) * 0.85 + smoothstep(30, 46, peaks) * 0.4, 0, 1) * mount_m
 shore = smoothstep(-1.5, 0.6, Z)
 cw = np.stack([sand, 1 - sand, rockw, snow], 1 if False else -1).reshape(-1, 4)
 attr = me.color_attributes.new("cw", "FLOAT_COLOR", "POINT")
 attr.data.foreach_set("color", cw.ravel().astype(np.float32))
 ground = bpy.data.objects.new("ground", me)
 sc.collection.objects.link(ground)
-for p in me.polygons:
-    p.use_smooth = True
+flat_ = (rockw.ravel()[faces[:, 0]] > 0.55)
+for p, fl_ in zip(me.polygons, flat_):
+    p.use_smooth = not bool(fl_)
 V.ground = ground
 mt = bpy.data.materials.new("terrain")
 mt.use_nodes = True
@@ -127,9 +158,12 @@ def tinted(node, col, f=1.0):
     nt.links.new(node.outputs["Color"], m.inputs["Color1"]); return m
 
 
-sandc = tinted(timg("coast_sand_rocks_02", "diff", "sRGB"), (0.62, 0.58, 0.48, 1))
-grassc = tinted(timg("forest_ground_04", "diff", "sRGB"), (0.13, 0.27, 0.08, 1))
-rockc = tinted(timg("rock_face", "diff", "sRGB"), (0.4, 0.4, 0.43, 1))
+sandc = tinted(timg("coast_sand_rocks_02", "diff", "sRGB"), (1.0, 0.95, 0.74, 1))
+grassc = tinted(timg("forest_ground_04", "diff", "sRGB"), (0.075, 0.23, 0.11, 1))
+_rt = timg("rock_face", "diff", "sRGB")
+_gr = nt.nodes.new("ShaderNodeHueSaturation"); _gr.inputs["Saturation"].default_value = 0.0; _gr.inputs["Value"].default_value = 1.1
+nt.links.new(_rt.outputs["Color"], _gr.inputs["Color"])
+rockc = tinted(_gr, (0.36, 0.52, 0.84, 1))
 attrn = nt.nodes.new("ShaderNodeVertexColor"); attrn.layer_name = "cw"
 sep = nt.nodes.new("ShaderNodeSeparateColor"); nt.links.new(attrn.outputs["Color"], sep.inputs["Color"])
 
@@ -141,12 +175,12 @@ def mixc(a, b, fac):
 
 c1 = mixc(grassc.outputs["Color"], sandc.outputs["Color"], sep.outputs[0])
 c2 = mixc(c1, rockc.outputs["Color"], sep.outputs[2])
-snowc = nt.nodes.new("ShaderNodeRGB"); snowc.outputs[0].default_value = (0.5, 0.53, 0.6, 1)
+snowc = nt.nodes.new("ShaderNodeRGB"); snowc.outputs[0].default_value = (0.34, 0.45, 0.66, 1)
 c3 = mixc(c2, snowc.outputs[0], attrn.outputs["Alpha"])
 nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.012; nz.inputs["Detail"].default_value = 4
 nt.links.new(coord.outputs["Object"], nz.inputs["Vector"])
 var = nt.nodes.new("ShaderNodeMixRGB"); var.blend_type = "MULTIPLY"; var.inputs["Fac"].default_value = 0.8
-cr = nt.nodes.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (0.55, 0.62, 0.45, 1); cr.color_ramp.elements[1].color = (1.25, 1.2, 1.05, 1)
+cr = nt.nodes.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (0.62, 0.74, 0.7, 1); cr.color_ramp.elements[1].color = (1.25, 1.2, 0.95, 1)
 nt.links.new(nz.outputs["Fac"], cr.inputs["Fac"])
 nt.links.new(c3, var.inputs["Color1"]); nt.links.new(cr.outputs["Color"], var.inputs["Color2"])
 nt.links.new(var.outputs["Color"], bsdf.inputs["Base Color"])
@@ -168,8 +202,31 @@ def region(x, y):
 # water
 bpy.ops.mesh.primitive_plane_add(size=1, location=(WW / 2, WH / 2, -4.6))
 w = bpy.context.active_object; w.scale = (WW + 2 * PADX, WH + 2 * PADY, 1)
+_before = set(sc.objects)
 V.make_water(); wm = bpy.data.materials["water"]; w.data.materials.clear(); w.data.materials.append(wm)
+for o_ in [o for o in sc.objects if o not in _before]:
+    bpy.data.objects.remove(o_)          # the helper also adds a second, higher plane; keep only ours
+_wb = wm.node_tree.nodes["Principled BSDF"]   # deep teal, soft
+_wb.inputs["Base Color"].default_value = (0.006, 0.085, 0.085, 1); _wb.inputs["Roughness"].default_value = 0.22; _wb.inputs["Transmission Weight"].default_value = 0.15
 bpy.data.objects.remove(bpy.context.scene.objects[-1]) if False else None
+_st = 2
+_wz = Z[::_st, ::_st]; _wx = X[::_st, ::_st]; _wy = Y[::_st, ::_st]
+_h, _wd = _wz.shape
+_wi = np.arange(_h * _wd).reshape(_h, _wd)
+_wme = bpy.data.meshes.new("water2")
+_wme.from_pydata(np.stack([_wx.ravel(), _wy.ravel(), np.full(_h * _wd, -4.6)], 1).tolist(), [],
+                 np.stack([_wi[:-1, :-1].ravel(), _wi[:-1, 1:].ravel(), _wi[1:, 1:].ravel(), _wi[1:, :-1].ravel()], 1).tolist())
+_depth = smoothstep(0.0, 4.5, -4.6 - _wz)[..., None]
+_col = np.array([0.035, 0.17, 0.15]) * (1 - _depth) + np.array([0.003, 0.050, 0.065]) * _depth
+_col = _col * (0.8 + 0.4 * fbm(45, 88, 3)[::_st, ::_st])[..., None]
+_ca = _wme.color_attributes.new("wc", "FLOAT_COLOR", "POINT")
+_ca.data.foreach_set("color", np.concatenate([_col, np.ones((_h, _wd, 1))], -1).ravel().astype(np.float32))
+_vc = wm.node_tree.nodes.new("ShaderNodeVertexColor"); _vc.layer_name = "wc"
+wm.node_tree.links.new(_vc.outputs["Color"], _wb.inputs["Base Color"])
+_wb.inputs["Transmission Weight"].default_value = 0.0; _wb.inputs["Roughness"].default_value = 0.3
+_wme.materials.append(wm)
+sc.collection.objects.link(bpy.data.objects.new("water2", _wme))
+bpy.data.objects.remove(w)
 lap("water")
 
 # ---------- castle masters ----------
@@ -222,7 +279,7 @@ if os.environ.get("CUTOUTS"):
     CS = 1.4   # model scale used for the cut-outs; the page scales relative to this
     w = bpy.data.worlds.new("wc"); sc.world = w; w.use_nodes = True
     bg = w.node_tree.nodes["Background"]
-    bg.inputs["Color"].default_value = (0.42, 0.5, 0.58, 1); bg.inputs["Strength"].default_value = float(os.environ.get("SKY", "0.6"))
+    bg.inputs["Color"].default_value = (0.36, 0.48, 0.66, 1); bg.inputs["Strength"].default_value = float(os.environ.get("SKY", "0.6"))
     bpy.ops.object.light_add(type="SUN"); sun = bpy.context.active_object
     sun.rotation_euler = (math.radians(40), 0, math.radians(35)); sun.data.energy = float(os.environ.get("SUN", "1.9"))
     sun.data.color = (1.0, 0.94, 0.84); sun.data.angle = math.radians(14)
@@ -300,6 +357,8 @@ for k, (cx, cy) in pos.items():
     st = "palace" if r["sand"] > 0.7 else ("timber" if near_m > 0.5 else "fortress")
     if k == 18:
         st = "timber"
+    if os.environ.get("STYLES"):
+        st = json.load(open(os.environ["STYLES"]))["castles"].get(str(k), [0, 0, st])[2]
     STYLE_BY[k] = st
     mk = f"{st}{(k * 7) % 3}"
     o = masters[mk].copy(); o.data = masters[mk].data
@@ -344,11 +403,15 @@ n_trees = 0
 dens = forest_m * (1 - near) * (1 - lake_m) * (1 - snow) * (1 - sand * 0.9) * (1 - rockw * 0.9) + 0.03 * (1 - near) * (1 - lake_m)
 target = int(WW * WH / 17.0 * 0.85)
 pts = rng.random((target * 2, 2)) * [WW + 2 * PADX - 20, WH + 2 * PADY - 20] - [PADX - 10, PADY - 10]
+autumn = smoothstep(0.62, 0.68, fbm(90, 83, 3))
+tree_greens = [v for v in variants if not v.name.startswith("treeA")]
+tree_autumn = [v for v in variants if v.name.startswith("treeA")]
 for x, y in pts:
     i = min(max(int(round((x + PADX) / STEP)), 0), nx - 1); j = min(max(int(round((y + PADY) / STEP)), 0), ny - 1)
     if rng.random() > dens[j, i] * 1.6:
         continue
-    o = variants[int(rng.integers(0, len(variants)))].copy(); o.data = variants[0].data if False else o.data
+    pick_ = tree_autumn if (autumn[j, i] > 0.5 and rng.random() < 0.55) else tree_greens
+    o = pick_[int(rng.integers(0, len(pick_)))].copy()
     o.hide_render = False; o.location = (x, y, Z[j, i] - 0.1)
     sc_ = 0.8 + rng.random() * 0.9
     o.scale = (sc_, sc_, sc_ * (0.9 + rng.random() * 0.4)); o.rotation_euler = (0, 0, rng.random() * 6.28)
@@ -360,7 +423,7 @@ lap(f"trees {n_trees}")
 # ---------- lighting and camera ----------
 w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
 bg = w.node_tree.nodes["Background"]
-bg.inputs["Color"].default_value = (0.42, 0.5, 0.58, 1); bg.inputs["Strength"].default_value = float(os.environ.get("SKY", "0.6"))
+bg.inputs["Color"].default_value = (0.36, 0.48, 0.66, 1); bg.inputs["Strength"].default_value = float(os.environ.get("SKY", "0.6"))
 bpy.ops.object.light_add(type="SUN"); sun = bpy.context.active_object
 sun.rotation_euler = (math.radians(40), 0, math.radians(35)); sun.data.energy = float(os.environ.get("SUN", "1.9"))
 sun.data.color = (1.0, 0.94, 0.84); sun.data.angle = math.radians(14)      # big sun: soft, short shadows

@@ -113,8 +113,8 @@ def foliage(name, a, b):
     nt.links.new(oi.outputs["Random"], mx.inputs["Factor"])
     bs = nt.nodes["Principled BSDF"]; nt.links.new(mx.outputs["Result"], bs.inputs["Base Color"]); bs.inputs["Roughness"].default_value = 0.9
     return m
-FOLIAGE = foliage("foliage", (0.012, 0.03, 0.012, 1), (0.04, 0.06, 0.015, 1))
-FOLIAGE2 = foliage("foliage2", (0.02, 0.04, 0.012, 1), (0.07, 0.07, 0.015, 1))
+FOLIAGE = foliage("foliage", (0.008, 0.035, 0.016, 1), (0.04, 0.085, 0.022, 1))
+FOLIAGE2 = foliage("foliage2", (0.03, 0.075, 0.018, 1), (0.13, 0.13, 0.028, 1))
 BARK = solid("bark", (0.07, 0.045, 0.03, 1), 0.95)
 FIRE = solid("fire", (1, 0.45, 0.1, 1), 0.5, emit=(1, 0.42, 0.08, 1), strength=60)
 TENT = solid("tent", (0.45, 0.4, 0.3, 1), 0.9)
@@ -490,12 +490,23 @@ def build_tree_variants():
                 dmm = s.modifiers.new("d", "DISPLACE"); dmm.texture = tn; dmm.strength = 1.1
                 smooth(s)
                 parts.append(s)
+        bpy.ops.object.select_all(action="DESELECT")
         for p in parts:
             p.select_set(True)
         bpy.context.view_layer.objects.active = parts[0]
+        bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)   # keep the whole tree above ground
         bpy.ops.object.join()
         o = bpy.context.active_object
         o.name = f"tree{k}"
+        vs.append(o)
+    # two autumn trees, used in a few patches
+    for k in range(2):
+        o = vs[4 + k].copy(); o.data = vs[4 + k].data.copy(); o.name = f"treeA{k}"
+        sc.collection.objects.link(o)
+        au = foliage(f"autumn{k}", (0.16, 0.035, 0.008, 1), (0.22, 0.09, 0.012, 1))
+        for si, slot in enumerate(o.data.materials):
+            if slot and slot.name.startswith("foliage"):
+                o.data.materials[si] = au
         vs.append(o)
     return vs
 
