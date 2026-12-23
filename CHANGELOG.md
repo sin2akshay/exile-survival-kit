@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.40.1 (2026-12-23)
+- Factions page: the name bar on troop cards now runs the full card width with the type icons inside it, and the name centred.
+
 ## 0.40.0 (2026-12-23)
 - Castles: all 32 Ezomyte castles now show their in-game names. Power estimates use 940,000 as full power.
 - Castles: the game-style borders on the map, cards and panels, and castle names fit on one line.
