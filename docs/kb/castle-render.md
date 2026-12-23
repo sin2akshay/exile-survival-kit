@@ -17,3 +17,8 @@ Lessons: Object-coordinate textures streak on vertical walls (use box projection
 - Terrain: `NOCASTLES=1 QUAD=1 ... fullmap.py layout.json out.png 8400 16`, then `make-tiles.py`. Castles are only hidden, so their warm lights and flattened plateaus stay in the ground.
 - Sprites: `CUTOUTS=1 CUTDIR=/tmp/cut ... fullmap.py layout.json x.png`, then `make-cutouts.py /tmp/cut layout.json public`. Each of the 9 models (3 styles x 3 variants) is rendered alone on a shadow catcher, same sun and sky, ortho camera at 50 degrees; the timber keep gets a 1.55x wider frame because it is tall. `cuts.json` holds each sprite's size, ground-origin pixel and metres per pixel.
 - Page: sprite width is the body width x a boost that is big on the whole map (30-58 px, limited by the nearest neighbour) and eases to 1 by zoom 2.8; the node sits at the castle's foot and keeps one screen size.
+
+## Fixes in 0.32.0
+- Apply every part's transform before joining a model (`finish_master`), or the first part's rotation twists the whole castle.
+- After `make-tiles.py`, run `grade-terrain.py public` once (colour grade and light pools, no render).
+- `make-flame.py public` draws the flame images; brazier positions per sprite are in `cuts.json`.

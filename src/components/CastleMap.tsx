@@ -98,7 +98,7 @@ export default function CastleMap({ base, art, guide }: Props) {
   const spread = useMemo(() => {
     const out = new Map<number, [number, number]>();
     if (!sceneOn) return out;
-    const b = cs.map((c) => { const p = pos.get(c.index)!, tm = scene!.style.get(c.index) === "timber", w = (wantPx / pxu) * (tm ? 1.15 : 1); return { i: c.index, x: p[0], y: p[1], hx: p[0], hy: p[1], hw: w * 0.5, hh: w * 0.43 }; });
+    const b = cs.map((c) => { const p = pos.get(c.index)!, tm = scene!.style.get(c.index) === "timber", w = (wantPx / pxu) * (tm ? 1.08 : 1); return { i: c.index, x: p[0], y: p[1], hx: p[0], hy: p[1], hw: w * 0.5, hh: w * 0.43 }; });
     for (let it = 0; it < 260; it++) {
       let moved = false;
       for (let i = 0; i < b.length; i++) for (let j = i + 1; j < b.length; j++) {
@@ -121,7 +121,7 @@ export default function CastleMap({ base, art, guide }: Props) {
     const it = sceneOn ? cuts!.items[`${scene!.style.get(c.index)}${(c.index * 7) % 3}`] : null;
     if (!it || !cuts) return { p, org: p, node: p, wu: 0, upx: 0, it: null as null | Cuts["items"][string] };
     const upx0 = it.mpp * cuts.upm * (CSC(c.index) / cuts.cs), natU = it.body * upx0, natPx = natU * pxu;
-    const f1 = Math.max(1, (wantPx * (scene!.style.get(c.index) === "timber" ? 1.15 : 1)) / natPx);
+    const f1 = Math.max(1, (wantPx * (scene!.style.get(c.index) === "timber" ? 1.08 : 1)) / natPx);
     const e = Math.min(1, Math.max(0, (2.8 - view.k) / 1.8)), f = 1 + (f1 - 1) * e, wu = natU * f;
     const d = spread.get(c.index) ?? [0, 0];
     const org = [p[0] + d[0] * e, p[1] + d[1] * e + 4 * Math.cos((50 * Math.PI) / 180) * cuts.upm];

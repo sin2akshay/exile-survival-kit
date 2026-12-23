@@ -105,7 +105,7 @@
 .cm-fx{pointer-events:none}
 @media (prefers-reduced-motion:reduce){.cm-flame{animation:none}}
 
-.cm-timber{filter:brightness(1.55) saturate(1.45) sepia(.15) drop-shadow(0 0 .35px #d09048)}
+.cm-timber{filter:brightness(1.12) drop-shadow(0 0 .25px #d09048)}
 .cm-zoom button{display:flex;align-items:center;justify-content:center}
 @media(max-width:699px){.cm-zoom{left:.4rem;top:.4rem;gap:.2rem}.cm-zoom button{width:1.8rem;height:1.8rem}}
 /* phones: the map comes first on the page, controls under it */

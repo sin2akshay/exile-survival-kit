@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.33.0 (2026-12-23)
+- Castle map: the timber keep is redrawn as a broad, warm wooden stronghold (the old one rendered twisted and was hard to see), the terrain is graded a deeper green with pools of light, and the braziers burn with drawn flames, animated when zoomed in.
+- Nodes are plain faction dots; strength gauges are off by default. The hover card opens after the pointer rests, and the house button is now a "show whole map" icon.
+- Castles are pushed apart on the whole map so they no longer cover each other.
+- Phones: the map comes first on the page, opens on a closer square view, and a tap picks the nearest castle.
+
 ## 0.32.0 (2026-12-23)
 - Essences guide: the tables now come from poe2db data and show the right Lesser, Normal and Greater values (five essences showed Lesser values only), plus a Perfect essence table.
 - Fixed wrong item-card values in the great hammer, greatsword, physical bow, caster staff, cold Energy Shield chest, shield, two-hand sword, spirit amulet and budget boots guides.
