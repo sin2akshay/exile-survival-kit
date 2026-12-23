@@ -20,3 +20,11 @@ Update 2026-12-23 (about 09:28 UTC): Akshay sent the whole Ezomyte list (32 cast
 - The panel shows full power as 940,000 (2026-12-23 list; an earlier screenshot read as 910,000). `relative_strength x 940,000` came within about 5 percent of the shown power for the rows we checked (the snapshot was a few minutes later). The page shows it as an estimate.
 - Rarity bonus: the panel showed 33% for 33 Ezomyte castles, so about 1% per castle. One data point; the page says "about".
 - Panel row order and the "Only My Castles" tick are not in the endpoint.
+
+## Power decay (measured 2026-12-23)
+`relative_strength` snapshots from 22 and 23 December, comparing castles not captured in between:
+- Castles with enemy neighbours moved by exactly +0.5 - 1.0 x (enemy neighbours) percentage points an hour (-0.5, -1.5, -2.5, -3.5, -5.5 seen).
+- Freshly captured castles fit a start of 100%.
+- Castles with no enemy neighbour heal faster the more commanders they have (about +0.05 points an hour each), but many border castles with commanders show no such boost. Unsettled; not claimed on the page.
+- The same +0.5 / -1 rule is on poe2wiki. Mark of Silas drain rate: not known (poe2db gives the item text only).
+

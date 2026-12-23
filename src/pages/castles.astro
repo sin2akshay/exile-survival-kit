@@ -7,4 +7,25 @@ import { BASE, url } from "../lib/site";
 ---
 <Base title="Castles" nav="castles" description="Live castle map for the Conquerors of Wraeclast league: who holds what, the weakest castles, frontlines and recent captures." search={false}>
   <CastleMap client:load base={BASE} art={url("/img/castles")} guide={url("/farming/castle-farming/")} />
+  <section class="cm-how gframe sm" id="castle-power">
+    <h2>How castle power works</h2>
+    <p>Power is the strength of a castle's defence. A castle that has just been captured starts full, at about <b>940,000</b>, and then moves every hour depending on how many <b>enemy castles are next to it</b> on the map:</p>
+    <p class="rule"><b>+0.5%</b> an hour, minus <b>1%</b> for each neighbouring enemy castle.</p>
+    <table>
+      <thead><tr><th>Enemy neighbours</th><th>Per hour</th><th>Power per hour</th><th>Full to half</th></tr></thead>
+      <tbody>
+        {[0, 1, 2, 3, 4, 5, 6].map((n) => {
+          const pct = 0.5 - n, sign = pct > 0 ? "+" : "−", h = Math.round(50 / -pct);
+          return <tr><td>{n}</td><td class={pct > 0 ? "up" : "dn"}>{sign}{Math.abs(pct)}%</td><td>{sign}{Math.round(Math.abs(pct) * 9400).toLocaleString("en-US")}</td><td>{pct > 0 ? "recovers" : `${h} h`}</td></tr>;
+        })}
+      </tbody>
+    </table>
+    <ul>
+      <li>A frontline castle gets weaker the longer its owner holds it: with 3 enemy neighbours it loses over half its power in a day.</li>
+      <li>A castle with no enemy neighbours never decays, and slowly heals back to full.</li>
+      <li>A <b>Mark of Silas</b> puts a Bloodmoon on a castle that drains its power on top of this (<a href="https://poe2db.tw/us/Mark_of_Silas">poe2db</a>). How fast is not known.</li>
+      <li><em>Not settled:</em> Commanders. Some castles with many of them recover faster than the rule says, while others with hundreds decay exactly by the rule.</li>
+    </ul>
+    <p class="src">The rule is on the <a href="https://www.poe2wiki.net/wiki/Conquerors_of_Wraeclast">PoE2 Wiki</a>, and it matches what we measured from GGG's live castle data on 22 and 23 December 2026. Switching factions, Supplies, troops and battles are on the <a href={url("/factions/")}>Factions page</a>.</p>
+  </section>
 </Base>

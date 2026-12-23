@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.42.0 (2026-12-23)
+- Castles: a section at the bottom explains how castle power regrows and decays, with a table by number of enemy neighbours.
+
 ## 0.41.2 (2026-12-23)
 - Castles: castle cards and the Strike next and Defend first lists show each castle's estimated power. Card rows line up.
 
