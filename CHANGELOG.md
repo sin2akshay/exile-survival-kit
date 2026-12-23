@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.33.3 (2026-12-23)
+- Forgemarks guide: a table of the conditions an item must meet before reforging, and the points guides disagree on. Fixed or flagged steps in other guides that would break a condition.
+
 ## 0.33.2 (2026-12-23)
 - Castles: the page now opens on the map on desktop too. All castles sits under it, then the faction standings and the battle briefing. The map legend shows each faction's castle count.
 

@@ -43,6 +43,7 @@ Sources: poe2db item pages (drop level, text, gold price), outputlag, poe2crafti
 
 ## Confirmed by Akshay (2026-12-23)
 All the new league currency (Forgemarks, upgrading marks, Bloodvials) only adds a mark. Nothing changes until the item is reforged at the bench. Guide steps must show marking and reforging separately.
+Also confirmed by Akshay: one reforge per item; the item must not be corrupted or already fractured. Full list with sources in the crimson-iron-and-forgemarks guide. Unsettled: Magic items (PoExile says players reforged them), marking Desecrated mods (opiest says blocked, creator crafts do it).
 
 ## Warping runes
 Astri's Creativity is a Warping rune: an extra crafted mod in an Augment Socket, replaceable. Katla's Gloom, Kolr's Hunt, Uhtred's Sidereus, Vorana's Carnage, Thrud's Might and Medved's Tending unlock extra mod pools. See `warping-runes.md`.
