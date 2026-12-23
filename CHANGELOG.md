@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.37.1 (2026-12-23)
+- Factions page: words such as Endurance, Invigorated, Adjacent and Intangible in troop abilities explain themselves on hover or tap. Tooltips stay inside the screen.
+
 ## 0.37.0 (2026-12-23)
 - Factions page: a Buildings / Troops switch shows one at a time and keeps your choice when you change faction.
 - The building window now follows the game's: each line has its own frame, the second set starts on one shared row, and the Supplies cost is a badge with the game's icon on each picture, so cards are shorter.

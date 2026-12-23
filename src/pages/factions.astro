@@ -57,6 +57,24 @@ const OTHERS = [
 ].map((g) => ({ ...g, troops: (otherTroops as unknown as Other[]).filter((t) => t.group === g.id) }));
 const allTroops = [...Object.values(factions).flatMap((f) => f.troops), ...OTHERS.flatMap((g) => g.troops)];
 const legend = [...new Map(allTroops.flatMap((t) => [...t.tags, ...t.resists]).map((m) => [m.name, m])).values()];
+// What the words in troop abilities mean for troops (not the player keywords of the same name).
+// Adjacent to Siphoned and the damage types: poe2db's keyword popups. Intangible: the game's own line for it.
+// Daze and Unholy Magic: what the troop cards themselves say. Terms with no source are left unmarked.
+const TERMS: [RegExp, string][] = [
+  [/Adjacent/, "The troops directly in front of, behind, left and right of this one"],
+  [/Aligned/, "All troops in a line in front of, behind, left and right of this one"],
+  [/Endurance/, "50% more Life"],
+  [/Invigorated/, "Deals 100% more Damage"],
+  [/Inspired/, "Deals 50% more Damage"],
+  [/Siphoned/, "50% less Life"],
+  [/Intangible/, "Takes 90% less Physical Damage"],
+  [/Daze[sd]?/, "A dazed troop can't take actions"],
+  [/Unholy Magic/, "A kind of attack some troops use. Royal Knights take no damage from it"],
+  [/Vulnerable to (?:Fire|Cold|Lightning)/, "Takes 100% more damage of that element"],
+  [/Resistant to (?:Fire|Cold|Lightning)/, "Takes 50% less damage of that element"],
+];
+const TERM_RE = new RegExp(`(${TERMS.map(([r]) => r.source).join("|")})`, "g");
+const parts = (text: string) => text.split(TERM_RE).map((t, i) => ({ t, tip: i % 2 ? TERMS.find(([r]) => new RegExp(`^(?:${r.source})$`).test(t))![1] : null }));
 const portrait = (f: string, name: string | null) => factions[f].troops.find((t) => t.name === name)?.portrait;
 ---
 <Base title="Factions" nav="factions" description="Ezomyte, Maraketh and Karui in Conquerors of Wraeclast, plus the Sanguar and neutral troops: every stronghold building and troop with its cost, how much it takes to max each faction, and how to betray your faction.">
@@ -158,7 +176,7 @@ const portrait = (f: string, name: string | null) => factions[f].troops.find((t)
                     <div><dt>Damage</dt><dd>{t.damage}</dd></div>
                   </dl>
                 </div>
-                {t.lines.length > 0 && <ul>{t.lines.map((l) => <li>{l.icon && <img src={img(l.icon)} alt="" loading="lazy" width="24" height="24" />}{l.text}</li>)}</ul>}
+                {t.lines.length > 0 && <ul>{t.lines.map((l) => <li>{l.icon && <img src={img(l.icon)} alt="" loading="lazy" width="24" height="24" />}<span>{parts(l.text).map((p) => p.tip ? <span class="term" tabindex="0" data-tip={p.tip}>{p.t}</span> : p.t)}</span></li>)}</ul>}
                 {GOOD[t.name] && <p class="good">Good against {GOOD[t.name]}</p>}
                 <p class="from">{t.from ? <>Upgraded from <b>{t.from}</b> at {t.building}</> : <>Recruited at <b>{t.building}</b>, up to {t.perHour} an hour</>}</p>
               </article>
@@ -192,7 +210,7 @@ const portrait = (f: string, name: string | null) => factions[f].troops.find((t)
                   <div><dt>Damage</dt><dd>{t.damage}</dd></div>
                 </dl>
               </div>
-              {t.lines.length > 0 && <ul>{t.lines.map((l) => <li>{l.icon && <img src={img(l.icon)} alt="" loading="lazy" width="24" height="24" />}{l.text}</li>)}</ul>}
+              {t.lines.length > 0 && <ul>{t.lines.map((l) => <li>{l.icon && <img src={img(l.icon)} alt="" loading="lazy" width="24" height="24" />}<span>{parts(l.text).map((p) => p.tip ? <span class="term" tabindex="0" data-tip={p.tip}>{p.t}</span> : p.t)}</span></li>)}</ul>}
               {GOOD[t.name] && <p class="good">Good against {GOOD[t.name]}</p>}
               {g.id !== "twilight" && (
                 <div class="from">
@@ -290,8 +308,10 @@ const portrait = (f: string, name: string | null) => factions[f].troops.find((t)
       <li>Building costs, troop numbers, troop art: poe2db <a href="https://poe2db.tw/us/Ezomyte">Ezomyte</a>, <a href="https://poe2db.tw/us/Maraketh">Maraketh</a>, <a href="https://poe2db.tw/us/Karui">Karui</a>.</li>
       <li>Betraying, Supplies, castle power, patch 1.0.0c: <a href="https://www.poe2wiki.net/wiki/Conquerors_of_Wraeclast">PoE2 Wiki</a>.</li>
       <li>Which building needs which, matchups, battle and switching reports: <a href="https://poexile.com/factions/">PoExile</a>.</li>
+      <li>Ability terms: poe2db's keyword popups on the same pages.</li>
       <li>Ezomyte building pictures are from an in-game screenshot.</li>
     </ul>
+    <div class="fx-tip" role="tooltip" id="fx-tip" hidden></div>
   </div>
 </Base>
 
@@ -313,4 +333,25 @@ const portrait = (f: string, name: string | null) => factions[f].troops.find((t)
   tabs.forEach((t) => t.addEventListener("click", () => { show(t.dataset.f!); history.replaceState(null, "", `#${t.dataset.f}`); }));
   addEventListener("hashchange", () => show(location.hash.slice(1)));
   show(location.hash.slice(1));
+
+  // One floating tooltip for icons and ability terms: hover, keyboard focus or tap, kept inside the screen.
+  const tip = document.getElementById("fx-tip")!;
+  const hide = () => { tip.hidden = true; };
+  const open = (e: Event) => {
+    const el = (e.target as Element).closest?.<HTMLElement>(".fx [data-tip]");
+    if (!el) return;
+    tip.textContent = el.dataset.tip!;
+    tip.hidden = false;
+    el.setAttribute("aria-describedby", "fx-tip");
+    const at = el.getBoundingClientRect(), box = tip.getBoundingClientRect(), edge = 8;
+    const left = Math.min(Math.max(edge, at.left + at.width / 2 - box.width / 2), document.documentElement.clientWidth - box.width - edge);
+    const above = at.top - box.height - 6;
+    tip.style.left = `${left}px`;
+    tip.style.top = `${above < edge ? at.bottom + 6 : above}px`;
+  };
+  ["pointerover", "focusin", "click"].forEach((t) => root.addEventListener(t, open));
+  root.addEventListener("pointerout", (e) => { if ((e as PointerEvent).pointerType === "mouse" && (e.target as Element).closest("[data-tip]")) hide(); });
+  root.addEventListener("focusout", hide);
+  addEventListener("scroll", hide, { passive: true });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
 </script>

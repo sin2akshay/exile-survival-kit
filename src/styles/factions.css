@@ -70,9 +70,6 @@
 .fx-u .pic{position:relative;width:72px;height:72px;flex:none}.fx-u .pic .face{display:block}
 .fx-u .resists{position:absolute;top:1px;right:1px;display:flex;flex-direction:column}
 .mk{position:relative;display:inline-flex;cursor:help}.mk img{display:block}
-.mk:hover::after,.mk:focus::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#000;border:1px solid #7d6638;color:#fff;font:400 .8rem Georgia,serif;padding:.15rem .5rem;z-index:5;pointer-events:none}
-.fx-u .marks .mk:first-child::after{left:0;transform:none}
-.fx-u .resists .mk::after{left:auto;right:0;transform:none}
 .fx-legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;list-style:none;padding:0;margin:.8rem 0;font-size:.82rem;color:var(--mutec)}
 .fx ul.fx-legend{padding:0}.fx-legend li{display:flex;align-items:center;gap:.3rem;margin:0}
 /* Buildings / Troops switch */
@@ -82,3 +79,6 @@
 .fx[data-view="build"] .v-troops,.fx[data-view="troops"] .v-build{display:none}
 .fx[data-view="build"]:not([data-troops-only]) .fx-legend{display:none}
 .fx[data-troops-only] .fx-view{display:none}
+/* ability terms and the floating tooltip */
+.term{border-bottom:1px dotted var(--gilt);color:var(--gilt2);cursor:help}
+.fx-tip{position:fixed;z-index:40;max-width:min(260px,calc(100vw - 16px));background:#000;border:1px solid #7d6638;color:#fff;font:400 .85rem/1.35 Georgia,serif;text-align:center;padding:.3rem .6rem;pointer-events:none}
