@@ -108,3 +108,9 @@
 .cm-timber{filter:brightness(1.55) saturate(1.45) sepia(.15) drop-shadow(0 0 .35px #d09048)}
 .cm-zoom button{display:flex;align-items:center;justify-content:center}
 @media(max-width:699px){.cm-zoom{left:.4rem;top:.4rem;gap:.2rem}.cm-zoom button{width:1.8rem;height:1.8rem}}
+/* phones: the map comes first on the page, controls under it */
+@media(max-width:699px){
+.cm{display:flex;flex-direction:column}.cm-bleed{order:-1;margin:0 0 1rem;display:flex;flex-direction:column}
+.cm-bar{display:contents}.cm-bleed .cm-find{order:0;flex:none;max-width:none;margin-bottom:.4rem}.cm-bleed .cm-map{order:1}
+.cm-bleed>*{order:2}.cm-bleed .cm-mode{order:2;margin-top:.5rem}.cm-bleed .cm-chips{order:3;margin-top:.5rem}.cm-bleed .cm-meta{order:4;margin-top:.4rem}
+}

@@ -139,6 +139,13 @@ export default function CastleMap({ base, art, guide }: Props) {
     return { k: v.k, x: span(v.x, W - mx - W * v.k, mx), y: span(v.y, H - H * v.k, 0) };
   };
   const toSvg = (e: { clientX: number; clientY: number }) => { const b = svgRef.current!.getBoundingClientRect(); return [(W - vbw.current) / 2 + ((e.clientX - b.left) / b.width) * vbw.current, ((e.clientY - b.top) / b.height) * H] as const; };
+  // Phones: a tap anywhere near a castle picks the nearest one, so the target is about 48 px however small the castle is drawn.
+  const tapNearest = (e: { clientX: number; clientY: number }) => {
+    const [vx, vy] = toSvg(e), x = (vx - view.x) / view.k, y = (vy - view.y) / view.k;
+    let best: number | null = null, bd = 24 / (pxu * view.k);
+    for (const c of cs) { const G = geo(c), d = Math.min(Math.hypot(G.org[0] - x, G.org[1] - 0.25 * G.wu - y), Math.hypot(G.node[0] - x, G.node[1] - y)); if (d < bd) { bd = d; best = c.index; } }
+    if (best !== null) click(best);
+  };
   const showAll = () => { const k = vbw.current / W; setView({ k, x: (W - W * k) / 2, y: (H - H * k) / 2 }); };
   useEffect(() => {
     const el = svgRef.current; if (!el) return;
@@ -233,7 +240,7 @@ export default function CastleMap({ base, art, guide }: Props) {
         </div>
         <div class="cm-map" onMouseLeave={hoverOff}>
           <svg ref={svgRef} viewBox={narrow ? `${(W - H) / 2} 0 ${H} ${H}` : `0 0 ${W} ${H}`} role="img" aria-label="Map of the castles, coloured by faction"
-            onPointerDown={down as any} onPointerMove={move as any} onPointerUp={up as any} onPointerCancel={up as any} onDblClick={(e: any) => { const [x, y] = toSvg(e); zoomAt(x, y, 1.8); }}>
+            onPointerDown={down as any} onPointerMove={move as any} onPointerUp={up as any} onPointerCancel={up as any} onClick={(e: any) => { if (!narrow) return; tapNearest(e); }} onDblClick={(e: any) => { const [x, y] = toSvg(e); zoomAt(x, y, 1.8); }}>
             <defs><linearGradient id="cmflg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e8420c" /><stop offset=".55" stop-color="#ff9a28" /><stop offset="1" stop-color="#ffe9a0" /></linearGradient><path id="cmflame" d="M.5 1C.15 .95 .05 .65 .2 .4C.28 .55 .38 .55 .42 .35C.45 .2 .4 .1 .5 0C.62 .12 .62 .3 .72 .42C.85 .6 .85 .95 .5 1Z" /><radialGradient id="cmfire"><stop offset="0" stop-color="#ffd27a" stop-opacity=".95" /><stop offset=".35" stop-color="#ff8a2a" stop-opacity=".55" /><stop offset="1" stop-color="#ff5a10" stop-opacity="0" /></radialGradient><filter id="cmglow"><feGaussianBlur stdDeviation="1.2" /></filter><radialGradient id="cmvig" cx="50%" cy="50%" r="75%"><stop offset="55%" stop-color="#000" stop-opacity="0" /><stop offset="100%" stop-color="#000" stop-opacity=".65" /></radialGradient></defs>
             <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
               {mode === "scene" ? <>
@@ -275,10 +282,10 @@ export default function CastleMap({ base, art, guide }: Props) {
                 const showLbl = !sc || view.k >= 2 || sel === c.index || found || tip?.i === c.index;
                 return (
                   <g class="node" transform={`translate(${p[0]} ${p[1]}) scale(${k * s})`} opacity={dim ? 0.18 : 1} tabIndex={0} role="button" aria-label={`Castle ${c.index}, ${c.faction}, strength ${Math.round(c.relative_strength * 100)} percent, ${c.commanders} commanders`}
-                    onClick={() => click(c.index)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setSel(c.index)}
+                    onClick={() => { if (!narrow) click(c.index); }} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setSel(c.index)}
                     onMouseMove={(e) => {
                       const b = (e.currentTarget as SVGGElement).ownerSVGElement!.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
-                      if (tip?.i === c.index || drag.current) return;
+                      if (narrow || tip?.i === c.index || drag.current) return;
                       if (hover.current) clearTimeout(hover.current.t);
                       hover.current = { i: c.index, t: setTimeout(() => setTip({ i: c.index, x, y }), 550) };
                     }}

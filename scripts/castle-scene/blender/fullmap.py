@@ -187,6 +187,9 @@ def finish_master(name, parts):
     for o in meshes:
         o.select_set(True)
     bpy.context.view_layer.objects.active = meshes[0]
+    # bake every part's own placement into its mesh first, so the joined model sits at the origin unrotated
+    # (otherwise the first part's rotation and scale leak onto the whole castle and it renders leaning and thin)
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     bpy.ops.object.join()
     m = bpy.context.active_object
     m.name = f"master_{name}"
@@ -243,11 +246,14 @@ if os.environ.get("CUTOUTS"):
         L.data.energy = 1400; L.data.color = (1, 0.5, 0.16); L.data.shadow_soft_size = 0.6
     bpy.ops.object.light_add(type="POINT", location=(0, -10, 14)); cl = bpy.context.active_object
     cl.data.energy = float(os.environ.get("CASTLIGHT", "5000")); cl.data.color = (1, 0.55, 0.22); cl.data.shadow_soft_size = 9
+    bpy.ops.object.light_add(type="SUN"); fill = bpy.context.active_object   # warm fill from the front, so the dark timber reads
+    fill.rotation_euler = (math.radians(55), 0, math.radians(-15)); fill.data.energy = 1.6; fill.data.color = (1.0, 0.82, 0.6); fill.data.angle = math.radians(20)
     names = os.environ.get("CUTONLY", "").split(",") if os.environ.get("CUTONLY") else list(masters)
     oss = {}
     for nme in names:
         m = masters[nme]
         cam.data.ortho_scale = oss[nme] = OS
+        fill.hide_render = not nme.startswith("timber")
         m.hide_render = False; m.hide_viewport = False
         m.location = (0, 0, 0); m.rotation_euler = (0, 0, 0); m.scale = (CS, CS, CS)
         sc.render.filepath = f"{outdir}/{nme}.png"

@@ -124,10 +124,10 @@ def fortress(v=0):
     return parts
 
 
-WOOD_L = tex_mat("obj_wood_l", "wood_plank_wall", 0.35, 1.2, tint=(0.95, 0.62, 0.32, 1), tint_mix=0.8)
-BEAM = tex_mat("obj_beam", "wood_plank_wall", 0.5, 1.0, tint=(0.42, 0.24, 0.12, 1), tint_mix=0.9)
-ROOF_R = tex_mat("obj_roof_r", "wood_plank_wall", 0.9, 1.4, tint=(0.62, 0.24, 0.12, 1), tint_mix=0.9)
-ROOF_R2 = tex_mat("obj_roof_r2", "wood_plank_wall", 1.3, 1.4, tint=(0.82, 0.40, 0.18, 1), tint_mix=0.9)
+WOOD_L = tex_mat("obj_wood_l", "wood_plank_wall", 0.35, 1.2, tint=(2.6, 1.7, 0.9, 1), tint_mix=0.95)
+BEAM = tex_mat("obj_beam", "wood_plank_wall", 0.5, 1.0, tint=(1.1, 0.62, 0.3, 1), tint_mix=0.9)
+ROOF_R = tex_mat("obj_roof_r", "wood_plank_wall", 0.9, 1.4, tint=(1.9, 0.68, 0.3, 1), tint_mix=0.95)
+ROOF_R2 = tex_mat("obj_roof_r2", "wood_plank_wall", 1.3, 1.4, tint=(2.6, 1.15, 0.5, 1), tint_mix=0.95)
 RIDGE = solid("ridge", (0.62, 0.45, 0.24, 1), 0.8)
 ROCK_L = tex_mat("obj_rock_l", "rock_face", 0.1, 1.6, tint=(0.52, 0.46, 0.40, 1), tint_mix=0.7)
 
@@ -135,12 +135,6 @@ ROCK_L = tex_mat("obj_rock_l", "rock_face", 0.1, 1.6, tint=(0.52, 0.46, 0.40, 1)
 def _hall(x, y, z, w, d, h, rise):
     out = V.tier(x, y, z, w, d, h, rise, "m")
     out.append(box((x, y, z + h + rise + 0.35), (0.5, d + 2.2, 0.35), RIDGE))           # pale ridge so the roof reads from far
-    for sy in (-1, 1):                                                                 # pale barge boards on the gables
-        half = w / 2 + 0.9
-        for side in (-1, 1):
-            b = box((x + side * half / 2, y + sy * (d / 2 + 0.92), z + h + 0.1 + rise / 2), (math.hypot(half, rise), 0.22, 0.34), RIDGE)
-            b.rotation_euler = (0, side * math.atan2(rise, half), 0)
-            out.append(b)
     return out
 
 
