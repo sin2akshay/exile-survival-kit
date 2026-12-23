@@ -29,8 +29,8 @@ const rows = kinds.flatMap((kind) => {
       {rows.map((r) => (
         <tr>
           {r.first && <th scope="rowgroup" rowspan={r.span}>{hasIcon(slug((perfect ? "Perfect " : "") + r.kind)) ? <Currency slug={slug((perfect ? "Perfect " : "") + r.kind)} /> : (perfect ? "Perfect " : "") + r.kind}</th>}
-          <td>{r.where}</td>
-          {r.values.map((lines) => <td>{lines.map((v) => <div>{v}</div>)}</td>)}
+          <td class="where">{r.where}</td>
+          {r.values.map((lines, i) => <td data-label={perfect ? "Adds" : ["Lesser", "Normal", "Greater"][i]}>{lines.map((v) => <div>{v}</div>)}</td>)}
         </tr>
       ))}
     </tbody>
@@ -39,4 +39,14 @@ const rows = kinds.flatMap((kind) => {
 <style>
   .ess { overflow-x: auto; contain: inline-size; }
   .ess th[scope="rowgroup"] { text-align: left; vertical-align: top; }
+  /* On phones each row becomes a block with the tier named beside its value. */
+  @media (max-width: 700px) {
+    .ess table, .ess tbody, .ess tr, .ess th[scope="rowgroup"], .ess td { display: block; }
+    .ess thead { display: none; }
+    .ess th[scope="rowgroup"] { border: 0; padding: 1rem 0 0; }
+    .ess td { border: 0; padding: .15rem 0; }
+    .ess td.where { color: var(--mut, #8a97a8); padding-top: .5rem; border-top: 1px solid var(--line); }
+    .ess td[data-label] { display: grid; grid-template-columns: 4.5rem 1fr; }
+    .ess td[data-label]::before { content: attr(data-label); color: #6b7a8f; }
+  }
 </style>

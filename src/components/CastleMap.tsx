@@ -64,6 +64,14 @@ export default function CastleMap({ base, art, guide }: Props) {
     get(`${DATA}/now.json`).then((d) => { setNow(d); setLive(true); }).catch(() => get(`${base}/data/castles-sample.json`).then(setNow).catch(() => {}));
     get(`${DATA}/history.json`).then(setHist).catch(() => {});
   }, []);
+  // /castles/?find=Khatal%20Keep (used by the site search) fills the map's find box and opens a single match
+  useEffect(() => {
+    const f = new URLSearchParams(location.search).get("find")?.trim();
+    if (!now || !f) return;
+    setQ(f);
+    const m = now.data.filter((c) => `${title(c.index)} ${c.account} ${c.index}`.toLowerCase().includes(f.toLowerCase()));
+    if (m.length === 1) { setSel(m[0].index); setTimeout(() => document.querySelector(".cm-map")?.scrollIntoView({ block: "center" }), 100); }
+  }, [now]);
   useEffect(() => {
     fetch(`${base}/data/scene-layout.json`).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => {
       const pos = new Map<number, number[]>(), style = new Map<number, string>();
