@@ -78,14 +78,19 @@ export function holders(cs: Castle[]) {
 }
 
 /**
- * Full power depends on how many castles the faction holds: read in game as 940,000 with 32, 910,000 with 33 and
- * 700,000 with 40 castles, which is 30,000 less per extra castle. relative_strength is the share of that full power,
- * so the figure is an estimate; below 32 castles it is extrapolated and not checked in game.
+ * Last full power read in game for each faction, and how many castles it held then. It changes with the number of
+ * castles (Ezomyte: 940,000 with 32, 910,000 with 33), but factions do not share one line: Karui had 1,300,000 with
+ * 29. So each faction starts from its own reading, and the 30,000 step is only seen on Ezomyte.
  */
-export const fullPower = (held: number) => 1_900_000 - 30_000 * held;
+const READ: Record<Faction, { held: number; full: number }> = {
+  Ezomyte: { held: 32, full: 940_000 },
+  Maraketh: { held: 40, full: 700_000 },
+  Karui: { held: 29, full: 1_300_000 },
+};
+export const fullPower = (f: Faction, held = READ[f].held) => READ[f].full - 30_000 * (held - READ[f].held);
 let held: Partial<Record<Faction, number>> = {};
 /** Call with the current castles before drawing anything that shows power. */
 export const countCastles = (cs: Castle[]) => { held = {}; for (const c of cs) held[c.faction] = (held[c.faction] ?? 0) + 1; };
-export const power = (c: Castle) => Math.round(c.relative_strength * fullPower(held[c.faction] ?? 33));
+export const power = (c: Castle) => Math.round(c.relative_strength * fullPower(c.faction, held[c.faction]));
 
 export const MAP_W = 200, MAP_H = 112;

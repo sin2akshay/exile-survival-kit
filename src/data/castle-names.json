@@ -1,5 +1,5 @@
 {
-  "_note": "Castle index to in-game name. GGG's endpoint has no names. These were matched from Akshay's screenshots of the in-game Faction Influence Panel (2026-12-22, about 15:50 UTC) by faction, owner and Protected count against the endpoint snapshot; see docs/kb/castle-api.md. Only confirmed names are listed. All 32 Ezomyte castles were matched again from his 2026-12-23 list (about 09:28 UTC) by owner and commander count. All 40 Maraketh castles were matched from his 2026-12-23 list (about 17:10 UTC) by owner and commander count; the in-game list runs in castle index order, which settles castles that tie.",
+  "_note": "Castle index to in-game name. GGG's endpoint has no names. These were matched from Akshay's screenshots of the in-game Faction Influence Panel (2026-12-22, about 15:50 UTC) by faction, owner and Protected count against the endpoint snapshot; see docs/kb/castle-api.md. Only confirmed names are listed. All 32 Ezomyte castles were matched again from his 2026-12-23 list (about 09:28 UTC) by owner and commander count. All 40 Maraketh castles were matched from his 2026-12-23 list (about 17:10 UTC) by owner and commander count; the in-game list runs in castle index order, which settles castles that tie. Karui names come from single in-game castle cards.",
   "0": "Hinekora Hold",
   "1": "Garukhan Manor",
   "2": "Solerai Manor",
@@ -11,6 +11,7 @@
   "9": "Tawhoa Keep",
   "13": "Valako Stronghold",
   "14": "Greatwolf Refuge",
+  "15": "Shakari Bastion",
   "17": "Tukohama Acropolis",
   "18": "Valako Manor",
   "19": "Craiceann Acropolis",

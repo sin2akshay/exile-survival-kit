@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.44.2 (2026-12-23)
+- Castles: fixed Karui power estimates (full power is 1,300,000 at 29 castles, not one shared line for all factions). Named Shakari Bastion.
+
 ## 0.44.1 (2026-12-23)
 - +4 melee amulet guide: added a cheaper route (Diztoh) with Auric Gold, Essence of the Breach, desecrate-before-reforge blocking and Omen of Sinistral Erasure rerolls.
 - Spirit cycling guide: clearer wording on what happens after the alloy.

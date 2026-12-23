@@ -32,3 +32,7 @@ Update 2026-12-23 (about 09:28 UTC): Akshay sent the whole Ezomyte list (32 cast
 ## Maraketh names and full power (2026-12-23, about 17:10 UTC)
 - All 40 Maraketh castles matched (owner and commander count). The in-game list runs in castle index order, which settled Lundara Keep (36) and Tukohama Palace (88).
 - Full power by castles held, from the panel: 32 = 940,000, 33 = 910,000, 40 = 700,000, so 1,900,000 - 30,000 x held. This replaces the single 910,000 / 940,000 figure above. Not checked below 32 (Karui); a Karui list would settle it and give their names.
+
+## Correction: Karui full power (2026-12-23, about 17:30 UTC)
+- In-game card: Shakari Bastion (index 15, lazykilla123#5042, 20 commanders), Enemy Power 1,299,989 at strength 1.0, with Karui holding 29. The 1,900,000 - 30,000 x held line predicted 1,030,000, so it is wrong across factions.
+- The page now uses one reading per faction (lib/castles.ts READ) plus 30,000 per castle of change, seen only on Ezomyte. Open: whether "Enemy Power" equals the list's Power, and each faction's real step.
