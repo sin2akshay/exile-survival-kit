@@ -31,7 +31,6 @@ const GOOD: Record<string, string> = {
 const n = (x: number) => x.toLocaleString("en-US");
 const slug = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const img = (p: string) => url(`/img/factions/${p}`);
-const medal = (f: string) => url(`/img/castles/${f.toLowerCase()}-portrait.webp`);
 
 // Three budgets per faction. Each includes whatever the picked buildings need first.
 function total(f: string, pick: (b: Building) => boolean) {
@@ -89,10 +88,6 @@ const matchups = (name: string) => ([
 }));
 const RES = ["Supplies", "Gold", "Jade", "Power"] as const;
 const rich = (text: string) => text.split(/\b(Supplies|Gold|Jade|Power)\b/g).map((t) => ({ t, res: RES.find((r) => r === t) }));
-const portrait = (f: string, name: string | null) => {
-  const t = factions[f].troops.find((x) => x.name === name);
-  return t && (t.full ?? t.portrait);
-};
 ---
 <Base title="Factions" nav="factions" description="Ezomyte, Maraketh and Karui in Conquerors of Wraeclast, plus the Sanguar and neutral troops: every stronghold building and troop with its cost, how much it takes to max each faction, and how to betray your faction.">
   <h1>Factions of <span>Wraeclast</span></h1>
@@ -108,10 +103,10 @@ const portrait = (f: string, name: string | null) => {
     </table></div>
     <p class="fx-note">Buildings cost <Res k="Supplies" word />; the troops themselves cost <Res k="Gold" word />. Karui totals include Jade Quarry I, because Karui troops are upgraded with <Res k="Jade" word />.</p>
 
-    <div class="fx-tabs" role="tablist">
+    <div class="fx-tabs pick" role="tablist">
       {names.map((f, i) => (
-        <button type="button" class="gplate" role="tab" id={`tab-${slug(f)}`} data-f={slug(f)} aria-selected={i === 0 ? "true" : "false"} style={`--c:${BLURB[f].colour}`}>
-          <img src={medal(f)} alt="" width="46" height="46" /><span>{f}<small>{BLURB[f].home}</small></span>
+        <button type="button" class="gframe sm" role="tab" id={`tab-${slug(f)}`} data-f={slug(f)} aria-selected={i === 0 ? "true" : "false"} style={`--c:${BLURB[f].colour}`}>
+          <img src={img(`towns/${slug(f)}.webp`)} alt="" width="214" height="284" /><span>{f}<small>{BLURB[f].home}</small></span>
         </button>
       ))}
     </div>
@@ -152,14 +147,11 @@ const portrait = (f: string, name: string | null) => {
                   <div class="fx-col">
                     {list.map((name, j) => {
                       const b = F.buildings[name], linked = j > 0 && list[j - 1] === b.needs;
-                      const face = portrait(f, b.troop ?? (name === "Spearfighter Garrison II" ? "Faridun Spearwoman" : null));
                       return (
                         <article class:list={["fx-b", { linked }]} title={b.needs ? `Needs ${b.needs}` : undefined}>
                           <h4>{name}</h4>
-                          <div class:list={["art", { plain: f !== "Ezomyte", crop: f !== "Ezomyte" && face }]}>
-                            {f === "Ezomyte"
-                              ? <img class="shot" src={img(`build/${slug(name)}.webp`)} alt="" loading="lazy" width="186" height="80" />
-                              : <img class="shot" src={face ? img(face) : medal(f)} alt="" loading="lazy" width="61" height="80" />}
+                          <div class="art">
+                            <img class="shot" src={img(`build/${slug(name)}.webp`)} alt="" loading="lazy" width="256" height="149" />
                             {/ (I|II|III)$/.test(name) && <span class="tier" aria-hidden="true">{name.split(" ").pop()}</span>}
                             <span class="cost">{b.cost ? <><Res k="Supplies" />{n(b.cost)}</> : "Free"}</span>
                           </div>
@@ -338,7 +330,7 @@ const portrait = (f: string, name: string | null) => {
       <li>Betraying, Supplies, castle power, patch 1.0.0c: <a href="https://www.poe2wiki.net/wiki/Conquerors_of_Wraeclast">PoE2 Wiki</a>.</li>
       <li>Which building needs which, matchups, battle and switching reports: <a href="https://poexile.com/factions/">PoExile</a>.</li>
       <li>Ability terms: poe2db's keyword popups on the same pages.</li>
-      <li>Ezomyte building pictures are from an in-game screenshot.</li>
+      <li>Building pictures: Grinding Gear Games' art, as listed by <a href="https://vaal.tools/mechanics/conquerors-of-wraeclast/">vaal.tools</a>.</li>
     </ul>
     <div class="fx-tip" role="tooltip" id="fx-tip" hidden></div>
   </div>

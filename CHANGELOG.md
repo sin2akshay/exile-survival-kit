@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.41.0 (2026-12-23)
+- Factions page: every stronghold building now has its own in-game picture, for all three factions (from vaal.tools).
+- The faction picker is now three picture cards like the game's "Choose your faction" window, with the chosen town lit.
+
 ## 0.40.2 (2026-12-23)
 - Factions page: Maraketh and Karui building cards fill the picture frame with a wide crop of the troop's portrait.
 

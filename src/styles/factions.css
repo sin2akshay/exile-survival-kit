@@ -25,8 +25,6 @@
 .fx-b h4{font:small-caps 600 .95rem/1.2 Georgia,serif;letter-spacing:.02em;color:var(--gilt2);background:linear-gradient(#5a4a2a,#2e2414);border:1px solid #7d6638;padding:.15rem .2rem;min-height:1.9em;display:grid;place-items:center}
 .fx-b .art{position:relative;aspect-ratio:186/80;margin-top:4px;border:1px solid #6b5630;overflow:hidden;background:#0a0807}
 .fx-b .art .shot{display:block;width:100%;height:100%;object-fit:cover}
-.fx-b .art.plain{display:grid;place-items:center;background:radial-gradient(circle,#2c2318,#0a0807 70%)}
-.fx-b .art.plain .shot{position:absolute;inset:0;margin:auto;width:auto;height:100%}
 .fx-b p{font-size:.78rem;line-height:1.3;margin-top:.25rem}
 .fx-b .cost{position:absolute;top:5px;left:0;display:flex;align-items:center;gap:2px;padding:0 5px 0 3px;background:#080604e6;border:solid #7d6638;border-width:1px 1px 1px 0;color:#fff;font:700 .74rem Georgia,serif;line-height:1.35}
 .fx-b .does{color:var(--ink);min-height:1.3em}.fx-b .needs{color:var(--mutec);font-style:italic}
@@ -131,5 +129,13 @@
 .fx-u.other header{background:linear-gradient(90deg,#0d0b0a,color-mix(in srgb,var(--c) 26%,#111) 50%,#0d0b0a)}
 .fx-u header .marks{grid-column:1;justify-self:start}
 .fx-u header h4,.fx-u.other header h4{grid-column:2;background:none;border:0;padding:0}
-/* Maraketh and Karui have no building pictures: a wide crop of the troop's portrait fills the frame */
-.fx-b .art.crop .shot{width:100%;height:100%;margin:0;object-fit:cover;object-position:50% 18%}
+/* faction picker, after the game's "Choose your faction" window: the chosen town is lit, the others dimmed */
+.fx-tabs.pick{grid-template-columns:repeat(3,minmax(0,214px));justify-content:center;gap:.8rem}
+.fx-tabs.pick button.gframe{position:relative;display:block;padding:0;background:#0b0908 padding-box;box-shadow:none;height:190px}
+.fx-tabs.pick button img{display:block;width:100%;height:100%;border-radius:0;box-shadow:none;object-fit:cover;object-position:50% 30%;filter:brightness(.68) saturate(.75);transition:filter .2s}
+.fx-tabs.pick button:hover img{filter:brightness(.88)}
+.fx-tabs.pick button[aria-selected="true"]{box-shadow:0 0 18px color-mix(in srgb,var(--c) 55%,transparent)}
+.fx-tabs.pick button[aria-selected="true"] img{filter:none}
+.fx-tabs.pick span{position:absolute;left:0;right:0;bottom:0;text-align:center;padding:1.2rem .2rem .25rem;background:linear-gradient(transparent,#000d 55%);text-shadow:0 1px 3px #000}
+.fx-tabs.pick button[aria-selected="true"] span{color:#fff;border-bottom:2px solid var(--c)}
+@media(max-width:640px){.fx-tabs.pick{gap:.35rem}.fx-tabs.pick button.gframe{height:140px;padding:0}.fx-tabs.pick span{font-size:.95rem}.fx-tabs.pick small{display:none}}

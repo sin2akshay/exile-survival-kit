@@ -10,7 +10,8 @@ Data: `src/data/factions.json` (`python3 -I scripts/kb/build_factions.py`).
 - **Open:** building pictures and window layout for Maraketh and Karui (only Ezomyte seen).
 - poe2wiki opens in the built-in browser on Akshay's PC; curl gets 403.
 
-## Building pictures (Maraketh, Karui)
-poe2db and poe2wiki have none (checked 23 Dec 2026). wikily.gg has in-game building art (256x149) on each building page
-(`wikily.gg/path-of-exile-2/conquerors/<building>`), but its terms of service forbid copying its images, so they are not used
-unless Akshay decides otherwise. Until then the cards show a wide crop of the troop portrait.
+## Building pictures
+From vaal.tools (`/mechanics/conquerors-of-wraeclast/`, 256x149, all 69 levels), saved by `scripts/kb/fetch_buildings.py`.
+On 23 Dec 2026 its Supplies costs matched ours for all 69. poe2db and poe2wiki have no building art; wikily.gg has some but
+its terms forbid copying. vaal.tools has no terms page; its robots.txt turns away AI crawlers, so only run the script by hand.
+Faction picker art (`public/img/factions/towns/`) is cropped from the in-game "Choose your faction" window.
