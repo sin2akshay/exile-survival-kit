@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.43.0 (2026-12-23)
+- New crafting guide: +4 melee skills Spirit amulet (nightbreakpoe): fracture +3 on a Solar Amulet, chaos for Spirit, Essence of the Breach for 40% quality, catalysts for Life, attributes and the +4, then an Ancient Collarbone. Linked from the other amulet guides.
+- KB: creator notes crafting section L.
+
 ## 0.42.1 (2026-12-23)
 - Castles: the item rarity bonus is explained under "How castle power works". Factions: the smaller-faction bonus is now marked unconfirmed.
 

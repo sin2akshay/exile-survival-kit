@@ -1,0 +1,117 @@
+---
+title: "+4 melee skills Spirit amulet"
+summary: "Fracture +3 Melee Skills on a Solar Amulet, chaos for Spirit, then use catalysts to add Life and attributes and lift +3 to +4. About 80 to 100 Divines in, listed for 250 or more."
+group: item
+slot: jewellery
+budget: endgame
+difficulty: advanced
+itemTypes: [Amulet]
+icon: fracturing-orb
+validFor: "1.0"
+checked: 2026-12-23
+confidence: draft
+sources:
+  - { title: "nightbreakpoe: How to craft +4 Melee skills amulets in PoE 2 1.0 (YouTube)", url: "https://youtu.be/v3XNbKY28U4" }
+  - { title: "poe2db: Essence of the Breach", url: "https://poe2db.tw/us/Essence_of_the_Breach", note: "checked: adds a Fractured Crafted +20% Maximum Quality prefix" }
+  - { title: "poe2db: Omen of Dextral Crystallisation", url: "https://poe2db.tw/us/Omen_of_Dextral_Crystallisation", note: "checked" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+import ItemCard from "../../components/ItemCard.astro";
+
+**Target:** +4 to Level of all Melee Skills, 50 Spirit, high Life, all Attributes and a desecrated suffix.
+
+**Cost:** about 80 to 100 Divines. The finished amulet was listed around 250 to 295 Divines.
+
+**Base:** a **Solar Amulet**, item level 75 or higher, with **+3 to Level of all Melee Skills**. Item level 82 also opens the top all Attributes tier, which warriors value. The Solar implicit adds Spirit, so implicit plus prefix only needs to reach 50.
+
+Check what your target build wears before you start. Almost every melee amulet wants +levels, Spirit and attributes.
+
+<CraftFlow>
+<Step title="Fracture +3 Melee Skills" icon="fracturing-orb">
+Buy unfractured bases with +3 Melee Skills, magic or rare, and add mods with <Currency slug="exalted" /> until there are four. Then use a <Currency slug="fracturing-orb" />. About one base in four locks the right mod. Expect to spend around 40 Divines here.
+<ItemCard rarity="rare" base="Solar Amulet" ilvl={75} implicit={["+13 to Spirit"]} mods={[
+ { t: "+3 to Level of all Melee Skills", k: "fractured", range: "(3)" },
+ { t: "+22 to maximum Mana", k: "prefix" },
+ { t: "+18% to Lightning Resistance", k: "suffix" },
+ { t: "+12 to Dexterity", k: "suffix" },
+]} note="fractured on the right mod" />
+<Branch when="You want better odds">give the amulet an unrevealed desecrated mod before fracturing. It counts toward the four but cannot be fractured, so the odds become one in three. On a full amulet, open a slot for it with <Currency slug="essence-of-the-abyss" />.</Branch>
+<Branch when="The wrong mod fractured">start on another base. You can reveal and sell the failed one later.</Branch>
+</Step>
+<Step title="Clear it and roll Spirit" icon="chaos">
+Use <Currency slug="annul" /> until only the fractured mod and one other are left. Then spam <Currency slug="chaos" /> until Spirit appears. Budget about 400 Chaos for tier 1.
+<ItemCard rarity="rare" base="Solar Amulet" ilvl={75} implicit={["+13 to Spirit"]} mods={[
+ { t: "+3 to Level of all Melee Skills", k: "fractured", range: "(3)" },
+ { t: "+49 to Spirit", k: "prefix", range: "(47–50)", tier: 1 },
+]} note="only the two mandatory mods" />
+<Branch when="You hit a lower Spirit tier">37 or more is enough with a 13 implicit. A little spare helps builds that add reservation supports. A <Currency slug="divine" /> can lift a tier 1 roll to 50.</Branch>
+</Step>
+<Step title="Add maximum quality" icon="essence-of-the-breach">
+First add any throwaway suffix with <Currency slug="omen-of-dextral-exaltation" /> and a <Currency slug="greater-exalted-orb" />. Then switch on <Currency slug="omen-of-dextral-crystallisation" /> and use <Currency slug="essence-of-the-breach" />. It removes that suffix every time and adds a fractured **+20% to Maximum Quality** prefix, for 40% in total.
+<ItemCard rarity="rare" base="Solar Amulet" ilvl={75} implicit={["+13 to Spirit"]} mods={[
+ { t: "+3 to Level of all Melee Skills", k: "fractured", range: "(3)" },
+ { t: "+49 to Spirit", k: "prefix", range: "(47–50)", tier: 1 },
+ { t: "+20% to Maximum Quality", k: "fractured" },
+]} note="one prefix and two suffixes open" />
+</Step>
+<Step title="Slam Life" icon="perfect-exalted-orb">
+Fill quality to 40% with Flesh Catalysts, which boost Life mods. Switch on <Currency slug="omen-of-catalysing-exaltation" /> and <Currency slug="omen-of-sinistral-exaltation" />, then use a <Currency slug="perfect-exalted-orb" />. The exalt consumes the quality and favours Life. Good results are flat Life, percent Life or armour.
+<ItemCard rarity="rare" base="Solar Amulet" ilvl={75} implicit={["+13 to Spirit"]} mods={[
+ { t: "+3 to Level of all Melee Skills", k: "fractured", range: "(3)" },
+ { t: "+49 to Spirit", k: "prefix", range: "(47–50)", tier: 1 },
+ { t: "+20% to Maximum Quality", k: "fractured" },
+ { t: "+108 to maximum Life", k: "prefix", range: "(100–119)" },
+]} note="tier 2 Life" />
+<Branch when="The prefix is useless">remove it with <Currency slug="omen-of-whittling" /> and a <Currency slug="chaos" /> if it is the lowest mod. If not, the amulet is bricked, which happens often.</Branch>
+</Step>
+<Step title="Slam attributes" icon="exalted">
+Fill quality to 40% again with Adaptive Catalysts, which boost attribute mods. With <Currency slug="omen-of-catalysing-exaltation" /> on, use one <Currency slug="exalted" />. The prefixes are full, so it can only land a suffix.
+<ItemCard rarity="rare" base="Solar Amulet" ilvl={75} implicit={["+13 to Spirit"]} mods={[
+ { t: "+3 to Level of all Melee Skills", k: "fractured", range: "(3)" },
+ { t: "+22 to all Attributes", k: "suffix", range: "(21–22)" },
+ { t: "+49 to Spirit", k: "prefix", range: "(47–50)", tier: 1 },
+ { t: "+20% to Maximum Quality", k: "fractured" },
+ { t: "+108 to maximum Life", k: "prefix", range: "(100–119)" },
+]} note="one suffix left open" />
+</Step>
+<Step title="Turn +3 into +4" icon="reaver-catalyst">
+Apply Reaver Catalysts, which boost Attack mods. Melee skill levels count as an attack mod, and at **34% quality or more** +3 becomes +4. Go to 40%.
+</Step>
+<Step title="Desecrate the last suffix" icon="ancient-collarbone">
+Use an <Currency slug="ancient-collarbone" /> (about 2.5 Divines) and reveal at the Well of Souls. Take Strength, all Elemental Resistances or Rarity. A high resistance roll is also good.
+<Branch when="The reveal is weak">use <Currency slug="omen-of-light" /> with an <Currency slug="annul" /> (about 13 Divines) and desecrate again. The premium mods are a large share of the pool, so one or two retries usually find one.</Branch>
+</Step>
+</CraftFlow>
+
+## The finished item
+<ItemCard rarity="rare" base="Solar Amulet" ilvl={75} quality={40} implicit={["+13 to Spirit"]} mods={[
+ { t: "+4 to Level of all Melee Skills", k: "fractured", range: "(+3 base, quality adds one)" },
+ { t: "+22 to all Attributes", k: "suffix", range: "(21–22)" },
+ { t: "+32 to Strength", k: "desecrated", range: "(31–33)" },
+ { t: "+50 to Spirit", k: "prefix", range: "(47–50)" },
+ { t: "+108 to maximum Life", k: "prefix", range: "(100–119)" },
+ { t: "+20% to Maximum Quality", k: "fractured" },
+]} note="the finished craft" />
+
+## Which side to desecrate
+The order above leaves the desecration for a suffix, where all Resistances, all Attributes and Strength are valuable and hard to slam. You can instead desecrate the prefix for Life and slam the suffixes, but you control less that way.
+
+## Pricing it
+- Search with only the premium mods. Leave out a junk mod or a bricked suffix, or nothing matches.
+- Remove the maximum quality line from the search, and the fractured filter if the in-game shop adds it.
+- Compare the Life and attribute tiers of each listing and undercut a clearly better one by about 50 Divines. A quick sale needs a lower price.
+
+<Callout kind="note" title="Spell amulets">
+A +4 spell skills amulet is made the same way, with caster catalysts for the last quality step. See [4-spell-level Spirit amulet](../spirit-spell-amulet/).
+</Callout>
+
+## Related
+- [Spirit cycling on +3 level amulets](../amulet-spirit-cycling-profit/) for a much cheaper +3 craft.
+
+## References
+- nightbreakpoe, [How to craft +4 Melee skills amulets in PoE 2 1.0](https://youtu.be/v3XNbKY28U4): base and fracture 2:20 to 7:25, Spirit 7:25 to 9:10, Essence of the Breach 12:55 to 15:05, Life and attributes 15:00 to 17:40, +4 and desecration 17:40 to 21:28, pricing 21:30 to 23:15.
+- poe2db: [Essence of the Breach](https://poe2db.tw/us/Essence_of_the_Breach), [Omen of Dextral Crystallisation](https://poe2db.tw/us/Omen_of_Dextral_Crystallisation), [Reaver Catalyst](https://poe2db.tw/us/Reaver_Catalyst), [Ancient Collarbone](https://poe2db.tw/us/Ancient_Collarbone).

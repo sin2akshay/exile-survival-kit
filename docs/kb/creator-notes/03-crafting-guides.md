@@ -118,5 +118,16 @@ Added to the site tablet crafting guide on 2026-12-22.
 ## L. League materials, general crafting guide (2026-12-22)
 Added a "League materials" section and a flow step to `rare-crafting-basics.mdx` and rewrote `crimson-iron-and-forgemarks.mdx`. Facts, prices and source conflicts are in `../crafting-currencies.md`. Open: where each material drops (only "treasury rooms in castles" is stated),  the exact Bloodforged mod lists per item (poe2crafting.com has them; not copied).
 
+## L. +4 melee Spirit amulet (nightbreakpoe v3XNbKY28U4, 24:32, 12-23)
+- Solar Amulet, ilvl 75 (82 opens T1 all Attributes, wanted by warriors). Spell version is the same with caster catalysts [0:00-3:10].
+- Base: unfractured +3 melee, exalt to 4 mods, Fracturing Orb 1/4; unrevealed desecrated mod (after Essence of the Abyss if full) makes it 1/3. ~40 div for a fractured +3 [3:24-7:25].
+- Annul to fracture + 1, chaos spam Spirit (~400 chaos for T1); implicit+explicit >= 50 is enough (auras in multiples of 30); divine 1/4 to hit 50 [7:25-9:10].
+- Desecrate prefix vs suffix: he picks suffix (all res/attributes/strength valuable) [9:10-12:55].
+- Filler suffix (greater exalt), Omen of Dextral Crystallisation + Essence of the Breach: removes it, adds fractured crafted +20% max quality PREFIX (poe2db checked) [13:00-15:05].
+- Flesh Catalyst 40% + Catalysing Exaltation + Perfect Exalt for Life (T2); Sinistral Exaltation added by us, captions unclear which side omen he used. Junk prefix: whittle or bricked. Adaptive Catalyst 40% + Catalysing + Exalt for attributes [15:00-17:40].
+- Reaver Catalyst >=34% makes +3 melee +4; Ancient Collarbone (~2.5 div) suffix; Omen of Light (~13 div) to retry; hit Strength [17:40-21:28].
+- Result: listed 295 (comparable had T1 Life), would price 250-270; cost 80-100 div. Price check without max quality line / fractured filter [21:28-23:15].
+- Site guide: `melee-spirit-amulet.mdx`.
+
 ## H. Not covered (no transcript)
 Lolcohol forgemark daggers, Mattjestic 2-socket gem crafts, GhazzyTV breach minion crafting, SaVeQ minion belt crafts, animeprincess caster crafts. See 00-README for ids. The Vaal-socket gamble from Mattjestic bnM6vFfedGY is in the investing notes.
