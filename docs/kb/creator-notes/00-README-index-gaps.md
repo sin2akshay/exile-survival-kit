@@ -35,6 +35,7 @@ Source: auto transcripts in `D:\Claude\poe2\yt-transcripts\<videoId>.txt` (33 fi
 | F5t722lnsGU | GhazzyTV | 12-18 | Castle league mechanic | farming 7 |
 | tclJRwqDLHM | Vascor | 12-21 | Tablet crafting for profit | crafting I |
 | 76zbAAsFcRI | SaVeQ | 12-22 | Amulet Spirit cycling ("400 div") | crafting K |
+| wMeCSL5KFAg | Explosive Paddle | 12-23 | Castle farming at low army power | farming 10 |
 | v3XNbKY28U4 | nightbreakpoe | 12-23 | +4 melee Spirit amulet | crafting L |
 | laE4-h21Fg4 | XTheFarmerX | 12-22 | +3 Spirit amulet, double fracture essence cycle | crafting K |
 | QBpjmvO_3sw | BawLoch | 12-21 | Irradiated tablet farm and crafting | farming 9, crafting J |

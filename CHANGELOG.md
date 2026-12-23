@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.43.1 (2026-12-23)
+- Castle farming guide: low army power farm (Explosive Paddle) with army setup, Waystone and tablet choices, and one run's sale prices (about 34 Divines in an hour).
+- KB: creator notes farming section 10.
+
 ## 0.43.0 (2026-12-23)
 - New crafting guide: +4 melee skills Spirit amulet (nightbreakpoe): fracture +3 on a Solar Amulet, chaos for Spirit, Essence of the Breach for 40% quality, catalysts for Life, attributes and the +4, then an Ancient Collarbone. Linked from the other amulet guides.
 - KB: creator notes crafting section L.

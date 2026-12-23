@@ -75,3 +75,11 @@ Guide on the site: farming/tablet-farming-irradiated. Maxroll's tablet farming p
 - Where tablets drop [QBpj 05:24-06:35]: Breach (end of unstable breaches and hives, and hive monsters), Abyss (abysses), Temple (Vaal Beacon chest, stack of 3-6 from beacon uniques), Expedition (runic monster markers, ~6 per map, up to 15), Ritual (monsters on altars; no need to finish), Delirium (about 3 in 100 maps).
 - Batch craft after 20-30 maps, not per map [S7Sb 14:20-14:59]. White Ritual tablets list at 8-9c and sell instantly [S7Sb 10:41-11:18].
 
+
+## 10. Castle farming at low army power (Explosive Paddle wMeCSL5KFAg, 27:32, 12-23)
+- Required army power scales down when you bring just enough: 4,348 -> ~1,700 (1,764) -> ~1,200; enemy power shown 6,500 vs required 4,300. 30-50k army scales enemies up fast [00:13-01:04, 05:12, 09:45].
+- Signet castles on T15 (one did not require it); other encampments at T1 and still drop Divine stacks. Shift-click splits stacks [01:04-03:06].
+- Failing a castle: no signet even on reload; re-beckon the warlord. Use 2-4 mod waystones early; 6-mod ran fine at low power. Irradiated tablets with rarity/gold [02:05-02:35, 05:29, 10:23].
+- Beacons come from other castle encounters; one boss failed to drop its signet once (bug). T2 waystones: easier but no Omen of Whittling; "T1 + low power drops more divs" is his own theory, not used on the site [09:28, 20:07-22:03].
+- ~1 h+: ended 34 div (690 chaos = 25 div, +4 div from tablet sales, +5 raw). Chaos prices: spare signets 51/55, Omen of Whittling 108, Auric Gold 61, 4 Sanguine Iron 90, Komaki 16, Eldra 11, Sevira ~10, tablets 50-60 [24:45-26:56].
+- Pinnacle unique seen: Cradle of Blood flask.
