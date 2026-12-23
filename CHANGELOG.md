@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.38.3 (2026-12-23)
+- Factions page: the Supplies badge on building pictures is smaller and sits a little below the name plate.
+
 ## 0.38.2 (2026-12-23)
 - Castle map: castle names and numbers stay readable at every zoom, on phones too. The legend is now a fold-away panel inside the map. A beamed castle's hover card says why it is a strike target.
 - Castle map: "Under attack" and "Fresh captures" now show how many castles match, bring them into view and dim the rest, and say so when there are none. An attacked castle is always marked.
