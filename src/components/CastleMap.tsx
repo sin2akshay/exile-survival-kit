@@ -39,7 +39,7 @@ export default function CastleMap({ base, art, guide }: Props) {
   const [now, setNow] = useState<{ data: Castle[]; meta: { last_update: string; fetched?: string } } | null>(null);
   const [hist, setHist] = useState<Hist | null>(null);
   const [live, setLive] = useState(false);
-  const [ov, setOv] = useState<Record<OvKey, boolean>>({ strength: false, front: true, fresh: false, attack: true });
+  const [ov, setOv] = useState<Record<OvKey, boolean>>({ strength: false, front: true, fresh: false, attack: false });
   const [me, setMe] = useState<Faction | null>(null);
   const [fac, setFac] = useState<Faction | null>(null);
   const [sel, setSel] = useState<number | null>(null);
@@ -52,6 +52,9 @@ export default function CastleMap({ base, art, guide }: Props) {
   const [scene, setScene] = useState<{ pos: Map<number, number[]>; style: Map<number, string> } | null>(null);
   const [cuts, setCuts] = useState<Cuts | null>(null);
   const [win, setWin] = useState<24 | 168>(24);
+  const [key, setKey] = useState(false);   // the legend inside the map: open on a first desktop visit, then as the visitor left it
+  useEffect(() => { const s = localStorage.getItem("cm-key"); setKey(s ? s === "1" : window.innerWidth >= 700); }, []);
+  const flipKey = () => { localStorage.setItem("cm-key", key ? "0" : "1"); setKey(!key); };
   const [view, setView] = useState({ k: 1, x: 0, y: 0 });
   const [pxu, setPxu] = useState(7);
   const [narrow, setNarrow] = useState(false);
@@ -59,7 +62,7 @@ export default function CastleMap({ base, art, guide }: Props) {
   vbw.current = narrow ? H : W;
   const hover = useRef<{ i: number; t: ReturnType<typeof setTimeout> } | null>(null);
   const hoverOff = () => { if (hover.current) clearTimeout(hover.current.t); hover.current = null; setTip(null); };
-  useEffect(() => { const f = () => { const n = window.innerWidth < 700; setNarrow(n); const w = svgRef.current?.getBoundingClientRect().width; if (w) setPxu(w / (n ? H : W)); }; f(); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f); }, []);
+  useEffect(() => { const f = () => { const n = window.innerWidth < 700; setNarrow(n); const w = svgRef.current?.getBoundingClientRect().width; if (w) setPxu(w / (n ? H : W)); }; f(); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f); }, [!!now]);
   const svgRef = useRef<SVGSVGElement>(null);
   const drag = useRef<{ pts: Map<number, [number, number]>; moved: number; d0: number; v0: typeof view } | null>(null);
 
@@ -194,8 +197,34 @@ export default function CastleMap({ base, art, guide }: Props) {
   const hostile = (c: Castle) => g.nb(c).filter((n) => n.faction !== c.faction).length;
   const attacked = cs.filter((c) => c.flags?.UnderAttack);
   const updMin = Math.round((Date.now() - Date.parse(now.meta.fetched ?? now.meta.last_update)) / 60000);
+  const freshCaps = cs.filter((c) => hoursSince(c.captured, clock) < 24);
+  // "Under attack" and "Fresh captures" also pick castles out: bring them into view, dim the rest, and say so when there are none.
+  const picked = [...(ov.attack ? attacked : []), ...(ov.fresh ? freshCaps : [])];
+  const focus = picked.length ? new Set(picked.map((c) => c.index)) : null;
+  const age = live ? `data from ${updMin} min ago` : "sample snapshot";
+  const notes = [
+    ov.attack && (attacked.length ? `${attacked.length} castle${attacked.length > 1 ? "s" : ""} under attack` : `No castle is under attack right now (${age})`),
+    ov.fresh && (freshCaps.length ? `${freshCaps.length} castle${freshCaps.length > 1 ? "s" : ""} captured in the last 24 hours` : `No castle changed hands in the last 24 hours (${age})`),
+  ].filter(Boolean) as string[];
+  const fitTo = (ids: number[], maxK = 3) => {
+    const ps = ids.map((i) => pos.get(i)!).filter(Boolean);
+    if (!ps.length) return;
+    const x0 = Math.min(...ps.map((p) => p[0])), x1 = Math.max(...ps.map((p) => p[0])), y0 = Math.min(...ps.map((p) => p[1])), y1 = Math.max(...ps.map((p) => p[1]));
+    const k = Math.max(vbw.current / W, Math.min(maxK, vbw.current / (x1 - x0 + 30), H / (y1 - y0 + 30)));
+    setView(clampView({ k, x: W / 2 - k * (x0 + x1) / 2, y: H / 2 - k * (y0 + y1) / 2 }));
+  };
+  const toggle = (k: OvKey) => {
+    const on = !ov[k];
+    setOv({ ...ov, [k]: on });
+    if (on && k === "attack") fitTo(attacked.map((c) => c.index));
+    if (on && k === "fresh") fitTo(freshCaps.map((c) => c.index));
+  };
   const targets = me ? strikeTargets(g, cs, me) : [];
   const targetSet = new Set(targets.slice(0, 8).map((t) => t.c.index));
+  const why = (c: Castle) => {
+    const t = targets.slice(0, 8).find((x) => x.c.index === c.index);
+    return t ? `Strike target for ${me}: ${Math.round(c.relative_strength * 100)}% strength, next to ${t.links} ${me} castle${t.links > 1 ? "s" : ""}` : "";
+  };
   const mine = me ? exposed(g, cs, me) : [];
   const fallbackTargets = cs.filter((c) => hostile(c) > 0).sort((a, b) => softness(b) - softness(a)).slice(0, 6).map((c) => ({ c, links: hostile(c) }));
   const strike = (me ? targets : fallbackTargets).slice(0, 6);
@@ -244,7 +273,7 @@ export default function CastleMap({ base, art, guide }: Props) {
       <section class="cm-bleed">
         <div class="cm-bar">
           <div class="cm-chips" role="group" aria-label="Map overlays">
-            {OV.map(([k, n]) => <button class={`chip ${ov[k] ? "on" : ""}`} aria-pressed={ov[k]} onClick={() => setOv({ ...ov, [k]: !ov[k] })}>{n}</button>)}
+            {OV.map(([k, n]) => <button class={`chip ${ov[k] ? "on" : ""}`} aria-pressed={ov[k]} onClick={() => toggle(k)}>{n}{k === "attack" ? ` ${attacked.length}` : k === "fresh" ? ` ${freshCaps.length}` : ""}</button>)}
           </div>
           <div class="cm-mode" role="group" aria-label="View">
             <button class={mode === "scene" ? "on" : ""} aria-pressed={mode === "scene"} disabled={!scene} onClick={() => setMode("scene")}>3D view</button>
@@ -260,6 +289,7 @@ export default function CastleMap({ base, art, guide }: Props) {
           <div class="cm-meta">{cs.length} castles · {attacked.length} under attack · {live ? `updated ${updMin} min ago` : "sample snapshot"}</div>
         </div>
         <div class="cm-map" onMouseLeave={hoverOff}>
+          {notes.length > 0 && <p class="cm-note" role="status">{notes.join(" · ")}</p>}
           <svg ref={svgRef} viewBox={narrow ? `${(W - H) / 2} 0 ${H} ${H}` : `0 0 ${W} ${H}`} role="img" aria-label="Map of the castles, coloured by faction"
             onPointerDown={down as any} onPointerMove={move as any} onPointerUp={up as any} onPointerCancel={up as any} onClick={(e: any) => { if (!narrow) return; tapNearest(e); }} onDblClick={(e: any) => { const [x, y] = toSvg(e); zoomAt(x, y, 1.8); }}>
             <defs><linearGradient id="cmbeam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff3c0" stop-opacity=".55" /><stop offset=".35" stop-color="#ffd860" stop-opacity=".3" /><stop offset="1" stop-color="#ffd860" stop-opacity="0" /></linearGradient><radialGradient id="cmfoot"><stop offset="0" stop-color="#fff0b0" stop-opacity=".85" /><stop offset=".55" stop-color="#ffd050" stop-opacity=".4" /><stop offset="1" stop-color="#ffd050" stop-opacity="0" /></radialGradient><linearGradient id="cmflg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e8420c" /><stop offset=".55" stop-color="#ff9a28" /><stop offset="1" stop-color="#ffe9a0" /></linearGradient><path id="cmflame" d="M.5 1C.15 .95 .05 .65 .2 .4C.28 .55 .38 .55 .42 .35C.45 .2 .4 .1 .5 0C.62 .12 .62 .3 .72 .42C.85 .6 .85 .95 .5 1Z" /><radialGradient id="cmfire"><stop offset="0" stop-color="#ffd27a" stop-opacity=".95" /><stop offset=".35" stop-color="#ff8a2a" stop-opacity=".55" /><stop offset="1" stop-color="#ff5a10" stop-opacity="0" /></radialGradient><filter id="cmglow"><feGaussianBlur stdDeviation="1.2" /></filter><radialGradient id="cmvig" cx="50%" cy="50%" r="75%"><stop offset="55%" stop-color="#000" stop-opacity="0" /><stop offset="100%" stop-color="#000" stop-opacity=".65" /></radialGradient></defs>
@@ -281,7 +311,7 @@ export default function CastleMap({ base, art, guide }: Props) {
               }))}
               {sceneOn && [...cs].sort((a, b) => geo(a).org[1] - geo(b).org[1]).map((c) => {
                 const G = geo(c); if (!G.it) return null;
-                const dim = (fac && c.faction !== fac) || (hit && !hit.has(c.index));
+                const dim = (fac && c.faction !== fac) || (hit && !hit.has(c.index)) || (focus && !focus.has(c.index));
                 const glowOp = 0.42 * Math.min(1, Math.max(0.3, (3.2 - view.k) / 1.6));
                 return <g key={c.index} opacity={dim ? 0.18 : 1} pointer-events="none">
                   <circle cx={G.org[0]} cy={G.org[1] - 0.2 * G.wu} r={0.8 * G.wu} fill="url(#cmfire)" opacity={glowOp} />
@@ -295,15 +325,15 @@ export default function CastleMap({ base, art, guide }: Props) {
               {sceneOn && [...targetSet].map((i) => {
                 const c = g.by.get(i); if (!c) return null;
                 const G = geo(c); if (!G.it) return null;
-                const w = G.wu, x = G.node[0], y = G.node[1], dim = (fac && c.faction !== fac) || (hit && !hit.has(i));
-                return <g key={`beam${i}`} class="cm-beam" opacity={dim ? 0.18 : 1} pointer-events="none">
+                const w = G.wu, x = G.node[0], y = G.node[1], dim = (fac && c.faction !== fac) || (hit && !hit.has(i)) || (focus && !focus.has(i));
+                return <g key={`beam${i}`} class="cm-beam" opacity={dim ? 0.18 : Math.min(1, Math.max(0.35, (4.5 - view.k) / 2.5))} pointer-events="none">
                   <ellipse cx={x} cy={y - 0.04 * w} rx={0.66 * w} ry={0.27 * w} fill="url(#cmfoot)" />
                   <path d={`M${x - 0.3 * w} ${y}L${x - 0.07 * w} ${y - 2.1 * w}h${0.14 * w}L${x + 0.3 * w} ${y}Z`} fill="url(#cmbeam)" />
                   <path d={`M${x - 0.07 * w} ${y}L${x - 0.015 * w} ${y - 2.3 * w}h${0.03 * w}L${x + 0.07 * w} ${y}Z`} fill="url(#cmbeam)" />
                 </g>;
               })}
               {cs.map((c) => {
-                const G = geo(c), p = G.node, h = hoursSince(c.captured, clock), dim = (fac && c.faction !== fac) || (hit && !hit.has(c.index)), found = !!hit && hit.has(c.index);
+                const G = geo(c), p = G.node, h = hoursSince(c.captured, clock), dim = (fac && c.faction !== fac) || (hit && !hit.has(c.index)) || (focus && !focus.has(c.index)), found = !!hit && hit.has(c.index);
                 const sc = mode === "scene";
                 const k = sc ? 1 : 0.92 + Math.min(0.3, Math.log10(1 + c.commanders) * 0.13), r = 3.9, a = c.relative_strength * Math.PI * 2, hue = Math.round(120 * (1 - softness(c)));
                 const tg = targetSet.has(c.index), mineHere = me && c.faction === me;
@@ -324,7 +354,7 @@ export default function CastleMap({ base, art, guide }: Props) {
                     <circle cy={cy} r={sc ? (0.5 * wu) / s : 4.4} fill="transparent" />
                     <g transform={sc ? `translate(0 ${cy}) scale(${ring})` : undefined}>
                       {ov.fresh && !sc && h < 24 && <circle r="6.6" fill="#ffd9a0" opacity={0.18 + 0.5 * (1 - h / 24)} filter="url(#cmglow)" />}
-                      {ov.attack && c.flags?.UnderAttack && <circle class="ping" r="4" fill="none" stroke="#ff8a3a" stroke-width=".6" />}
+                      {c.flags?.UnderAttack && <circle class="ping" r="4" fill="none" stroke="#ff8a3a" stroke-width=".6" />}
                       {found && <circle class="ping" r="5.4" fill="none" stroke="#fff4c8" stroke-width=".8" />}
                       {found && <circle r="4.6" fill="none" stroke="#ffd36a" stroke-width=".7" />}
                       {tg && !sc && <circle r="6.2" fill="none" stroke="#ffe08a" stroke-width=".7" stroke-dasharray="1.6 1.2" class="spin" />}
@@ -344,7 +374,7 @@ export default function CastleMap({ base, art, guide }: Props) {
                         <image href={`${art}/castle.webp`} x="-3.5" y="-3.5" width="7" height="7" />
                         <image class="hov" href={`${art}/castle-hover.webp`} x="-3.5" y="-3.5" width="7" height="7" />
                       </>}
-                      {showLbl && <text y={sc ? 8.6 : 6.4} text-anchor="middle" class={sc ? "lbl lbl3" : "lbl"}>{view.k >= 2.2 && nm(c.index) ? nm(c.index) : c.index}</text>}
+                      {showLbl && <text y={sc ? (narrow ? 15 : 19) / (s * view.k * pxu) : 6.4} text-anchor="middle" class="lbl" style={sc ? `font-size:${(narrow ? 12 : 15) / (s * view.k * pxu)}px;stroke-width:${4 / (s * view.k * pxu)}px` : undefined}>{view.k >= 2.2 && nm(c.index) ? nm(c.index) : c.index}</text>}
                     </g>
                   </g>
                 );
@@ -352,6 +382,20 @@ export default function CastleMap({ base, art, guide }: Props) {
             </g>
             <rect width={W} height={H} fill="url(#cmvig)" pointer-events="none" />
           </svg>
+          <div class={`cm-key ${key ? "open" : ""}`}>
+            {key && <ul id="cm-keylist">
+              {(["Maraketh", "Ezomyte", "Karui"] as Faction[]).map((f) => <li key={f}><i class="dot" style={`background:${COL[f]}`} />{f} <b>{cs.filter((c) => c.faction === f).length}</b></li>)}
+              <li><i class="road" />Road between castles</li>
+              {ov.front && <li><i class="front" />Frontline: two factions meet</li>}
+              {me && <li><i class={mode === "scene" ? "beam" : "gring"} />{mode === "scene" ? "Gold beam" : "Gold ring"}: strike target for {me}</li>}
+              <li><i class="attack" />Under attack</li>
+              {ov.fresh && <li><i class="fresh" />Captured in the last 24 hours</li>}
+              {ov.strength && <li><i class="gauge" />Strength (green soft, red strong)</li>}
+              {!me && <li class="tipline">Press "I fight for" below to see strike targets.</li>}
+              <li class="tipline">{narrow ? "Pinch to zoom, drag to move, tap a castle" : "Scroll to zoom, drag to move, click a castle"}</li>
+            </ul>}
+            <button onClick={flipKey} aria-expanded={key} aria-controls="cm-keylist">Legend {key ? "▾" : "▴"}</button>
+          </div>
           <div class="cm-zoom">
             <button aria-label="Zoom in" title="Zoom in" onClick={() => zoomAt(W / 2, H / 2, 1.4)}>+</button>
             <button aria-label="Zoom out" title="Zoom out" onClick={() => zoomAt(W / 2, H / 2, 1 / 1.4)}>−</button>
@@ -365,8 +409,7 @@ export default function CastleMap({ base, art, guide }: Props) {
               <rect x={((W - vbw.current) / 2 - view.x) / view.k} y={-view.y / view.k} width={vbw.current / view.k} height={H / view.k} fill="#fff" fill-opacity=".08" stroke="#ffe9a8" stroke-width="1.6" />
             </svg>
           )}
-          <p class="cm-hint">Scroll or pinch to zoom, drag to pan, click a castle for details</p>
-          {tip && g.by.get(tip.i) && <Tip c={g.by.get(tip.i)!} x={tip.x} y={tip.y} clock={clock} hostile={hostile(g.by.get(tip.i)!)} />}
+          {tip && g.by.get(tip.i) && <Tip c={g.by.get(tip.i)!} x={tip.x} y={tip.y} clock={clock} hostile={hostile(g.by.get(tip.i)!)} why={why(g.by.get(tip.i)!)} />}
           {selC && (
             <div class="cm-det">
               <button class="x" aria-label="Close" onClick={() => setSel(null)}>×</button>
@@ -375,13 +418,13 @@ export default function CastleMap({ base, art, guide }: Props) {
               <div class="meter"><i style={`width:${selC.relative_strength * 100}%;background:hsl(${Math.round(120 * (1 - softness(selC)))} 70% 42%)`} /><span>{Math.round(selC.relative_strength * 100)}% strength</span></div>
               <p>Commanders <b>{selC.commanders}</b> · held <b>{ago(hoursSince(selC.captured, clock))}</b></p>
               <p>Linked to {g.nb(selC).map((n) => <button class="lnk" style={`color:${COL[n.faction]}`} onClick={() => setSel(n.index)}>#{n.index}</button>)}</p>
+              {why(selC) && <p class="why">{why(selC)}</p>}
               <p class="read">{verdict(selC, hostile(selC), clock)}</p>
               {hist?.castles[selC.index]?.flips ? <p class="mute">{hist.castles[selC.index].flips} captures recorded since tracking began</p> : null}
               <p><a href={guide}>Castle farming guide →</a></p>
             </div>
           )}
         </div>
-        <div class="cm-legend"><span><i style="background:#e0b341" />Maraketh {cs.filter((c) => c.faction === "Maraketh").length}</span><span><i style="background:#5b9fe0" />Ezomyte {cs.filter((c) => c.faction === "Ezomyte").length}</span><span><i style="background:#4fbf6a" />Karui {cs.filter((c) => c.faction === "Karui").length}</span><span class="g"><i />Gauge: strength (green soft, red strong)</span><span class="f"><i />Red dashes: two factions meet</span>{me && <span class={mode === "scene" ? "b" : "t"}><i />{mode === "scene" ? "Gold beam" : "Gold ring"}: strike target for {me}</span>}</div>
       </section>
 
       <CastleBoard cs={cs} g={g} clock={clock} art={art} me={me} sel={sel} onShow={showOnMap} />
@@ -401,7 +444,7 @@ function verdict(c: Castle, hostile: number, clock: number) {
   return `Moderate garrison. ${hostile ? `${hostile} hostile link${hostile > 1 ? "s" : ""}, so it sees fighting.` : "Safe behind its own lines."}`;
 }
 
-function Tip({ c, x, y, clock, hostile }: { c: Castle; x: number; y: number; clock: number; hostile: number }) {
+function Tip({ c, x, y, clock, hostile, why }: { c: Castle; x: number; y: number; clock: number; hostile: number; why: string }) {
   // keep the whole card inside the map and on screen: open left of or above the pointer when there is no room
   const box = useRef<HTMLDivElement>(null);
   const [at, setAt] = useState<[number, number, boolean]>([x + 14, y + 14, false]);
@@ -423,6 +466,7 @@ function Tip({ c, x, y, clock, hostile }: { c: Castle; x: number; y: number; clo
       <div class="sep" />
       <p>Strength <b>{Math.round(c.relative_strength * 100)}%</b> · held <b>{ago(hoursSince(c.captured, clock))}</b></p>
       <p>Hostile links <b class={hostile ? "bad" : "good"}>{hostile}</b></p>
+      {why && <p class="why">{why}</p>}
       {c.flags?.UnderAttack && <p class="bad">Under attack</p>}
       {c.flags?.BloodMoon && <p class="bad">Blood Moon</p>}
     </div>

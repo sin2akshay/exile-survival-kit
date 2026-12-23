@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.38.2 (2026-12-23)
+- Castle map: castle names and numbers stay readable at every zoom, on phones too. The legend is now a fold-away panel inside the map. A beamed castle's hover card says why it is a strike target.
+- Castle map: "Under attack" and "Fresh captures" now show how many castles match, bring them into view and dim the rest, and say so when there are none. An attacked castle is always marked.
+
 ## 0.38.1 (2026-12-23)
 - Factions page: troop cards use the tall portraits from the game's hire window instead of the round icons, and the Maraketh and Karui building cards show them too.
 - The game's icons for Supplies, Gold, Power and Jade in the totals table, on cards and in the text.
