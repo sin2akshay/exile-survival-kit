@@ -131,3 +131,5 @@
 .fx-u.other header{background:linear-gradient(90deg,#0d0b0a,color-mix(in srgb,var(--c) 26%,#111) 50%,#0d0b0a)}
 .fx-u header .marks{grid-column:1;justify-self:start}
 .fx-u header h4,.fx-u.other header h4{grid-column:2;background:none;border:0;padding:0}
+/* Maraketh and Karui have no building pictures: a wide crop of the troop's portrait fills the frame */
+.fx-b .art.crop .shot{width:100%;height:100%;margin:0;object-fit:cover;object-position:50% 18%}

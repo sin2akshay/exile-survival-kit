@@ -9,3 +9,8 @@ Data: `src/data/factions.json` (`python3 -I scripts/kb/build_factions.py`).
 - **Factions you can't join:** `src/data/other-troops.json`: 18 no-faction, 12 Sanguar, 5 Twilight Order (enemy only). Stats from poe2db's league page, campaign recruit spots from PoExile. Outpost price is the list price; 1.0.0c halved endgame Gold, so what the game charges is not verified.
 - **Open:** building pictures and window layout for Maraketh and Karui (only Ezomyte seen).
 - poe2wiki opens in the built-in browser on Akshay's PC; curl gets 403.
+
+## Building pictures (Maraketh, Karui)
+poe2db and poe2wiki have none (checked 23 Dec 2026). wikily.gg has in-game building art (256x149) on each building page
+(`wikily.gg/path-of-exile-2/conquerors/<building>`), but its terms of service forbid copying its images, so they are not used
+unless Akshay decides otherwise. Until then the cards show a wide crop of the troop portrait.

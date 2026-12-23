@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.40.2 (2026-12-23)
+- Factions page: Maraketh and Karui building cards fill the picture frame with a wide crop of the troop's portrait.
+
 ## 0.40.1 (2026-12-23)
 - Factions page: the name bar on troop cards now runs the full card width with the type icons inside it, and the name centred.
 

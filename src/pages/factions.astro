@@ -156,7 +156,7 @@ const portrait = (f: string, name: string | null) => {
                       return (
                         <article class:list={["fx-b", { linked }]} title={b.needs ? `Needs ${b.needs}` : undefined}>
                           <h4>{name}</h4>
-                          <div class:list={["art", { plain: f !== "Ezomyte" }]}>
+                          <div class:list={["art", { plain: f !== "Ezomyte", crop: f !== "Ezomyte" && face }]}>
                             {f === "Ezomyte"
                               ? <img class="shot" src={img(`build/${slug(name)}.webp`)} alt="" loading="lazy" width="186" height="80" />
                               : <img class="shot" src={face ? img(face) : medal(f)} alt="" loading="lazy" width="61" height="80" />}
