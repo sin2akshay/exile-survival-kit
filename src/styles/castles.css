@@ -46,7 +46,7 @@
 .cm-det .x{position:absolute;top:.3rem;right:.5rem;background:none;border:0;color:var(--mutec);font-size:1.3rem}.cm-det .read{border-top:1px solid #4a3a24;padding-top:.5rem;color:var(--ink);font-style:italic}
 .cm .lnk{background:none;border:0;padding:0 .3rem;font:inherit;text-decoration:underline;cursor:pointer}
 .meter{position:relative;height:18px;background:#1b150e;border:1px solid #3a2e21;margin:.4rem 0}.meter i{position:absolute;inset:0 auto 0 0}.meter span{position:relative;display:block;text-align:center;font-size:.78rem;line-height:16px;text-shadow:0 1px 2px #000}
-.cm-tip{position:absolute;z-index:6;pointer-events:none;min-width:200px;background:linear-gradient(#17120c,#0a0806f2);border:1px solid var(--gilt);box-shadow:0 6px 24px #000;padding:.5rem .75rem;font-size:.85rem}
+.cm-tip{position:absolute;z-index:6;width:max-content;max-width:min(280px,90%);pointer-events:none;min-width:200px;background:linear-gradient(#17120c,#0a0806f2);border:1px solid var(--gilt);box-shadow:0 6px 24px #000;padding:.5rem .75rem;font-size:.85rem}
 .cm-tip h3{margin:0;font:600 .95rem Georgia,serif;text-align:center;letter-spacing:.05em}.cm-tip .sub{text-align:center;color:var(--mutec);font-size:.78rem;border-top:1px solid #4a3a24;margin:.25rem 0;padding-top:.25rem}.cm-tip p{margin:.1rem 0}.cm-tip b{color:#9a9aff}
 
 /* insights */
@@ -108,6 +108,13 @@
 .cm-timber{filter:brightness(1.12) drop-shadow(0 0 .25px #d09048)}
 .cm-zoom button{display:flex;align-items:center;justify-content:center}
 @media(max-width:699px){.cm-zoom{left:.4rem;top:.4rem;gap:.2rem}.cm-zoom button{width:1.8rem;height:1.8rem}}
+/* strike targets in the rendered view: a soft gold beam rising from the castle */
+.cm-beam{mix-blend-mode:screen;animation:cmbm 2.6s ease-in-out infinite alternate}
+@keyframes cmbm{from{filter:brightness(.8)}to{filter:brightness(1.2)}}
+@media (prefers-reduced-motion:reduce){.cm-beam{animation:none}}
+.cm-legend .b i{background:linear-gradient(0deg,#ffe79a,#ffd86000);border-radius:0;width:5px;height:14px;vertical-align:-2px}
+.cm-map .cm-mini{position:absolute;right:.6rem;bottom:.6rem;width:clamp(150px,17%,260px);height:auto;aspect-ratio:200/112;border:1px solid #6b5630;box-shadow:0 0 0 2px #0c0a07,0 4px 18px #000;cursor:crosshair;touch-action:none;z-index:4;opacity:.94}
+@media(max-width:699px){.cm-map .cm-mini{width:112px;top:.4rem;bottom:auto;right:.4rem}}
 /* phones: the map comes first on the page, controls under it */
 @media(max-width:699px){
 .cm-bleed{display:flex;flex-direction:column}
