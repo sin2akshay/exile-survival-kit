@@ -27,4 +27,4 @@ Update 2026-12-23 (about 09:28 UTC): Akshay sent the whole Ezomyte list (32 cast
 - Freshly captured castles fit a start of 100%.
 - Castles with no enemy neighbour heal faster the more commanders they have (about +0.05 points an hour each), but many border castles with commanders show no such boost. Unsettled; not claimed on the page.
 - The same +0.5 / -1 rule is on poe2wiki. Mark of Silas drain rate: not known (poe2db gives the item text only).
-
+- Item rarity: about 1% per castle the faction holds, after the faction questline (player reports via poexile.com/factions/guide/take-a-castle/; panel showed 33% at 33 castles). Holder gets more (said on stage before release, amount unknown). "Smaller factions get relatively more" is from conquestcapped.com without a source. A holder's rarity bonus screenshot would settle the holder amount.

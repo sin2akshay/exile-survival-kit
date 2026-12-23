@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.42.1 (2026-12-23)
+- Castles: the item rarity bonus is explained under "How castle power works". Factions: the smaller-faction bonus is now marked unconfirmed.
+
 ## 0.42.0 (2026-12-23)
 - Castles: a section at the bottom explains how castle power regrows and decays, with a table by number of enemy neighbours.
 
