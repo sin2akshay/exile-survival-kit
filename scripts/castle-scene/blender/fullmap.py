@@ -208,6 +208,60 @@ bpy.data.objects.remove(flat)
 for m in masters.values():
     m.hide_render = True; m.hide_viewport = True
 
+# ---------- CUTOUTS=1: render every castle model alone on a transparent background ----------
+if os.environ.get("CUTOUTS"):
+    keep = set(masters.values())
+    for o in list(sc.objects):
+        if o not in keep and o.type != "CAMERA":
+            o.hide_render = True
+    outdir = os.environ.get("CUTDIR", "/tmp/cut"); os.makedirs(outdir, exist_ok=True)
+    OS = float(os.environ.get("CUTOS", "84")); RES = int(os.environ.get("CUTRES", "720"))
+    CS = 1.4   # model scale used for the cut-outs; the page scales relative to this
+    w = bpy.data.worlds.new("wc"); sc.world = w; w.use_nodes = True
+    bg = w.node_tree.nodes["Background"]
+    bg.inputs["Color"].default_value = (0.42, 0.5, 0.58, 1); bg.inputs["Strength"].default_value = float(os.environ.get("SKY", "0.6"))
+    bpy.ops.object.light_add(type="SUN"); sun = bpy.context.active_object
+    sun.rotation_euler = (math.radians(40), 0, math.radians(35)); sun.data.energy = float(os.environ.get("SUN", "1.9"))
+    sun.data.color = (1.0, 0.94, 0.84); sun.data.angle = math.radians(14)
+    V.sc.view_settings.exposure = float(os.environ.get("EXPO", "-0.4"))
+    bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 0, 0)); catcher = bpy.context.active_object
+    catcher.is_shadow_catcher = True
+    bpy.ops.object.camera_add(); cam = bpy.context.active_object
+    cam.data.type = "ORTHO"; cam.rotation_euler = (math.radians(90 - ELEV), 0, 0)
+    ctr = Vector((0, 0, 9)); back = Vector((0, -math.cos(math.radians(ELEV)), math.sin(math.radians(ELEV))))
+    cam.location = ctr + back * 900; cam.data.ortho_scale = OS; cam.data.clip_end = 3000; sc.camera = cam
+    sc.render.resolution_x = RES; sc.render.resolution_y = RES
+    sc.render.film_transparent = True
+    sc.cycles.samples = int(os.environ.get("CUTSPP", "96")); sc.cycles.use_denoising = True
+    sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_mode = "RGBA"
+    # braziers with real flames around the castle (emissive), plus the warm castle light
+    fm = bpy.data.materials.new("flame"); fm.use_nodes = True
+    nt = fm.node_tree; [nt.nodes.remove(n) for n in list(nt.nodes)]
+    em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (1.0, 0.3, 0.04, 1); em.inputs["Strength"].default_value = 3.2
+    outn = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(em.outputs[0], outn.inputs[0])
+    flames = []
+    for i, (ax, ay, sz) in enumerate([(-20, -8, 1.0), (21, -10, 0.9), (-13, 15, 1.1), (15, 14, 0.9), (-24, 6, 0.8), (0, -22, 1.0)]):
+        bpy.ops.mesh.primitive_cone_add(vertices=14, radius1=1.5 * sz, radius2=0.0, depth=5.2 * sz, location=(ax, ay, 3.8 * sz + 1.2))
+        f = bpy.context.active_object; f.data.materials.append(fm); flames.append(f)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=1.3 * sz, depth=1.2, location=(ax, ay, 0.6))
+        b = bpy.context.active_object; b.data.materials.append(V.solid("brazier", (0.07, 0.06, 0.05, 1), 0.9)); flames.append(b)
+        bpy.ops.object.light_add(type="POINT", location=(ax, ay, 3.0)); L = bpy.context.active_object
+        L.data.energy = 900; L.data.color = (1, 0.5, 0.16); L.data.shadow_soft_size = 0.6; flames.append(L)
+    bpy.ops.object.light_add(type="POINT", location=(0, -10, 14)); cl = bpy.context.active_object
+    cl.data.energy = float(os.environ.get("CASTLIGHT", "5000")); cl.data.color = (1, 0.55, 0.22); cl.data.shadow_soft_size = 9
+    names = os.environ.get("CUTONLY", "").split(",") if os.environ.get("CUTONLY") else list(masters)
+    oss = {}
+    for nme in names:
+        m = masters[nme]
+        cam.data.ortho_scale = oss[nme] = OS * (1.55 if nme.startswith("timber") else 1.0)   # the timber keep is tall and leans
+        m.hide_render = False; m.hide_viewport = False
+        m.location = (0, 0, 0); m.rotation_euler = (0, 0, 0); m.scale = (CS, CS, CS)
+        sc.render.filepath = f"{outdir}/{nme}.png"
+        bpy.ops.render.render(write_still=True); lap(f"cutout {nme}")
+        m.hide_render = True; m.hide_viewport = True
+    json.dump({"os": OS, "oss": oss, "res": RES, "cs": CS, "elev": ELEV}, open(f"{outdir}/cutouts.json", "w"))
+    lap("cutouts done"); sys.exit(0)
+
 def build_prop(fn, *a):
     before = set(sc.objects)
     fn(*a)
@@ -258,6 +312,8 @@ for k, (cx, cy) in pos.items():
     if any(abs(cx - qx) < 60 and abs(cy - qy) < 70 for j, (qx, qy) in pos.items() if j != k):
         s *= 0.82
     o.scale = (-s if k % 2 else s, s, s)
+    if os.environ.get("NOCASTLES"):
+        o.hide_render = True   # the page draws the castles as sprites over this terrain
     placed[k] = (cx, cy, z)
     bpy.ops.object.light_add(type="POINT", location=(cx, cy - 10, z + 14))
     L = bpy.context.active_object; L.data.energy = float(os.environ.get('CASTLIGHT', '5000')); L.data.color = (1, 0.55, 0.22); L.data.shadow_soft_size = 9

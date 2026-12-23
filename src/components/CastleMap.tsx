@@ -32,7 +32,8 @@ function layout(cs: Castle[]) {
   return pos;
 }
 
-const FLAMES: [number, number, number][] = [[-1.3, 0.2, 0.5], [1.2, 0.1, 0.45], [-0.3, 0.8, 0.55], [0.7, -0.7, 0.4], [-1.0, -0.7, 0.42], [0.1, -1.1, 0.35]];
+type Cuts = { upm: number; cs: number; items: Record<string, { w: number; h: number; ox: number; oy: number; body: number; mpp: number }> };
+const CSC = (i: number) => 1.34 + ((i * 13) % 7) * 0.035;   // per-castle model scale used in the render
 
 export default function CastleMap({ base, art, guide }: Props) {
   const [now, setNow] = useState<{ data: Castle[]; meta: { last_update: string; fetched?: string } } | null>(null);
@@ -49,6 +50,7 @@ export default function CastleMap({ base, art, guide }: Props) {
   const [lf, setLf] = useState<Faction | null>(null);
   const [mode, setMode] = useState<"map" | "scene">("map");
   const [scene, setScene] = useState<{ pos: Map<number, number[]>; style: Map<number, string> } | null>(null);
+  const [cuts, setCuts] = useState<Cuts | null>(null);
   const [win, setWin] = useState<24 | 168>(24);
   const [view, setView] = useState({ k: 1, x: 0, y: 0 });
   const [pxu, setPxu] = useState(7);
@@ -69,12 +71,32 @@ export default function CastleMap({ base, art, guide }: Props) {
       setScene({ pos, style }); setMode("scene");
     }).catch(() => {});
   }, []);
+  useEffect(() => { fetch(`${art}/scene/cut/cuts.json`).then((r) => { if (!r.ok) throw 0; return r.json(); }).then(setCuts).catch(() => {}); }, []);
   const pick = (f: Faction | null) => { setMe(f); try { f ? localStorage.setItem("ck-castle-faction", f) : localStorage.removeItem("ck-castle-faction"); } catch {} };
 
   const cs = now?.data ?? [];
   const g = useMemo(() => graph(cs), [now]);
   const flatPos = useMemo(() => (cs.length ? layout(cs) : new Map<number, number[]>()), [now]);
   const pos = mode === "scene" && scene ? scene.pos : flatPos;
+  const sceneOn = mode === "scene" && !!scene && !!cuts;
+  const nnU = useMemo(() => {
+    const m = new Map<number, number>();
+    for (const c of cs) { const p = pos.get(c.index); if (!p) continue; let d = 1e9; for (const o of cs) { if (o.index === c.index) continue; const q = pos.get(o.index); if (q) d = Math.min(d, Math.hypot(p[0] - q[0], p[1] - q[1])); } m.set(c.index, d); }
+    return m;
+  }, [now, mode, scene]);
+  // Where a castle sprite and its node go. Sprites are big on the whole map and ease to natural size when zoomed in; the node sits at the castle's foot.
+  const geo = (c: Castle) => {
+    const p = pos.get(c.index)!;
+    const it = sceneOn ? cuts!.items[`${scene!.style.get(c.index)}${(c.index * 7) % 3}`] : null;
+    if (!it || !cuts) return { p, org: p, node: p, wu: 0, upx: 0, it: null as null | Cuts["items"][string] };
+    const upx0 = it.mpp * cuts.upm * (CSC(c.index) / cuts.cs), natU = it.body * upx0, natPx = natU * pxu;
+    const tall = scene!.style.get(c.index) === "timber" ? 0.7 : 1;   // the timber keep is tall and leans, so it needs more room
+    let f1 = Math.max(1, (tall * Math.min(58, Math.max(24, pxu * 8))) / natPx);
+    f1 = Math.min(f1, Math.max(1, (0.85 * tall * (nnU.get(c.index) ?? 99)) / natU));
+    const e = Math.min(1, Math.max(0, (2.8 - view.k) / 1.8)), f = 1 + (f1 - 1) * e, wu = natU * f;
+    const org = [p[0], p[1] + 4 * Math.cos((50 * Math.PI) / 180) * cuts.upm];
+    return { p, org, node: [org[0], org[1] + 0.26 * wu], wu, upx: upx0 * f, it };
+  };
 
   // Zoom around a point (svg units), clamped so the map never leaves the frame.
   const zoomAt = (cx: number, cy: number, f: number) => setView((v) => {
@@ -188,31 +210,36 @@ export default function CastleMap({ base, art, guide }: Props) {
                 })}
               </> : <image href={`${art}/terrain.webp`} x="0" y="0" width={W} height={H} preserveAspectRatio="none" />}
               {cs.flatMap((c) => c.adjacent_castle_indices.filter((j) => j > c.index && g.by.has(j)).map((j) => {
-                const o = g.by.get(j)!, p = pos.get(c.index)!, q = pos.get(j)!, fr = o.faction !== c.faction && ov.front;
+                const o = g.by.get(j)!, p = geo(c).node, q = geo(o).node, fr = o.faction !== c.faction && ov.front;
                 const sc3 = mode === "scene";
                 const far = sc3 && Math.hypot(p[0] - q[0], p[1] - q[1]) > 13 && !fr;
                 return <g><line x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke={fr ? "#ff5a3a" : sc3 ? "#e2bd6a" : "#e8d8b0"} stroke-opacity={fr ? 0.95 : sc3 ? 0.8 : 0.5} vector-effect={sc3 ? "non-scaling-stroke" : undefined} stroke-width={sc3 ? (fr ? 2.2 : 1.1) : fr ? 0.7 : 0.4} stroke-dasharray={sc3 ? (fr ? "8 4" : "6 5") : fr ? "2 1" :  "1 1.2"} />
                   {far && <circle cx={(p[0] + q[0]) / 2} cy={(p[1] + q[1]) / 2} r={2.6 / (pxu * view.k)} fill="#b8903f" stroke="#1a1208" stroke-width={0.8 / (pxu * view.k)} />}</g>;
               }))}
+              {sceneOn && [...cs].sort((a, b) => geo(a).org[1] - geo(b).org[1]).map((c) => {
+                const G = geo(c); if (!G.it) return null;
+                const dim = (fac && c.faction !== fac) || (hit && !hit.has(c.index));
+                const glowOp = 0.42 * Math.min(1, Math.max(0.3, (3.2 - view.k) / 1.6));
+                return <g key={c.index} opacity={dim ? 0.18 : 1} pointer-events="none">
+                  <circle cx={G.org[0]} cy={G.org[1] - 0.2 * G.wu} r={0.8 * G.wu} fill="url(#cmfire)" opacity={glowOp} />
+                  <image href={`${art}/scene/cut/${scene!.style.get(c.index)}${(c.index * 7) % 3}.webp`} x={G.org[0] - G.it.ox * G.upx} y={G.org[1] - G.it.oy * G.upx} width={G.it.w * G.upx} height={G.it.h * G.upx} />
+                </g>;
+              })}
               {cs.map((c) => {
-                const p = pos.get(c.index)!, h = hoursSince(c.captured, clock), dim = (fac && c.faction !== fac) || (hit && !hit.has(c.index)), found = !!hit && hit.has(c.index);
+                const G = geo(c), p = G.node, h = hoursSince(c.captured, clock), dim = (fac && c.faction !== fac) || (hit && !hit.has(c.index)), found = !!hit && hit.has(c.index);
                 const sc = mode === "scene";
                 const k = sc ? 1 : 0.92 + Math.min(0.3, Math.log10(1 + c.commanders) * 0.13), r = 3.9, a = c.relative_strength * Math.PI * 2, hue = Math.round(120 * (1 - softness(c)));
                 const tg = targetSet.has(c.index), mineHere = me && c.faction === me;
-                // Rendered view: markers keep one screen size at any zoom (counter-scale) and sit at the castle's foot, so the rendered castle stays visible.
+                // Rendered view: the node keeps one screen size at any zoom (counter-scale) and sits in front of the castle sprite.
                 const s = sc ? Math.min(8, Math.max(5.5, pxu * 0.9)) / (3.75 * pxu * view.k) : 1;
-                const fy = sc ? 1.2 / s : 0, ring = sc ? 2.2 : 1;
-                const flameOp = Math.min(1, Math.max(0, (view.k - 1.6) / 1.4)), haloOp = 1 - flameOp * 0.6;
+                const wu = G.wu || 6, cy = sc ? -(0.26 * wu + 0.3 * wu) / s : 0, ring = sc ? (0.62 * wu) / s / 5 : 1;
+                const showLbl = !sc || view.k >= 2 || sel === c.index || found || tip?.i === c.index;
                 return (
                   <g class="node" transform={`translate(${p[0]} ${p[1]}) scale(${k * s})`} opacity={dim ? 0.18 : 1} tabIndex={0} role="button" aria-label={`Castle ${c.index}, ${c.faction}, strength ${Math.round(c.relative_strength * 100)} percent, ${c.commanders} commanders`}
                     onClick={() => click(c.index)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setSel(c.index)}
                     onMouseMove={(e) => { const b = (e.currentTarget as SVGGElement).ownerSVGElement!.getBoundingClientRect(); setTip({ i: c.index, x: e.clientX - b.left, y: e.clientY - b.top }); }}>
-                    <circle r={sc ? 2 / s : 4.4} fill="transparent" />
-                    {sc && <g transform={`scale(${1 / s})`} class="cm-fx">
-                      <circle class="cm-fire" r="2.3" fill="url(#cmfire)" opacity={haloOp} style={`animation-delay:${((c.index * 37) % 26) / 10}s`} />
-                      {flameOp > 0.02 && <g opacity={flameOp}>{FLAMES.map((f, i) => <use key={i} href="#cmflame" x={f[0]} y={f[1]} width="1" height="1" fill="url(#cmflg)" class="cm-flame" style={`animation-delay:${((c.index * 7 + i * 3) % 10) / 10}s;transform:scale(${f[2]})`} />)}</g>}
-                    </g>}
-                    <g transform={sc ? `scale(${ring})` : undefined}>
+                    <circle cy={cy} r={sc ? (0.5 * wu) / s : 4.4} fill="transparent" />
+                    <g transform={sc ? `translate(0 ${cy}) scale(${ring})` : undefined}>
                       {ov.fresh && h < 24 && <circle r="6.6" fill="#ffd9a0" opacity={0.18 + 0.5 * (1 - h / 24)} filter="url(#cmglow)" />}
                       {ov.attack && c.flags?.UnderAttack && <circle class="ping" r="4" fill="none" stroke="#ff8a3a" stroke-width=".6" />}
                       {found && <circle class="ping" r="5.4" fill="none" stroke="#fff4c8" stroke-width=".8" />}
@@ -220,7 +247,7 @@ export default function CastleMap({ base, art, guide }: Props) {
                       {tg && <circle r="6.2" fill="none" stroke="#ffe08a" stroke-width=".7" stroke-dasharray="1.6 1.2" class="spin" />}
                       {sel === c.index && <circle r="5" fill="none" stroke="#fff" stroke-width=".5" />}
                     </g>
-                    <g transform={fy ? `translate(0 ${fy})` : undefined}>
+                    <g>
                       {ov.strength && c.relative_strength < 0.97 && <>
                         <circle r={r} fill="none" stroke="#000" stroke-opacity=".55" stroke-width="1" />
                         <path d={`M0 ${-r}A${r} ${r} 0 ${a > Math.PI ? 1 : 0} 1 ${(Math.sin(a) * r).toFixed(2)} ${(-Math.cos(a) * r).toFixed(2)}`} fill="none" stroke={`hsl(${hue} 72% 50%)`} stroke-width=".85" stroke-linecap="round" />
@@ -236,7 +263,7 @@ export default function CastleMap({ base, art, guide }: Props) {
                         <image href={`${art}/castle.webp`} x="-3.5" y="-3.5" width="7" height="7" />
                         <image class="hov" href={`${art}/castle-hover.webp`} x="-3.5" y="-3.5" width="7" height="7" />
                       </>}
-                      <text y={sc ? 7.4 : 6.4} text-anchor="middle" class={sc ? "lbl lbl3" : "lbl"}>{view.k >= 2.2 && nm(c.index) ? nm(c.index) : c.index}</text>
+                      {showLbl && <text y={sc ? 8.6 : 6.4} text-anchor="middle" class={sc ? "lbl lbl3" : "lbl"}>{view.k >= 2.2 && nm(c.index) ? nm(c.index) : c.index}</text>}
                     </g>
                   </g>
                 );

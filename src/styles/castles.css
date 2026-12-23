@@ -32,7 +32,7 @@
 @media(max-width:700px){.cm-map{max-height:none}}
 .cm-map svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.cm-map svg:active{cursor:grabbing}
 .cm .node{cursor:pointer;outline:none}.cm .node .hov{opacity:0;transition:opacity .12s}.cm .node:hover .hov,.cm .node:focus-visible .hov{opacity:1}
-.cm .lbl{font:600 2.7px Cinzel,Georgia,serif;fill:#f6ecd0;stroke:#000;stroke-width:.7px;paint-order:stroke;pointer-events:none}
+.cm .lbl{font:600 2.7px "Barlow Condensed",Georgia,serif;fill:#f6ecd0;stroke:#000;stroke-width:.7px;paint-order:stroke;pointer-events:none}
 @keyframes cmp{0%{r:4;opacity:.9}100%{r:10;opacity:0}}.cm .ping{animation:cmp 1.8s infinite}
 @keyframes cms{to{transform:rotate(360deg)}}.cm .spin{transform-box:fill-box;transform-origin:center;animation:cms 14s linear infinite}
 @media(prefers-reduced-motion:reduce){.cm .ping,.cm .spin{animation:none}}
@@ -99,7 +99,7 @@
 @keyframes cmfl{0%{opacity:.6;transform:scale(.93)}45%{opacity:.95;transform:scale(1.05)}100%{opacity:.7;transform:scale(.98)}}
 @media (prefers-reduced-motion:reduce){.cm-fire{animation:none;opacity:.8}}
 
-.cm .lbl3{font-size:3.3px}
+.cm .lbl3{font-size:4.6px;stroke-width:1px}
 .cm-flame{transform-box:fill-box;transform-origin:50% 100%;animation:cmfk .85s ease-in-out infinite alternate;pointer-events:none}
 @keyframes cmfk{0%{translate:0 0;scale:.85 .8}100%{translate:.04px 0;scale:1.08 1.18}}
 .cm-fx{pointer-events:none}

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.30.0 (2026-12-23)
+- Castles page, rendered view: every castle is now a large, separately rendered castle sprite (palace, fortress or timber keep, three variants each, with its own shadow and braziers) drawn over a terrain render with no castles, so the castles read clearly on the whole map and ease to their natural size as you zoom in. A small faction node sits in front of each castle, and the gold links now end at the nodes. Castle numbers show only on hover, selection, search or zoom, and the label font is the site's.
+- Render pipeline: `fullmap.py` has two new modes (`CUTOUTS=1` for sprites, `NOCASTLES=1` for the empty terrain) and `make-cutouts.py` crops the sprites; see `docs/kb/castle-render.md`.
+
 ## 0.29.1 (2026-12-23)
 - Castles page, rendered view: the round castle badges no longer cover the rendered castles. Each castle now has a small faction node in front of it, the same screen size at any zoom, with flames around the castle when you zoom in. Dashed links keep a steady thickness, and the zoom buttons moved to the top left so they hide no castle.
 

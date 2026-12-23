@@ -12,3 +12,8 @@ Steps:
 Lighting is a large soft sun plus bluish sky light, matched to the brightness of Akshay's in-game map screenshots (mean luminance about 0.22 to 0.27, near-neutral colour). Castle positions come from the endgame grid, so no castle claims to sit in a real Wraeclast region. The background art is our own render, not GGG art.
 
 Lessons: Object-coordinate textures streak on vertical walls (use box projection); `evaluated_depsgraph` per height query is very slow (use a BVH); instanced masters must be joined before copying; the Cycles sky node changed names in Blender 5.
+
+## Sprites over an empty terrain (0.30.0)
+- Terrain: `NOCASTLES=1 QUAD=1 ... fullmap.py layout.json out.png 8400 16`, then `make-tiles.py`. Castles are only hidden, so their warm lights and flattened plateaus stay in the ground.
+- Sprites: `CUTOUTS=1 CUTDIR=/tmp/cut ... fullmap.py layout.json x.png`, then `make-cutouts.py /tmp/cut layout.json public`. Each of the 9 models (3 styles x 3 variants) is rendered alone on a shadow catcher, same sun and sky, ortho camera at 50 degrees; the timber keep gets a 1.55x wider frame because it is tall. `cuts.json` holds each sprite's size, ground-origin pixel and metres per pixel.
+- Page: sprite width is the body width x a boost that is big on the whole map (30-58 px, limited by the nearest neighbour) and eases to 1 by zoom 2.8; the node sits at the castle's foot and keeps one screen size.
