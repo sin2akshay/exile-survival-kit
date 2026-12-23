@@ -59,3 +59,10 @@
 }
 /* the board pages restack table rows on phones; this table stays a table */
 .fx-cost tr{display:table-row}
+/* factions you can't join */
+.fx-label{font-variant:small-caps;letter-spacing:.12em;color:var(--mutec);font-size:.9rem;margin:0 0 .4rem}
+.fx-tabs:not(.others){margin-bottom:.9rem}.fx-tabs.others{margin-top:0}
+.fx-tabs.others button{border-style:dashed;box-shadow:none}.fx-tabs.others button[aria-selected="true"]{box-shadow:0 0 16px color-mix(in srgb,var(--c) 40%,transparent)}
+.fx-u.other .face{background:linear-gradient(color-mix(in srgb,var(--c) 45%,#111),#0b0908)}
+.fx-u.other h4{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--c) 22%,#111),transparent)}
+.fx-u .from summary{cursor:pointer;color:var(--gilt)}.fx-u .from li{font-style:normal;color:var(--mutec)}

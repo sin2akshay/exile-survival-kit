@@ -1,0 +1,1056 @@
+[
+ {
+  "name": "Azak Spearfighter",
+  "tags": [
+   "Human",
+   "Melee"
+  ],
+  "power": 7,
+  "life": 611,
+  "damage": 57,
+  "gold": null,
+  "outpost": 175,
+  "portrait": "troops/SmallPortraitSavageSpear.webp",
+  "lines": [
+   {
+    "text": "Deals 100% more Damage to Gargantuan",
+    "icon": "icons/FeatureIconEffectiveGargantuan.webp"
+   }
+  ],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "neutral",
+  "campaign": [],
+  "ranks": "Regular, Veteran and Elite"
+ },
+ {
+  "name": "Azak Throatcutter",
+  "tags": [
+   "Human",
+   "Melee"
+  ],
+  "power": 3,
+  "life": 336,
+  "damage": 27,
+  "gold": null,
+  "outpost": 75,
+  "portrait": "troops/SmallPortraitSavageDagger.webp",
+  "lines": [],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "neutral",
+  "campaign": [
+   {
+    "mission": "Call of Corruption",
+    "count": 39,
+    "where": "in Jiquani's Sanctum"
+   }
+  ],
+  "ranks": "Regular, Veteran and Elite"
+ },
+ {
+  "name": "Azak Mauler",
+  "tags": [
+   "Human",
+   "Gargantuan",
+   "Melee"
+  ],
+  "power": 11,
+  "life": 1360,
+  "damage": 95,
+  "gold": null,
+  "outpost": 275,
+  "portrait": "troops/SmallPortraitSavageGiant.webp",
+  "lines": [],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "neutral",
+  "campaign": [
+   {
+    "mission": "Strength Above All",
+    "count": 10,
+    "where": ""
+   },
+   {
+    "mission": "Out of the Mire",
+    "count": 11,
+    "where": "in The Azak Bog"
+   }
+  ],
+  "ranks": "Regular, Veteran and Elite"
+ },
+ {
+  "name": "Azak Shaman",
+  "tags": [
+   "Human",
+   "Ranged"
+  ],
+  "power": 7,
+  "life": 184,
+  "damage": 21,
+  "gold": null,
+  "outpost": 175,
+  "portrait": "troops/SmallPortraitSavageShaman.webp",
+  "lines": [
+   {
+    "text": "Empowers Adjacent Melee Troops with Fire Damage",
+    "icon": "icons/FeatureIconEmpowersMeleeWithFire.webp"
+   }
+  ],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "neutral",
+  "campaign": [
+   {
+    "mission": "Uprooted Marsh",
+    "count": 19,
+    "where": "in Sandswept Marsh"
+   },
+   {
+    "mission": "Servants of Narag",
+    "count": 23,
+    "where": "in The Matlan Waterways"
+   },
+   {
+    "mission": "Out of the Mire",
+    "count": 18,
+    "where": "in The Azak Bog"
+   },
+   {
+    "mission": "Freedom Fighters",
+    "count": 29,
+    "where": "after the mission Azak Village"
+   }
+  ],
+  "ranks": "Regular, Veteran and Elite"
+ },
+ {
+  "name": "Elephant Tortoise",
+  "tags": [
+   "Beast",
+   "Gargantuan",
+   "Melee"
+  ],
+  "power": 32,
+  "life": 3392,
+  "damage": 120,
+  "gold": null,
+  "outpost": 800,
+  "portrait": "troops/SmallPortraitRhino.webp",
+  "lines": [
+   {
+    "text": "Deals 100% more Damage to Lightweight",
+    "icon": "icons/FeatureIconEffectiveLightweight.webp"
+   }
+  ],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "neutral",
+  "campaign": [
+   {
+    "mission": "Natural Selection",
+    "count": 4,
+    "where": "in Volcanic Warrens"
+   }
+  ],
+  "ranks": "Regular, Veteran and Elite"
+ },
+ {
+  "name": "Quadrilla",
+  "tags": [
+   "Beast",
+   "Melee"
+  ],
+  "power": 10,
+  "life": 816,
+  "damage": 87,
+  "gold": null,
+  "outpost": 250,
+  "portrait": "troops/SmallPortraitQuadrilla.webp",
+  "lines": [
+   {
+    "text": "Adjacent Enemy Troops cannot Block Damage",
+    "icon": "icons/FeatureIconArmourBreaking.webp"
+   }
+  ],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "neutral",
+  "campaign": [
+   {
+    "mission": "Man and Beast",
+    "count": 13,
+    "where": "in Jungle Ruins"
+   },
+   {
+    "mission": "Well-armed Apes",
+    "count": 13,
+    "where": "after the mission Menacing Ritual Site"
+   }
+  ],
+  "ranks": "Regular, Veteran and Elite"
+ },
+ {
+  "name": "Lost Men Brute",
+  "tags": [
+   "Human",
+   "Melee"
+  ],
+  "power": 6,
+  "life": 789,
+  "damage": 38,
+  "gold": null,
+  "outpost": 150,
+  "portrait": "troops/SmallPortraitBoneCultistShield.webp",
+  "lines": [
+   {
+    "text": "75% less Damage taken from Enemy Ranged Damage",
+    "icon": "icons/FeatureIconBlocksRangedAttacks.webp"
+   }
+  ],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "neutral",
+  "campaign": [
+   {
+    "mission": "In Og's Wake",
+    "count": 17,
+    "where": "in Mastodon Badlands"
+   }
+  ],
+  "ranks": "Regular, Veteran and Elite"
+ },
+ {
+  "name": "Lost Men Zealot",
+  "tags": [
+   "Human",
+   "Ranged"
+  ],
+  "power": 7,
+  "life": 184,
+  "damage": 14,
+  "gold": null,
+  "outpost": 175,
+  "portrait": "troops/SmallPortraitBoneCultistZealot.webp",
+  "lines": [
+   {
+    "text": "Uses Unholy Magic",
+    "icon": "icons/FeatureIconUnholyMagic.webp"
+   },
+   {
+    "text": "Empowers Adjacent Melee Troops with Lightning Damage",
+    "icon": "icons/FeatureIconEmpowersMeleeWithLightning.webp"
+   },
+   {
+    "text": "Deals 100% more Damage to Troops Vulnerable to Lightning. Deals 50% less Damage to Troops Resistant to Lightning",
+    "icon": "icons/FeatureIconDamageLightning.webp"
+   }
+  ],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "neutral",
+  "campaign": [
+   {
+    "mission": "The Bones Rest",
+    "count": 16,
+    "where": "in The Bone Pits"
+   },
+   {
+    "mission": "Disturbed Death",
+    "count": 26,
+    "where": "after the mission Lost Men Ritual Site"
+   }
+  ],
+  "ranks": "Regular, Veteran and Elite"
+ },
+ {
+  "name": "Drudge Osseodon",
+  "tags": [
+   "Beast",
+   "Gargantuan",
+   "Melee"
+  ],
+  "power": 12,
+  "life": 2368,
+  "damage": 76,
+  "gold": null,
+  "outpost": 300,
+  "portrait": "troops/SmallPortraitBoneCultistBeast.webp",
+  "lines": [],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "neutral",
+  "campaign": [
+   {
+    "mission": "Tamed Quarry Beasts",
+    "count": 8,
+    "where": "in Mawdun Quarry"
+   }
+  ],
+  "ranks": "Regular, Veteran and Elite"
+ },
+ {
+  "name": "Wardrum Kin",
+  "tags": [
+   "Lightweight",
+   "Melee"
+  ],
+  "power": 9,
+  "life": 144,
+  "damage": 8,
+  "gold": null,
+  "outpost": 225,
+  "portrait": "troops/SmallPortraitGoblinDrummer.webp",
+  "lines": [
+   {
+    "text": "Aligned Allied Troops are Inspired",
+    "icon": "icons/FeatureIconMotivatingPercent.webp"
+   }
+  ],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "neutral",
+  "campaign": [
+   {
+    "mission": "Drums of Valour",
+    "count": 26,
+    "where": "in Isle of Kin"
+   },
+   {
+    "mission": "Liberated Kinfolk",
+    "count": 27,
+    "where": "after the mission Kinfolk Bestiary"
+   }
+  ],
+  "ranks": "Regular, Veteran and Elite"
+ },
+ {
+  "name": "Shaman Kin",
+  "tags": [
+   "Lightweight",
+   "Ranged"
+  ],
+  "power": 5,
+  "life": 128,
+  "damage": 13,
+  "gold": null,
+  "outpost": 125,
+  "portrait": "troops/SmallPortraitGoblinShaman.webp",
+  "lines": [
+   {
+    "text": "Deals 100% more Damage to Troops Vulnerable to Lightning. Deals 50% less Damage to Troops Resistant to Lightning",
+    "icon": "icons/FeatureIconDamageLightning.webp"
+   }
+  ],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "neutral",
+  "campaign": [
+   {
+    "mission": "Drums of Valour",
+    "count": 43,
+    "where": "in Isle of Kin"
+   },
+   {
+    "mission": "Krutog's Kin",
+    "count": 50,
+    "where": "in Volcanic Warrens"
+   }
+  ],
+  "ranks": "Regular, Veteran and Elite"
+ },
+ {
+  "name": "Feral Kin",
+  "tags": [
+   "Lightweight",
+   "Melee"
+  ],
+  "power": 2,
+  "life": 288,
+  "damage": 8,
+  "gold": null,
+  "outpost": 50,
+  "portrait": "troops/SmallPortraitGoblinStabber3.webp",
+  "lines": [
+   {
+    "text": "Deals Damage twice",
+    "icon": "icons/FeatureIconHitsTwice.webp"
+   }
+  ],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "neutral",
+  "campaign": [
+   {
+    "mission": "Krutog's Kin",
+    "count": 91,
+    "where": "in Volcanic Warrens"
+   },
+   {
+    "mission": "Liberated Kinfolk",
+    "count": 142,
+    "where": "after the mission Kinfolk Bestiary"
+   }
+  ],
+  "ranks": "Regular, Veteran and Elite"
+ },
+ {
+  "name": "Subdued Behemoth",
+  "tags": [
+   "Beast",
+   "Gargantuan",
+   "Melee"
+  ],
+  "power": 18,
+  "life": 1216,
+  "damage": 37,
+  "gold": null,
+  "outpost": 450,
+  "portrait": "troops/SmallPortraitGoblinBeast.webp",
+  "lines": [],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "neutral",
+  "campaign": [
+   {
+    "mission": "Unchained Beasts",
+    "count": 12,
+    "where": "in Isle of Kin"
+   }
+  ],
+  "ranks": "Regular, Veteran and Elite"
+ },
+ {
+  "name": "Gargoyle Demon",
+  "tags": [
+   "Melee"
+  ],
+  "power": 8,
+  "life": 825,
+  "damage": 42,
+  "gold": null,
+  "outpost": 200,
+  "portrait": "troops/SmallPortraitGargoyle.webp",
+  "lines": [
+   {
+    "text": "50% less Physical Damage Taken",
+    "icon": "icons/FeatureIconSturdy.webp"
+   },
+   {
+    "text": "75% less Damage taken from Enemy Ranged Damage",
+    "icon": "icons/FeatureIconBlocksRangedAttacks.webp"
+   }
+  ],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "neutral",
+  "campaign": [
+   {
+    "mission": "Melted Madness",
+    "count": 14,
+    "where": "in Ogham Manor"
+   }
+  ],
+  "ranks": "Regular, Veteran and Elite"
+ },
+ {
+  "name": "Spined Necromancer",
+  "tags": [
+   "Melee"
+  ],
+  "power": 6,
+  "life": 672,
+  "damage": 54,
+  "gold": 78,
+  "outpost": 150,
+  "portrait": "troops/SmallPortraitSpinedNecromancer.webp",
+  "lines": [
+   {
+    "text": "Uses Unholy Magic",
+    "icon": "icons/FeatureIconUnholyMagic.webp"
+   }
+  ],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "neutral",
+  "campaign": [
+   {
+    "mission": "Sanguine Rising",
+    "count": 40,
+    "where": "in Solitary Confinement"
+   }
+  ],
+  "ranks": "Regular, Veteran and Elite"
+ },
+ {
+  "name": "Gemling Sniper",
+  "tags": [
+   "Human",
+   "Ranged"
+  ],
+  "power": 9,
+  "life": 144,
+  "damage": 18,
+  "gold": null,
+  "outpost": 225,
+  "portrait": "troops/SmallPortraitGemlingArcher.webp",
+  "lines": [],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "neutral",
+  "campaign": [
+   {
+    "mission": "Fallen Commander",
+    "count": 31,
+    "where": "after the mission Heretical Temple"
+   }
+  ],
+  "ranks": "Regular, Veteran and Elite"
+ },
+ {
+  "name": "Gemling Shieldbearer",
+  "tags": [
+   "Human",
+   "Melee"
+  ],
+  "power": 11,
+  "life": 2038,
+  "damage": 42,
+  "gold": null,
+  "outpost": 275,
+  "portrait": "troops/SmallPortraitGemlingShield.webp",
+  "lines": [
+   {
+    "text": "75% less Damage taken from Enemy Ranged Damage",
+    "icon": "icons/FeatureIconBlocksRangedAttacks.webp"
+   }
+  ],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "neutral",
+  "campaign": [
+   {
+    "mission": "On My Orders",
+    "count": 35,
+    "where": "after the mission Heretical Temple"
+   }
+  ],
+  "ranks": "Regular, Veteran and Elite"
+ },
+ {
+  "name": "Faithful Archer",
+  "tags": [
+   "Human",
+   "Ranged"
+  ],
+  "power": 9,
+  "life": 144,
+  "damage": 24,
+  "gold": null,
+  "outpost": null,
+  "portrait": "troops/SmallPortraitArcher.webp",
+  "lines": [
+   {
+    "text": "Deals 100% more Damage to Troops Vulnerable to Fire. Deals 50% less Damage to Troops Resistant to Fire",
+    "icon": "icons/FeatureIconDamageFire.webp"
+   }
+  ],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "twilight",
+  "campaign": [],
+  "ranks": null
+ },
+ {
+  "name": "Righteous Axewielder",
+  "tags": [
+   "Human",
+   "Melee"
+  ],
+  "power": 9,
+  "life": 672,
+  "damage": 61,
+  "gold": null,
+  "outpost": null,
+  "portrait": "troops/SmallPortraitAxe.webp",
+  "lines": [
+   {
+    "text": "Deals 100% more Damage to Troops Vulnerable to Fire. Deals 50% less Damage to Troops Resistant to Fire",
+    "icon": "icons/FeatureIconDamageFire.webp"
+   }
+  ],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "twilight",
+  "campaign": [],
+  "ranks": null
+ },
+ {
+  "name": "Twilight Order Priest",
+  "tags": [
+   "Human",
+   "Ranged"
+  ],
+  "power": 7,
+  "life": 1168,
+  "damage": 17,
+  "gold": null,
+  "outpost": null,
+  "portrait": "troops/SmallPortraitCleric.webp",
+  "lines": [],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "twilight",
+  "campaign": [],
+  "ranks": null
+ },
+ {
+  "name": "Twilight Order Officer",
+  "tags": [
+   "Human",
+   "Melee"
+  ],
+  "power": 8,
+  "life": 736,
+  "damage": 52,
+  "gold": null,
+  "outpost": null,
+  "portrait": "troops/SmallPortraitOfficer.webp",
+  "lines": [
+   {
+    "text": "Adjacent Allied Troops have Endurance",
+    "icon": "icons/FeatureIconBuffAlliedLife.webp"
+   }
+  ],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "twilight",
+  "campaign": [],
+  "ranks": null
+ },
+ {
+  "name": "Twilight Order Soldier",
+  "tags": [
+   "Human",
+   "Melee"
+  ],
+  "power": 6,
+  "life": 533,
+  "damage": 50,
+  "gold": null,
+  "outpost": null,
+  "portrait": "troops/SmallPortraitSoldier.webp",
+  "lines": [
+   {
+    "text": "75% less Damage taken from Enemy Ranged Damage",
+    "icon": "icons/FeatureIconBlocksRangedAttacks.webp"
+   }
+  ],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "twilight",
+  "campaign": [],
+  "ranks": null
+ },
+ {
+  "name": "Skulking Ghoul",
+  "tags": [
+   "Undead",
+   "Melee"
+  ],
+  "power": 1,
+  "life": 144,
+  "damage": 8,
+  "gold": null,
+  "outpost": 25,
+  "portrait": "troops/SmallPortraitGhoul.webp",
+  "lines": [
+   {
+    "text": "20% more Damage and Life for each other Vampiric army placement",
+    "icon": "icons/FeatureIconVampiric.webp"
+   }
+  ],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "neutral",
+  "campaign": [
+   {
+    "mission": "Bloodthirsty Fiends",
+    "count": 41,
+    "where": "in Mausoleum of the Praetor"
+   }
+  ],
+  "ranks": "Regular, Veteran and Elite"
+ },
+ {
+  "name": "Winged Horror",
+  "tags": [
+   "Undead",
+   "Ranged"
+  ],
+  "power": 4,
+  "life": 64,
+  "damage": 16,
+  "gold": null,
+  "outpost": 100,
+  "portrait": "troops/SmallPortraitWinged.webp",
+  "lines": [
+   {
+    "text": "20% more Damage and Life for each other Vampiric army placement",
+    "icon": "icons/FeatureIconVampiric.webp"
+   },
+   {
+    "text": "Deals 100% more Damage to Troops Vulnerable to Lightning. Deals 50% less Damage to Troops Resistant to Lightning",
+    "icon": "icons/FeatureIconDamageLightning.webp"
+   }
+  ],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "sanguar",
+  "campaign": [
+   {
+    "mission": "Unleashed Fury",
+    "count": 23,
+    "where": "in Mawdun Mine"
+   }
+  ],
+  "ranks": "Regular, Veteran and Elite"
+ },
+ {
+  "name": "Blood Horde",
+  "tags": [
+   "Undead",
+   "Melee"
+  ],
+  "power": 7,
+  "life": 1392,
+  "damage": 44,
+  "gold": null,
+  "outpost": 175,
+  "portrait": "troops/SmallPortraitCretin.webp",
+  "lines": [
+   {
+    "text": "20% more Damage and Life for each other Vampiric army placement",
+    "icon": "icons/FeatureIconVampiric.webp"
+   }
+  ],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "sanguar",
+  "campaign": [],
+  "ranks": "Regular"
+ },
+ {
+  "name": "Blood Army",
+  "tags": [
+   "Undead",
+   "Melee"
+  ],
+  "power": 14,
+  "life": 2304,
+  "damage": 103,
+  "gold": null,
+  "outpost": 350,
+  "portrait": "troops/SmallPortraitCourtesanUpgrade.webp",
+  "lines": [
+   {
+    "text": "20% more Damage and Life for each other Vampiric army placement",
+    "icon": "icons/FeatureIconVampiric.webp"
+   }
+  ],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "sanguar",
+  "campaign": [],
+  "ranks": "Regular"
+ },
+ {
+  "name": "Sanguar Chimera",
+  "tags": [
+   "Undead",
+   "Melee"
+  ],
+  "power": 36,
+  "life": 3600,
+  "damage": 125,
+  "gold": null,
+  "outpost": 900,
+  "portrait": "troops/SmallPortraitChimera.webp",
+  "lines": [
+   {
+    "text": "20% more Damage and Life for each other Vampiric army placement",
+    "icon": "icons/FeatureIconVampiric.webp"
+   },
+   {
+    "text": "100% more Damage and Life if there are no Adjacent Allied Troops",
+    "icon": "icons/FeatureIconUnleashed.webp"
+   }
+  ],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "sanguar",
+  "campaign": [],
+  "ranks": "Regular, Veteran and Elite"
+ },
+ {
+  "name": "Bloodbound Archer",
+  "tags": [
+   "Undead",
+   "Ranged"
+  ],
+  "power": 13,
+  "life": 160,
+  "damage": 40,
+  "gold": null,
+  "outpost": 325,
+  "portrait": "troops/SmallPortraitArcher.webp",
+  "lines": [
+   {
+    "text": "20% more Damage and Life for each other Vampiric army placement",
+    "icon": "icons/FeatureIconVampiric.webp"
+   },
+   {
+    "text": "Aligned Enemy Troops are Siphoned",
+    "icon": "icons/FeatureIconSiphoningShot.webp"
+   }
+  ],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "sanguar",
+  "campaign": [],
+  "ranks": "Regular, Veteran and Elite"
+ },
+ {
+  "name": "Execratus Poleaxe",
+  "tags": [
+   "Undead",
+   "Melee"
+  ],
+  "power": 7,
+  "life": 328,
+  "damage": 21,
+  "gold": null,
+  "outpost": 175,
+  "portrait": "troops/SmallPortraitSpearwoman.webp",
+  "lines": [
+   {
+    "text": "20% more Damage and Life for each other Vampiric army placement",
+    "icon": "icons/FeatureIconVampiric.webp"
+   },
+   {
+    "text": "Not removed from army on death",
+    "icon": "icons/FeatureIconNeverRemoved.webp"
+   }
+  ],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "sanguar",
+  "campaign": [],
+  "ranks": "Regular, Veteran and Elite"
+ },
+ {
+  "name": "Bloodbound Axewielder",
+  "tags": [
+   "Undead",
+   "Melee"
+  ],
+  "power": 13,
+  "life": 1616,
+  "damage": 280,
+  "gold": null,
+  "outpost": 325,
+  "portrait": "troops/SmallPortraitAxe.webp",
+  "lines": [
+   {
+    "text": "20% more Damage and Life for each other Vampiric army placement",
+    "icon": "icons/FeatureIconVampiric.webp"
+   },
+   {
+    "text": "Dies at the end of battle",
+    "icon": "icons/FeatureIconAlwaysRemoved.webp"
+   }
+  ],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "sanguar",
+  "campaign": [],
+  "ranks": "Regular, Veteran and Elite"
+ },
+ {
+  "name": "Bloodbound Priest",
+  "tags": [
+   "Undead",
+   "Ranged"
+  ],
+  "power": 15,
+  "life": 2160,
+  "damage": 40,
+  "gold": null,
+  "outpost": 375,
+  "portrait": "troops/SmallPortraitCleric.webp",
+  "lines": [
+   {
+    "text": "20% more Damage and Life for each other Vampiric army placement",
+    "icon": "icons/FeatureIconVampiric.webp"
+   }
+  ],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "sanguar",
+  "campaign": [],
+  "ranks": "Regular, Veteran and Elite"
+ },
+ {
+  "name": "Bloodbound Officer",
+  "tags": [
+   "Undead",
+   "Melee"
+  ],
+  "power": 10,
+  "life": 1664,
+  "damage": 48,
+  "gold": null,
+  "outpost": 250,
+  "portrait": "troops/SmallPortraitOfficer.webp",
+  "lines": [
+   {
+    "text": "20% more Damage and Life for each other Vampiric army placement",
+    "icon": "icons/FeatureIconVampiric.webp"
+   },
+   {
+    "text": "Adjacent Allied Troops have Endurance",
+    "icon": "icons/FeatureIconBuffAlliedLife.webp"
+   }
+  ],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "sanguar",
+  "campaign": [],
+  "ranks": "Regular"
+ },
+ {
+  "name": "Bloodbound Retinue",
+  "tags": [
+   "Undead",
+   "Melee"
+  ],
+  "power": 15,
+  "life": 2800,
+  "damage": 100,
+  "gold": null,
+  "outpost": 375,
+  "portrait": "troops/SmallPortraitKnightUpgrade.webp",
+  "lines": [
+   {
+    "text": "20% more Damage and Life for each other Vampiric army placement",
+    "icon": "icons/FeatureIconVampiric.webp"
+   },
+   {
+    "text": "Adjacent Allied Troops have Endurance",
+    "icon": "icons/FeatureIconBuffAlliedLife.webp"
+   }
+  ],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "sanguar",
+  "campaign": [],
+  "ranks": "Regular"
+ },
+ {
+  "name": "Bloodbound Soldier",
+  "tags": [
+   "Undead",
+   "Melee"
+  ],
+  "power": 6,
+  "life": 918,
+  "damage": 32,
+  "gold": null,
+  "outpost": 150,
+  "portrait": "troops/SmallPortraitSoldier.webp",
+  "lines": [
+   {
+    "text": "20% more Damage and Life for each other Vampiric army placement",
+    "icon": "icons/FeatureIconVampiric.webp"
+   },
+   {
+    "text": "75% less Damage taken from Enemy Ranged Damage",
+    "icon": "icons/FeatureIconBlocksRangedAttacks.webp"
+   }
+  ],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "sanguar",
+  "campaign": [],
+  "ranks": "Regular, Veteran and Elite"
+ },
+ {
+  "name": "Wyvern Bat",
+  "tags": [
+   "Undead",
+   "Melee"
+  ],
+  "power": 25,
+  "life": 2816,
+  "damage": 87,
+  "gold": null,
+  "outpost": 625,
+  "portrait": "troops/SmallPortraitBat.webp",
+  "lines": [
+   {
+    "text": "20% more Damage and Life for each other Vampiric army placement",
+    "icon": "icons/FeatureIconVampiric.webp"
+   },
+   {
+    "text": "Dazes close Enemy Troops, preventing them from taking actions",
+    "icon": "icons/FeatureIconDazesHumans.webp"
+   }
+  ],
+  "from": null,
+  "building": null,
+  "perHour": 0,
+  "group": "sanguar",
+  "campaign": [
+   {
+    "mission": "Wings of Night",
+    "count": 11,
+    "where": ""
+   }
+  ],
+  "ranks": "Regular, Veteran and Elite"
+ }
+]

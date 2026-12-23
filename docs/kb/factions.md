@@ -6,5 +6,6 @@ Data: `src/data/factions.json` (`python3 -I scripts/kb/build_factions.py`).
 - **All 23 buildings:** Ezomyte 233,175, Maraketh 257,400, Karui 258,000 Supplies.
 - **Prerequisites and matchups:** poexile.com/factions/army/ (read from game files). It also has campaign recruit spots per troop.
 - **Switching:** poe2wiki (Conquerors_of_Wraeclast): "Betray" in the info menu, cooldown, not while your castle is attacked, castle moves with you with power and Commanders. poexile: buildings are wiped (player reports, not confirmed by GGG); Supplies kept (one creator); troops kept (one player). Cooldown length unknown.
+- **Factions you can't join:** `src/data/other-troops.json`: 18 no-faction, 12 Sanguar, 5 Twilight Order (enemy only). Stats from poe2db's league page, campaign recruit spots from PoExile. Outpost price is the list price; 1.0.0c halved endgame Gold, so what the game charges is not verified.
 - **Open:** building pictures and window layout for Maraketh and Karui (only Ezomyte seen).
 - poe2wiki opens in the built-in browser on Akshay's PC; curl gets 403.

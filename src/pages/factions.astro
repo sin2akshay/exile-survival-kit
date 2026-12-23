@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import data from "../data/factions.json";
+import otherTroops from "../data/other-troops.json";
 import "../styles/factions.css";
 import { url } from "../lib/site";
 
@@ -20,6 +21,7 @@ const GOOD: Record<string, string> = {
   "Faridun Butcher": "Ezomyte Soldier, Ezomyte Sharpshooter, Iron Thaumaturgist, Hedge Knight, Cultist Archer",
   "Chained Chimera": "Ezomyte Cleaver, Ezomyte Sharpshooter, Faridun Spearwoman, Faridun Butcher, Faridun Heavy Infantry",
   "Faridun Tormentor": "Ezomyte Sharpshooter, Cultist Archer, Iron Thaumaturgist",
+  "Elephant Tortoise": "Faridun Spearwoman",
 };
 const n = (x: number) => x.toLocaleString("en-US");
 const slug = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -42,9 +44,19 @@ const BUDGETS: [string, string, (b: Building) => boolean][] = [
 const names = Object.keys(factions);
 const trains = (f: string, b: Building) => factions[f].troops.find((t) => t.name === b.troop)?.from;
 const what = (f: string, b: Building) => b.effect ?? (b.kind === "recruit" ? `+${b.perHour} ${b.troop} an hour` : b.kind === "speed" ? `+${b.perHour} ${b.troop} an hour` : `Upgrades ${trains(f, b)}`);
+// factions nobody can join
+type Other = Troop & { group: string; outpost: number | null; ranks: string | null; campaign: { mission: string; count: number; where: string }[] };
+const OTHERS = [
+  { id: "neutral", name: "No faction", sub: "Atlas and campaign", colour: "#b9ad93", face: "Elephant Tortoise",
+    note: "Beasts, Kin, Azak, Lost Men, Gemlings and monsters that belong to nobody. You recruit them at Recruitment Outposts on the Atlas and at points of interest in the campaign. The Spined Necromancer is also on the Ezomyte recruit list, at 78 Gold." },
+  { id: "sanguar", name: "Sanguar", sub: "The vampire army", colour: "#e5533d", face: "Sanguar Chimera",
+    note: "The enemy vampire army. It has no stronghold you can join, but its troops can be recruited at Recruitment Outposts. All are Undead and grow stronger for each other Vampiric troop you field, and Hedge and Royal Knights deal double damage to them." },
+  { id: "twilight", name: "Twilight Order", sub: "Enemy only", colour: "#8c8fd6", face: "Twilight Order Officer",
+    note: "You fight these but cannot recruit them." },
+].map((g) => ({ ...g, troops: (otherTroops as unknown as Other[]).filter((t) => t.group === g.id) }));
 const portrait = (f: string, name: string | null) => factions[f].troops.find((t) => t.name === name)?.portrait;
 ---
-<Base title="Factions" nav="factions" description="Ezomyte, Maraketh and Karui in Conquerors of Wraeclast: every stronghold building and troop with its cost, how much it takes to max each faction, and how to betray your faction.">
+<Base title="Factions" nav="factions" description="Ezomyte, Maraketh and Karui in Conquerors of Wraeclast, plus the Sanguar and neutral troops: every stronghold building and troop with its cost, how much it takes to max each faction, and how to betray your faction.">
   <h1>Factions of <span>Wraeclast</span></h1>
   <p class="lead">Every stronghold building and troop, what they cost, and what to know before you pick a side or betray it.</p>
 
@@ -62,6 +74,14 @@ const portrait = (f: string, name: string | null) => factions[f].troops.find((t)
       {names.map((f, i) => (
         <button type="button" role="tab" id={`tab-${slug(f)}`} data-f={slug(f)} aria-selected={i === 0 ? "true" : "false"} style={`--c:${BLURB[f].colour}`}>
           <img src={medal(f)} alt="" width="46" height="46" /><span>{f}<small>{BLURB[f].home}</small></span>
+        </button>
+      ))}
+    </div>
+    <p class="fx-label">Factions you can't join</p>
+    <div class="fx-tabs others" role="tablist">
+      {OTHERS.map((g) => (
+        <button type="button" role="tab" id={`tab-${g.id}`} data-f={g.id} aria-selected="false" style={`--c:${g.colour}`}>
+          <img src={img(g.troops.find((t) => t.name === g.face)!.portrait)} alt="" width="46" height="46" /><span>{g.name}<small>{g.troops.length} troops · {g.sub}</small></span>
         </button>
       ))}
     </div>
@@ -121,6 +141,40 @@ const portrait = (f: string, name: string | null) => factions[f].troops.find((t)
         </section>
       );
     })}
+
+    {OTHERS.map((g) => (
+      <section class="fx-faction" data-f={g.id} style={`--c:${g.colour}`} aria-labelledby={`tab-${g.id}`}>
+        <p class="fx-blurb">{g.note}</p>
+        <h2>{g.name} troops {g.id !== "twilight" && <small>Gold each, list price at an outpost</small>}</h2>
+        <div class="fx-units">
+          {g.troops.map((t) => (
+            <article class="fx-u other">
+              <h4>{t.name}</h4>
+              <div class="top">
+                <img class="face" src={img(t.portrait)} alt="" loading="lazy" width="72" height="72" />
+                <dl>
+                  <div><dt>Power</dt><dd>{t.power}</dd></div>
+                  {t.outpost && <div><dt>Cost</dt><dd class="gold">{n(t.outpost)} Gold</dd></div>}
+                  <div><dt>Life</dt><dd>{n(t.life)}</dd></div>
+                  <div><dt>Damage</dt><dd>{t.damage}</dd></div>
+                </dl>
+              </div>
+              <p class="tags">{t.tags.join(" · ")}</p>
+              {t.lines.length > 0 && <ul>{t.lines.map((l) => <li>{l.icon && <img src={img(l.icon)} alt="" loading="lazy" width="24" height="24" />}{l.text}</li>)}</ul>}
+              {GOOD[t.name] && <p class="good">Good against {GOOD[t.name]}</p>}
+              {g.id !== "twilight" && (
+                <div class="from">
+                  <p>Recruitment Outposts{t.ranks && t.ranks !== "Regular" ? ", also as Veteran and Elite" : ""}</p>
+                  {t.campaign.length > 0 && <details><summary>{t.campaign.length} campaign {t.campaign.length > 1 ? "places" : "place"}</summary>
+                    <ul>{t.campaign.map((c) => <li><span><b>{c.mission}</b>: {c.count} troops{c.where && ` ${c.where}`}</span></li>)}</ul></details>}
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+        {g.id !== "twilight" && <p class="fx-note">Outpost prices are the game's list prices; since 1.0.0c endgame recruiting costs half.</p>}
+      </section>
+    ))}
 
     <h2 id="betray">Choosing and betraying a faction</h2>
     <div class="fx-panels">
@@ -200,6 +254,7 @@ const portrait = (f: string, name: string | null) => factions[f].troops.find((t)
 
     <h2>References</h2>
     <ul class="fx-refs">
+      <li>Troops of no faction, Sanguar and Twilight Order: <a href="https://poe2db.tw/us/Conquerors_of_Wraeclast_league">poe2db league page</a>; where to recruit them: <a href="https://poexile.com/factions/army/">PoExile</a>.</li>
       <li>Building costs, troop numbers, troop art: poe2db <a href="https://poe2db.tw/us/Ezomyte">Ezomyte</a>, <a href="https://poe2db.tw/us/Maraketh">Maraketh</a>, <a href="https://poe2db.tw/us/Karui">Karui</a>.</li>
       <li>Betraying, Supplies, castle power, patch 1.0.0c: <a href="https://www.poe2wiki.net/wiki/Conquerors_of_Wraeclast">PoE2 Wiki</a>.</li>
       <li>Which building needs which, matchups, battle and switching reports: <a href="https://poexile.com/factions/">PoExile</a>.</li>

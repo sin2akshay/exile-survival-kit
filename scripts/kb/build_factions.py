@@ -56,11 +56,9 @@ def art(url, sub):
     if not p.exists(): p.write_bytes(get(url))
     return f"{sub}/{name}"
 
-out = {}
-for f in FACTIONS:
-    s = BeautifulSoup(get(f"https://poe2db.tw/us/{f}"), "html.parser")
+def parse_troops(cols):
     troops = {}
-    for col in s.select("#Troops div.col"):
+    for col in cols:
         name = col.select_one("span[data-hover]").get_text(strip=True)
         props = {}
         for p in col.select("div.property"):
@@ -76,6 +74,12 @@ for f in FACTIONS:
         # the same troop is listed once per rank; only one of them carries the stronghold price
         if props.get("Bastion Cost"): t["gold"] = int(props["Bastion Cost"].split()[0])
         if props.get("Atlas Cost"): t["outpost"] = int(props["Atlas Cost"].split()[0])
+    return troops
+
+out = {}
+for f in FACTIONS:
+    s = BeautifulSoup(get(f"https://poe2db.tw/us/{f}"), "html.parser")
+    troops = parse_troops(s.select("#Troops div.col"))
     buildings = {}
     for col in s.select("#Buildings div.col"):
         box = col.select_one("div.flex-grow-1")
@@ -108,3 +112,33 @@ for f in FACTIONS:
     out[f] = {"troops": list(troops.values()), "buildings": buildings, "grid": grid}
     print(f, len(buildings), "buildings", len(troops), "troops", sum(b["cost"] for b in buildings.values()), "supplies")
 (ROOT / "src/data/factions.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
+
+# Troops of factions nobody can join: stats from poe2db's league page, where to recruit them from PoExile
+league = parse_troops(BeautifulSoup(get("https://poe2db.tw/us/Conquerors_of_Wraeclast_league"), "html.parser").select("#Troops div.col"))
+pox = BeautifulSoup(get("https://poexile.com/factions/army/"), "html.parser")
+text = re.sub(r"\s+", " ", (pox.find("main") or pox).get_text(" ", strip=True))
+own = {t["name"] for f in out.values() for t in f["troops"]}
+others = [t for n, t in league.items() if n not in own]
+start = text.index("Troops of no faction 18")
+section = text[start:text.index("Your stronghold Buildings cost")]
+# each card starts "<name> [tags ·] <n> Power"
+heads = {}
+for t in others:
+    m = re.search(re.escape(t["name"]) + r" (?:(?:Human|Beast|Undead|Lightweight|Gargantuan|Melee|Ranged) · )+\d+ Power", section)
+    if m: heads[t["name"]] = m.start()
+order = sorted(heads, key=heads.get)
+for t in others:
+    n = t["name"]
+    portrait = t["portrait"]
+    t["group"] = "twilight" if t["outpost"] is None else "sanguar" if n not in heads or heads[n] > section.index("Sanguar troops 12") else "neutral"
+    t["campaign"] = []; t["ranks"] = None
+    if n not in heads: continue
+    later = [heads[o] for o in order if heads[o] > heads[n]]
+    card = section[heads[n]:min(later, default=len(section))]
+    t["campaign"] = [{"mission": a, "count": int(b), "where": c.strip()} for a, b, c in
+                     re.findall(r"Campaign: (.+?), (\d+) troops(?:, ((?:in|after the mission) .+?))?(?= Campaign:| Veterancy)", card)]
+    ranks = re.search(r"Veterancy (Regular(?:, Veteran and Elite)?)", card)
+    t["ranks"] = ranks.group(1) if ranks else None
+assert len(order) == 30, len(order)
+(ROOT / "src/data/other-troops.json").write_text(json.dumps(others, ensure_ascii=False, indent=1) + "\n")
+print({g: sum(t["group"] == g for t in others) for g in ("neutral", "sanguar", "twilight")})

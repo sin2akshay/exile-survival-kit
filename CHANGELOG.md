@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.35.0 (2026-12-23)
+- Factions page: new tabs for the factions you can't join. 18 troops of no faction and 12 Sanguar troops with stats, outpost prices and campaign recruit spots, plus the 5 enemy-only Twilight Order troops.
+
 ## 0.34.1 (2026-12-23)
 - Forgemarks guide: a table of the conditions an item must meet before reforging, and the points guides disagree on. Fixed or flagged steps in other guides that would break a condition.
 
