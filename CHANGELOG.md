@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.41.1 (2026-12-23)
+- Factions page: card names now use Fontin SmallCaps, the game's font, by Jos Buivenga (exljbris).
+
 ## 0.41.0 (2026-12-23)
 - Factions page: every stronghold building now has its own in-game picture, for all three factions (from vaal.tools).
 - The faction picker is now three picture cards like the game's "Choose your faction" window, with the chosen town lit.
