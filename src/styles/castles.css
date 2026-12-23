@@ -140,3 +140,22 @@
 .cm-bleed>*{order:2}.cm-bleed .cm-mode{order:2;margin-top:.5rem}.cm-bleed .cm-chips{order:3;margin-top:.5rem}.cm-bleed .cm-meta{order:4;margin-top:.4rem}
 }
 .cm-load button{margin-left:.6rem;background:#15110c;border:1px solid #6b5630;color:#f0d592;padding:.25rem .8rem;font:inherit;cursor:pointer}
+
+/* game-style borders from frames.css: ornate on the main panels, a plain double edge on small boxes.
+   The frame art sits on a transparent border, so backgrounds stop at the padding and the old glow lines go. */
+.cm-map.gframe{box-shadow:0 0 50px #000 inset;--art:30px}
+.cm .cm-det.gframe{background:linear-gradient(#17120c,#0a0806) padding-box;box-shadow:0 8px 30px #000}
+.cc.gframe.sm{background:linear-gradient(#1a150e,#0c0a07) padding-box;box-shadow:none}
+.cc.gframe.sm.sel{box-shadow:0 0 18px #c9a35a88}
+.cc.gframe.sm.atk{box-shadow:0 0 18px #c8452faa}
+.cc.gframe::after{display:none}
+.bp.gframe.sm{background:var(--plate) padding-box;box-shadow:none}
+.hr.gframe{background:radial-gradient(120% 140% at 0 0,#241a0e 0,#0d0a07 55%) padding-box;box-shadow:none}
+.hp.gplate{border-top:2px solid var(--c)}
+/* castle names on one line, as in game: the name takes the whole card width beside the portrait */
+.cc.gframe.sm{grid-template-areas:"crest name name" "crest own dia" "crest loc tier" "gar gar gar" "ft ft ft" "tags tags map";column-gap:.7rem}
+.cc .cc-id{display:contents}
+.cc .cc-id h3{grid-area:name;min-width:0;font-size:.96rem;letter-spacing:0}
+.cc .cc-id .cown{grid-area:own;min-width:0;margin:0}
+.cc .cc-id p:not(.cown){grid-area:loc;margin:0}
+@media(max-width:700px){.cc.gframe.sm{grid-template-areas:"crest name name" "crest own dia" "crest loc tier" "gar gar gar" "ft ft ft" "tags tags tags"}}

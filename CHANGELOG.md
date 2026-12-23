@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.40.0 (2026-12-23)
+- Castles: all 32 Ezomyte castles now show their in-game names. Power estimates use 940,000 as full power.
+- Castles: the game-style borders on the map, cards and panels, and castle names fit on one line.
+
 ## 0.39.2 (2026-12-23)
 - Factions page: Troops is now the first tab and shows by default. On troop cards the Cost icon sits on the left like Power's, with every number on the right.
 

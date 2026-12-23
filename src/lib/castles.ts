@@ -77,8 +77,8 @@ export function holders(cs: Castle[]) {
   return [...m.entries()].map(([name, list]) => ({ name, list })).sort((a, b) => b.list.length - a.list.length);
 }
 
-/** The game shows 910,000 as full power; the endpoint's relative_strength looks like power / 910,000, so this is an estimate (about 1 to 3 percent off in the cases we checked). */
-export const FULL_POWER = 910000;
+/** The game shows 940,000 as full power (Akshay's list, 2026-12-23); the endpoint's relative_strength looks like power / 940,000, so this is an estimate (within about 5 percent in the cases we checked). */
+export const FULL_POWER = 940000;
 export const power = (c: Castle) => Math.round(c.relative_strength * FULL_POWER);
 
 export const MAP_W = 200, MAP_H = 112;

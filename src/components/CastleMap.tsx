@@ -306,7 +306,7 @@ function CastleView({ base, art, guide }: Props) {
           </div>
           <div class="cm-meta">{cs.length} castles · {attacked.length} under attack · {live ? `updated ${updMin} min ago` : saved ? <>saved copy, {updMin} min old · <button class="lnk" onClick={() => setTries(tries + 1)}>retry</button></> : "sample snapshot"}</div>
         </div>
-        <div class="cm-map" onMouseLeave={hoverOff}>
+        <div class="cm-map gframe" onMouseLeave={hoverOff}>
           {notes.length > 0 && <p class="cm-note" role="status">{notes.join(" · ")}</p>}
           <svg ref={svgRef} viewBox={narrow ? `${(W - H) / 2} 0 ${H} ${H}` : `0 0 ${W} ${H}`} role="img" aria-label="Map of the castles, coloured by faction"
             onPointerDown={down as any} onPointerMove={move as any} onPointerUp={up as any} onPointerCancel={up as any} onClick={(e: any) => { if (!narrow) return; tapNearest(e); }} onDblClick={(e: any) => { const [x, y] = toSvg(e); zoomAt(x, y, 1.8); }}>
@@ -401,7 +401,7 @@ function CastleView({ base, art, guide }: Props) {
             <rect width={W} height={H} fill="url(#cmvig)" pointer-events="none" />
           </svg>
           <div class={`cm-key ${key ? "open" : ""}`}>
-            {key && <ul id="cm-keylist">
+            {key && <ul id="cm-keylist" class="gplate">
               {(["Maraketh", "Ezomyte", "Karui"] as Faction[]).map((f) => <li key={f}><i class="dot" style={`background:${COL[f]}`} />{f} <b>{cs.filter((c) => c.faction === f).length}</b></li>)}
               <li><i class="road" />Road between castles</li>
               {ov.front && <li><i class="front" />Frontline: two factions meet</li>}
@@ -420,7 +420,7 @@ function CastleView({ base, art, guide }: Props) {
             <button aria-label="Show whole map" title="Show whole map" onClick={showAll}><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" fill="none" stroke="currentColor" stroke-width="2" /></svg></button>
           </div>
           {sceneOn && view.k > (vbw.current / W) * 1.08 && (
-            <svg class="cm-mini" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Minimap: click or drag to move the map"
+            <svg class="cm-mini gplate" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Minimap: click or drag to move the map"
               onPointerDown={(e: any) => { e.currentTarget.setPointerCapture(e.pointerId); hoverOff(); lookAt(e); }} onPointerMove={(e: any) => { if (e.buttons & 1) lookAt(e); }}>
               <image href={`${art}/scene/overview.webp?v=3`} x="0" y="0" width={W} height={H} preserveAspectRatio="none" />
               {cs.map((c) => { const p = pos.get(c.index)!; return <circle key={c.index} cx={p[0]} cy={p[1]} r={hit?.has(c.index) || sel === c.index ? 4.2 : 2.4} fill={sel === c.index ? "#fff" : COL[c.faction]} opacity={hit && !hit.has(c.index) ? 0.2 : 1} />; })}
@@ -429,7 +429,7 @@ function CastleView({ base, art, guide }: Props) {
           )}
           {tip && g.by.get(tip.i) && <Tip c={g.by.get(tip.i)!} x={tip.x} y={tip.y} clock={clock} hostile={hostile(g.by.get(tip.i)!)} why={why(g.by.get(tip.i)!)} />}
           {selC && (
-            <div class="cm-det">
+            <div class="cm-det gframe sm">
               <button class="x" aria-label="Close" onClick={() => setSel(null)}>×</button>
               <h3 style={`color:${COL[selC.faction]}`}>{title(selC.index)}</h3>
               <p class="sub">{selC.faction} · held by {holder(selC.account)}</p>
@@ -475,7 +475,7 @@ function Tip({ c, x, y, clock, hostile, why }: { c: Castle; x: number; y: number
     setAt([Math.max(minX, Math.min(left, maxX - w)), Math.max(minY, Math.min(top, maxY - h)), true]);
   }, [x, y, c.index]);
   return (
-    <div class="cm-tip" ref={box} style={`left:${at[0]}px;top:${at[1]}px;visibility:${at[2] ? "visible" : "hidden"}`}>
+    <div class="cm-tip gplate" ref={box} style={`left:${at[0]}px;top:${at[1]}px;visibility:${at[2] ? "visible" : "hidden"}`}>
       <h3>{title(c.index)}{nm(c.index) && <small> · #{c.index}</small>}</h3>
       <p class="g">Faction: <span style={`color:${COL[c.faction]}`}>{c.faction}</span></p>
       <p class="g">Owned by: <span class="own">{c.account}</span></p>

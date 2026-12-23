@@ -51,13 +51,13 @@ export default function CastleBriefing({ cs, g, clock, art, me, hist, pick, onSh
       </header>
 
       <div class="bf-duo">
-        <div class="bp strike">
+        <div class="bp gframe sm strike">
           <h3><span class="ico">⚔</span>{me ? `Strike next` : "Open frontline castles"}{me && <em style={`color:${COL[me]}`}>as {me}</em>}</h3>
           {me ? <ol class="bp-list">{strike.map((x, i) => <Target tier={tier} {...x} rank={i + 1} art={art} onShow={onShow} />)}</ol>
             : <ol class="bp-list">{open.map((x, i) => <Target tier={tier} {...x} rank={i + 1} art={art} onShow={onShow} />)}</ol>}
           {!me && <Crests art={art} pick={pick} label="Fighting for a faction? Pick it to see only the castles you can reach." />}
         </div>
-        <div class="bp defend">
+        <div class="bp gframe sm defend">
           <h3><span class="ico">🛡</span>Defend first{me && <em style={`color:${COL[me]}`}>as {me}</em>}</h3>
           {me ? (defend.length ? <ol class="bp-list">{defend.map((x, i) => <Target tier={tier} {...x} rank={i + 1} art={art} onShow={onShow} />)}</ol> : <p class="bp-empty">None of your castles border an enemy.</p>)
             : <Crests art={art} pick={pick} label="Choose your faction to see which of your castles border an enemy and have the thinnest garrisons." />}
@@ -66,7 +66,7 @@ export default function CastleBriefing({ cs, g, clock, art, me, hist, pick, onSh
       </div>
 
       <div class="bf-trio">
-        <div class="bp">
+        <div class="bp gframe sm">
           <h3>Castles taken, last 48 h</h3>
           <div class="bmom" role="img" aria-label="Captures per four hours, by faction">
             <div class="y"><span>{momMax}</span><span>{Math.round(momMax / 2)}</span><span>0</span></div>
@@ -79,14 +79,14 @@ export default function CastleBriefing({ cs, g, clock, art, me, hist, pick, onSh
           <div class="bmom-ax"><span>48 h ago</span><span>24 h</span><span>now</span></div>
           <div class="bflg">{FACTIONS.map((f) => <span style={`--c:${COL[f]}`}><i />{f} <b>{grabbed[f]}</b></span>)}<small>in 24 h</small></div>
         </div>
-        <div class="bp">
+        <div class="bp gframe sm">
           <h3>Garrisons harden with time</h3>
           <div class="gcols">{gar.map((x) => (
             <div><b>{x.cmdr}</b><span class="gc"><u style={`height:${Math.max(4, (Math.sqrt(x.cmdr) / Math.sqrt(garMax)) * 100)}%`} /></span><em>{x.label}</em><small>{x.n} castles</small></div>
           ))}</div>
           <p class="bp-tip">Median commanders by time held. Hit new captures before they fill up.</p>
         </div>
-        <div class="bp">
+        <div class="bp gframe sm">
           <h3>Front lines</h3>
           <ul class="fl">{FACTIONS.map((f) => {
             const b = blocks(g, cs, f), n = counts[f];
@@ -103,7 +103,7 @@ export default function CastleBriefing({ cs, g, clock, art, me, hist, pick, onSh
       </div>
 
       <div class="bf-duo">
-        <div class="bp">
+        <div class="bp gframe sm">
           <h3>Latest captures</h3>
           <ul class="log">{fresh.map((c) => {
             const ev = events.find((e) => e.i === c.index);
@@ -115,7 +115,7 @@ export default function CastleBriefing({ cs, g, clock, art, me, hist, pick, onSh
             );
           })}</ul>
         </div>
-        <div class="bp">
+        <div class="bp gframe sm">
           <h3>Who holds the map</h3>
           <ul class="hl">{top.map((h, i) => {
             const by = FACTIONS.map((f) => [f, h.list.filter((c) => c.faction === f).length] as const).filter(([, n]) => n);

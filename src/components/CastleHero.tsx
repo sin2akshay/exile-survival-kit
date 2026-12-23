@@ -18,7 +18,7 @@ export default function CastleHero({ cs, clock, art, guide, hist, live, updMin, 
   const net = haveWar ? took(lead) - lost(lead) : grabbed(lead);
 
   return (
-    <header class="hr">
+    <header class="hr gframe">
       <div class="hr-top">
         <div class="hr-title">
           <p class="cb-eye">Conquerors of Wraeclast</p>
@@ -41,7 +41,7 @@ export default function CastleHero({ cs, clock, art, guide, hist, live, updMin, 
           const holders = new Set(cs.filter((c) => c.faction === f).map((c) => holder(c.account))).size;
           const d = haveWar ? took(f) - lost(f) : grabbed(f);
           return (
-            <article class={`hp ${fac === f ? "on" : ""}`} style={`--c:${COL[f]}`}>
+            <article class={`hp gplate ${fac === f ? "on" : ""}`} style={`--c:${COL[f]}`}>
               <button class="hp-main" onClick={() => setFac(fac === f ? null : f)} aria-pressed={fac === f} title="Spotlight this faction on the map">
                 <img src={`${art}/${f.toLowerCase()}-portrait.webp`} alt="" width="56" height="56" />
                 <span class="nm">{f}<small>{holders} players · {Math.round((count(f) / n) * 100)}% of map</small></span>
