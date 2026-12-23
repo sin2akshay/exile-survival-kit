@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.36.0 (2026-12-23)
+- Removed the About page and its menu and footer links. The footer now carries the fan content and poe2db credit; guides still explain their own confidence label.
+
 ## 0.35.1 (2026-12-23)
 - Factions page: troop cards show the game's icons for kind (Human, Beast, Melee, Ranged and so on) and for fire, cold or lightning weakness and resistance, in place of written tags. Hover or tap one for its name; a legend sits above the cards.
 

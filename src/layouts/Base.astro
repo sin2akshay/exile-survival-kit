@@ -36,10 +36,9 @@ const unitIcons = { exalted: currencyIcon("exalted"), chaos: currencyIcon("chaos
     <a class={`l ${nav === "castles" ? "on" : ""}`} href={url("/castles/")}>Castles</a>
     <a class={`l ${nav === "factions" ? "on" : ""}`} href={url("/factions/")}>Factions</a>
     <SearchPalette />
-    <a class="l" href={url("/about/")}>About</a>
     <UnitSelector client:load icons={unitIcons} />
   </nav>
   <main><div class="wrap" data-pagefind-body={search ? "" : undefined}><slot /></div></main>
-  <footer class="site"><div class="wrap">Written for {ACTIVE_GAME.name} patch {ACTIVE_LEAGUE.patch} ({ACTIVE_LEAGUE.name}). Fan-made, not affiliated with Grinding Gear Games. Path of Exile is a trademark of Grinding Gear Games and its art is theirs. <a href={url("/about/")}><u>Sources and credits</u></a></div></footer>
+  <footer class="site"><div class="wrap">Written for {ACTIVE_GAME.name} patch {ACTIVE_LEAGUE.patch} ({ACTIVE_LEAGUE.name}). Fan-made, not affiliated with Grinding Gear Games. Path of Exile is a trademark of Grinding Gear Games. Its art is used under their fan content policy, with some images from <a href="https://poe2db.tw"><u>poe2db</u></a>. Prices are from poe.ninja.</div></footer>
 </body>
 </html>
