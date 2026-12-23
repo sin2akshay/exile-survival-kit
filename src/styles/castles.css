@@ -1,4 +1,4 @@
-/* Castles page. Panels are CSS-drawn to echo the game's UI; the map parchment, castle badge and faction portraits are the game's own art (see About). */
+/* Castles page. Panels are CSS-drawn to echo the game's UI; the map parchment, castle badge and faction portraits are the game's own art (credited in the footer). */
 .cm{--gilt:#c9a35a;--gilt2:#f0d592;--ink:#dbd8ce;--mutec:#9a917f;font-family:Georgia,"Palatino Linotype",serif;color:var(--ink)}
 .cm .mute{color:var(--mutec);font-size:.88rem}.cm b{color:#fff;font-weight:600}.cm .bad{color:#ff7a6a}.cm .good{color:#8fd694}
 .cm-load{color:var(--mute);padding:2rem 0}
