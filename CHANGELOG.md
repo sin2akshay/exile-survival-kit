@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.39.2 (2026-12-23)
+- Factions page: Troops is now the first tab and shows by default. On troop cards the Cost icon sits on the left like Power's, with every number on the right.
+
 ## 0.39.1 (2026-12-23)
 - Every page: if a browser holds an old copy whose script files a newer deploy removed, the page reloads itself once with a fresh copy, and shows a Reload button if that fails.
 - Castles: instead of staying on "Loading", the map now shows a message with a retry, or the copy saved on your last visit, when the data or the map fails.

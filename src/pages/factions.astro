@@ -98,7 +98,7 @@ const portrait = (f: string, name: string | null) => {
   <h1>Factions of <span>Wraeclast</span></h1>
   <p class="lead">Every stronghold building and troop, what they cost, and what to know before you pick a side or betray it.</p>
 
-  <div class="fx" data-view="build">
+  <div class="fx" data-view="troops">
     <h2 id="cost"><span><Res k="Supplies" word /> to max a faction</span></h2>
     <div class="fx-scroll gframe"><table class="fx-cost">
       <thead><tr><th>Goal</th>{names.map((f) => <th style={`--c:${BLURB[f].colour}`}>{f}</th>)}</tr></thead>
@@ -125,8 +125,8 @@ const portrait = (f: string, name: string | null) => {
     </div>
 
     <div class="fx-view gplate" role="group" aria-label="Show">
-      <button type="button" data-view="build" aria-pressed="true">Buildings</button>
-      <button type="button" data-view="troops" aria-pressed="false">Troops</button>
+      <button type="button" data-view="troops" aria-pressed="true">Troops</button>
+      <button type="button" data-view="build" aria-pressed="false">Buildings</button>
     </div>
 
     <ul class="fx-legend" aria-label="Card icons">
@@ -190,7 +190,7 @@ const portrait = (f: string, name: string | null) => {
                   </div>
                   <dl>
                     <div><dt><Res k="Power" word /></dt><dd>{t.power}</dd></div>
-                    <div><dt>Cost</dt><dd class="gold">{t.gold ? <><Res k="Gold" />{n(t.gold)}</> : <Res k="Jade" word />}</dd></div>
+                    <div><dt><Res k={t.gold ? "Gold" : "Jade"} />Cost</dt><dd class="gold">{t.gold ? n(t.gold) : "Jade"}</dd></div>
                     <div><dt>Life</dt><dd>{n(t.life)}</dd></div>
                     <div><dt>Damage</dt><dd>{t.damage}</dd></div>
                   </dl>
@@ -229,7 +229,7 @@ const portrait = (f: string, name: string | null) => {
                   </div>
                 <dl>
                   <div><dt><Res k="Power" word /></dt><dd>{t.power}</dd></div>
-                  {t.outpost && <div><dt>Cost</dt><dd class="gold"><Res k="Gold" />{n(t.outpost)}</dd></div>}
+                  {t.outpost && <div><dt><Res k="Gold" />Cost</dt><dd class="gold">{n(t.outpost)}</dd></div>}
                   <div><dt>Life</dt><dd>{n(t.life)}</dd></div>
                   <div><dt>Damage</dt><dd>{t.damage}</dd></div>
                 </dl>
