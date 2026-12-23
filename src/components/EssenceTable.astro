@@ -1,0 +1,42 @@
+---
+// Essence values by tier, drawn from src/data/essences.json (poe2db) so the numbers cannot drift from the game.
+import essences from "../data/essences.json";
+import Currency from "./Currency.astro";
+import { hasIcon } from "../lib/site";
+interface Props { perfect?: boolean }
+const { perfect = false } = Astro.props;
+const data = essences as Record<string, Record<string, string>>;
+const slug = (n: string) => n.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const tiers = perfect ? ["Perfect "] : ["Lesser ", "", "Greater "];
+const kinds = Object.keys(data)
+  .filter((n) => n.startsWith("Perfect ") === perfect && !/^(Lesser|Greater) /.test(n))
+  .map((n) => n.replace("Perfect ", ""));
+const rows = kinds.flatMap((kind) => {
+  const byTier = tiers.map((t) => data[t + kind] ?? {});
+  // Some essences group item slots differently per tier. Then one row lists each tier's slots inside its cell.
+  const keys = byTier.map((e) => Object.keys(e).join("|"));
+  if (new Set(keys).size > 1) {
+    return [{ kind, where: "Depends on tier", first: true, span: 1, values: byTier.map((e) => Object.entries(e).map(([slot, v]) => `${slot}: ${v}`)) }];
+  }
+  const slots = Object.keys(byTier[0]);
+  return slots.map((where, i) => ({ kind, where, first: i === 0, span: slots.length, values: byTier.map((e) => [e[where]]) }));
+});
+---
+<div class="ess">
+  <table>
+    <thead><tr><th>Essence</th><th>Goes on</th>{perfect ? <th>Adds</th> : <><th>Lesser</th><th>Normal</th><th>Greater</th></>}</tr></thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr>
+          {r.first && <th scope="rowgroup" rowspan={r.span}>{hasIcon(slug((perfect ? "Perfect " : "") + r.kind)) ? <Currency slug={slug((perfect ? "Perfect " : "") + r.kind)} /> : (perfect ? "Perfect " : "") + r.kind}</th>}
+          <td>{r.where}</td>
+          {r.values.map((lines) => <td>{lines.map((v) => <div>{v}</div>)}</td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<style>
+  .ess { overflow-x: auto; contain: inline-size; }
+  .ess th[scope="rowgroup"] { text-align: left; vertical-align: top; }
+</style>

@@ -5,15 +5,17 @@ difficulty: beginner
 itemTypes: [Weapons, Armour, Jewellery]
 icon: essence-of-insulation
 validFor: "1.0"
-checked: 2026-12-21
+checked: 2026-12-23
 confidence: consensus
 sources:
-  - { title: "outputlag: PoE2 1.0 crafting guide", url: "https://outputlag.com/guides/path-of-exile-2-how-to-craft-1-0-crafting-guide/", note: "essence numbers, omens, desecration, Crimson Iron, quality" }
+  - { title: "poe2db: Essence", url: "https://poe2db.tw/us/Essence", note: "every value in the tables" }
+  - { title: "outputlag: PoE2 1.0 crafting guide", url: "https://outputlag.com/guides/path-of-exile-2-how-to-craft-1-0-crafting-guide/", note: "omens, desecration, Crimson Iron, quality" }
   - { title: "allthings.how: PoE 2 crafting guide (1.0)", url: "https://allthings.how/path-of-exile-2-crafting-guide/" }
   - { title: "pathofexile2wiki.wiki: crafting flowchart", url: "https://www.pathofexile2wiki.wiki/guide/poe2-crafting" }
 ---
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
+import EssenceTable from "../../components/EssenceTable.astro";
 
 ## How they work
 
@@ -21,26 +23,22 @@ import Currency from "../../components/Currency.astro";
 - **Perfect essences** go on a **Rare** item. They remove one random mod and add their guaranteed one.
 - An item can hold only one Crafted mod, so if you plan a Perfect essence later, make the item Rare with a Regal Orb first rather than an essence.
 
-## Values by essence (Lesser, Normal, Greater)
+## Values by essence
 
+The numbers come straight from the game data on poe2db. The value depends on which item the essence goes on.
 
-| Essence | Goes on | Guaranteed mod |
-|---|---|---|
-| <Currency slug="essence-of-flames" /> | One-handed melee weapon or bow | 4 to 6, 7 to 10 added fire damage tiers |
-| Abrasion | Same | 4 to 6, 7 to 11 added physical damage tiers |
-| <Currency slug="essence-of-sorcery" /> | Wand or staff | 24 to 26% more spell damage on a wand, 38 to 43% on a staff |
-| <Currency slug="essence-of-insulation" />, Thawing, Grounding | Armour, belt, jewellery | Fire, cold or lightning resistance: 11 to 15%, 21 to 25%, 31 to 35% |
-| <Currency slug="essence-of-ruin" /> | Armour, belt, jewellery | Chaos resistance: 4 to 7%, 8 to 11%, 16 to 19% |
-| <Currency slug="essence-of-the-body" /> | Armour, belt; jewellery | +30 to 39 maximum life on armour and belts, +20 to 29 on jewellery |
-| <Currency slug="essence-of-enhancement" /> | Armour | 27 to 42% increased armour, evasion and energy shield |
+<EssenceTable />
 
-<Callout kind="note" title="Flames and Abrasion ranges">
-These are listed as a chain of numbers (4, 6, 7, 10 and 4, 6, 7, 11) with no tier labels. Read them as damage range endpoints and confirm in game.
-</Callout>
+## Perfect essences
+
+Perfect essences go on a Rare item. Each one removes a random mod and adds the mod below.
+
+<EssenceTable perfect />
 
 ## A cheap resistance route
 
 Put a Lesser Insulation, Thawing or Grounding essence on a Magic armour piece, belt or piece of jewellery. It is an inexpensive way to fix a missing resistance on levelling gear.
 
 ## References
+- [poe2db: Essence](https://poe2db.tw/us/Essence).
 - [outputlag: PoE2 1.0 crafting guide](https://outputlag.com/guides/path-of-exile-2-how-to-craft-1-0-crafting-guide/), [allthings.how](https://allthings.how/path-of-exile-2-crafting-guide/), [pathofexile2wiki.wiki crafting flowchart](https://www.pathofexile2wiki.wiki/guide/poe2-crafting).

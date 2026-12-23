@@ -20,7 +20,7 @@ import Step from "../../components/Step.astro";
 import Branch from "../../components/Branch.astro";
 import ItemCard from "../../components/ItemCard.astro";
 
-**Target:** +4 to Level of all Spell Skills, 67 to 76 percent more Spell Damage, 43 to 48 percent Cast Speed (hybrid with extra Cold Damage), and a "gain as extra" damage mod. It is built for a Spark or Comet Stormweaver and works as a general caster method.
+**Target:** +4 to Level of all Spell Skills, 67 to 76 percent more Spell Damage, 39 to 47 percent Cast Speed (one hybrid suffix with extra Cold Damage), and a "gain as extra" damage mod. It is built for a Spark or Comet Stormweaver and works as a general caster method.
 
 **Base:** an uncorrupted **Magic staff with +4 to Level of all Spell Skills** that meets your attributes. No item level is given.
 
@@ -32,8 +32,8 @@ import ItemCard from "../../components/ItemCard.astro";
 <Step title="Start from the Magic staff" icon="perfect-orb-of-augmentation">
 If it has only the spell-level mod, add a suffix with a <Currency slug="perfect-orb-of-augmentation" />.
 </Step>
-<Step title="Rare with the spell damage prefix" icon="essence-of-sorcery">
-A <Currency slug="essence-of-sorcery" /> upgrades to Rare and guarantees the 67 to 76 percent more Spell Damage prefix.
+<Step title="Rare with the spell damage prefix" icon="greater-essence-of-sorcery">
+A <Currency slug="greater-essence-of-sorcery" /> upgrades to Rare and guarantees the 67 to 76 percent more Spell Damage prefix.
 <ItemCard rarity="rare" base="Gelid Staff" ilvl={80} mods={[
  { t: "+4 to Level of all Spell Skills", k: "suffix" },
  { t: "72% more Spell Damage", k: "prefix", range: "(67–76)" },
@@ -58,8 +58,7 @@ Sanguine Iron on a bad suffix, then reforge at the Forgemaster's Bench (random).
 <ItemCard rarity="rare" base="Gelid Staff" ilvl={80} implicit={[]} mods={[
  { t: "+4 to Level of all Spell Skills", k: "suffix" },
  { t: "72% more Spell Damage", k: "prefix", range: "(67–76)" },
- { t: "43% increased Cast Speed", k: "suffix", range: "(43–48)" },
- { t: "Gain 14% of Damage as Extra Cold Damage", k: "prefix" },
+ { t: "43% increased Cast Speed, Gain 14% of Elemental Damage as Extra Cold Damage", k: "suffix", range: "(39–47) / (11–16)" },
  { t: "Gain 30% of Damage as Extra Fire Damage", k: "desecrated" },
 ]} note="ranges are the guide's. Values vary" />
 
