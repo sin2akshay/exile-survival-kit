@@ -34,7 +34,7 @@ const castles = Object.entries(names as Record<string, string>).filter(([k]) => 
     else if (e.key === "/" && !typing && !d.open) { e.preventDefault(); open(); }
   });
   const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const group = u => /\/farming\//.test(u) ? "Farming" : /\/crafting\//.test(u) ? "Crafting" : /\/castles\//.test(u) ? "Castles" : "Other";
+  const group = u => /\/farming\//.test(u) ? "Farming" : /\/crafting\//.test(u) ? "Crafting" : /\/castles\//.test(u) ? "Castles" : /\/factions\//.test(u) ? "Factions" : "Other";
   const paint = () => items.forEach((a, i) => a.classList.toggle("on", i === sel));
   const go = i => { sel = (i + items.length) % items.length; paint(); items[sel].scrollIntoView({ block: "nearest" }); };
   const castleHits = term => {
@@ -69,7 +69,7 @@ const castles = Object.entries(names as Record<string, string>).filter(([k]) => 
     if (!data.length) { res.innerHTML = `<p class="sp-hint">No results for “${esc(term)}”.</p>`; items = []; return; }
     const groups = {};
     data.forEach(x => (groups[group(x.url)] ||= []).push(x));
-    res.innerHTML = (found.length ? ["Castles", "Farming", "Crafting", "Other"] : ["Farming", "Crafting", "Castles", "Other"]).filter(g => groups[g]).map(g =>
+    res.innerHTML = (found.length ? ["Castles", "Farming", "Crafting", "Factions", "Other"] : ["Farming", "Crafting", "Factions", "Castles", "Other"]).filter(g => groups[g]).map(g =>
       `<h3>${g}</h3>` + groups[g].map(x => `<a href="${x.url}" role="option"><b>${esc(x.meta.title || x.url)}</b><span>${x.excerpt}</span></a>`).join("")).join("");
     items = [...res.querySelectorAll("a")]; sel = 0; paint();
   });

@@ -1,7 +1,10 @@
 # Changelog
 
-## 0.33.3 (2026-12-23)
+## 0.34.1 (2026-12-23)
 - Forgemarks guide: a table of the conditions an item must meet before reforging, and the points guides disagree on. Fixed or flagged steps in other guides that would break a condition.
+
+## 0.34.0 (2026-12-23)
+- New Factions page: how many Supplies it takes to max Ezomyte, Maraketh or Karui, every stronghold building and troop with costs in a layout like the in-game windows, how to betray your faction and what players report you lose, and how Supplies, troops, battles and castles work.
 
 ## 0.33.2 (2026-12-23)
 - Castles: the page now opens on the map on desktop too. All castles sits under it, then the faction standings and the battle briefing. The map legend shows each faction's castle count.

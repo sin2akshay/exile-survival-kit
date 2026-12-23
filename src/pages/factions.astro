@@ -1,0 +1,221 @@
+---
+import Base from "../layouts/Base.astro";
+import data from "../data/factions.json";
+import "../styles/factions.css";
+import { url } from "../lib/site";
+
+type Building = { name: string; cost: number; needs: string | null; troop: string | null; kind: string; perHour?: number; effect: string | null };
+type Troop = { name: string; tags: string[]; power: number; life: number; damage: number; gold: number | null; portrait: string; lines: { text: string; icon: string | null }[]; from: string | null; building: string | null; perHour: number };
+const factions = data as unknown as Record<string, { troops: Troop[]; buildings: Record<string, Building>; grid: (string | null)[][] }>;
+
+const BLURB: Record<string, { home: string; style: string; own: string; colour: string }> = {
+  Ezomyte: { home: "River Keep", colour: "#5aa9f0", style: "Traditional soldiers and old magick, with many ranged troops from bowmen to casters.", own: "Seraphs from the Cathedral, and the most troop types of the three." },
+  Maraketh: { home: "Desert Rampart", colour: "#ffb23e", style: "Fast desert skirmishers with lightning, dazes and raised dead.", own: "Trading Posts that make every troop come faster, and the Chained Chimera." },
+  Karui: { home: "Island Stronghold", colour: "#58d68d", style: "Tough close-combat warriors and ancestors, strong with the elements.", own: "A Jade Quarry: its troops are upgraded with Jade instead of Gold." },
+};
+const GOOD: Record<string, string> = {
+  "Iron Thaumaturgist": "Ezomyte Cleaver, Ezomyte Sharpshooter, Faridun Spearwoman, Faridun Butcher, Faridun Heavy Infantry",
+  "Ezomyte Soldier": "Ezomyte Sharpshooter, Iron Thaumaturgist", "Hedge Knight": "Skulking Ghoul, Faridun Tormentor",
+  "Faridun Heavy Infantry": "Bewitching Serpent, Faridun Tormentor", "Cultist Archer": "Bewitching Serpent",
+  "Faridun Butcher": "Ezomyte Soldier, Ezomyte Sharpshooter, Iron Thaumaturgist, Hedge Knight, Cultist Archer",
+  "Chained Chimera": "Ezomyte Cleaver, Ezomyte Sharpshooter, Faridun Spearwoman, Faridun Butcher, Faridun Heavy Infantry",
+  "Faridun Tormentor": "Ezomyte Sharpshooter, Cultist Archer, Iron Thaumaturgist",
+};
+const n = (x: number) => x.toLocaleString("en-US");
+const slug = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const img = (p: string) => url(`/img/factions/${p}`);
+const medal = (f: string) => url(`/img/castles/${f.toLowerCase()}-portrait.webp`);
+
+// Three budgets per faction. Each includes whatever the picked buildings need first.
+function total(f: string, pick: (b: Building) => boolean) {
+  const all = factions[f].buildings, got = new Set<string>();
+  const add = (name: string) => { if (got.has(name)) return; got.add(name); const need = all[name].needs; if (need) add(need); };
+  Object.values(all).filter(pick).forEach((b) => add(b.name));
+  return { supplies: [...got].reduce((s, x) => s + all[x].cost, 0), count: got.size };
+}
+const unlocks = (b: Building) => b.kind === "recruit" || b.kind === "train" || b.name === "Jade Quarry I";
+const BUDGETS: [string, string, (b: Building) => boolean][] = [
+  ["Every troop type", "Each building that recruits or upgrades a troop", unlocks],
+  ["Plus faster production", "Also every level that makes those troops come faster", (b) => unlocks(b) || b.kind === "speed"],
+  ["Whole stronghold", "All 23, with Trading Posts, Jade or discounts", () => true],
+];
+const names = Object.keys(factions);
+const trains = (f: string, b: Building) => factions[f].troops.find((t) => t.name === b.troop)?.from;
+const what = (f: string, b: Building) => b.effect ?? (b.kind === "recruit" ? `+${b.perHour} ${b.troop} an hour` : b.kind === "speed" ? `+${b.perHour} ${b.troop} an hour` : `Upgrades ${trains(f, b)}`);
+const portrait = (f: string, name: string | null) => factions[f].troops.find((t) => t.name === name)?.portrait;
+---
+<Base title="Factions" nav="factions" description="Ezomyte, Maraketh and Karui in Conquerors of Wraeclast: every stronghold building and troop with its cost, how much it takes to max each faction, and how to betray your faction.">
+  <h1>Factions of <span>Wraeclast</span></h1>
+  <p class="lead">Every stronghold building and troop, what they cost, and what to know before you pick a side or betray it.</p>
+
+  <div class="fx">
+    <h2 id="cost">Supplies to max a faction</h2>
+    <div class="fx-scroll"><table class="fx-cost">
+      <thead><tr><th>Goal</th>{names.map((f) => <th style={`--c:${BLURB[f].colour}`}>{f}</th>)}</tr></thead>
+      <tbody>{BUDGETS.map(([label, help, pick]) => (
+        <tr><td><b>{label}</b><small>{help}</small></td>{names.map((f) => { const t = total(f, pick); return <td><b class="num">{n(t.supplies)}</b><small>{t.count} buildings</small></td>; })}</tr>
+      ))}</tbody>
+    </table></div>
+    <p class="fx-note">Buildings cost Supplies; the troops themselves cost Gold. Karui totals include Jade Quarry I, because Karui troops are upgraded with Jade.</p>
+
+    <div class="fx-tabs" role="tablist">
+      {names.map((f, i) => (
+        <button type="button" role="tab" id={`tab-${slug(f)}`} data-f={slug(f)} aria-selected={i === 0 ? "true" : "false"} style={`--c:${BLURB[f].colour}`}>
+          <img src={medal(f)} alt="" width="46" height="46" /><span>{f}<small>{BLURB[f].home}</small></span>
+        </button>
+      ))}
+    </div>
+
+    {names.map((f, i) => {
+      const F = factions[f];
+      return (
+        <section class="fx-faction" data-f={slug(f)} data-on={i === 0 ? "" : undefined} style={`--c:${BLURB[f].colour}`} aria-labelledby={`tab-${slug(f)}`}>
+          <p class="fx-blurb">{BLURB[f].style} <b>Only here:</b> {BLURB[f].own}</p>
+
+          <h2>{f} buildings</h2>
+          <p class="fx-note">A line between two cards means the lower one needs the one above it.</p>
+          <div class="fx-board">
+            {F.grid.map((col) => (
+              <div class="fx-col">
+                {col.map((name, j) => {
+                  if (!name) return <div class="fx-gap"></div>;
+                  const b = F.buildings[name], linked = b.needs !== null && col[j - 1] === b.needs;
+                  const face = portrait(f, b.troop ?? (name === "Spearfighter Garrison II" ? "Faridun Spearwoman" : null));
+                  return (
+                    <article class:list={["fx-b", { linked }]} title={b.needs ? `Needs ${b.needs}` : undefined}>
+                      <h4>{name}</h4>
+                      {f === "Ezomyte"
+                        ? <div class="art"><img src={img(`build/${slug(name)}.webp`)} alt="" loading="lazy" width="186" height="80" /></div>
+                        : <div class="art plain"><img src={face ? img(face) : medal(f)} alt="" loading="lazy" width="59" height="59" /></div>}
+                      <p class="cost">{b.cost ? <><b>{n(b.cost)}</b> Supplies</> : <b>Free</b>}</p>
+                      <p class="does">{what(f, b)}</p>
+                      {b.needs && !linked && <p class="needs">Needs {b.needs}</p>}
+                    </article>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+
+          <h2>{f} troops <small>Gold each, at your own stronghold</small></h2>
+          <div class="fx-units">
+            {F.troops.map((t) => (
+              <article class="fx-u">
+                <h4>{t.name}</h4>
+                <div class="top">
+                  <img class="face" src={img(t.portrait)} alt="" loading="lazy" width="72" height="72" />
+                  <dl>
+                    <div><dt>Power</dt><dd>{t.power}</dd></div>
+                    <div><dt>Cost</dt><dd class="gold">{t.gold ? n(t.gold) + " Gold" : "Jade"}</dd></div>
+                    <div><dt>Life</dt><dd>{n(t.life)}</dd></div>
+                    <div><dt>Damage</dt><dd>{t.damage}</dd></div>
+                  </dl>
+                </div>
+                <p class="tags">{t.tags.join(" · ")}</p>
+                {t.lines.length > 0 && <ul>{t.lines.map((l) => <li>{l.icon && <img src={img(l.icon)} alt="" loading="lazy" width="24" height="24" />}{l.text}</li>)}</ul>}
+                {GOOD[t.name] && <p class="good">Good against {GOOD[t.name]}</p>}
+                <p class="from">{t.from ? <>Upgraded from <b>{t.from}</b> at {t.building}</> : <>Recruited at <b>{t.building}</b>, up to {t.perHour} an hour</>}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      );
+    })}
+
+    <h2 id="betray">Choosing and betraying a faction</h2>
+    <div class="fx-panels">
+      <div class="fx-p">
+        <h3>Joining</h3>
+        <ul>
+          <li>You pick a faction at The Last Bastion, when you reach the endgame.</li>
+          <li>All your characters in a league share one faction and one stronghold.</li>
+          <li>No reward is exclusive to a faction. What differs is the stronghold and its troops.</li>
+          <li>Each castle your faction holds gives 1% more item rarity in your maps. Smaller factions get relatively more, to keep the sides even.</li>
+        </ul>
+      </div>
+      <div class="fx-p">
+        <h3>How to betray</h3>
+        <ol>
+          <li>Go to your stronghold at The Last Bastion.</li>
+          <li>Open the Bastion info menu and choose <b>Betray</b> (Betray Faction).</li>
+          <li>Pick the new faction.</li>
+        </ol>
+        <ul>
+          <li>There is a cooldown between switches. Its length is not published.</li>
+          <li>You cannot switch while a castle you hold is under attack.</li>
+          <li>A castle you hold moves with you, keeping its power and its stationed Commanders.</li>
+        </ul>
+      </div>
+      <div class="fx-p warn">
+        <h3>Before you press it</h3>
+        <ul>
+          <li>Players report that <b>every building and upgrade is lost</b>, so you rebuild from nothing. <em class="unc">not confirmed by GGG</em></li>
+          <li>One creator keeps their Supplies after switching, and farms them first. <em class="unc">one source</em></li>
+          <li>One player kept all their troops. <em class="unc">one source</em></li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Troops, Supplies and battles</h2>
+    <div class="fx-panels">
+      <div class="fx-p">
+        <h3>Getting Supplies</h3>
+        <ul>
+          <li>Kill the guards at supply caches, in campaign areas and endgame maps.</li>
+          <li>Maps with the War Supplies modifier hold three caches. Higher tiers give more.</li>
+          <li>In a party, the area owner gets the full amount and others get half, except up to the end of Act 5, where everyone gets it all.</li>
+          <li>Supplies also pay to start battles: about 750 at Tier 1 and 3,529 at Tier 15.</li>
+          <li>Stationing a Commander in a castle costs 20,000. <em class="unc">one source</em></li>
+        </ul>
+      </div>
+      <div class="fx-p">
+        <h3>Getting troops</h3>
+        <ul>
+          <li>Your stronghold makes troops in real time. You pay Gold to hire them.</li>
+          <li>Recruitment Outposts on the Atlas sell troops of any faction once you finish a map next to them, at a higher price than your stronghold.</li>
+          <li>Since 1.0.0c endgame recruiting and upgrading cost half the Gold, and outposts also sell Veteran (+50% Army Power) and Elite (+100%) troops.</li>
+          <li>In the campaign, finishing points of interest unlocks more places to recruit.</li>
+        </ul>
+      </div>
+      <div class="fx-p">
+        <h3>Fighting</h3>
+        <ul>
+          <li>You field up to 8 stacks. A siege weapon takes one when the battle needs it.</li>
+          <li>An endgame attack needs about two thirds of the enemy's Power. Bring a clear margin. <em class="unc">player reports</em></li>
+          <li>Enemy armies grow with the army you last fielded, so don't bring more than you need. <em class="unc">player reports</em></li>
+          <li>Retreating before you win keeps your troops.</li>
+          <li>Damage of a type a troop is vulnerable to is doubled. Nearly all humans are weak to fire.</li>
+        </ul>
+      </div>
+      <div class="fx-p">
+        <h3>Castles</h3>
+        <ul>
+          <li>Defeat Sevira once to open the shared castle war. Over 100 castles are contested by everyone in the league.</li>
+          <li>Finish every mission connected to a castle before you can attack it.</li>
+          <li>A castle's power regrows by 0.5% an hour and drops 1% for each enemy castle next to it. A Mark of Silas drains it within minutes.</li>
+          <li><a href={url("/castles/")}><u>See who holds what right now</u></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>References</h2>
+    <ul class="fx-refs">
+      <li>Building costs, troop numbers, troop art: poe2db <a href="https://poe2db.tw/us/Ezomyte">Ezomyte</a>, <a href="https://poe2db.tw/us/Maraketh">Maraketh</a>, <a href="https://poe2db.tw/us/Karui">Karui</a>.</li>
+      <li>Betraying, Supplies, castle power, patch 1.0.0c: <a href="https://www.poe2wiki.net/wiki/Conquerors_of_Wraeclast">PoE2 Wiki</a>.</li>
+      <li>Which building needs which, matchups, battle and switching reports: <a href="https://poexile.com/factions/">PoExile</a>.</li>
+      <li>Ezomyte building pictures are from an in-game screenshot.</li>
+    </ul>
+  </div>
+</Base>
+
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>(".fx-tabs button")];
+  const show = (f: string) => {
+    if (!tabs.some((t) => t.dataset.f === f)) return;
+    tabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.f === f)));
+    document.querySelectorAll<HTMLElement>(".fx-faction").forEach((s) => s.toggleAttribute("data-on", s.dataset.f === f));
+  };
+  tabs.forEach((t) => t.addEventListener("click", () => { show(t.dataset.f!); history.replaceState(null, "", `#${t.dataset.f}`); }));
+  addEventListener("hashchange", () => show(location.hash.slice(1)));
+  show(location.hash.slice(1));
+</script>
