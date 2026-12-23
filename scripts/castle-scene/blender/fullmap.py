@@ -202,7 +202,7 @@ for vi in range(3):
     masters[f"fortress{vi}"] = finish_master(f"fortress{vi}", S.fortress(vi))
 lap("palace+fortress variants")
 for vi in range(3):
-    masters[f"timber{vi}"] = finish_master(f"timber{vi}", V.valako(0, 0, 0))
+    masters[f"timber{vi}"] = finish_master(f"timber{vi}", S.manor(vi))
 lap("timber variants")
 bpy.data.objects.remove(flat)
 for m in masters.values():
@@ -234,32 +234,27 @@ if os.environ.get("CUTOUTS"):
     sc.render.film_transparent = True
     sc.cycles.samples = int(os.environ.get("CUTSPP", "96")); sc.cycles.use_denoising = True
     sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_mode = "RGBA"
-    # braziers with real flames around the castle (emissive), plus the warm castle light
-    fm = bpy.data.materials.new("flame"); fm.use_nodes = True
-    nt = fm.node_tree; [nt.nodes.remove(n) for n in list(nt.nodes)]
-    em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (1.0, 0.3, 0.04, 1); em.inputs["Strength"].default_value = 3.2
-    outn = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(em.outputs[0], outn.inputs[0])
-    flames = []
-    for i, (ax, ay, sz) in enumerate([(-20, -8, 1.0), (21, -10, 0.9), (-13, 15, 1.1), (15, 14, 0.9), (-24, 6, 0.8), (0, -22, 1.0)]):
-        bpy.ops.mesh.primitive_cone_add(vertices=14, radius1=1.5 * sz, radius2=0.0, depth=5.2 * sz, location=(ax, ay, 3.8 * sz + 1.2))
-        f = bpy.context.active_object; f.data.materials.append(fm); flames.append(f)
-        bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=1.3 * sz, depth=1.2, location=(ax, ay, 0.6))
-        b = bpy.context.active_object; b.data.materials.append(V.solid("brazier", (0.07, 0.06, 0.05, 1), 0.9)); flames.append(b)
-        bpy.ops.object.light_add(type="POINT", location=(ax, ay, 3.0)); L = bpy.context.active_object
-        L.data.energy = 900; L.data.color = (1, 0.5, 0.16); L.data.shadow_soft_size = 0.6; flames.append(L)
+    # brazier bowls and their light; the flames themselves are drawn by the page (see make-flame.py)
+    fires = [(-20.0, -12.0, 1.0), (20.0, -12.0, 1.0), (-21.0, 9.0, 0.85), (21.0, 9.0, 0.85)]
+    for ax, ay, sz in fires:
+        bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.7 * sz, depth=1.6, location=(ax, ay, 0.8))
+        bpy.context.active_object.data.materials.append(V.solid("brazier", (0.06, 0.05, 0.045, 1), 0.9))
+        bpy.ops.object.light_add(type="POINT", location=(ax, ay, 3.2)); L = bpy.context.active_object
+        L.data.energy = 1400; L.data.color = (1, 0.5, 0.16); L.data.shadow_soft_size = 0.6
     bpy.ops.object.light_add(type="POINT", location=(0, -10, 14)); cl = bpy.context.active_object
     cl.data.energy = float(os.environ.get("CASTLIGHT", "5000")); cl.data.color = (1, 0.55, 0.22); cl.data.shadow_soft_size = 9
     names = os.environ.get("CUTONLY", "").split(",") if os.environ.get("CUTONLY") else list(masters)
     oss = {}
     for nme in names:
         m = masters[nme]
-        cam.data.ortho_scale = oss[nme] = OS * (1.55 if nme.startswith("timber") else 1.0)   # the timber keep is tall and leans
+        cam.data.ortho_scale = oss[nme] = OS
         m.hide_render = False; m.hide_viewport = False
         m.location = (0, 0, 0); m.rotation_euler = (0, 0, 0); m.scale = (CS, CS, CS)
         sc.render.filepath = f"{outdir}/{nme}.png"
         bpy.ops.render.render(write_still=True); lap(f"cutout {nme}")
         m.hide_render = True; m.hide_viewport = True
-    json.dump({"os": OS, "oss": oss, "res": RES, "cs": CS, "elev": ELEV}, open(f"{outdir}/cutouts.json", "w"))
+    fl = {n: [[x, y, 1.8, s] for x, y, s in fires] + ([[0.0, -3.0, 1.6, 1.3]] if n.startswith("fortress") else []) for n in names}   # x, y, z, size (world metres)
+    json.dump({"fires": fl, "os": OS, "oss": oss, "res": RES, "cs": CS, "elev": ELEV}, open(f"{outdir}/cutouts.json", "w"))
     lap("cutouts done"); sys.exit(0)
 
 def build_prop(fn, *a):

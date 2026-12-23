@@ -114,7 +114,6 @@ def fortress(v=0):
     for i in range(3):
         parts.append(box((-3 + i * 3, -0.1, 6), (0.7, 0.4, 1.5), DARKWIN))
     # courtyard fire
-    parts.append(cone((0, -3, 2.6), 1.0, 0.0, 2.6, V.FIRE, 8))
     bpy.ops.object.light_add(type="POINT", location=(0, -3, 3.2))
     L = bpy.context.active_object
     L.data.energy = 5000
@@ -122,4 +121,71 @@ def fortress(v=0):
     # banners
     for sx in (-1, 1):
         parts.append(box((sx * 3, 0.4, 9), (1.2, 0.08, 4), V.BANNER))
+    return parts
+
+
+WOOD_L = tex_mat("obj_wood_l", "wood_plank_wall", 0.35, 1.2, tint=(0.95, 0.62, 0.32, 1), tint_mix=0.8)
+BEAM = tex_mat("obj_beam", "wood_plank_wall", 0.5, 1.0, tint=(0.42, 0.24, 0.12, 1), tint_mix=0.9)
+ROOF_R = tex_mat("obj_roof_r", "wood_plank_wall", 0.9, 1.4, tint=(0.62, 0.24, 0.12, 1), tint_mix=0.9)
+ROOF_R2 = tex_mat("obj_roof_r2", "wood_plank_wall", 1.3, 1.4, tint=(0.82, 0.40, 0.18, 1), tint_mix=0.9)
+RIDGE = solid("ridge", (0.62, 0.45, 0.24, 1), 0.8)
+ROCK_L = tex_mat("obj_rock_l", "rock_face", 0.1, 1.6, tint=(0.52, 0.46, 0.40, 1), tint_mix=0.7)
+
+
+def _hall(x, y, z, w, d, h, rise):
+    out = V.tier(x, y, z, w, d, h, rise, "m")
+    out.append(box((x, y, z + h + rise + 0.35), (0.5, d + 2.2, 0.35), RIDGE))           # pale ridge so the roof reads from far
+    for sy in (-1, 1):                                                                 # pale barge boards on the gables
+        half = w / 2 + 0.9
+        for side in (-1, 1):
+            b = box((x + side * half / 2, y + sy * (d / 2 + 0.92), z + h + 0.1 + rise / 2), (math.hypot(half, rise), 0.22, 0.34), RIDGE)
+            b.rotation_euler = (0, side * math.atan2(rise, half), 0)
+            out.append(b)
+    return out
+
+
+def manor(v=0):
+    """Broad timber stronghold (Valako Manor style): rock base, stacked gabled halls, side wings, corner watchtowers, palisade."""
+    R = random.Random(300 + v)
+    keep = (V.WOOD, V.WOOD_DARK, V.SHINGLE, V.SHINGLE2)
+    V.WOOD, V.WOOD_DARK, V.SHINGLE, V.SHINGLE2 = WOOD_L, BEAM, ROOF_R, ROOF_R2
+    parts = []
+    for i in range(30):                                                                # rocky outcrop
+        a = i / 30 * math.tau + R.random() * 0.2
+        s = 1.8 + R.random() * 1.8
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=s, location=(math.cos(a) * 14, math.sin(a) * 10.5 + 1, s * 0.15))
+        o = bpy.context.active_object
+        o.scale = (1.25, 1.0, 0.65); o.rotation_euler = (R.random(), R.random(), R.random() * 6)
+        assign(o, ROCK_L); parts.append(o)
+    parts.append(box((0, 1, 1.0), (28, 20, 2.0), ROCK_L))
+    parts.append(box((0, 1, 2.2), (26, 18, 0.5), BEAM))
+    z = 2.4
+    w0, h0 = 13 + v * 0.8, 6.0
+    parts += _hall(0, 3, z, w0, 10, h0, 5.2)
+    parts += _hall(0, 3, z + h0 + 2.6, w0 * 0.68, 7.5, 4.4, 4.4)
+    if v != 1:
+        parts += _hall(0, 3, z + h0 + 2.6 + 4.4 + 2.4, w0 * 0.42, 5.5, 3.4, 4.0)
+    for sx in (-1, 1):                                                                 # side halls, gables to the front
+        hh = 4.4 + (0.9 if (v == 1 and sx > 0) else 0) + R.random() * 0.6
+        parts += _hall(sx * 10.2, -0.5, z, 6.6, 9.0, hh, 3.8)
+    parts += _hall(0, -5.0, z, 6.0, 4.0, 3.6, 2.8)                                     # gatehouse porch
+    for sx in (-1, 1):                                                                 # corner watchtowers
+        for sy, th in ((-1, 7.5), (1, 11.0)):
+            if sy < 0 and v == 2 and sx > 0:
+                continue
+            x, y, h = sx * 13.2, 1 + sy * 8.6, th + R.random() * 1.5
+            parts.append(box((x, y, 2 + h / 2), (3.0, 3.0, h), WOOD_L))
+            parts.append(box((x, y, 2 + h + 0.3), (4.0, 4.0, 0.6), BEAM))
+            parts.append(cone((x, y, 2 + h + 2.5), 3.2, 0.0, 4.0, ROOF_R2, 4))
+    for i in range(46):                                                                # front palisade with a gate gap
+        x = -15 + i * (30 / 45)
+        if abs(x) < 3.2:
+            continue
+        y = -10.6 + (x / 15) ** 2 * 2.2
+        h = 3.0 + R.random() * 0.7
+        parts.append(cyl((x, y, h / 2), 0.3, h, BEAM, 6))
+        parts.append(cone((x, y, h + 0.35), 0.3, 0.02, 0.7, RIDGE, 6))
+    for sx in (-1, 1):
+        parts.append(box((sx * 3.6, -7.2, 7.5), (1.3, 0.12, 4.2), V.BANNER))
+    V.WOOD, V.WOOD_DARK, V.SHINGLE, V.SHINGLE2 = keep
     return parts

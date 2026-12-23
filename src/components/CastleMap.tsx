@@ -32,14 +32,14 @@ function layout(cs: Castle[]) {
   return pos;
 }
 
-type Cuts = { upm: number; cs: number; items: Record<string, { w: number; h: number; ox: number; oy: number; body: number; mpp: number }> };
+type Cuts = { upm: number; cs: number; items: Record<string, { w: number; h: number; ox: number; oy: number; body: number; mpp: number; fires?: [number, number, number][] }> };
 const CSC = (i: number) => 1.34 + ((i * 13) % 7) * 0.035;   // per-castle model scale used in the render
 
 export default function CastleMap({ base, art, guide }: Props) {
   const [now, setNow] = useState<{ data: Castle[]; meta: { last_update: string; fetched?: string } } | null>(null);
   const [hist, setHist] = useState<Hist | null>(null);
   const [live, setLive] = useState(false);
-  const [ov, setOv] = useState<Record<OvKey, boolean>>({ strength: true, front: true, fresh: false, attack: true });
+  const [ov, setOv] = useState<Record<OvKey, boolean>>({ strength: false, front: true, fresh: false, attack: true });
   const [me, setMe] = useState<Faction | null>(null);
   const [fac, setFac] = useState<Faction | null>(null);
   const [sel, setSel] = useState<number | null>(null);
@@ -54,7 +54,12 @@ export default function CastleMap({ base, art, guide }: Props) {
   const [win, setWin] = useState<24 | 168>(24);
   const [view, setView] = useState({ k: 1, x: 0, y: 0 });
   const [pxu, setPxu] = useState(7);
-  useEffect(() => { const f = () => { const w = svgRef.current?.getBoundingClientRect().width; if (w) setPxu(w / W); }; f(); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f); }, []);
+  const [narrow, setNarrow] = useState(false);
+  const vbw = useRef(W);   // width of the part of the map the svg shows; narrower than the whole map on phones
+  vbw.current = narrow ? H : W;
+  const hover = useRef<{ i: number; t: ReturnType<typeof setTimeout> } | null>(null);
+  const hoverOff = () => { if (hover.current) clearTimeout(hover.current.t); hover.current = null; setTip(null); };
+  useEffect(() => { const f = () => { const n = window.innerWidth < 700; setNarrow(n); const w = svgRef.current?.getBoundingClientRect().width; if (w) setPxu(w / (n ? H : W)); }; f(); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f); }, []);
   const svgRef = useRef<SVGSVGElement>(null);
   const drag = useRef<{ pts: Map<number, [number, number]>; moved: number; d0: number; v0: typeof view } | null>(null);
 
@@ -87,45 +92,67 @@ export default function CastleMap({ base, art, guide }: Props) {
   const flatPos = useMemo(() => (cs.length ? layout(cs) : new Map<number, number[]>()), [now]);
   const pos = mode === "scene" && scene ? scene.pos : flatPos;
   const sceneOn = mode === "scene" && !!scene && !!cuts;
-  const nnU = useMemo(() => {
-    const m = new Map<number, number>();
-    for (const c of cs) { const p = pos.get(c.index); if (!p) continue; let d = 1e9; for (const o of cs) { if (o.index === c.index) continue; const q = pos.get(o.index); if (q) d = Math.min(d, Math.hypot(p[0] - q[0], p[1] - q[1])); } m.set(c.index, d); }
-    return m;
-  }, [now, mode, scene]);
+  const wantPx = Math.min(52, Math.max(23, pxu * 7.4));   // castle width on screen with the whole map in view
+  // On the whole map the big sprites would cover each other in clusters, so push them (and their nodes) apart.
+  // The push eases away as you zoom in, back to each castle's real place.
+  const spread = useMemo(() => {
+    const out = new Map<number, [number, number]>();
+    if (!sceneOn) return out;
+    const b = cs.map((c) => { const p = pos.get(c.index)!, tm = scene!.style.get(c.index) === "timber", w = (wantPx / pxu) * (tm ? 1.15 : 1); return { i: c.index, x: p[0], y: p[1], hx: p[0], hy: p[1], hw: w * 0.5, hh: w * 0.43 }; });
+    for (let it = 0; it < 260; it++) {
+      let moved = false;
+      for (let i = 0; i < b.length; i++) for (let j = i + 1; j < b.length; j++) {
+        const A = b[i], B = b[j], dx = B.x - A.x, dy = B.y - A.y, ox = A.hw + B.hw - Math.abs(dx), oy = A.hh + B.hh - Math.abs(dy);
+        if (ox <= 0 || oy <= 0) continue;
+        moved = true;
+        if (ox / (A.hw + B.hw) < oy / (A.hh + B.hh)) { const s = (dx < 0 ? -1 : 1) * ox * 0.3; A.x -= s; B.x += s; }
+        else { const s = (dy < 0 ? -1 : 1) * oy * 0.3; A.y -= s; B.y += s; }
+      }
+      for (const A of b) { if (it < 180) { A.x += (A.hx - A.x) * 0.012; A.y += (A.hy - A.y) * 0.012; } A.x = Math.min(W - 6 - A.hw, Math.max(6 + A.hw, A.x)); A.y = Math.min(H - 3 - A.hh, Math.max(3 + A.hh, A.y)); }
+      if (!moved) break;
+    }
+    for (const A of b) out.set(A.i, [A.x - A.hx, A.y - A.hy]);
+    return out;
+  }, [now, mode, scene, cuts, pxu]);
   // Where a castle sprite and its node go. Sprites are big on the whole map and ease to natural size when zoomed in; the node sits at the castle's foot.
+  const seen = (p: number[]) => { const x = p[0] * view.k + view.x, y = p[1] * view.k + view.y, mx = (W - vbw.current) / 2; return x > mx - 10 && x < W - mx + 10 && y > -10 && y < H + 10; };
   const geo = (c: Castle) => {
     const p = pos.get(c.index)!;
     const it = sceneOn ? cuts!.items[`${scene!.style.get(c.index)}${(c.index * 7) % 3}`] : null;
     if (!it || !cuts) return { p, org: p, node: p, wu: 0, upx: 0, it: null as null | Cuts["items"][string] };
     const upx0 = it.mpp * cuts.upm * (CSC(c.index) / cuts.cs), natU = it.body * upx0, natPx = natU * pxu;
-    const tall = scene!.style.get(c.index) === "timber" ? 0.7 : 1;   // the timber keep is tall and leans, so it needs more room
-    let f1 = Math.max(1, (tall * Math.min(58, Math.max(24, pxu * 8))) / natPx);
-    f1 = Math.min(f1, Math.max(1, (0.85 * tall * (nnU.get(c.index) ?? 99)) / natU));
+    const f1 = Math.max(1, (wantPx * (scene!.style.get(c.index) === "timber" ? 1.15 : 1)) / natPx);
     const e = Math.min(1, Math.max(0, (2.8 - view.k) / 1.8)), f = 1 + (f1 - 1) * e, wu = natU * f;
-    const org = [p[0], p[1] + 4 * Math.cos((50 * Math.PI) / 180) * cuts.upm];
+    const d = spread.get(c.index) ?? [0, 0];
+    const org = [p[0] + d[0] * e, p[1] + d[1] * e + 4 * Math.cos((50 * Math.PI) / 180) * cuts.upm];
     return { p, org, node: [org[0], org[1] + 0.26 * wu], wu, upx: upx0 * f, it };
   };
 
   // Zoom around a point (svg units), clamped so the map never leaves the frame.
   const zoomAt = (cx: number, cy: number, f: number) => setView((v) => {
-    const k = Math.max(1, Math.min(6, v.k * f)), r = k / v.k;
+    const k = Math.max(vbw.current / W, Math.min(6, v.k * f)), r = k / v.k;
     return clampView({ k, x: cx - (cx - v.x) * r, y: cy - (cy - v.y) * r });
   });
-  const clampView = (v: { k: number; x: number; y: number }) => ({ k: v.k, x: Math.min(0, Math.max(W - W * v.k, v.x)), y: Math.min(0, Math.max(H - H * v.k, v.y)) });
-  const toSvg = (e: { clientX: number; clientY: number }) => { const b = svgRef.current!.getBoundingClientRect(); return [((e.clientX - b.left) / b.width) * W, ((e.clientY - b.top) / b.height) * H] as const; };
+  // The visible window of the map is vbw wide and centred; when the map is zoomed out smaller than it, centre it.
+  const clampView = (v: { k: number; x: number; y: number }) => {
+    const mx = (W - vbw.current) / 2, span = (p: number, lo: number, hi: number) => (lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, p)));
+    return { k: v.k, x: span(v.x, W - mx - W * v.k, mx), y: span(v.y, H - H * v.k, 0) };
+  };
+  const toSvg = (e: { clientX: number; clientY: number }) => { const b = svgRef.current!.getBoundingClientRect(); return [(W - vbw.current) / 2 + ((e.clientX - b.left) / b.width) * vbw.current, ((e.clientY - b.top) / b.height) * H] as const; };
+  const showAll = () => { const k = vbw.current / W; setView({ k, x: (W - W * k) / 2, y: (H - H * k) / 2 }); };
   useEffect(() => {
     const el = svgRef.current; if (!el) return;
-    const on = (e: WheelEvent) => { e.preventDefault(); const [x, y] = toSvg(e); zoomAt(x, y, e.deltaY < 0 ? 1.18 : 1 / 1.18); };
+    const on = (e: WheelEvent) => { e.preventDefault(); hoverOff(); const [x, y] = toSvg(e); zoomAt(x, y, e.deltaY < 0 ? 1.18 : 1 / 1.18); };
     el.addEventListener("wheel", on, { passive: false }); return () => el.removeEventListener("wheel", on);
   }, [now]);
-  const down = (e: PointerEvent) => { const d = (drag.current ??= { pts: new Map(), moved: 0, d0: 0, v0: view }); d.pts.set(e.pointerId, [e.clientX, e.clientY]); d.v0 = view; d.moved = 0; if (d.pts.size === 2) { const [a, b] = [...d.pts.values()]; d.d0 = Math.hypot(a[0] - b[0], a[1] - b[1]); } };
+  const down = (e: PointerEvent) => { hoverOff(); const d = (drag.current ??= { pts: new Map(), moved: 0, d0: 0, v0: view }); d.pts.set(e.pointerId, [e.clientX, e.clientY]); d.v0 = view; d.moved = 0; if (d.pts.size === 2) { const [a, b] = [...d.pts.values()]; d.d0 = Math.hypot(a[0] - b[0], a[1] - b[1]); } };
   const move = (e: PointerEvent) => {
     const d = drag.current; if (!d || !d.pts.has(e.pointerId)) return;
     const prev = d.pts.get(e.pointerId)!; d.pts.set(e.pointerId, [e.clientX, e.clientY]);
     const b = svgRef.current!.getBoundingClientRect();
     if (d.pts.size === 2) { const [p, q] = [...d.pts.values()]; const dist = Math.hypot(p[0] - q[0], p[1] - q[1]); if (d.d0) { const [cx, cy] = toSvg({ clientX: (p[0] + q[0]) / 2, clientY: (p[1] + q[1]) / 2 }); zoomAt(cx, cy, dist / d.d0); d.d0 = dist; } d.moved = 99; return; }
     const dx = e.clientX - prev[0], dy = e.clientY - prev[1]; d.moved += Math.abs(dx) + Math.abs(dy);
-    if (d.moved > 6) setView((v) => clampView({ k: v.k, x: v.x + (dx / b.width) * W, y: v.y + (dy / b.height) * H }));
+    if (d.moved > 6) setView((v) => clampView({ k: v.k, x: v.x + (dx / b.width) * vbw.current, y: v.y + (dy / b.height) * H }));
   };
   const up = (e: PointerEvent) => { const d = drag.current; if (!d) return; d.pts.delete(e.pointerId); if (!d.pts.size) setTimeout(() => { if (drag.current && !drag.current.pts.size) drag.current = null; }, 0); };
   const click = (i: number) => { if (!drag.current || drag.current.moved <= 6) setSel(i); };
@@ -204,8 +231,8 @@ export default function CastleMap({ base, art, guide }: Props) {
           </div>
           <div class="cm-meta">{cs.length} castles · {attacked.length} under attack · {live ? `updated ${updMin} min ago` : "sample snapshot"}</div>
         </div>
-        <div class="cm-map" onMouseLeave={() => setTip(null)}>
-          <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Map of the castles, coloured by faction"
+        <div class="cm-map" onMouseLeave={hoverOff}>
+          <svg ref={svgRef} viewBox={narrow ? `${(W - H) / 2} 0 ${H} ${H}` : `0 0 ${W} ${H}`} role="img" aria-label="Map of the castles, coloured by faction"
             onPointerDown={down as any} onPointerMove={move as any} onPointerUp={up as any} onPointerCancel={up as any} onDblClick={(e: any) => { const [x, y] = toSvg(e); zoomAt(x, y, 1.8); }}>
             <defs><linearGradient id="cmflg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e8420c" /><stop offset=".55" stop-color="#ff9a28" /><stop offset="1" stop-color="#ffe9a0" /></linearGradient><path id="cmflame" d="M.5 1C.15 .95 .05 .65 .2 .4C.28 .55 .38 .55 .42 .35C.45 .2 .4 .1 .5 0C.62 .12 .62 .3 .72 .42C.85 .6 .85 .95 .5 1Z" /><radialGradient id="cmfire"><stop offset="0" stop-color="#ffd27a" stop-opacity=".95" /><stop offset=".35" stop-color="#ff8a2a" stop-opacity=".55" /><stop offset="1" stop-color="#ff5a10" stop-opacity="0" /></radialGradient><filter id="cmglow"><feGaussianBlur stdDeviation="1.2" /></filter><radialGradient id="cmvig" cx="50%" cy="50%" r="75%"><stop offset="55%" stop-color="#000" stop-opacity="0" /><stop offset="100%" stop-color="#000" stop-opacity=".65" /></radialGradient></defs>
             <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
@@ -230,7 +257,11 @@ export default function CastleMap({ base, art, guide }: Props) {
                 const glowOp = 0.42 * Math.min(1, Math.max(0.3, (3.2 - view.k) / 1.6));
                 return <g key={c.index} opacity={dim ? 0.18 : 1} pointer-events="none">
                   <circle cx={G.org[0]} cy={G.org[1] - 0.2 * G.wu} r={0.8 * G.wu} fill="url(#cmfire)" opacity={glowOp} />
-                  <image href={`${art}/scene/cut/${scene!.style.get(c.index)}${(c.index * 7) % 3}.webp`} x={G.org[0] - G.it.ox * G.upx} y={G.org[1] - G.it.oy * G.upx} width={G.it.w * G.upx} height={G.it.h * G.upx} />
+                  <image href={`${art}/scene/cut/${scene!.style.get(c.index)}${(c.index * 7) % 3}.webp`} x={G.org[0] - G.it.ox * G.upx} y={G.org[1] - G.it.oy * G.upx} width={G.it.w * G.upx} height={G.it.h * G.upx} class={scene!.style.get(c.index) === "timber" ? "cm-timber" : undefined} />
+                  {G.it.fires?.map((f, n) => {
+                    const h = (8 * f[2] * G.upx) / G.it!.mpp, w = h * 0.62, x = G.org[0] + (f[0] - G.it!.ox) * G.upx, y = G.org[1] + (f[1] - G.it!.oy) * G.upx;
+                    return <image key={n} href={`${art}/scene/flame.${view.k >= 1.8 && seen(G.org) ? "webp" : "png"}`} x={x - w / 2} y={y - h * 0.93} width={w} height={h} preserveAspectRatio="none" />;
+                  })}
                 </g>;
               })}
               {cs.map((c) => {
@@ -245,7 +276,13 @@ export default function CastleMap({ base, art, guide }: Props) {
                 return (
                   <g class="node" transform={`translate(${p[0]} ${p[1]}) scale(${k * s})`} opacity={dim ? 0.18 : 1} tabIndex={0} role="button" aria-label={`Castle ${c.index}, ${c.faction}, strength ${Math.round(c.relative_strength * 100)} percent, ${c.commanders} commanders`}
                     onClick={() => click(c.index)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setSel(c.index)}
-                    onMouseMove={(e) => { const b = (e.currentTarget as SVGGElement).ownerSVGElement!.getBoundingClientRect(); setTip({ i: c.index, x: e.clientX - b.left, y: e.clientY - b.top }); }}>
+                    onMouseMove={(e) => {
+                      const b = (e.currentTarget as SVGGElement).ownerSVGElement!.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+                      if (tip?.i === c.index || drag.current) return;
+                      if (hover.current) clearTimeout(hover.current.t);
+                      hover.current = { i: c.index, t: setTimeout(() => setTip({ i: c.index, x, y }), 550) };
+                    }}
+                    onMouseLeave={hoverOff}>
                     <circle cy={cy} r={sc ? (0.5 * wu) / s : 4.4} fill="transparent" />
                     <g transform={sc ? `translate(0 ${cy}) scale(${ring})` : undefined}>
                       {ov.fresh && h < 24 && <circle r="6.6" fill="#ffd9a0" opacity={0.18 + 0.5 * (1 - h / 24)} filter="url(#cmglow)" />}
@@ -261,10 +298,7 @@ export default function CastleMap({ base, art, guide }: Props) {
                         <path d={`M0 ${-r}A${r} ${r} 0 ${a > Math.PI ? 1 : 0} 1 ${(Math.sin(a) * r).toFixed(2)} ${(-Math.cos(a) * r).toFixed(2)}`} fill="none" stroke={`hsl(${hue} 72% 50%)`} stroke-width=".85" stroke-linecap="round" />
                       </>}
                       {sc ? <>
-                        <circle r="3.4" fill="#120d08" fill-opacity=".8" />
-                        <circle r="3.4" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="1.4" />
-                        <circle r="3.4" fill="none" stroke={COL[c.faction]} stroke-width={mineHere ? 1.3 : 1} />
-                        <circle r="1.5" fill={COL[c.faction]} />
+                        <circle r={mineHere ? 3 : 2.2} fill={COL[c.faction]} stroke="#0b0806" stroke-width="1" />
                       </> : <>
                         <circle r="3.3" fill={COL[c.faction]} opacity=".32" filter="url(#cmglow)" />
                         <circle r="2.78" fill="none" stroke={COL[c.faction]} stroke-width={mineHere ? 0.9 : 0.6} />
@@ -280,9 +314,9 @@ export default function CastleMap({ base, art, guide }: Props) {
             <rect width={W} height={H} fill="url(#cmvig)" pointer-events="none" />
           </svg>
           <div class="cm-zoom">
-            <button aria-label="Zoom in" onClick={() => zoomAt(W / 2, H / 2, 1.4)}>+</button>
-            <button aria-label="Zoom out" onClick={() => zoomAt(W / 2, H / 2, 1 / 1.4)}>−</button>
-            <button aria-label="Reset view" onClick={() => setView({ k: 1, x: 0, y: 0 })}>⌂</button>
+            <button aria-label="Zoom in" title="Zoom in" onClick={() => zoomAt(W / 2, H / 2, 1.4)}>+</button>
+            <button aria-label="Zoom out" title="Zoom out" onClick={() => zoomAt(W / 2, H / 2, 1 / 1.4)}>−</button>
+            <button aria-label="Show whole map" title="Show whole map" onClick={showAll}><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" fill="none" stroke="currentColor" stroke-width="2" /></svg></button>
           </div>
           <p class="cm-hint">Scroll or pinch to zoom, drag to pan, click a castle for details</p>
           {tip && g.by.get(tip.i) && <Tip c={g.by.get(tip.i)!} x={tip.x} y={tip.y} clock={clock} hostile={hostile(g.by.get(tip.i)!)} />}

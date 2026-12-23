@@ -21,6 +21,12 @@ for f in sorted(os.listdir(cut)):
     im.crop((l, t, r, b)).save(os.path.join(out, f[:-4] + ".webp"), quality=88, method=6)
     # body width (opaque pixels only) for sizing, excludes the soft shadow
     ys2, xs2 = np.where(a > 128)
-    items[f[:-4]] = {"w": int(r - l), "h": int(b - t), "ox": float(RES / 2 - l), "oy": float(oy_full - t), "body": int(xs2.max() - xs2.min()), "mpp": mpp}
+    sinE, cosE = math.sin(math.radians(ELEV)), math.cos(math.radians(ELEV))
+    fires = []
+    for x, y, z, s in meta["fires"][f[:-4]]:
+        px = RES / 2 + x / mpp; py = RES / 2 - (y * sinE + (z - 9) * cosE) / mpp
+        fires.append([round(float(px - l), 1), round(float(py - t), 1), s])
+    oy = oy_full - t
+    items[f[:-4]] = {"top": float(oy - (ys2.min() - t)), "bot": float((ys2.max() - t) - oy), "fires": fires, "w": int(r - l), "h": int(b - t), "ox": float(RES / 2 - l), "oy": float(oy_full - t), "body": int(xs2.max() - xs2.min()), "mpp": mpp}
 json.dump({"upm": 200 / (WW + 40), "cs": meta["cs"], "items": items}, open(os.path.join(out, "cuts.json"), "w"), separators=(",", ":"))
 print(len(items), "sprites", json.dumps(items["palace0"]) if "palace0" in items else "")
