@@ -95,3 +95,28 @@
 .fx-u .vs:last-of-type{margin-bottom:.45rem}
 @media(max-width:640px){.fx-cost td .mk{margin-right:.15rem}.fx-cost td .mk img{width:14px;height:14px}.fx-cost .num{font-size:1rem}.fx-cost td{white-space:nowrap}.fx-cost td:first-child{white-space:normal}}
 .fx-b .cost .mk img{width:14px;height:14px}
+/* game-style names; frames are in frames.css */
+.fx-u h4,.fx-b h4{font-family:"Alegreya SC",Georgia,serif;font-weight:400;font-variant:normal;letter-spacing:.02em}
+.fx-u h4{font-size:1.12rem;white-space:nowrap;min-width:0;color:#e6dfd2;background:linear-gradient(90deg,#0b0606,#3d1412 50%,#0b0606);border-top:1px solid #4d3a34;border-bottom:1px solid #000;padding:.2rem .1rem}
+.fx-b h4{font-size:1rem}
+.fx-units{width:min(1400px,calc(100vw - 1.6rem));position:relative;left:50%;transform:translateX(-50%);grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.fx-u.gframe{background:linear-gradient(#17120e,#0b0908) padding-box;box-shadow:none;padding:.1rem .25rem .2rem}
+.fx-board.gframe{background:url("/img/frames/marble.webp") padding-box;box-shadow:none}
+/* building cards, after the game's build window: one notched outline per building line */
+.fx-board .fx-col{container-type:inline-size;border:8px solid transparent;border-image:url("/img/frames/notch.svg") 18 stretch;background:#0806058c padding-box;box-shadow:none;padding:1px;gap:12px}
+.fx-b{background:none;border:0;box-shadow:none;padding:0}
+.fx-b.linked::before{top:-13px;height:12px;background:#8a6d3c}
+.fx-b h4{position:relative;white-space:nowrap;font-size:min(1rem,6.9cqw);line-height:1.2;min-height:1.75rem;padding:.15rem 8px;color:#f3e3b8;text-shadow:0 1px 1px #000;background:linear-gradient(#5d4a27,#3a2c15 55%,#4b3a1d);border:1px solid #000;box-shadow:inset 0 1px 0 #b49a62,inset 0 -1px 0 #8a713f}
+.fx-b h4::before,.fx-b h4::after{content:"";position:absolute;top:2px;bottom:2px;left:1px;width:7px;background:url("/img/frames/bracket.svg") center/100% 100% no-repeat}
+.fx-b h4::after{left:auto;right:1px;transform:scaleX(-1)}
+.fx-b .art{margin-top:3px;border:2px solid #3d4146;box-shadow:0 0 0 1px #000,inset 0 0 0 1px #0d0e10}
+.fx-b .tier{position:absolute;right:0;bottom:0;min-width:2em;padding:0 .4em;text-align:center;background:#070504;border:solid #4a3a20;border-width:1px 0 0 1px;border-radius:6px 0 0 0;color:#f0d592;font:400 .85rem/1.35 "Alegreya SC",Georgia,serif}
+.fx-b p{padding:0 2px}
+.fx-scroll.gframe,.fx-p.gframe{background:linear-gradient(#18130d,#0b0907) padding-box;box-shadow:none}
+.fx-scroll.gframe .fx-cost{border:0}
+.fx-p.gframe{padding:.4rem .7rem}.fx-p.gframe.warn h3{color:#ff9a7a}
+.fx-tabs button.gplate{border-style:solid}
+.fx-tabs button.gplate[aria-selected="true"]{border-color:var(--c);box-shadow:inset 0 0 0 2px #070505,inset 0 0 0 3px var(--c),0 0 16px color-mix(in srgb,var(--c) 40%,transparent)}
+.fx-view.gplate{padding:3px}
+.fx-tip{border-color:#6a5d56;box-shadow:inset 0 0 0 2px #070505,inset 0 0 0 3px #5a201b,0 4px 14px #000a;padding:.4rem .7rem}
+@media(max-width:640px){.fx-u.gframe{padding:.2rem .35rem}.fx-u h4{font-size:1.05rem}.fx-board.gframe.gframe{--frame:7px;--art:18px}}

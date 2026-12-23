@@ -1,0 +1,11 @@
+/* Game-style frames, shared by any page. Art is our own: scripts/kb/make_frames.py.
+   .gframe  ornamented corners, for main panels and cards. Add .bronze (the build window's metal) and/or .sm (thinner).
+            Its background must use `padding-box`, or give it none: the border is transparent around the art.
+   .gplate  plain double edge (iron over dark red), for small boxes: tabs, switches, tooltips, chips.
+   Put page padding inside; the frame itself is the element's border. --frame is the space it takes,
+   --art how large the corner art is drawn (larger than --frame, so the ornaments read). */
+.gframe.gframe{border:var(--frame) solid transparent;--frame:12px;border-image:url("/img/frames/iron.svg") 40 / var(--art,28px) stretch}
+.gframe.bronze{border-image-source:url("/img/frames/bronze.svg")}
+.gframe.gframe.sm{--frame:9px;--art:21px}
+.gplate{border:1px solid #6a5d56;box-shadow:inset 0 0 0 2px #070505,inset 0 0 0 3px #5a201b,0 0 0 1px #050404}
+@media(max-width:640px){.gframe.gframe{--frame:9px;--art:22px}.gframe.gframe.sm{--frame:7px;--art:17px}}

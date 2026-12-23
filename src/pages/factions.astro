@@ -2,6 +2,9 @@
 import Base from "../layouts/Base.astro";
 import data from "../data/factions.json";
 import otherTroops from "../data/other-troops.json";
+import "@fontsource/alegreya-sc/latin-400.css";
+import "@fontsource/alegreya-sc/latin-ext-400.css";
+import "../styles/frames.css";
 import "../styles/factions.css";
 import Res from "../components/Res.astro";
 import { url } from "../lib/site";
@@ -97,7 +100,7 @@ const portrait = (f: string, name: string | null) => {
 
   <div class="fx" data-view="build">
     <h2 id="cost"><span><Res k="Supplies" word /> to max a faction</span></h2>
-    <div class="fx-scroll"><table class="fx-cost">
+    <div class="fx-scroll gframe"><table class="fx-cost">
       <thead><tr><th>Goal</th>{names.map((f) => <th style={`--c:${BLURB[f].colour}`}>{f}</th>)}</tr></thead>
       <tbody>{BUDGETS.map(([label, help, pick]) => (
         <tr><td><b>{label}</b><small>{rich(help).map((p) => p.res ? <Res k={p.res} word /> : p.t)}</small></td>{names.map((f) => { const t = total(f, pick); return <td><Res k="Supplies" /><b class="num">{n(t.supplies)}</b><small>{t.count} buildings</small></td>; })}</tr>
@@ -107,7 +110,7 @@ const portrait = (f: string, name: string | null) => {
 
     <div class="fx-tabs" role="tablist">
       {names.map((f, i) => (
-        <button type="button" role="tab" id={`tab-${slug(f)}`} data-f={slug(f)} aria-selected={i === 0 ? "true" : "false"} style={`--c:${BLURB[f].colour}`}>
+        <button type="button" class="gplate" role="tab" id={`tab-${slug(f)}`} data-f={slug(f)} aria-selected={i === 0 ? "true" : "false"} style={`--c:${BLURB[f].colour}`}>
           <img src={medal(f)} alt="" width="46" height="46" /><span>{f}<small>{BLURB[f].home}</small></span>
         </button>
       ))}
@@ -115,13 +118,13 @@ const portrait = (f: string, name: string | null) => {
     <p class="fx-label">Factions you can't join</p>
     <div class="fx-tabs others" role="tablist">
       {OTHERS.map((g) => (
-        <button type="button" role="tab" id={`tab-${g.id}`} data-f={g.id} aria-selected="false" style={`--c:${g.colour}`}>
+        <button type="button" class="gplate" role="tab" id={`tab-${g.id}`} data-f={g.id} aria-selected="false" style={`--c:${g.colour}`}>
           <img src={img(g.troops.find((t) => t.name === g.face)!.portrait)} alt="" width="46" height="46" /><span>{g.name}<small>{g.troops.length} troops · {g.sub}</small></span>
         </button>
       ))}
     </div>
 
-    <div class="fx-view" role="group" aria-label="Show">
+    <div class="fx-view gplate" role="group" aria-label="Show">
       <button type="button" data-view="build" aria-pressed="true">Buildings</button>
       <button type="button" data-view="troops" aria-pressed="false">Troops</button>
     </div>
@@ -140,7 +143,7 @@ const portrait = (f: string, name: string | null) => {
           <div class="v-build">
             <h2>{f} buildings</h2>
             <p class="fx-note"><Res k="Supplies" word /> cost is on each picture. A line between two buildings means the lower one needs the one above it.</p>
-            <div class="fx-board">
+            <div class="fx-board gframe bronze">
               {[0, 1].map((row) => F.grid.map((col) => {
                 const cut = col.indexOf(null);
                 const list = (cut < 0 ? [col, []] : [col.slice(0, cut), col.slice(cut + 1)])[row] as string[];
@@ -157,6 +160,7 @@ const portrait = (f: string, name: string | null) => {
                             {f === "Ezomyte"
                               ? <img class="shot" src={img(`build/${slug(name)}.webp`)} alt="" loading="lazy" width="186" height="80" />
                               : <img class="shot" src={face ? img(face) : medal(f)} alt="" loading="lazy" width="61" height="80" />}
+                            {/ (I|II|III)$/.test(name) && <span class="tier" aria-hidden="true">{name.split(" ").pop()}</span>}
                             <span class="cost">{b.cost ? <><Res k="Supplies" />{n(b.cost)}</> : "Free"}</span>
                           </div>
                           <p class="does">{rich(what(f, b).replace(/(Ezomyte|Faridun) (?=[A-Z].* an hour)/, "")).map((p) => p.res ? <Res k={p.res} word /> : p.t)}</p>
@@ -174,7 +178,7 @@ const portrait = (f: string, name: string | null) => {
           <h2>{f} troops <small><Res k="Gold" word /> each, at your own stronghold</small></h2>
           <div class="fx-units">
             {F.troops.map((t) => (
-              <article class="fx-u">
+              <article class="fx-u gframe">
                 <header>
                   <span class="marks">{t.tags.map((m) => <span class="mk" tabindex="0" role="img" aria-label={m.name} data-tip={m.name}><img src={img(m.icon)} alt="" loading="lazy" width="22" height="22" /></span>)}</span>
                   <h4>{t.name}</h4>
@@ -213,7 +217,7 @@ const portrait = (f: string, name: string | null) => {
         <h2>{g.name} troops {g.id !== "twilight" && <small><Res k="Gold" word /> each, list price at an outpost</small>}</h2>
         <div class="fx-units">
           {g.troops.map((t) => (
-            <article class="fx-u other">
+            <article class="fx-u other gframe">
               <header>
                   <span class="marks">{t.tags.map((m) => <span class="mk" tabindex="0" role="img" aria-label={m.name} data-tip={m.name}><img src={img(m.icon)} alt="" loading="lazy" width="22" height="22" /></span>)}</span>
                   <h4>{t.name}</h4>
@@ -253,7 +257,7 @@ const portrait = (f: string, name: string | null) => {
 
     <h2 id="betray">Choosing and betraying a faction</h2>
     <div class="fx-panels">
-      <div class="fx-p">
+      <div class="fx-p gframe">
         <h3>Joining</h3>
         <ul>
           <li>You pick a faction at The Last Bastion, when you reach the endgame.</li>
@@ -262,7 +266,7 @@ const portrait = (f: string, name: string | null) => {
           <li>Each castle your faction holds gives 1% more item rarity in your maps. Smaller factions get relatively more, to keep the sides even.</li>
         </ul>
       </div>
-      <div class="fx-p">
+      <div class="fx-p gframe">
         <h3>How to betray</h3>
         <ol>
           <li>Go to your stronghold at The Last Bastion.</li>
@@ -275,7 +279,7 @@ const portrait = (f: string, name: string | null) => {
           <li>A castle you hold moves with you, keeping its power and its stationed Commanders.</li>
         </ul>
       </div>
-      <div class="fx-p warn">
+      <div class="fx-p warn gframe">
         <h3>Before you press it</h3>
         <ul>
           <li>Players report that <b>every building and upgrade is lost</b>, so you rebuild from nothing. <em class="unc">not confirmed by GGG</em></li>
@@ -287,7 +291,7 @@ const portrait = (f: string, name: string | null) => {
 
     <h2><span>Troops, <Res k="Supplies" word /> and battles</span></h2>
     <div class="fx-panels">
-      <div class="fx-p">
+      <div class="fx-p gframe">
         <h3>Getting <Res k="Supplies" word /></h3>
         <ul>
           <li>Kill the guards at supply caches, in campaign areas and endgame maps.</li>
@@ -297,7 +301,7 @@ const portrait = (f: string, name: string | null) => {
           <li>Stationing a Commander in a castle costs 20,000. <em class="unc">one source</em></li>
         </ul>
       </div>
-      <div class="fx-p">
+      <div class="fx-p gframe">
         <h3>Getting troops</h3>
         <ul>
           <li>Your stronghold makes troops in real time. You pay <Res k="Gold" word /> to hire them.</li>
@@ -306,7 +310,7 @@ const portrait = (f: string, name: string | null) => {
           <li>In the campaign, finishing points of interest unlocks more places to recruit.</li>
         </ul>
       </div>
-      <div class="fx-p">
+      <div class="fx-p gframe">
         <h3>Fighting</h3>
         <ul>
           <li>You field up to 8 stacks. A siege weapon takes one when the battle needs it.</li>
@@ -316,7 +320,7 @@ const portrait = (f: string, name: string | null) => {
           <li>Damage of a type a troop is vulnerable to is doubled. Nearly all humans are weak to fire.</li>
         </ul>
       </div>
-      <div class="fx-p">
+      <div class="fx-p gframe">
         <h3>Castles</h3>
         <ul>
           <li>Defeat Sevira once to open the shared castle war. Over 100 castles are contested by everyone in the league.</li>

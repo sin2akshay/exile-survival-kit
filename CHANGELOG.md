@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.39.0 (2026-12-23)
+- Factions page: troop names fit on one line in a narrower small-caps face, and troop and building cards have game-style frames with ornamented corners (our own drawing). The other panels on the page are framed to match, and building cards now follow the in-game build window: brass name plates, a notched outline around each building line, tier numerals on the pictures and a marble ground.
+
 ## 0.38.3 (2026-12-23)
 - Factions page: the Supplies badge on building pictures is smaller and sits a little below the name plate.
 
