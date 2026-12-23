@@ -26,7 +26,7 @@
 .fx-b .art{position:relative;aspect-ratio:186/80;margin-top:4px;border:1px solid #6b5630;overflow:hidden;background:#0a0807}
 .fx-b .art .shot{display:block;width:100%;height:100%;object-fit:cover}
 .fx-b .art.plain{display:grid;place-items:center;background:radial-gradient(circle,#2c2318,#0a0807 70%)}
-.fx-b .art.plain .shot{width:auto;height:88%;object-fit:contain}
+.fx-b .art.plain .shot{position:absolute;inset:0;margin:auto;width:auto;height:100%}
 .fx-b p{font-size:.78rem;line-height:1.3;margin-top:.25rem}
 .fx-b .cost{position:absolute;top:0;left:0;display:flex;align-items:center;gap:3px;padding:1px 6px 2px 3px;background:#080604e6;border:solid #7d6638;border-width:0 1px 1px 0;color:#fff;font:700 .85rem Georgia,serif;line-height:1.2}
 .fx-b .does{color:var(--ink);min-height:1.3em}.fx-b .needs{color:var(--mutec);font-style:italic}
@@ -36,10 +36,9 @@
 .fx-u{display:flex;flex-direction:column;background:linear-gradient(#17120e,#0b0908);border:1px solid var(--edge);box-shadow:inset 0 0 0 2px #070605,inset 0 0 0 3px #2b2117;padding:.6rem .7rem}
 .fx-u h4{flex:1;text-align:center;font:small-caps 600 1.1rem Georgia,serif;letter-spacing:.04em;color:var(--ink);background:linear-gradient(90deg,transparent,#3a1614,transparent);padding:.2rem}
 .fx-u .top{display:flex;gap:.8rem;margin-top:.5rem}
-.fx-u .face{border:1px solid #6b5630;background:linear-gradient(#35618c,#0d1a2a);object-fit:contain}
-.fx-u dl{flex:1;font-size:.88rem}.fx-u dl div{display:flex;justify-content:space-between;gap:.5rem}.fx-u dt{color:var(--gilt);font-variant:small-caps}.fx-u dd{color:#fff}.fx-u dd.gold{color:var(--gilt2)}
+.fx-u .face{width:104px;height:136px;border:1px solid #6b5630;background:linear-gradient(#35618c,#0d1a2a);object-fit:cover}.fx-u .face.round{object-fit:contain}
+.fx-u dl{flex:1;align-self:center;font-size:.88rem}.fx-u dl div{display:flex;justify-content:space-between;gap:.5rem}.fx-u dt{color:var(--gilt);font-variant:small-caps}.fx-u dd{color:#fff}.fx-u dd.gold{color:var(--gilt2)}
 .fx-u ul{list-style:none;padding:0}.fx-u li{display:flex;gap:.5rem;align-items:center;font-size:.83rem;font-style:italic;line-height:1.3;color:#cdbf98}
-.fx-u .good{font-size:.8rem;color:#8fd694}
 .fx-u .from{margin-top:auto;padding-top:.45rem;border-top:1px solid var(--edge);font-size:.8rem;color:var(--mutec)}.fx-u .from b{color:var(--gilt2);font-weight:400}
 
 .fx-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.8rem}
@@ -67,7 +66,7 @@
 /* troop card icons, as in the game's hire window */
 .fx-u header{display:flex;align-items:center;gap:.3rem}
 .fx-u .marks{display:flex;gap:1px;flex:none}
-.fx-u .pic{position:relative;width:72px;height:72px;flex:none}.fx-u .pic .face{display:block}
+.fx-u .pic{position:relative;width:104px;height:136px;flex:none}.fx-u .pic .face{display:block}
 .fx-u .resists{position:absolute;top:1px;right:1px;display:flex;flex-direction:column}
 .mk{position:relative;display:inline-flex;cursor:help}.mk img{display:block}
 .fx-legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;list-style:none;padding:0;margin:.8rem 0;font-size:.82rem;color:var(--mutec)}
@@ -82,3 +81,16 @@
 /* ability terms and the floating tooltip */
 .term{border-bottom:1px dotted var(--gilt);color:var(--gilt2);cursor:help}
 .fx-tip{position:fixed;z-index:40;max-width:min(260px,calc(100vw - 16px));background:#000;border:1px solid #7d6638;color:#fff;font:400 .85rem/1.35 Georgia,serif;text-align:center;padding:.3rem .6rem;pointer-events:none}
+/* resource icons */
+.res{display:inline-flex;align-items:center;gap:.2rem;white-space:nowrap;vertical-align:bottom}
+.res img{width:1.15em;height:1.15em;object-fit:contain;flex:none}
+.fx-cost td .mk{margin-right:.35rem;vertical-align:-.1rem}.fx-cost td .mk img{width:22px;height:22px}
+.fx-u dd .mk{margin-right:.25rem;vertical-align:-.15rem}
+/* matchups */
+.fx-u .vs{--v:#8fd694;margin-top:.45rem;border-left:2px solid var(--v);padding-left:.5rem}.fx-u .vs.bad{--v:#ff7a6a}
+.fx-u .vs b{display:block;color:var(--v);font:small-caps 600 .82rem Georgia,serif;letter-spacing:.05em}
+.fx-u .vs span{display:flex;flex-wrap:wrap;gap:.25rem;margin-top:.15rem}
+.fx-u .vs i{display:flex;align-items:center;gap:.3rem;font-style:normal;font-size:.76rem;line-height:1;background:#ffffff0a;border:1px solid var(--edge);border-radius:99px;padding:1px .5rem 1px 1px}
+.fx-u .vs img{width:22px;height:22px;border-radius:50%}
+.fx-u .vs:last-of-type{margin-bottom:.45rem}
+@media(max-width:640px){.fx-cost td .mk{margin-right:.15rem}.fx-cost td .mk img{width:14px;height:14px}.fx-cost .num{font-size:1rem}.fx-cost td{white-space:nowrap}.fx-cost td:first-child{white-space:normal}}

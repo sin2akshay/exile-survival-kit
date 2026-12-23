@@ -25,6 +25,7 @@
     "gold": 38,
     "outpost": 100,
     "portrait": "troops/SmallPortraitGuardSword.webp",
+    "full": "troops/LargePortraitGuardSword.webp",
     "lines": [
      {
       "text": "75% less Damage taken from Enemy Ranged Damage",
@@ -59,6 +60,7 @@
     "gold": 44,
     "outpost": null,
     "portrait": "troops/SmallPortraitGuardSwordUpgrade.webp",
+    "full": "troops/LargePortraitGuardSwordUpgrade.webp",
     "lines": [
      {
       "text": "75% less Damage taken from Enemy Ranged Damage",
@@ -93,6 +95,7 @@
     "gold": 41,
     "outpost": 100,
     "portrait": "troops/SmallPortraitGuardArcher.webp",
+    "full": "troops/LargePortraitGuardArcher.webp",
     "lines": [
      {
       "text": "Deals 100% more Damage to Troops Vulnerable to Fire. Deals 50% less Damage to Troops Resistant to Fire",
@@ -127,6 +130,7 @@
     "gold": 78,
     "outpost": 200,
     "portrait": "troops/SmallPortraitKnight.webp",
+    "full": "troops/LargePortraitKnight.webp",
     "lines": [
      {
       "text": "Deals 100% more Damage to Undead",
@@ -161,6 +165,7 @@
     "gold": 45,
     "outpost": null,
     "portrait": "troops/SmallPortraitKnightUpgrade.webp",
+    "full": "troops/LargePortraitKnightUpgrade.webp",
     "lines": [
      {
       "text": "Deals 100% more Damage to Undead",
@@ -199,6 +204,7 @@
     "gold": 50,
     "outpost": null,
     "portrait": "troops/SmallPortraitGuardArcherUpgrade.webp",
+    "full": "troops/LargePortraitGuardArcherUpgrade.webp",
     "lines": [
      {
       "text": "Deals 100% more Damage to Troops Vulnerable to Fire. Deals 50% less Damage to Troops Resistant to Fire",
@@ -241,6 +247,7 @@
     "gold": 67,
     "outpost": 175,
     "portrait": "troops/SmallPortraitPictBow.webp",
+    "full": "troops/LargePortraitPictBow.webp",
     "lines": [
      {
       "text": "Deals 100% more Damage to Beasts",
@@ -275,6 +282,7 @@
     "gold": 57,
     "outpost": 150,
     "portrait": "troops/SmallPortraitMercenaryAxe.webp",
+    "full": "troops/LargePortraitMercenaryAxe.webp",
     "lines": [],
     "from": null,
     "building": "Tavern I",
@@ -304,6 +312,7 @@
     "gold": 34,
     "outpost": null,
     "portrait": "troops/SmallPortraitMercenaryAxeUpgrade.webp",
+    "full": "troops/LargePortraitMercenaryAxeUpgrade.webp",
     "lines": [
      {
       "text": "Adjacent Allied Troops have Endurance",
@@ -338,6 +347,7 @@
     "gold": 83,
     "outpost": 200,
     "portrait": "troops/SmallPortraitFireMage.webp",
+    "full": "troops/LargePortraitFireMage.webp",
     "lines": [
      {
       "text": "Deals 100% more Damage to Troops Vulnerable to Fire. Deals 50% less Damage to Troops Resistant to Fire",
@@ -372,6 +382,7 @@
     "gold": 46,
     "outpost": null,
     "portrait": "troops/SmallPortraitFireMageUpgrade.webp",
+    "full": "troops/LargePortraitFireMageUpgrade.webp",
     "lines": [
      {
       "text": "Deals 100% more Damage to Troops Vulnerable to Fire. Deals 50% less Damage to Troops Resistant to Fire",
@@ -397,6 +408,7 @@
     "gold": 389,
     "outpost": 1000,
     "portrait": "troops/SmallPortraitAngel.webp",
+    "full": "troops/LargePortraitAngel.webp",
     "lines": [
      {
       "text": "Adjacent Allied Troops have Endurance",
@@ -427,6 +439,7 @@
     "gold": 62,
     "outpost": 150,
     "portrait": "troops/SmallPortraitTwigMonster.webp",
+    "full": "troops/LargePortraitTwigMonster.webp",
     "lines": [],
     "from": null,
     "building": "Draiocht Grove I",
@@ -452,6 +465,7 @@
     "gold": 29,
     "outpost": null,
     "portrait": "troops/SmallPortraitSeidrOracle.webp",
+    "full": "troops/LargePortraitSeidrOracle.webp",
     "lines": [],
     "from": "Skeleton Spriggan",
     "building": "Draiocht Grove II",
@@ -481,6 +495,7 @@
     "gold": 63,
     "outpost": 150,
     "portrait": "troops/SmallPortraitPictShaman.webp",
+    "full": "troops/LargePortraitPictShaman.webp",
     "lines": [],
     "from": null,
     "building": "Witchdoctor's Hut",
@@ -510,6 +525,7 @@
     "gold": 37,
     "outpost": null,
     "portrait": "troops/SmallPortraitPictShamanUpgrade.webp",
+    "full": "troops/LargePortraitPictShamanUpgrade.webp",
     "lines": [
      {
       "text": "Allied Troops in front are Invigorated",
@@ -793,6 +809,7 @@
     "gold": 49,
     "outpost": 125,
     "portrait": "troops/SmallPortraitFaridunSpearwoman.webp",
+    "full": "troops/LargePortraitFaridunSpearwoman.webp",
     "lines": [
      {
       "text": "Deals 100% more Damage to Beasts",
@@ -827,6 +844,7 @@
     "gold": 54,
     "outpost": 125,
     "portrait": "troops/SmallPortraitFaridunJavelineer.webp",
+    "full": "troops/LargePortraitFaridunJavelineer.webp",
     "lines": [
      {
       "text": "Limited range but counts as Melee",
@@ -861,6 +879,7 @@
     "gold": 62,
     "outpost": null,
     "portrait": "troops/SmallPortraitFaridunImpaler.webp",
+    "full": "troops/LargePortraitFaridunImpaler.webp",
     "lines": [
      {
       "text": "Deals 100% more Damage to Troops Vulnerable to Lightning. Deals 50% less Damage to Troops Resistant to Lightning",
@@ -895,6 +914,7 @@
     "gold": 22,
     "outpost": null,
     "portrait": "troops/SmallPortraitFaridunHeavyInfantry.webp",
+    "full": "troops/LargePortraitFaridunHeavyInfantry.webp",
     "lines": [
      {
       "text": "75% less Damage taken from Enemy Ranged Damage",
@@ -929,6 +949,7 @@
     "gold": 61,
     "outpost": 150,
     "portrait": "troops/SmallPortraitFaridunSwordsman.webp",
+    "full": "troops/LargePortraitFaridunSwordsman.webp",
     "lines": [
      {
       "text": "Deals Damage twice",
@@ -963,6 +984,7 @@
     "gold": 69,
     "outpost": null,
     "portrait": "troops/SmallPortraitFaridunButcher.webp",
+    "full": "troops/LargePortraitFaridunButcher.webp",
     "lines": [
      {
       "text": "Deals 100% more Damage to Humans",
@@ -992,6 +1014,7 @@
     "gold": 167,
     "outpost": null,
     "portrait": "troops/SmallPortraitFaridunCorpseStrider.webp",
+    "full": "troops/LargePortraitFaridunCorpseStrider.webp",
     "lines": [
      {
       "text": "Deals 100% more Damage to Troops Vulnerable to Lightning. Deals 50% less Damage to Troops Resistant to Lightning",
@@ -1025,6 +1048,7 @@
     "gold": 70,
     "outpost": 175,
     "portrait": "troops/SmallPortraitFaridunPlaguebringer.webp",
+    "full": "troops/LargePortraitFaridunPlaguebringer.webp",
     "lines": [
      {
       "text": "Dazes distant Enemy Troops, preventing them from taking actions",
@@ -1058,6 +1082,7 @@
     "gold": 36,
     "outpost": null,
     "portrait": "troops/SmallPortraitFaridunPlaguebringerUpgrade.webp",
+    "full": "troops/LargePortraitFaridunPlaguebringerUpgrade.webp",
     "lines": [
      {
       "text": "Dazes distant Enemy Troops, preventing them from taking actions",
@@ -1096,6 +1121,7 @@
     "gold": 57,
     "outpost": 150,
     "portrait": "troops/SmallPortraitSerpentClan.webp",
+    "full": "troops/LargePortraitSerpentClan.webp",
     "lines": [
      {
       "text": "Dazes close Enemy Troops, preventing them from taking actions",
@@ -1130,6 +1156,7 @@
     "gold": 53,
     "outpost": null,
     "portrait": "troops/SmallPortraitBewitchingSerpent.webp",
+    "full": "troops/LargePortraitBewitchingSerpent.webp",
     "lines": [
      {
       "text": "Dazes close Enemy Troops, preventing them from taking actions",
@@ -1168,6 +1195,7 @@
     "gold": 310,
     "outpost": 775,
     "portrait": "troops/SmallPortraitChainedChimera.webp",
+    "full": "troops/LargePortraitChainedChimera.webp",
     "lines": [
      {
       "text": "Deals 100% more Damage to Troops Vulnerable to Fire. Deals 50% less Damage to Troops Resistant to Fire",
@@ -1445,6 +1473,7 @@
     "gold": 69,
     "outpost": 175,
     "portrait": "troops/SmallPortraitTasalioTrawler.webp",
+    "full": "troops/LargePortraitTasalioTrawler.webp",
     "lines": [
      {
       "text": "Deals 100% more Damage to Troops Vulnerable to Cold. Deals 50% less Damage to Troops Resistant to Cold",
@@ -1479,6 +1508,7 @@
     "gold": null,
     "outpost": null,
     "portrait": "troops/SmallPortraitHonouredWarmaster.webp",
+    "full": "troops/LargePortraitHonouredWarmaster.webp",
     "lines": [
      {
       "text": "Resistant to Lightning",
@@ -1513,6 +1543,7 @@
     "gold": 71,
     "outpost": 175,
     "portrait": "troops/SmallPortraitSpearfisher.webp",
+    "full": "troops/LargePortraitSpearfisher.webp",
     "lines": [
      {
       "text": "Deals 100% more Damage to Beasts",
@@ -1547,6 +1578,7 @@
     "gold": null,
     "outpost": null,
     "portrait": "troops/SmallPortraitJadeSpearwoman.webp",
+    "full": "troops/LargePortraitJadeSpearwoman.webp",
     "lines": [
      {
       "text": "Resistant to Lightning",
@@ -1585,6 +1617,7 @@
     "gold": 60,
     "outpost": 150,
     "portrait": "troops/SmallPortraitKaruiWarrior.webp",
+    "full": "troops/LargePortraitKaruiWarrior.webp",
     "lines": [],
     "from": null,
     "building": "Pā Stronghold I",
@@ -1610,6 +1643,7 @@
     "gold": null,
     "outpost": null,
     "portrait": "troops/SmallPortraitJadeSpearman.webp",
+    "full": "troops/LargePortraitJadeSpearman.webp",
     "lines": [
      {
       "text": "Resistant to Lightning",
@@ -1644,6 +1678,7 @@
     "gold": 72,
     "outpost": 175,
     "portrait": "troops/SmallPortraitAncestralHornbearer.webp",
+    "full": "troops/LargePortraitAncestralHornbearer.webp",
     "lines": [
      {
       "text": "Aligned Allied Troops are Inspired",
@@ -1678,6 +1713,7 @@
     "gold": 91,
     "outpost": 225,
     "portrait": "troops/SmallPortraitAncestralWarrior.webp",
+    "full": "troops/LargePortraitAncestralWarrior.webp",
     "lines": [
      {
       "text": "Adjacent Enemy Troops cannot Block Damage",
@@ -1703,6 +1739,7 @@
     "gold": null,
     "outpost": null,
     "portrait": "troops/SmallPortraitBlackbarkDemolisher.webp",
+    "full": "troops/LargePortraitBlackbarkDemolisher.webp",
     "lines": [
      {
       "text": "Adjacent Enemy Troops cannot Block Damage",
@@ -1745,6 +1782,7 @@
     "gold": 82,
     "outpost": 200,
     "portrait": "troops/SmallPortraitAncestralChanneler.webp",
+    "full": "troops/LargePortraitAncestralChanneler.webp",
     "lines": [
      {
       "text": "90% less Physical Damage Taken",
@@ -1787,6 +1825,7 @@
     "gold": null,
     "outpost": null,
     "portrait": "troops/SmallPortraitAncestralChannelerUpgrade.webp",
+    "full": "troops/LargePortraitAncestralChannelerUpgrade.webp",
     "lines": [
      {
       "text": "90% less Physical Damage Taken",
@@ -1829,6 +1868,7 @@
     "gold": 99,
     "outpost": 250,
     "portrait": "troops/SmallPortraitPrimalSpirit.webp",
+    "full": "troops/LargePortraitPrimalSpirit.webp",
     "lines": [
      {
       "text": "Cannot be Dazed",
@@ -1863,6 +1903,7 @@
     "gold": null,
     "outpost": null,
     "portrait": "troops/SmallPortraitNgamahuRavager.webp",
+    "full": "troops/LargePortraitNgamahuRavager.webp",
     "lines": [
      {
       "text": "Cannot be Dazed",
@@ -1905,6 +1946,7 @@
     "gold": null,
     "outpost": null,
     "portrait": "troops/SmallPortraitNgamahuRavagerUpgrade.webp",
+    "full": "troops/LargePortraitNgamahuRavagerUpgrade.webp",
     "lines": [
      {
       "text": "Cannot be Dazed",

@@ -3,7 +3,7 @@
 Run: python3 -I scripts/kb/build_factions.py
 Gold, Supplies, production and troop numbers come from poe2db. Which building needs which (NEEDS)
 and the screenshot grid (GRID) are kept here; check both after a game patch."""
-import json, re, pathlib, urllib.request
+import json, re, pathlib, urllib.error, urllib.request
 from bs4 import BeautifulSoup
 
 FACTIONS = ["Ezomyte", "Maraketh", "Karui"]
@@ -56,6 +56,12 @@ def art(url, sub):
     if not p.exists(): p.write_bytes(get(url))
     return f"{sub}/{name}"
 
+def full_art(url):
+    """The tall portrait of the game's hire window; None where poe2db has only the round one."""
+    if "SmallPortrait" not in url: return None
+    try: return art(url.replace("SmallPortrait", "LargePortrait"), "troops")
+    except urllib.error.HTTPError: return None
+
 def parse_troops(cols):
     troops = {}
     for col in cols:
@@ -75,7 +81,7 @@ def parse_troops(cols):
             icon = m.find("img"); text = re.sub(r"\s+", " ", m.get_text(" ", strip=True))
             lines.append({"text": text, "icon": art(icon["src"], "icons") if icon else None})
         t = troops.setdefault(name, {"name": name, "tags": tags, "resists": resists, "power": int(props["Power"]), "life": int(props["Life"]), "damage": int(props["Damage"]),
-              "gold": None, "outpost": None, "portrait": art(col.find("img")["src"], "troops"), "lines": lines, "from": None, "building": None, "perHour": 0})
+              "gold": None, "outpost": None, "portrait": art(col.find("img")["src"], "troops"), "full": full_art(col.find("img")["src"]), "lines": lines, "from": None, "building": None, "perHour": 0})
         # the same troop is listed once per rank; only one of them carries the stronghold price
         if props.get("Bastion Cost"): t["gold"] = int(props["Bastion Cost"].split()[0])
         if props.get("Atlas Cost"): t["outpost"] = int(props["Atlas Cost"].split()[0])

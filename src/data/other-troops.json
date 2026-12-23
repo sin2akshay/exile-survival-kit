@@ -23,6 +23,7 @@
   "gold": null,
   "outpost": 175,
   "portrait": "troops/SmallPortraitSavageSpear.webp",
+  "full": "troops/LargePortraitSavageSpear.webp",
   "lines": [
    {
     "text": "Deals 100% more Damage to Gargantuan",
@@ -60,6 +61,7 @@
   "gold": null,
   "outpost": 75,
   "portrait": "troops/SmallPortraitSavageDagger.webp",
+  "full": "troops/LargePortraitSavageDagger.webp",
   "lines": [],
   "from": null,
   "building": null,
@@ -102,6 +104,7 @@
   "gold": null,
   "outpost": 275,
   "portrait": "troops/SmallPortraitSavageGiant.webp",
+  "full": "troops/LargePortraitSavageGiant.webp",
   "lines": [],
   "from": null,
   "building": null,
@@ -145,6 +148,7 @@
   "gold": null,
   "outpost": 175,
   "portrait": "troops/SmallPortraitSavageShaman.webp",
+  "full": "troops/LargePortraitSavageShaman.webp",
   "lines": [
    {
     "text": "Empowers Adjacent Melee Troops with Fire Damage",
@@ -207,6 +211,7 @@
   "gold": null,
   "outpost": 800,
   "portrait": "troops/SmallPortraitRhino.webp",
+  "full": "troops/LargePortraitRhino.webp",
   "lines": [
    {
     "text": "Deals 100% more Damage to Lightweight",
@@ -250,6 +255,7 @@
   "gold": null,
   "outpost": 250,
   "portrait": "troops/SmallPortraitQuadrilla.webp",
+  "full": "troops/LargePortraitQuadrilla.webp",
   "lines": [
    {
     "text": "Adjacent Enemy Troops cannot Block Damage",
@@ -298,6 +304,7 @@
   "gold": null,
   "outpost": 150,
   "portrait": "troops/SmallPortraitBoneCultistShield.webp",
+  "full": "troops/LargePortraitBoneCultistShield.webp",
   "lines": [
    {
     "text": "75% less Damage taken from Enemy Ranged Damage",
@@ -341,6 +348,7 @@
   "gold": null,
   "outpost": 175,
   "portrait": "troops/SmallPortraitBoneCultistZealot.webp",
+  "full": "troops/LargePortraitBoneCultistZealot.webp",
   "lines": [
    {
     "text": "Uses Unholy Magic",
@@ -401,6 +409,7 @@
   "gold": null,
   "outpost": 300,
   "portrait": "troops/SmallPortraitBoneCultistBeast.webp",
+  "full": "troops/LargePortraitBoneCultistBeast.webp",
   "lines": [],
   "from": null,
   "building": null,
@@ -434,6 +443,7 @@
   "gold": null,
   "outpost": 225,
   "portrait": "troops/SmallPortraitGoblinDrummer.webp",
+  "full": "troops/LargePortraitGoblinDrummer.webp",
   "lines": [
    {
     "text": "Aligned Allied Troops are Inspired",
@@ -477,6 +487,7 @@
   "gold": null,
   "outpost": 125,
   "portrait": "troops/SmallPortraitGoblinShaman.webp",
+  "full": "troops/LargePortraitGoblinShaman.webp",
   "lines": [
    {
     "text": "Deals 100% more Damage to Troops Vulnerable to Lightning. Deals 50% less Damage to Troops Resistant to Lightning",
@@ -520,6 +531,7 @@
   "gold": null,
   "outpost": 50,
   "portrait": "troops/SmallPortraitGoblinStabber3.webp",
+  "full": "troops/LargePortraitGoblinStabber3.webp",
   "lines": [
    {
     "text": "Deals Damage twice",
@@ -572,6 +584,7 @@
   "gold": null,
   "outpost": 450,
   "portrait": "troops/SmallPortraitGoblinBeast.webp",
+  "full": "troops/LargePortraitGoblinBeast.webp",
   "lines": [],
   "from": null,
   "building": null,
@@ -606,6 +619,7 @@
   "gold": null,
   "outpost": 200,
   "portrait": "troops/SmallPortraitGargoyle.webp",
+  "full": "troops/LargePortraitGargoyle.webp",
   "lines": [
    {
     "text": "50% less Physical Damage Taken",
@@ -644,6 +658,7 @@
   "gold": 78,
   "outpost": 150,
   "portrait": "troops/SmallPortraitSpinedNecromancer.webp",
+  "full": "troops/LargePortraitSpinedNecromancer.webp",
   "lines": [
    {
     "text": "Uses Unholy Magic",
@@ -687,6 +702,7 @@
   "gold": null,
   "outpost": 225,
   "portrait": "troops/SmallPortraitGemlingArcher.webp",
+  "full": "troops/LargePortraitGemlingArcher.webp",
   "lines": [],
   "from": null,
   "building": null,
@@ -725,6 +741,7 @@
   "gold": null,
   "outpost": 275,
   "portrait": "troops/SmallPortraitGemlingShield.webp",
+  "full": "troops/LargePortraitGemlingShield.webp",
   "lines": [
    {
     "text": "75% less Damage taken from Enemy Ranged Damage",
@@ -768,6 +785,7 @@
   "gold": null,
   "outpost": null,
   "portrait": "troops/SmallPortraitArcher.webp",
+  "full": "troops/LargePortraitArcher.webp",
   "lines": [
    {
     "text": "Deals 100% more Damage to Troops Vulnerable to Fire. Deals 50% less Damage to Troops Resistant to Fire",
@@ -805,6 +823,7 @@
   "gold": null,
   "outpost": null,
   "portrait": "troops/SmallPortraitAxe.webp",
+  "full": "troops/LargePortraitAxe.webp",
   "lines": [
    {
     "text": "Deals 100% more Damage to Troops Vulnerable to Fire. Deals 50% less Damage to Troops Resistant to Fire",
@@ -842,6 +861,7 @@
   "gold": null,
   "outpost": null,
   "portrait": "troops/SmallPortraitCleric.webp",
+  "full": "troops/LargePortraitCleric.webp",
   "lines": [],
   "from": null,
   "building": null,
@@ -874,6 +894,7 @@
   "gold": null,
   "outpost": null,
   "portrait": "troops/SmallPortraitOfficer.webp",
+  "full": "troops/LargePortraitOfficer.webp",
   "lines": [
    {
     "text": "Adjacent Allied Troops have Endurance",
@@ -911,6 +932,7 @@
   "gold": null,
   "outpost": null,
   "portrait": "troops/SmallPortraitSoldier.webp",
+  "full": "troops/LargePortraitSoldier.webp",
   "lines": [
    {
     "text": "75% less Damage taken from Enemy Ranged Damage",
@@ -943,6 +965,7 @@
   "gold": null,
   "outpost": 25,
   "portrait": "troops/SmallPortraitGhoul.webp",
+  "full": "troops/LargePortraitGhoul.webp",
   "lines": [
    {
     "text": "20% more Damage and Life for each other Vampiric army placement",
@@ -981,6 +1004,7 @@
   "gold": null,
   "outpost": 100,
   "portrait": "troops/SmallPortraitWinged.webp",
+  "full": "troops/LargePortraitWinged.webp",
   "lines": [
    {
     "text": "20% more Damage and Life for each other Vampiric army placement",
@@ -1023,6 +1047,7 @@
   "gold": null,
   "outpost": 175,
   "portrait": "troops/SmallPortraitCretin.webp",
+  "full": "troops/LargePortraitCretin.webp",
   "lines": [
    {
     "text": "20% more Damage and Life for each other Vampiric army placement",
@@ -1055,6 +1080,7 @@
   "gold": null,
   "outpost": 350,
   "portrait": "troops/SmallPortraitCourtesanUpgrade.webp",
+  "full": "troops/LargePortraitCourtesanUpgrade.webp",
   "lines": [
    {
     "text": "20% more Damage and Life for each other Vampiric army placement",
@@ -1087,6 +1113,7 @@
   "gold": null,
   "outpost": 900,
   "portrait": "troops/SmallPortraitChimera.webp",
+  "full": "troops/LargePortraitChimera.webp",
   "lines": [
    {
     "text": "20% more Damage and Life for each other Vampiric army placement",
@@ -1123,6 +1150,7 @@
   "gold": null,
   "outpost": 325,
   "portrait": "troops/SmallPortraitArcher.webp",
+  "full": "troops/LargePortraitArcher.webp",
   "lines": [
    {
     "text": "20% more Damage and Life for each other Vampiric army placement",
@@ -1159,6 +1187,7 @@
   "gold": null,
   "outpost": 175,
   "portrait": "troops/SmallPortraitSpearwoman.webp",
+  "full": "troops/LargePortraitSpearwoman.webp",
   "lines": [
    {
     "text": "20% more Damage and Life for each other Vampiric army placement",
@@ -1195,6 +1224,7 @@
   "gold": null,
   "outpost": 325,
   "portrait": "troops/SmallPortraitAxe.webp",
+  "full": "troops/LargePortraitAxe.webp",
   "lines": [
    {
     "text": "20% more Damage and Life for each other Vampiric army placement",
@@ -1231,6 +1261,7 @@
   "gold": null,
   "outpost": 375,
   "portrait": "troops/SmallPortraitCleric.webp",
+  "full": "troops/LargePortraitCleric.webp",
   "lines": [
    {
     "text": "20% more Damage and Life for each other Vampiric army placement",
@@ -1263,6 +1294,7 @@
   "gold": null,
   "outpost": 250,
   "portrait": "troops/SmallPortraitOfficer.webp",
+  "full": "troops/LargePortraitOfficer.webp",
   "lines": [
    {
     "text": "20% more Damage and Life for each other Vampiric army placement",
@@ -1299,6 +1331,7 @@
   "gold": null,
   "outpost": 375,
   "portrait": "troops/SmallPortraitKnightUpgrade.webp",
+  "full": "troops/LargePortraitKnightUpgrade.webp",
   "lines": [
    {
     "text": "20% more Damage and Life for each other Vampiric army placement",
@@ -1335,6 +1368,7 @@
   "gold": null,
   "outpost": 150,
   "portrait": "troops/SmallPortraitSoldier.webp",
+  "full": "troops/LargePortraitSoldier.webp",
   "lines": [
    {
     "text": "20% more Damage and Life for each other Vampiric army placement",
@@ -1371,6 +1405,7 @@
   "gold": null,
   "outpost": 625,
   "portrait": "troops/SmallPortraitBat.webp",
+  "full": "troops/LargePortraitBat.webp",
   "lines": [
    {
     "text": "20% more Damage and Life for each other Vampiric army placement",

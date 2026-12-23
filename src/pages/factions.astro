@@ -3,11 +3,12 @@ import Base from "../layouts/Base.astro";
 import data from "../data/factions.json";
 import otherTroops from "../data/other-troops.json";
 import "../styles/factions.css";
+import Res from "../components/Res.astro";
 import { url } from "../lib/site";
 
 type Mark = { name: string; icon: string };
 type Building = { name: string; cost: number; needs: string | null; troop: string | null; kind: string; perHour?: number; effect: string | null };
-type Troop = { name: string; tags: Mark[]; resists: Mark[]; power: number; life: number; damage: number; gold: number | null; portrait: string; lines: { text: string; icon: string | null }[]; from: string | null; building: string | null; perHour: number };
+type Troop = { name: string; tags: Mark[]; resists: Mark[]; power: number; life: number; damage: number; gold: number | null; portrait: string; full: string | null; lines: { text: string; icon: string | null }[]; from: string | null; building: string | null; perHour: number };
 const factions = data as unknown as Record<string, { troops: Troop[]; buildings: Record<string, Building>; grid: (string | null)[][] }>;
 
 const BLURB: Record<string, { home: string; style: string; own: string; colour: string }> = {
@@ -75,21 +76,34 @@ const TERMS: [RegExp, string][] = [
 ];
 const TERM_RE = new RegExp(`(${TERMS.map(([r]) => r.source).join("|")})`, "g");
 const parts = (text: string) => text.split(TERM_RE).map((t, i) => ({ t, tip: i % 2 ? TERMS.find(([r]) => new RegExp(`^(?:${r.source})$`).test(t))![1] : null }));
-const portrait = (f: string, name: string | null) => factions[f].troops.find((t) => t.name === name)?.portrait;
+// "Good against" are the game's own pairs; "Weak to" is the same list read the other way round.
+const troopByName = new Map(allTroops.map((t) => [t.name, t]));
+const matchups = (name: string) => ([
+  ["Good against", "good", GOOD[name]?.split(", ") ?? []],
+  ["Weak to", "bad", Object.keys(GOOD).filter((k) => GOOD[k].split(", ").includes(name))],
+] as const).filter(([, , list]) => list.length).map(([label, kind, list]) => ({
+  label, kind, list: list.map((x) => ({ name: x, short: x.replace(/^(Ezomyte|Faridun) /, ""), portrait: troopByName.get(x)!.portrait })),
+}));
+const RES = ["Supplies", "Gold", "Jade", "Power"] as const;
+const rich = (text: string) => text.split(/\b(Supplies|Gold|Jade|Power)\b/g).map((t) => ({ t, res: RES.find((r) => r === t) }));
+const portrait = (f: string, name: string | null) => {
+  const t = factions[f].troops.find((x) => x.name === name);
+  return t && (t.full ?? t.portrait);
+};
 ---
 <Base title="Factions" nav="factions" description="Ezomyte, Maraketh and Karui in Conquerors of Wraeclast, plus the Sanguar and neutral troops: every stronghold building and troop with its cost, how much it takes to max each faction, and how to betray your faction.">
   <h1>Factions of <span>Wraeclast</span></h1>
   <p class="lead">Every stronghold building and troop, what they cost, and what to know before you pick a side or betray it.</p>
 
   <div class="fx" data-view="build">
-    <h2 id="cost">Supplies to max a faction</h2>
+    <h2 id="cost"><span><Res k="Supplies" word /> to max a faction</span></h2>
     <div class="fx-scroll"><table class="fx-cost">
       <thead><tr><th>Goal</th>{names.map((f) => <th style={`--c:${BLURB[f].colour}`}>{f}</th>)}</tr></thead>
       <tbody>{BUDGETS.map(([label, help, pick]) => (
-        <tr><td><b>{label}</b><small>{help}</small></td>{names.map((f) => { const t = total(f, pick); return <td><b class="num">{n(t.supplies)}</b><small>{t.count} buildings</small></td>; })}</tr>
+        <tr><td><b>{label}</b><small>{rich(help).map((p) => p.res ? <Res k={p.res} word /> : p.t)}</small></td>{names.map((f) => { const t = total(f, pick); return <td><Res k="Supplies" /><b class="num">{n(t.supplies)}</b><small>{t.count} buildings</small></td>; })}</tr>
       ))}</tbody>
     </table></div>
-    <p class="fx-note">Buildings cost Supplies; the troops themselves cost Gold. Karui totals include Jade Quarry I, because Karui troops are upgraded with Jade.</p>
+    <p class="fx-note">Buildings cost <Res k="Supplies" word />; the troops themselves cost <Res k="Gold" word />. Karui totals include Jade Quarry I, because Karui troops are upgraded with <Res k="Jade" word />.</p>
 
     <div class="fx-tabs" role="tablist">
       {names.map((f, i) => (
@@ -113,6 +127,7 @@ const portrait = (f: string, name: string | null) => factions[f].troops.find((t)
     </div>
 
     <ul class="fx-legend" aria-label="Card icons">
+      {RES.map((r) => <li><Res k={r} word /></li>)}
       {legend.map((m) => <li><img src={img(m.icon)} alt="" width="20" height="20" />{m.name}</li>)}
     </ul>
 
@@ -120,11 +135,11 @@ const portrait = (f: string, name: string | null) => factions[f].troops.find((t)
       const F = factions[f];
       return (
         <section class="fx-faction" data-f={slug(f)} data-on={i === 0 ? "" : undefined} style={`--c:${BLURB[f].colour}`} aria-labelledby={`tab-${slug(f)}`}>
-          <p class="fx-blurb">{BLURB[f].style} <b>Only here:</b> {BLURB[f].own}</p>
+          <p class="fx-blurb">{rich(BLURB[f].style).map((p) => p.res ? <Res k={p.res} word /> : p.t)} <b>Only here:</b> {rich(BLURB[f].own).map((p) => p.res ? <Res k={p.res} word /> : p.t)}</p>
 
           <div class="v-build">
             <h2>{f} buildings</h2>
-            <p class="fx-note">Supplies cost is on each picture. A line between two buildings means the lower one needs the one above it.</p>
+            <p class="fx-note"><Res k="Supplies" word /> cost is on each picture. A line between two buildings means the lower one needs the one above it.</p>
             <div class="fx-board">
               {[0, 1].map((row) => F.grid.map((col) => {
                 const cut = col.indexOf(null);
@@ -141,10 +156,10 @@ const portrait = (f: string, name: string | null) => factions[f].troops.find((t)
                           <div class:list={["art", { plain: f !== "Ezomyte" }]}>
                             {f === "Ezomyte"
                               ? <img class="shot" src={img(`build/${slug(name)}.webp`)} alt="" loading="lazy" width="186" height="80" />
-                              : <img class="shot" src={face ? img(face) : medal(f)} alt="" loading="lazy" width="59" height="59" />}
-                            <span class="cost">{b.cost ? <><img src={img("icons/supplies.webp")} alt="Supplies" width="18" height="16" />{n(b.cost)}</> : "Free"}</span>
+                              : <img class="shot" src={face ? img(face) : medal(f)} alt="" loading="lazy" width="61" height="80" />}
+                            <span class="cost">{b.cost ? <><Res k="Supplies" />{n(b.cost)}</> : "Free"}</span>
                           </div>
-                          <p class="does">{what(f, b).replace(/(Ezomyte|Faridun) (?=[A-Z].* an hour)/, "")}</p>
+                          <p class="does">{rich(what(f, b).replace(/(Ezomyte|Faridun) (?=[A-Z].* an hour)/, "")).map((p) => p.res ? <Res k={p.res} word /> : p.t)}</p>
                           {b.needs && !linked && <p class="needs">Needs {b.needs}</p>}
                         </article>
                       );
@@ -156,7 +171,7 @@ const portrait = (f: string, name: string | null) => factions[f].troops.find((t)
           </div>
 
           <div class="v-troops">
-          <h2>{f} troops <small>Gold each, at your own stronghold</small></h2>
+          <h2>{f} troops <small><Res k="Gold" word /> each, at your own stronghold</small></h2>
           <div class="fx-units">
             {F.troops.map((t) => (
               <article class="fx-u">
@@ -166,18 +181,23 @@ const portrait = (f: string, name: string | null) => factions[f].troops.find((t)
                 </header>
                 <div class="top">
                   <div class="pic">
-                    <img class="face" src={img(t.portrait)} alt="" loading="lazy" width="72" height="72" />
+                    <img class:list={["face", { round: !t.full }]} src={img(t.full ?? t.portrait)} alt="" loading="lazy" width="104" height="136" />
                     <span class="resists">{t.resists.map((m) => <span class="mk" tabindex="0" role="img" aria-label={m.name} data-tip={m.name}><img src={img(m.icon)} alt="" loading="lazy" width="20" height="20" /></span>)}</span>
                   </div>
                   <dl>
-                    <div><dt>Power</dt><dd>{t.power}</dd></div>
-                    <div><dt>Cost</dt><dd class="gold">{t.gold ? n(t.gold) + " Gold" : "Jade"}</dd></div>
+                    <div><dt><Res k="Power" word /></dt><dd>{t.power}</dd></div>
+                    <div><dt>Cost</dt><dd class="gold">{t.gold ? <><Res k="Gold" />{n(t.gold)}</> : <Res k="Jade" word />}</dd></div>
                     <div><dt>Life</dt><dd>{n(t.life)}</dd></div>
                     <div><dt>Damage</dt><dd>{t.damage}</dd></div>
                   </dl>
                 </div>
                 {t.lines.length > 0 && <ul>{t.lines.map((l) => <li>{l.icon && <img src={img(l.icon)} alt="" loading="lazy" width="24" height="24" />}<span>{parts(l.text).map((p) => p.tip ? <span class="term" tabindex="0" data-tip={p.tip}>{p.t}</span> : p.t)}</span></li>)}</ul>}
-                {GOOD[t.name] && <p class="good">Good against {GOOD[t.name]}</p>}
+                {matchups(t.name).map((m) => (
+                  <div class:list={["vs", m.kind]}>
+                    <b>{m.label}</b>
+                    <span>{m.list.map((x) => <i title={x.name}><img src={img(x.portrait)} alt="" loading="lazy" width="24" height="24" />{x.short}</i>)}</span>
+                  </div>
+                ))}
                 <p class="from">{t.from ? <>Upgraded from <b>{t.from}</b> at {t.building}</> : <>Recruited at <b>{t.building}</b>, up to {t.perHour} an hour</>}</p>
               </article>
             ))}
@@ -189,8 +209,8 @@ const portrait = (f: string, name: string | null) => factions[f].troops.find((t)
 
     {OTHERS.map((g) => (
       <section class="fx-faction" data-f={g.id} style={`--c:${g.colour}`} aria-labelledby={`tab-${g.id}`}>
-        <p class="fx-blurb">{g.note}</p>
-        <h2>{g.name} troops {g.id !== "twilight" && <small>Gold each, list price at an outpost</small>}</h2>
+        <p class="fx-blurb">{rich(g.note).map((p) => p.res ? <Res k={p.res} word /> : p.t)}</p>
+        <h2>{g.name} troops {g.id !== "twilight" && <small><Res k="Gold" word /> each, list price at an outpost</small>}</h2>
         <div class="fx-units">
           {g.troops.map((t) => (
             <article class="fx-u other">
@@ -200,18 +220,23 @@ const portrait = (f: string, name: string | null) => factions[f].troops.find((t)
                 </header>
               <div class="top">
                 <div class="pic">
-                    <img class="face" src={img(t.portrait)} alt="" loading="lazy" width="72" height="72" />
+                    <img class:list={["face", { round: !t.full }]} src={img(t.full ?? t.portrait)} alt="" loading="lazy" width="104" height="136" />
                     <span class="resists">{t.resists.map((m) => <span class="mk" tabindex="0" role="img" aria-label={m.name} data-tip={m.name}><img src={img(m.icon)} alt="" loading="lazy" width="20" height="20" /></span>)}</span>
                   </div>
                 <dl>
-                  <div><dt>Power</dt><dd>{t.power}</dd></div>
-                  {t.outpost && <div><dt>Cost</dt><dd class="gold">{n(t.outpost)} Gold</dd></div>}
+                  <div><dt><Res k="Power" word /></dt><dd>{t.power}</dd></div>
+                  {t.outpost && <div><dt>Cost</dt><dd class="gold"><Res k="Gold" />{n(t.outpost)}</dd></div>}
                   <div><dt>Life</dt><dd>{n(t.life)}</dd></div>
                   <div><dt>Damage</dt><dd>{t.damage}</dd></div>
                 </dl>
               </div>
               {t.lines.length > 0 && <ul>{t.lines.map((l) => <li>{l.icon && <img src={img(l.icon)} alt="" loading="lazy" width="24" height="24" />}<span>{parts(l.text).map((p) => p.tip ? <span class="term" tabindex="0" data-tip={p.tip}>{p.t}</span> : p.t)}</span></li>)}</ul>}
-              {GOOD[t.name] && <p class="good">Good against {GOOD[t.name]}</p>}
+              {matchups(t.name).map((m) => (
+                  <div class:list={["vs", m.kind]}>
+                    <b>{m.label}</b>
+                    <span>{m.list.map((x) => <i title={x.name}><img src={img(x.portrait)} alt="" loading="lazy" width="24" height="24" />{x.short}</i>)}</span>
+                  </div>
+                ))}
               {g.id !== "twilight" && (
                 <div class="from">
                   <p>Recruitment Outposts{t.ranks && t.ranks !== "Regular" ? ", also as Veteran and Elite" : ""}</p>
@@ -254,30 +279,30 @@ const portrait = (f: string, name: string | null) => factions[f].troops.find((t)
         <h3>Before you press it</h3>
         <ul>
           <li>Players report that <b>every building and upgrade is lost</b>, so you rebuild from nothing. <em class="unc">not confirmed by GGG</em></li>
-          <li>One creator keeps their Supplies after switching, and farms them first. <em class="unc">one source</em></li>
+          <li>One creator keeps their <Res k="Supplies" word /> after switching, and farms them first. <em class="unc">one source</em></li>
           <li>One player kept all their troops. <em class="unc">one source</em></li>
         </ul>
       </div>
     </div>
 
-    <h2>Troops, Supplies and battles</h2>
+    <h2><span>Troops, <Res k="Supplies" word /> and battles</span></h2>
     <div class="fx-panels">
       <div class="fx-p">
-        <h3>Getting Supplies</h3>
+        <h3>Getting <Res k="Supplies" word /></h3>
         <ul>
           <li>Kill the guards at supply caches, in campaign areas and endgame maps.</li>
-          <li>Maps with the War Supplies modifier hold three caches. Higher tiers give more.</li>
+          <li>Maps with the War <Res k="Supplies" word /> modifier hold three caches. Higher tiers give more.</li>
           <li>In a party, the area owner gets the full amount and others get half, except up to the end of Act 5, where everyone gets it all.</li>
-          <li>Supplies also pay to start battles: about 750 at Tier 1 and 3,529 at Tier 15.</li>
+          <li><Res k="Supplies" word /> also pay to start battles: about 750 at Tier 1 and 3,529 at Tier 15.</li>
           <li>Stationing a Commander in a castle costs 20,000. <em class="unc">one source</em></li>
         </ul>
       </div>
       <div class="fx-p">
         <h3>Getting troops</h3>
         <ul>
-          <li>Your stronghold makes troops in real time. You pay Gold to hire them.</li>
+          <li>Your stronghold makes troops in real time. You pay <Res k="Gold" word /> to hire them.</li>
           <li>Recruitment Outposts on the Atlas sell troops of any faction once you finish a map next to them, at a higher price than your stronghold.</li>
-          <li>Since 1.0.0c endgame recruiting and upgrading cost half the Gold, and outposts also sell Veteran (+50% Army Power) and Elite (+100%) troops.</li>
+          <li>Since 1.0.0c endgame recruiting and upgrading cost half the <Res k="Gold" word />, and outposts also sell Veteran (+50% Army <Res k="Power" word />) and Elite (+100%) troops.</li>
           <li>In the campaign, finishing points of interest unlocks more places to recruit.</li>
         </ul>
       </div>
@@ -285,7 +310,7 @@ const portrait = (f: string, name: string | null) => factions[f].troops.find((t)
         <h3>Fighting</h3>
         <ul>
           <li>You field up to 8 stacks. A siege weapon takes one when the battle needs it.</li>
-          <li>An endgame attack needs about two thirds of the enemy's Power. Bring a clear margin. <em class="unc">player reports</em></li>
+          <li>An endgame attack needs about two thirds of the enemy's <Res k="Power" word />. Bring a clear margin. <em class="unc">player reports</em></li>
           <li>Enemy armies grow with the army you last fielded, so don't bring more than you need. <em class="unc">player reports</em></li>
           <li>Retreating before you win keeps your troops.</li>
           <li>Damage of a type a troop is vulnerable to is doubled. Nearly all humans are weak to fire.</li>

@@ -1,0 +1,10 @@
+---
+// The game's icon for a resource. With `word` the name follows it; without, hover or tap shows the name.
+import { url } from "../lib/site";
+interface Props { k: "Supplies" | "Gold" | "Jade" | "Power"; word?: boolean }
+const { k, word = false } = Astro.props;
+const src = url(`/img/factions/icons/${k.toLowerCase()}.webp`);
+---
+{word
+  ? <span class="res"><img src={src} alt="" width="16" height="16" />{k}</span>
+  : <span class="mk res" tabindex="0" role="img" aria-label={k} data-tip={k}><img src={src} alt="" width="17" height="17" /></span>}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.38.1 (2026-12-23)
+- Factions page: troop cards use the tall portraits from the game's hire window instead of the round icons, and the Maraketh and Karui building cards show them too.
+- The game's icons for Supplies, Gold, Power and Jade in the totals table, on cards and in the text.
+- "Good against" now shows as portrait chips, with a matching "Weak to" list.
+
 ## 0.38.0 (2026-12-23)
 - Castle map: new landscape with broad blue-grey mountains, teal water with sandy shores and mixed woodland with autumn patches. Castles are spread over the whole map with open land between them.
 
