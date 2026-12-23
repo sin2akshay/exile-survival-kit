@@ -13,6 +13,7 @@ Read this first when writing or fixing a guide, so facts don't have to be fetche
 | `creator-sheet-1.0-league-strats.md` | The PoE2 1.0 tab of Akshay's published Google Sheet: day 1 plan (decoded Atlas tree), Breach Hiveblood, three Abyss budgets, Grand Mirror Delirium, map rushing, master grid positions, what the screenshots do not show | Published sheet, 2026-12-21 |
 | `castle-render.md` | How the rendered castle map is made (Blender, layout rules, timings, brightness target) | Our own pipeline, 2026-12-22 |
 | `castle-api.md` | GGG's castle endpoint: fields, limits, the snapshot job, and the poe2db art paths used on the Castles page | GGG API and poe2db, 2026-12-22 |
+| `factions.md` | Faction buildings, troops, max costs, switching factions, what is unconfirmed | poe2db, poe2wiki, PoExile, 2026-12-23 |
 | `creator-notes/` | Notes from creator video transcripts (farming, atlas, crafting, investing) with video and timestamp | Research thread, 2026-12-21. The 95 videos without transcripts are not covered |
 
 Not available from our environment: Maxroll, Reddit, YouTube pages, spreadsheets, and `www.pathofexile.com` (only the base-icon GitHub Action reaches it). poe2db is readable but some pages fail to load.

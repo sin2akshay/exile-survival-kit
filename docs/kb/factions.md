@@ -1,0 +1,10 @@
+# Factions (Conquerors of Wraeclast), checked 2026-12-23
+
+Data: `src/data/factions.json` (`python3 -I scripts/kb/build_factions.py`).
+
+- **Buildings and troops:** poe2db.tw/us/Ezomyte, /Maraketh, /Karui: Supplies cost, production per hour, Gold ("Bastion Cost"), outpost list price ("Atlas Cost"), Power, life, damage. Ezomyte Gold prices and Seraph rate match Akshay's Hire Units screenshot.
+- **All 23 buildings:** Ezomyte 233,175, Maraketh 257,400, Karui 258,000 Supplies.
+- **Prerequisites and matchups:** poexile.com/factions/army/ (read from game files). It also has campaign recruit spots per troop.
+- **Switching:** poe2wiki (Conquerors_of_Wraeclast): "Betray" in the info menu, cooldown, not while your castle is attacked, castle moves with you with power and Commanders. poexile: buildings are wiped (player reports, not confirmed by GGG); Supplies kept (one creator); troops kept (one player). Cooldown length unknown.
+- **Open:** building pictures and window layout for Maraketh and Karui (only Ezomyte seen).
+- poe2wiki opens in the built-in browser on Akshay's PC; curl gets 403.

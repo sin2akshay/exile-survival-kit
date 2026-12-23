@@ -1,0 +1,1678 @@
+{
+ "Ezomyte": {
+  "troops": [
+   {
+    "name": "Ezomyte Soldier",
+    "tags": [
+     "Human",
+     "Melee"
+    ],
+    "power": 4,
+    "life": 512,
+    "damage": 26,
+    "gold": 38,
+    "outpost": 100,
+    "portrait": "troops/SmallPortraitGuardSword.webp",
+    "lines": [
+     {
+      "text": "75% less Damage taken from Enemy Ranged Damage",
+      "icon": "icons/FeatureIconBlocksRangedAttacks.webp"
+     }
+    ],
+    "from": null,
+    "building": "Barracks I",
+    "perHour": 30
+   },
+   {
+    "name": "Ezomyte Champion",
+    "tags": [
+     "Human",
+     "Melee"
+    ],
+    "power": 8,
+    "life": 1024,
+    "damage": 52,
+    "gold": 44,
+    "outpost": null,
+    "portrait": "troops/SmallPortraitGuardSwordUpgrade.webp",
+    "lines": [
+     {
+      "text": "75% less Damage taken from Enemy Ranged Damage",
+      "icon": "icons/FeatureIconBlocksRangedAttacks.webp"
+     }
+    ],
+    "from": "Ezomyte Soldier",
+    "building": "Barracks III",
+    "perHour": 0
+   },
+   {
+    "name": "Ezomyte Sharpshooter",
+    "tags": [
+     "Human",
+     "Ranged"
+    ],
+    "power": 4,
+    "life": 160,
+    "damage": 10,
+    "gold": 41,
+    "outpost": 100,
+    "portrait": "troops/SmallPortraitGuardArcher.webp",
+    "lines": [
+     {
+      "text": "Deals 100% more Damage to Troops Vulnerable to Fire. Deals 50% less Damage to Troops Resistant to Fire",
+      "icon": "icons/FeatureIconDamageFire.webp"
+     }
+    ],
+    "from": null,
+    "building": "Archery Range I",
+    "perHour": 25
+   },
+   {
+    "name": "Hedge Knight",
+    "tags": [
+     "Human",
+     "Melee"
+    ],
+    "power": 8,
+    "life": 608,
+    "damage": 54,
+    "gold": 78,
+    "outpost": 200,
+    "portrait": "troops/SmallPortraitKnight.webp",
+    "lines": [
+     {
+      "text": "Deals 100% more Damage to Undead",
+      "icon": "icons/FeatureIconEffectiveAgainstUndead.webp"
+     }
+    ],
+    "from": null,
+    "building": "Iron Hall I",
+    "perHour": 15
+   },
+   {
+    "name": "Royal Knight",
+    "tags": [
+     "Human",
+     "Melee"
+    ],
+    "power": 12,
+    "life": 912,
+    "damage": 73,
+    "gold": 45,
+    "outpost": null,
+    "portrait": "troops/SmallPortraitKnightUpgrade.webp",
+    "lines": [
+     {
+      "text": "Deals 100% more Damage to Undead",
+      "icon": "icons/FeatureIconEffectiveAgainstUndead.webp"
+     },
+     {
+      "text": "Takes no damage from Unholy Magic",
+      "icon": "icons/FeatureIconImmunityUndeadMagic.webp"
+     }
+    ],
+    "from": "Hedge Knight",
+    "building": "Iron Hall II",
+    "perHour": 0
+   },
+   {
+    "name": "Ezomyte Longbowman",
+    "tags": [
+     "Human",
+     "Melee"
+    ],
+    "power": 9,
+    "life": 144,
+    "damage": 12,
+    "gold": 50,
+    "outpost": null,
+    "portrait": "troops/SmallPortraitGuardArcherUpgrade.webp",
+    "lines": [
+     {
+      "text": "Deals 100% more Damage to Troops Vulnerable to Fire. Deals 50% less Damage to Troops Resistant to Fire",
+      "icon": "icons/FeatureIconDamageFire.webp"
+     },
+     {
+      "text": "Targets distant Enemy Troops",
+      "icon": "icons/FeatureIconTargetsBackLine.webp"
+     }
+    ],
+    "from": "Ezomyte Sharpshooter",
+    "building": "Archery Range III",
+    "perHour": 0
+   },
+   {
+    "name": "Cultist Archer",
+    "tags": [
+     "Human",
+     "Lightweight",
+     "Ranged"
+    ],
+    "power": 7,
+    "life": 64,
+    "damage": 19,
+    "gold": 67,
+    "outpost": 175,
+    "portrait": "troops/SmallPortraitPictBow.webp",
+    "lines": [
+     {
+      "text": "Deals 100% more Damage to Beasts",
+      "icon": "icons/FeatureIconEffectiveAgainstBeasts.webp"
+     }
+    ],
+    "from": null,
+    "building": "Clanless Thicket",
+    "perHour": 10
+   },
+   {
+    "name": "Ezomyte Cleaver",
+    "tags": [
+     "Human",
+     "Melee"
+    ],
+    "power": 6,
+    "life": 736,
+    "damage": 52,
+    "gold": 57,
+    "outpost": 150,
+    "portrait": "troops/SmallPortraitMercenaryAxe.webp",
+    "lines": [],
+    "from": null,
+    "building": "Tavern I",
+    "perHour": 20
+   },
+   {
+    "name": "Adventurer",
+    "tags": [
+     "Human",
+     "Melee"
+    ],
+    "power": 9,
+    "life": 1208,
+    "damage": 56,
+    "gold": 34,
+    "outpost": null,
+    "portrait": "troops/SmallPortraitMercenaryAxeUpgrade.webp",
+    "lines": [
+     {
+      "text": "Adjacent Allied Troops have Endurance",
+      "icon": "icons/FeatureIconBuffAlliedLife.webp"
+     }
+    ],
+    "from": "Ezomyte Cleaver",
+    "building": "Adventurer's Guild",
+    "perHour": 0
+   },
+   {
+    "name": "Iron Thaumaturgist",
+    "tags": [
+     "Human",
+     "Ranged"
+    ],
+    "power": 8,
+    "life": 176,
+    "damage": 21,
+    "gold": 83,
+    "outpost": 200,
+    "portrait": "troops/SmallPortraitFireMage.webp",
+    "lines": [
+     {
+      "text": "Deals 100% more Damage to Troops Vulnerable to Fire. Deals 50% less Damage to Troops Resistant to Fire",
+      "icon": "icons/FeatureIconDamageFire.webp"
+     }
+    ],
+    "from": null,
+    "building": "Mage Academy I",
+    "perHour": 15
+   },
+   {
+    "name": "Iron Pyromancer",
+    "tags": [
+     "Human",
+     "Ranged"
+    ],
+    "power": 13,
+    "life": 298,
+    "damage": 33,
+    "gold": 46,
+    "outpost": null,
+    "portrait": "troops/SmallPortraitFireMageUpgrade.webp",
+    "lines": [
+     {
+      "text": "Deals 100% more Damage to Troops Vulnerable to Fire. Deals 50% less Damage to Troops Resistant to Fire",
+      "icon": "icons/FeatureIconDamageFire.webp"
+     }
+    ],
+    "from": "Iron Thaumaturgist",
+    "building": "Thaumaturgic Wing",
+    "perHour": 0
+   },
+   {
+    "name": "Seraph of Blind Devotion",
+    "tags": [
+     "Melee"
+    ],
+    "power": 40,
+    "life": 9000,
+    "damage": 200,
+    "gold": 389,
+    "outpost": 1000,
+    "portrait": "troops/SmallPortraitAngel.webp",
+    "lines": [
+     {
+      "text": "Adjacent Allied Troops have Endurance",
+      "icon": "icons/FeatureIconBuffAlliedLife.webp"
+     }
+    ],
+    "from": null,
+    "building": "Cathedral",
+    "perHour": 5
+   },
+   {
+    "name": "Skeleton Spriggan",
+    "tags": [
+     "Ranged"
+    ],
+    "power": 6,
+    "life": 192,
+    "damage": 23,
+    "gold": 62,
+    "outpost": 150,
+    "portrait": "troops/SmallPortraitTwigMonster.webp",
+    "lines": [],
+    "from": null,
+    "building": "Draiocht Grove I",
+    "perHour": 15
+   },
+   {
+    "name": "Druidic Spriggans",
+    "tags": [
+     "Ranged"
+    ],
+    "power": 9,
+    "life": 192,
+    "damage": 35,
+    "gold": 29,
+    "outpost": null,
+    "portrait": "troops/SmallPortraitSeidrOracle.webp",
+    "lines": [],
+    "from": "Skeleton Spriggan",
+    "building": "Draiocht Grove II",
+    "perHour": 0
+   },
+   {
+    "name": "Cultist Witch",
+    "tags": [
+     "Human",
+     "Ranged"
+    ],
+    "power": 6,
+    "life": 96,
+    "damage": 24,
+    "gold": 63,
+    "outpost": 150,
+    "portrait": "troops/SmallPortraitPictShaman.webp",
+    "lines": [],
+    "from": null,
+    "building": "Witchdoctor's Hut",
+    "perHour": 10
+   },
+   {
+    "name": "Cultist Soothsayer",
+    "tags": [
+     "Human",
+     "Ranged"
+    ],
+    "power": 10,
+    "life": 128,
+    "damage": 32,
+    "gold": 37,
+    "outpost": null,
+    "portrait": "troops/SmallPortraitPictShamanUpgrade.webp",
+    "lines": [
+     {
+      "text": "Allied Troops in front are Invigorated",
+      "icon": "icons/FeatureIconBuffsAllies.webp"
+     }
+    ],
+    "from": "Cultist Witch",
+    "building": "Occult Altar",
+    "perHour": 0
+   }
+  ],
+  "buildings": {
+   "Barracks I": {
+    "name": "Barracks I",
+    "cost": 0,
+    "needs": null,
+    "troop": "Ezomyte Soldier",
+    "kind": "recruit",
+    "effect": null,
+    "perHour": 15
+   },
+   "Barracks II": {
+    "name": "Barracks II",
+    "cost": 5200,
+    "needs": "Barracks I",
+    "troop": "Ezomyte Soldier",
+    "kind": "speed",
+    "effect": null,
+    "perHour": 15
+   },
+   "Barracks III": {
+    "name": "Barracks III",
+    "cost": 10800,
+    "needs": "Barracks II",
+    "troop": "Ezomyte Champion",
+    "kind": "train",
+    "effect": null
+   },
+   "Iron Hall I": {
+    "name": "Iron Hall I",
+    "cost": 5500,
+    "needs": null,
+    "troop": "Hedge Knight",
+    "kind": "recruit",
+    "effect": null,
+    "perHour": 15
+   },
+   "Iron Hall II": {
+    "name": "Iron Hall II",
+    "cost": 15400,
+    "needs": "Iron Hall I",
+    "troop": "Royal Knight",
+    "kind": "train",
+    "effect": null
+   },
+   "Archery Range I": {
+    "name": "Archery Range I",
+    "cost": 2000,
+    "needs": null,
+    "troop": "Ezomyte Sharpshooter",
+    "kind": "recruit",
+    "effect": null,
+    "perHour": 10
+   },
+   "Archery Range II": {
+    "name": "Archery Range II",
+    "cost": 6000,
+    "needs": "Archery Range I",
+    "troop": "Ezomyte Sharpshooter",
+    "kind": "speed",
+    "effect": null,
+    "perHour": 15
+   },
+   "Archery Range III": {
+    "name": "Archery Range III",
+    "cost": 17200,
+    "needs": "Archery Range II",
+    "troop": "Ezomyte Longbowman",
+    "kind": "train",
+    "effect": null
+   },
+   "Tavern I": {
+    "name": "Tavern I",
+    "cost": 3000,
+    "needs": null,
+    "troop": "Ezomyte Cleaver",
+    "kind": "recruit",
+    "effect": null,
+    "perHour": 10
+   },
+   "Tavern II": {
+    "name": "Tavern II",
+    "cost": 5500,
+    "needs": "Tavern I",
+    "troop": "Ezomyte Cleaver",
+    "kind": "speed",
+    "effect": null,
+    "perHour": 10
+   },
+   "Adventurer's Guild": {
+    "name": "Adventurer's Guild",
+    "cost": 12200,
+    "needs": "Tavern I",
+    "troop": "Adventurer",
+    "kind": "train",
+    "effect": null
+   },
+   "Mage Academy I": {
+    "name": "Mage Academy I",
+    "cost": 2800,
+    "needs": null,
+    "troop": "Iron Thaumaturgist",
+    "kind": "recruit",
+    "effect": null,
+    "perHour": 5
+   },
+   "Mage Academy II": {
+    "name": "Mage Academy II",
+    "cost": 7900,
+    "needs": "Mage Academy I",
+    "troop": "Iron Thaumaturgist",
+    "kind": "speed",
+    "effect": null,
+    "perHour": 10
+   },
+   "Thaumaturgic Wing": {
+    "name": "Thaumaturgic Wing",
+    "cost": 20400,
+    "needs": "Mage Academy II",
+    "troop": "Iron Pyromancer",
+    "kind": "train",
+    "effect": null
+   },
+   "Cathedral": {
+    "name": "Cathedral",
+    "cost": 41503,
+    "needs": null,
+    "troop": "Seraph of Blind Devotion",
+    "kind": "recruit",
+    "effect": null,
+    "perHour": 5
+   },
+   "Draiocht Grove I": {
+    "name": "Draiocht Grove I",
+    "cost": 4500,
+    "needs": null,
+    "troop": "Skeleton Spriggan",
+    "kind": "recruit",
+    "effect": null,
+    "perHour": 15
+   },
+   "Draiocht Grove II": {
+    "name": "Draiocht Grove II",
+    "cost": 13600,
+    "needs": "Draiocht Grove I",
+    "troop": "Druidic Spriggans",
+    "kind": "train",
+    "effect": null
+   },
+   "Clanless Thicket": {
+    "name": "Clanless Thicket",
+    "cost": 7800,
+    "needs": null,
+    "troop": "Cultist Archer",
+    "kind": "recruit",
+    "effect": null,
+    "perHour": 10
+   },
+   "Witchdoctor's Hut": {
+    "name": "Witchdoctor's Hut",
+    "cost": 9100,
+    "needs": null,
+    "troop": "Cultist Witch",
+    "kind": "recruit",
+    "effect": null,
+    "perHour": 10
+   },
+   "Occult Altar": {
+    "name": "Occult Altar",
+    "cost": 14800,
+    "needs": "Witchdoctor's Hut",
+    "troop": "Cultist Soothsayer",
+    "kind": "train",
+    "effect": null
+   },
+   "Ritual Site I": {
+    "name": "Ritual Site I",
+    "cost": 3996,
+    "needs": null,
+    "troop": null,
+    "kind": "speed",
+    "effect": "Cultist Archers and Witches come 10% faster"
+   },
+   "Ritual Site II": {
+    "name": "Ritual Site II",
+    "cost": 7992,
+    "needs": "Ritual Site I",
+    "troop": null,
+    "kind": "speed",
+    "effect": "Cultist Archers and Witches come 15% faster"
+   },
+   "Ritual Site III": {
+    "name": "Ritual Site III",
+    "cost": 15984,
+    "needs": "Ritual Site II",
+    "troop": null,
+    "kind": "speed",
+    "effect": "Cultist Archers and Witches come 25% faster"
+   }
+  },
+  "grid": [
+   [
+    "Barracks I",
+    "Barracks II",
+    "Barracks III"
+   ],
+   [
+    "Iron Hall I",
+    "Iron Hall II",
+    null,
+    "Cathedral"
+   ],
+   [
+    "Archery Range I",
+    "Archery Range II",
+    "Archery Range III",
+    null,
+    "Draiocht Grove I",
+    "Draiocht Grove II"
+   ],
+   [
+    "Tavern I",
+    "Tavern II",
+    null,
+    "Adventurer's Guild"
+   ],
+   [
+    "Mage Academy I",
+    "Mage Academy II",
+    null,
+    "Thaumaturgic Wing"
+   ],
+   [
+    "Clanless Thicket",
+    "Witchdoctor's Hut",
+    "Occult Altar",
+    null,
+    "Ritual Site I",
+    "Ritual Site II",
+    "Ritual Site III"
+   ]
+  ]
+ },
+ "Maraketh": {
+  "troops": [
+   {
+    "name": "Faridun Spearwoman",
+    "tags": [
+     "Human",
+     "Lightweight",
+     "Melee"
+    ],
+    "power": 5,
+    "life": 464,
+    "damage": 32,
+    "gold": 49,
+    "outpost": 125,
+    "portrait": "troops/SmallPortraitFaridunSpearwoman.webp",
+    "lines": [
+     {
+      "text": "Deals 100% more Damage to Beasts",
+      "icon": "icons/FeatureIconEffectiveAgainstBeasts.webp"
+     }
+    ],
+    "from": null,
+    "building": "Spearfighter Garrison I",
+    "perHour": 10
+   },
+   {
+    "name": "Faridun Javelineer",
+    "tags": [
+     "Human",
+     "Melee"
+    ],
+    "power": 5,
+    "life": 464,
+    "damage": 24,
+    "gold": 54,
+    "outpost": 125,
+    "portrait": "troops/SmallPortraitFaridunJavelineer.webp",
+    "lines": [
+     {
+      "text": "Limited range but counts as Melee",
+      "icon": "icons/FeatureIconThrownWeapon.webp"
+     }
+    ],
+    "from": null,
+    "building": "Javelin Range I",
+    "perHour": 20
+   },
+   {
+    "name": "Faridun Impaler",
+    "tags": [
+     "Human",
+     "Melee"
+    ],
+    "power": 11,
+    "life": 752,
+    "damage": 76,
+    "gold": 62,
+    "outpost": null,
+    "portrait": "troops/SmallPortraitFaridunImpaler.webp",
+    "lines": [
+     {
+      "text": "Deals 100% more Damage to Troops Vulnerable to Lightning. Deals 50% less Damage to Troops Resistant to Lightning",
+      "icon": "icons/FeatureIconDamageLightning.webp"
+     }
+    ],
+    "from": "Faridun Spearwoman",
+    "building": "Dekharas Arsenal",
+    "perHour": 0
+   },
+   {
+    "name": "Faridun Heavy Infantry",
+    "tags": [
+     "Human",
+     "Melee"
+    ],
+    "power": 7,
+    "life": 1163,
+    "damage": 33,
+    "gold": 22,
+    "outpost": null,
+    "portrait": "troops/SmallPortraitFaridunHeavyInfantry.webp",
+    "lines": [
+     {
+      "text": "75% less Damage taken from Enemy Ranged Damage",
+      "icon": "icons/FeatureIconBlocksRangedAttacks.webp"
+     }
+    ],
+    "from": "Faridun Spearwoman",
+    "building": "Red Guard Barracks I",
+    "perHour": 0
+   },
+   {
+    "name": "Faridun Swordsman",
+    "tags": [
+     "Human",
+     "Melee"
+    ],
+    "power": 6,
+    "life": 352,
+    "damage": 32,
+    "gold": 61,
+    "outpost": 150,
+    "portrait": "troops/SmallPortraitFaridunSwordsman.webp",
+    "lines": [
+     {
+      "text": "Deals Damage twice",
+      "icon": "icons/FeatureIconHitsTwice.webp"
+     }
+    ],
+    "from": null,
+    "building": "Crimson Blade Hall I",
+    "perHour": 20
+   },
+   {
+    "name": "Faridun Butcher",
+    "tags": [
+     "Human",
+     "Melee"
+    ],
+    "power": 13,
+    "life": 400,
+    "damage": 100,
+    "gold": 69,
+    "outpost": null,
+    "portrait": "troops/SmallPortraitFaridunButcher.webp",
+    "lines": [
+     {
+      "text": "Deals 100% more Damage to Humans",
+      "icon": "icons/FeatureIconEffectiveAgainstHumans.webp"
+     }
+    ],
+    "from": "Faridun Swordsman",
+    "building": "Sekhema's Keep",
+    "perHour": 0
+   },
+   {
+    "name": "Faridun Corpse Strider",
+    "tags": [
+     "Undead",
+     "Melee"
+    ],
+    "power": 21,
+    "life": 2448,
+    "damage": 62,
+    "gold": 167,
+    "outpost": null,
+    "portrait": "troops/SmallPortraitFaridunCorpseStrider.webp",
+    "lines": [
+     {
+      "text": "Deals 100% more Damage to Troops Vulnerable to Lightning. Deals 50% less Damage to Troops Resistant to Lightning",
+      "icon": "icons/FeatureIconDamageLightning.webp"
+     },
+     {
+      "text": "Limited range but counts as Melee",
+      "icon": "icons/FeatureIconThrownWeapon.webp"
+     }
+    ],
+    "from": "Faridun Javelineer",
+    "building": "Blasphemous Spire",
+    "perHour": 0
+   },
+   {
+    "name": "Faridun Tormentor",
+    "tags": [
+     "Undead",
+     "Ranged"
+    ],
+    "power": 7,
+    "life": 80,
+    "damage": 10,
+    "gold": 70,
+    "outpost": 175,
+    "portrait": "troops/SmallPortraitFaridunPlaguebringer.webp",
+    "lines": [
+     {
+      "text": "Dazes distant Enemy Troops, preventing them from taking actions",
+      "icon": "icons/FeatureIconDazesHumans.webp"
+     },
+     {
+      "text": "Uses Unholy Magic",
+      "icon": "icons/FeatureIconUnholyMagic.webp"
+     }
+    ],
+    "from": null,
+    "building": "Lost Men Haven I",
+    "perHour": 10
+   },
+   {
+    "name": "Faridun Plaguebringer",
+    "tags": [
+     "Undead",
+     "Ranged"
+    ],
+    "power": 11,
+    "life": 144,
+    "damage": 18,
+    "gold": 36,
+    "outpost": null,
+    "portrait": "troops/SmallPortraitFaridunPlaguebringerUpgrade.webp",
+    "lines": [
+     {
+      "text": "Dazes distant Enemy Troops, preventing them from taking actions",
+      "icon": "icons/FeatureIconDazesHumans.webp"
+     },
+     {
+      "text": "Uses Unholy Magic",
+      "icon": "icons/FeatureIconUnholyMagic.webp"
+     }
+    ],
+    "from": "Faridun Tormentor",
+    "building": "Mescaline Den",
+    "perHour": 0
+   },
+   {
+    "name": "Serpent Clan",
+    "tags": [
+     "Beast",
+     "Melee"
+    ],
+    "power": 6,
+    "life": 704,
+    "damage": 28,
+    "gold": 57,
+    "outpost": 150,
+    "portrait": "troops/SmallPortraitSerpentClan.webp",
+    "lines": [
+     {
+      "text": "Dazes close Enemy Troops, preventing them from taking actions",
+      "icon": "icons/FeatureIconDazesHumans.webp"
+     }
+    ],
+    "from": null,
+    "building": "Kabala Clan Hatchery I",
+    "perHour": 20
+   },
+   {
+    "name": "Bewitching Serpent",
+    "tags": [
+     "Beast",
+     "Melee"
+    ],
+    "power": 11,
+    "life": 1360,
+    "damage": 70,
+    "gold": 53,
+    "outpost": null,
+    "portrait": "troops/SmallPortraitBewitchingSerpent.webp",
+    "lines": [
+     {
+      "text": "Dazes close Enemy Troops, preventing them from taking actions",
+      "icon": "icons/FeatureIconDazesHumans.webp"
+     }
+    ],
+    "from": "Serpent Clan",
+    "building": "Kabala Spirit Lodge",
+    "perHour": 0
+   },
+   {
+    "name": "Chained Chimera",
+    "tags": [
+     "Beast",
+     "Gargantuan",
+     "Melee"
+    ],
+    "power": 31,
+    "life": 4912,
+    "damage": 78,
+    "gold": 310,
+    "outpost": 775,
+    "portrait": "troops/SmallPortraitChainedChimera.webp",
+    "lines": [
+     {
+      "text": "Deals 100% more Damage to Troops Vulnerable to Fire. Deals 50% less Damage to Troops Resistant to Fire",
+      "icon": "icons/FeatureIconDamageFire.webp"
+     },
+     {
+      "text": "Deals Damage twice",
+      "icon": "icons/FeatureIconHitsTwice.webp"
+     }
+    ],
+    "from": null,
+    "building": "Chimera Rookery",
+    "perHour": 5
+   }
+  ],
+  "buildings": {
+   "Trading Post I": {
+    "name": "Trading Post I",
+    "cost": 4800,
+    "needs": null,
+    "troop": null,
+    "kind": "economy",
+    "effect": "All troops come 10% faster"
+   },
+   "Trading Post II": {
+    "name": "Trading Post II",
+    "cost": 10800,
+    "needs": "Trading Post I",
+    "troop": null,
+    "kind": "economy",
+    "effect": "All troops come 10% faster"
+   },
+   "Trading Post III": {
+    "name": "Trading Post III",
+    "cost": 18000,
+    "needs": "Trading Post II",
+    "troop": null,
+    "kind": "economy",
+    "effect": "All troops come 10% faster"
+   },
+   "Trading Post IV": {
+    "name": "Trading Post IV",
+    "cost": 27200,
+    "needs": "Trading Post III",
+    "troop": null,
+    "kind": "economy",
+    "effect": "All troops come 20% faster"
+   },
+   "Trading Post V": {
+    "name": "Trading Post V",
+    "cost": 36800,
+    "needs": "Trading Post IV",
+    "troop": null,
+    "kind": "economy",
+    "effect": "All troops come 20% faster"
+   },
+   "Red Guard Barracks I": {
+    "name": "Red Guard Barracks I",
+    "cost": 2800,
+    "needs": null,
+    "troop": "Faridun Heavy Infantry",
+    "kind": "train",
+    "effect": null
+   },
+   "Red Guard Barracks II": {
+    "name": "Red Guard Barracks II",
+    "cost": 9600,
+    "needs": "Red Guard Barracks I",
+    "troop": null,
+    "kind": "economy",
+    "effect": "Training Heavy Infantry costs 50% less"
+   },
+   "Crimson Blade Hall I": {
+    "name": "Crimson Blade Hall I",
+    "cost": 2400,
+    "needs": null,
+    "troop": "Faridun Swordsman",
+    "kind": "recruit",
+    "effect": null,
+    "perHour": 10
+   },
+   "Crimson Blade Hall II": {
+    "name": "Crimson Blade Hall II",
+    "cost": 6800,
+    "needs": "Crimson Blade Hall I",
+    "troop": "Faridun Swordsman",
+    "kind": "speed",
+    "effect": null,
+    "perHour": 10
+   },
+   "Sekhema's Keep": {
+    "name": "Sekhema's Keep",
+    "cost": 10400,
+    "needs": null,
+    "troop": "Faridun Butcher",
+    "kind": "train",
+    "effect": null
+   },
+   "Javelin Range I": {
+    "name": "Javelin Range I",
+    "cost": 0,
+    "needs": null,
+    "troop": "Faridun Javelineer",
+    "kind": "recruit",
+    "effect": null,
+    "perHour": 10
+   },
+   "Javelin Range II": {
+    "name": "Javelin Range II",
+    "cost": 4400,
+    "needs": "Javelin Range I",
+    "troop": "Faridun Javelineer",
+    "kind": "speed",
+    "effect": null,
+    "perHour": 10
+   },
+   "Spearfighter Garrison I": {
+    "name": "Spearfighter Garrison I",
+    "cost": 1600,
+    "needs": null,
+    "troop": "Faridun Spearwoman",
+    "kind": "recruit",
+    "effect": null,
+    "perHour": 10
+   },
+   "Spearfighter Garrison II": {
+    "name": "Spearfighter Garrison II",
+    "cost": 3600,
+    "needs": "Spearfighter Garrison I",
+    "troop": null,
+    "kind": "speed",
+    "effect": "Faridun Spearwomen come faster"
+   },
+   "Dekharas Arsenal": {
+    "name": "Dekharas Arsenal",
+    "cost": 8800,
+    "needs": null,
+    "troop": "Faridun Impaler",
+    "kind": "train",
+    "effect": null
+   },
+   "Lost Men Haven I": {
+    "name": "Lost Men Haven I",
+    "cost": 7600,
+    "needs": null,
+    "troop": "Faridun Tormentor",
+    "kind": "recruit",
+    "effect": null,
+    "perHour": 5
+   },
+   "Lost Men Haven II": {
+    "name": "Lost Men Haven II",
+    "cost": 12400,
+    "needs": "Lost Men Haven I",
+    "troop": "Faridun Tormentor",
+    "kind": "speed",
+    "effect": null,
+    "perHour": 5
+   },
+   "Mescaline Den": {
+    "name": "Mescaline Den",
+    "cost": 16800,
+    "needs": "Lost Men Haven I",
+    "troop": "Faridun Plaguebringer",
+    "kind": "train",
+    "effect": null
+   },
+   "Blasphemous Spire": {
+    "name": "Blasphemous Spire",
+    "cost": 18800,
+    "needs": null,
+    "troop": "Faridun Corpse Strider",
+    "kind": "train",
+    "effect": null
+   },
+   "Chimera Rookery": {
+    "name": "Chimera Rookery",
+    "cost": 37800,
+    "needs": null,
+    "troop": "Chained Chimera",
+    "kind": "recruit",
+    "effect": null,
+    "perHour": 5
+   },
+   "Kabala Clan Hatchery I": {
+    "name": "Kabala Clan Hatchery I",
+    "cost": 2600,
+    "needs": null,
+    "troop": "Serpent Clan",
+    "kind": "recruit",
+    "effect": null,
+    "perHour": 10
+   },
+   "Kabala Clan Hatchery II": {
+    "name": "Kabala Clan Hatchery II",
+    "cost": 5400,
+    "needs": "Kabala Clan Hatchery I",
+    "troop": "Serpent Clan",
+    "kind": "speed",
+    "effect": null,
+    "perHour": 10
+   },
+   "Kabala Spirit Lodge": {
+    "name": "Kabala Spirit Lodge",
+    "cost": 8000,
+    "needs": "Kabala Clan Hatchery II",
+    "troop": "Bewitching Serpent",
+    "kind": "train",
+    "effect": null
+   }
+  },
+  "grid": [
+   [
+    "Javelin Range I",
+    "Javelin Range II",
+    "Blasphemous Spire"
+   ],
+   [
+    "Spearfighter Garrison I",
+    "Spearfighter Garrison II",
+    "Dekharas Arsenal",
+    null,
+    "Red Guard Barracks I",
+    "Red Guard Barracks II"
+   ],
+   [
+    "Crimson Blade Hall I",
+    "Crimson Blade Hall II",
+    "Sekhema's Keep",
+    null,
+    "Chimera Rookery"
+   ],
+   [
+    "Kabala Clan Hatchery I",
+    "Kabala Clan Hatchery II",
+    "Kabala Spirit Lodge"
+   ],
+   [
+    "Lost Men Haven I",
+    "Lost Men Haven II",
+    "Mescaline Den"
+   ],
+   [
+    "Trading Post I",
+    "Trading Post II",
+    "Trading Post III",
+    "Trading Post IV",
+    "Trading Post V"
+   ]
+  ]
+ },
+ "Karui": {
+  "troops": [
+   {
+    "name": "Tasalio Trawler",
+    "tags": [
+     "Human",
+     "Melee"
+    ],
+    "power": 7,
+    "life": 592,
+    "damage": 46,
+    "gold": 69,
+    "outpost": 175,
+    "portrait": "troops/SmallPortraitTasalioTrawler.webp",
+    "lines": [
+     {
+      "text": "Deals 100% more Damage to Troops Vulnerable to Cold. Deals 50% less Damage to Troops Resistant to Cold",
+      "icon": "icons/FeatureIconDamageCold.webp"
+     },
+     {
+      "text": "Deals 100% more Damage to Beasts",
+      "icon": "icons/FeatureIconEffectiveAgainstBeasts.webp"
+     }
+    ],
+    "from": null,
+    "building": "Naval Outpost I",
+    "perHour": 35
+   },
+   {
+    "name": "Honoured Warmaster",
+    "tags": [
+     "Melee"
+    ],
+    "power": 13,
+    "life": 1568,
+    "damage": 89,
+    "gold": null,
+    "outpost": null,
+    "portrait": "troops/SmallPortraitHonouredWarmaster.webp",
+    "lines": [
+     {
+      "text": "Resistant to Lightning",
+      "icon": "icons/FeatureIconGrounded.webp"
+     }
+    ],
+    "from": "Tasalio Trawler",
+    "building": "Naval Outpost II",
+    "perHour": 0
+   },
+   {
+    "name": "Spearfisher",
+    "tags": [
+     "Human",
+     "Melee"
+    ],
+    "power": 7,
+    "life": 304,
+    "damage": 26,
+    "gold": 71,
+    "outpost": 175,
+    "portrait": "troops/SmallPortraitSpearfisher.webp",
+    "lines": [
+     {
+      "text": "Deals 100% more Damage to Beasts",
+      "icon": "icons/FeatureIconEffectiveAgainstBeasts.webp"
+     },
+     {
+      "text": "Limited range but counts as Melee",
+      "icon": "icons/FeatureIconThrownWeapon.webp"
+     }
+    ],
+    "from": null,
+    "building": "Fishing Village I",
+    "perHour": 25
+   },
+   {
+    "name": "Jade Spearwoman",
+    "tags": [
+     "Melee"
+    ],
+    "power": 15,
+    "life": 587,
+    "damage": 80,
+    "gold": null,
+    "outpost": null,
+    "portrait": "troops/SmallPortraitJadeSpearwoman.webp",
+    "lines": [
+     {
+      "text": "Resistant to Lightning",
+      "icon": "icons/FeatureIconGrounded.webp"
+     },
+     {
+      "text": "Limited range but counts as Melee",
+      "icon": "icons/FeatureIconThrownWeapon.webp"
+     }
+    ],
+    "from": "Spearfisher",
+    "building": "Fishing Village III",
+    "perHour": 0
+   },
+   {
+    "name": "Karui Warrior",
+    "tags": [
+     "Human",
+     "Melee"
+    ],
+    "power": 6,
+    "life": 1376,
+    "damage": 32,
+    "gold": 60,
+    "outpost": 150,
+    "portrait": "troops/SmallPortraitKaruiWarrior.webp",
+    "lines": [],
+    "from": null,
+    "building": "Pā Stronghold I",
+    "perHour": 15
+   },
+   {
+    "name": "Jade Warrior",
+    "tags": [
+     "Melee"
+    ],
+    "power": 11,
+    "life": 1995,
+    "damage": 44,
+    "gold": null,
+    "outpost": null,
+    "portrait": "troops/SmallPortraitJadeSpearman.webp",
+    "lines": [
+     {
+      "text": "Resistant to Lightning",
+      "icon": "icons/FeatureIconGrounded.webp"
+     }
+    ],
+    "from": "Karui Warrior",
+    "building": "Pā Stronghold III",
+    "perHour": 0
+   },
+   {
+    "name": "Ancestral Hornbearer",
+    "tags": [
+     "Human",
+     "Melee"
+    ],
+    "power": 7,
+    "life": 720,
+    "damage": 40,
+    "gold": 72,
+    "outpost": 175,
+    "portrait": "troops/SmallPortraitAncestralHornbearer.webp",
+    "lines": [
+     {
+      "text": "Aligned Allied Troops are Inspired",
+      "icon": "icons/FeatureIconMotivatingPercent.webp"
+     }
+    ],
+    "from": null,
+    "building": "Pā Stronghold II",
+    "perHour": 10
+   },
+   {
+    "name": "Ancestral Warrior",
+    "tags": [
+     "Human",
+     "Melee"
+    ],
+    "power": 9,
+    "life": 1760,
+    "damage": 45,
+    "gold": 91,
+    "outpost": 225,
+    "portrait": "troops/SmallPortraitAncestralWarrior.webp",
+    "lines": [
+     {
+      "text": "Adjacent Enemy Troops cannot Block Damage",
+      "icon": "icons/FeatureIconArmourBreaking.webp"
+     }
+    ],
+    "from": null,
+    "building": "Pā Bulwark I",
+    "perHour": 10
+   },
+   {
+    "name": "Blackbark Demolisher",
+    "tags": [
+     "Melee"
+    ],
+    "power": 16,
+    "life": 2928,
+    "damage": 64,
+    "gold": null,
+    "outpost": null,
+    "portrait": "troops/SmallPortraitBlackbarkDemolisher.webp",
+    "lines": [
+     {
+      "text": "Adjacent Enemy Troops cannot Block Damage",
+      "icon": "icons/FeatureIconArmourBreaking.webp"
+     },
+     {
+      "text": "Deals 100% more Damage to Troops Vulnerable to Fire. Deals 50% less Damage to Troops Resistant to Fire",
+      "icon": "icons/FeatureIconDamageFire.webp"
+     }
+    ],
+    "from": "Ancestral Warrior",
+    "building": "Temple of Ngamahu",
+    "perHour": 0
+   },
+   {
+    "name": "Ancestral Channeler",
+    "tags": [
+     "Ranged"
+    ],
+    "power": 8,
+    "life": 224,
+    "damage": 31,
+    "gold": 82,
+    "outpost": 200,
+    "portrait": "troops/SmallPortraitAncestralChanneler.webp",
+    "lines": [
+     {
+      "text": "90% less Physical Damage Taken",
+      "icon": "icons/FeatureIconIntangible.webp"
+     },
+     {
+      "text": "Deals 100% more Damage to Troops Vulnerable to Cold. Deals 50% less Damage to Troops Resistant to Cold",
+      "icon": "icons/FeatureIconDamageCold.webp"
+     }
+    ],
+    "from": null,
+    "building": "Ancestral Shrine I",
+    "perHour": 15
+   },
+   {
+    "name": "Ancestral Guide",
+    "tags": [
+     "Ranged"
+    ],
+    "power": 14,
+    "life": 480,
+    "damage": 45,
+    "gold": null,
+    "outpost": null,
+    "portrait": "troops/SmallPortraitAncestralChannelerUpgrade.webp",
+    "lines": [
+     {
+      "text": "90% less Physical Damage Taken",
+      "icon": "icons/FeatureIconIntangible.webp"
+     },
+     {
+      "text": "Deals 100% more Damage to Troops Vulnerable to Cold. Deals 50% less Damage to Troops Resistant to Cold",
+      "icon": "icons/FeatureIconDamageCold.webp"
+     },
+     {
+      "text": "Allied Troops in front are Intangible",
+      "icon": "icons/FeatureIconAlliesIntangible.webp"
+     }
+    ],
+    "from": "Ancestral Channeler",
+    "building": "Sanctum of Hinekora",
+    "perHour": 0
+   },
+   {
+    "name": "Primal Spirit",
+    "tags": [
+     "Beast",
+     "Melee"
+    ],
+    "power": 10,
+    "life": 1560,
+    "damage": 70,
+    "gold": 99,
+    "outpost": 250,
+    "portrait": "troops/SmallPortraitPrimalSpirit.webp",
+    "lines": [
+     {
+      "text": "Cannot be Dazed",
+      "icon": "icons/FeatureIconUnstoppable.webp"
+     }
+    ],
+    "from": null,
+    "building": "Forest of Tawhoa",
+    "perHour": 5
+   },
+   {
+    "name": "Ngamahu Ravager",
+    "tags": [
+     "Beast",
+     "Melee"
+    ],
+    "power": 16,
+    "life": 1880,
+    "damage": 90,
+    "gold": null,
+    "outpost": null,
+    "portrait": "troops/SmallPortraitNgamahuRavager.webp",
+    "lines": [
+     {
+      "text": "Cannot be Dazed",
+      "icon": "icons/FeatureIconUnstoppable.webp"
+     },
+     {
+      "text": "Deals 100% more Damage to Troops Vulnerable to Fire. Deals 50% less Damage to Troops Resistant to Fire",
+      "icon": "icons/FeatureIconDamageFire.webp"
+     }
+    ],
+    "from": "Primal Spirit",
+    "building": "Volcano I",
+    "perHour": 0
+   },
+   {
+    "name": "Ngamahu Devastator",
+    "tags": [
+     "Beast",
+     "Melee"
+    ],
+    "power": 26,
+    "life": 1936,
+    "damage": 152,
+    "gold": null,
+    "outpost": null,
+    "portrait": "troops/SmallPortraitNgamahuRavagerUpgrade.webp",
+    "lines": [
+     {
+      "text": "Cannot be Dazed",
+      "icon": "icons/FeatureIconUnstoppable.webp"
+     },
+     {
+      "text": "Deals 100% more Damage to Troops Vulnerable to Fire. Deals 50% less Damage to Troops Resistant to Fire",
+      "icon": "icons/FeatureIconDamageFire.webp"
+     }
+    ],
+    "from": "Ngamahu Ravager",
+    "building": "Volcano II",
+    "perHour": 0
+   }
+  ],
+  "buildings": {
+   "Jade Quarry I": {
+    "name": "Jade Quarry I",
+    "cost": 2000,
+    "needs": null,
+    "troop": null,
+    "kind": "economy",
+    "effect": "Makes Jade, used to upgrade troops"
+   },
+   "Jade Quarry II": {
+    "name": "Jade Quarry II",
+    "cost": 11200,
+    "needs": "Jade Quarry I",
+    "troop": null,
+    "kind": "economy",
+    "effect": "More Jade"
+   },
+   "Jade Quarry III": {
+    "name": "Jade Quarry III",
+    "cost": 22400,
+    "needs": "Jade Quarry II",
+    "troop": null,
+    "kind": "economy",
+    "effect": "Even more Jade"
+   },
+   "Jade Carver": {
+    "name": "Jade Carver",
+    "cost": 16600,
+    "needs": "Jade Quarry I",
+    "troop": null,
+    "kind": "economy",
+    "effect": "Jade upgrades cost 40% less"
+   },
+   "Naval Outpost I": {
+    "name": "Naval Outpost I",
+    "cost": 1600,
+    "needs": null,
+    "troop": "Tasalio Trawler",
+    "kind": "recruit",
+    "effect": null,
+    "perHour": 15
+   },
+   "Naval Outpost II": {
+    "name": "Naval Outpost II",
+    "cost": 7200,
+    "needs": "Naval Outpost I",
+    "troop": "Honoured Warmaster",
+    "kind": "train",
+    "effect": null
+   },
+   "Naval Outpost III": {
+    "name": "Naval Outpost III",
+    "cost": 11000,
+    "needs": "Naval Outpost II",
+    "troop": "Tasalio Trawler",
+    "kind": "speed",
+    "effect": null,
+    "perHour": 20
+   },
+   "Fishing Village I": {
+    "name": "Fishing Village I",
+    "cost": 0,
+    "needs": null,
+    "troop": "Spearfisher",
+    "kind": "recruit",
+    "effect": null,
+    "perHour": 10
+   },
+   "Fishing Village II": {
+    "name": "Fishing Village II",
+    "cost": 5000,
+    "needs": "Fishing Village I",
+    "troop": "Spearfisher",
+    "kind": "speed",
+    "effect": null,
+    "perHour": 15
+   },
+   "Fishing Village III": {
+    "name": "Fishing Village III",
+    "cost": 11800,
+    "needs": "Fishing Village II",
+    "troop": "Jade Spearwoman",
+    "kind": "train",
+    "effect": null
+   },
+   "Pā Bulwark I": {
+    "name": "Pā Bulwark I",
+    "cost": 3600,
+    "needs": null,
+    "troop": "Ancestral Warrior",
+    "kind": "recruit",
+    "effect": null,
+    "perHour": 5
+   },
+   "Pā Bulwark II": {
+    "name": "Pā Bulwark II",
+    "cost": 6800,
+    "needs": "Pā Bulwark I",
+    "troop": "Ancestral Warrior",
+    "kind": "speed",
+    "effect": null,
+    "perHour": 5
+   },
+   "Pā Bulwark III": {
+    "name": "Pā Bulwark III",
+    "cost": 16000,
+    "needs": "Pā Bulwark II",
+    "troop": null,
+    "kind": "speed",
+    "effect": "Faster Ancestral Warriors, Karui Warriors and Hornbearers"
+   },
+   "Pā Stronghold I": {
+    "name": "Pā Stronghold I",
+    "cost": 2000,
+    "needs": null,
+    "troop": "Karui Warrior",
+    "kind": "recruit",
+    "effect": null,
+    "perHour": 15
+   },
+   "Pā Stronghold II": {
+    "name": "Pā Stronghold II",
+    "cost": 4000,
+    "needs": "Pā Stronghold I",
+    "troop": "Ancestral Hornbearer",
+    "kind": "recruit",
+    "effect": null,
+    "perHour": 10
+   },
+   "Pā Stronghold III": {
+    "name": "Pā Stronghold III",
+    "cost": 13200,
+    "needs": "Pā Stronghold II",
+    "troop": "Jade Warrior",
+    "kind": "train",
+    "effect": null
+   },
+   "Forest of Tawhoa": {
+    "name": "Forest of Tawhoa",
+    "cost": 10000,
+    "needs": null,
+    "troop": "Primal Spirit",
+    "kind": "recruit",
+    "effect": null,
+    "perHour": 5
+   },
+   "Volcano I": {
+    "name": "Volcano I",
+    "cost": 21600,
+    "needs": "Forest of Tawhoa",
+    "troop": "Ngamahu Ravager",
+    "kind": "train",
+    "effect": null
+   },
+   "Volcano II": {
+    "name": "Volcano II",
+    "cost": 31600,
+    "needs": "Volcano I",
+    "troop": "Ngamahu Devastator",
+    "kind": "train",
+    "effect": null
+   },
+   "Temple of Ngamahu": {
+    "name": "Temple of Ngamahu",
+    "cost": 16800,
+    "needs": "Volcano II",
+    "troop": "Blackbark Demolisher",
+    "kind": "train",
+    "effect": null
+   },
+   "Ancestral Shrine I": {
+    "name": "Ancestral Shrine I",
+    "cost": 5600,
+    "needs": null,
+    "troop": "Ancestral Channeler",
+    "kind": "recruit",
+    "effect": null,
+    "perHour": 5
+   },
+   "Ancestral Shrine II": {
+    "name": "Ancestral Shrine II",
+    "cost": 21200,
+    "needs": "Ancestral Shrine I",
+    "troop": "Ancestral Channeler",
+    "kind": "speed",
+    "effect": null,
+    "perHour": 10
+   },
+   "Sanctum of Hinekora": {
+    "name": "Sanctum of Hinekora",
+    "cost": 16800,
+    "needs": "Ancestral Shrine I",
+    "troop": "Ancestral Guide",
+    "kind": "train",
+    "effect": null
+   }
+  },
+  "grid": [
+   [
+    "Fishing Village I",
+    "Fishing Village II",
+    "Fishing Village III",
+    null,
+    "Naval Outpost I",
+    "Naval Outpost II",
+    "Naval Outpost III"
+   ],
+   [
+    "Pā Stronghold I",
+    "Pā Stronghold II",
+    "Pā Stronghold III"
+   ],
+   [
+    "Pā Bulwark I",
+    "Pā Bulwark II",
+    "Pā Bulwark III"
+   ],
+   [
+    "Ancestral Shrine I",
+    "Ancestral Shrine II",
+    "Sanctum of Hinekora"
+   ],
+   [
+    "Forest of Tawhoa",
+    "Volcano I",
+    "Volcano II",
+    "Temple of Ngamahu"
+   ],
+   [
+    "Jade Quarry I",
+    "Jade Quarry II",
+    "Jade Quarry III",
+    "Jade Carver"
+   ]
+  ]
+ }
+}
