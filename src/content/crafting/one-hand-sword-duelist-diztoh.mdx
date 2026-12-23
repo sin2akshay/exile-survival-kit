@@ -1,0 +1,87 @@
+---
+title: "Duelist one-hand sword craft (Diztoh)"
+summary: "A physical Kalguuran Shortsword on a fractured melee-level base: chaos for two prefixes, whittle the third, desecrate for physical damage, then finish with Onslaught, runes and quality."
+group: item
+slot: weapon
+budget: endgame
+difficulty: advanced
+itemTypes: [One-hand sword]
+icon: omen-of-whittling
+validFor: "1.0"
+checked: 2026-12-23
+confidence: draft
+sources:
+  - { title: "Diztoh: How I Crafted a Massive 1 Handed Sword for my Duelist in PoE 2 (YouTube)", url: "https://youtu.be/bL2fKUsnooQ" }
+  - { title: "poe2db: Vaal Blacksmith's Infuser", url: "https://poe2db.tw/us/Vaal_Blacksmiths_Infuser", note: "checked: quality up to 10% over maximum, with a chance to corrupt" }
+  - { title: "poe2db: Perfect Essence of Haste", url: "https://poe2db.tw/us/Perfect_Essence_of_Haste", note: "checked: Onslaught on killing hits, removes a random modifier" }
+  - { title: "poe2db: Farrul's Rune of the Hunt", url: "https://poe2db.tw/us/Farruls_Rune_of_the_Hunt", note: "checked: limited to one" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+import ItemCard from "../../components/ItemCard.astro";
+
+**Target:** a one-hand sword around **750 physical DPS** with +3 to Level of all Melee Skills, Critical Hit Chance and Onslaught.
+
+**Budget:** about 200 Divines. Comparable swords on the market cost about twice as much, and this one added about 23% to the build's damage.
+
+**Base:** a **Kalguuran Shortsword, item level 82**, with a **fractured +Level of all Melee Skills**, ideally with three sockets. Item level 82 matters: at 81 the increased Physical Damage mod stops at tier 2.
+
+<CraftFlow>
+<Step title="Get two good prefixes" icon="chaos">
+Spam <Currency slug="chaos" /> until a **hybrid** (increased Physical Damage plus Accuracy) or flat Physical Damage lands. Then slam with an <Currency slug="exalted" /> for the second and remove a bad one with an <Currency slug="annul" />. Attack Speed is nice but optional.
+<ItemCard rarity="rare" base="Kalguuran Shortsword" ilvl={82} mods={[
+ { t: "+3 to Level of all Melee Skills", k: "fractured", range: "(3)" },
+ { t: "72% increased Physical Damage, +160 to Accuracy Rating", k: "prefix", range: "(65–74) / (150–174)" },
+ { t: "Adds 32 to 55 Physical Damage", k: "prefix", range: "(26–39) / (44–66)" },
+]} note="one prefix still needed: increased Physical Damage" />
+</Step>
+<Step title="Whittle for the third prefix" icon="omen-of-whittling">
+Exalt once, then use <Currency slug="omen-of-whittling" /> with a <Currency slug="chaos" /> to remove the lowest-level modifier until the third prefix is good.
+<Branch when="Whittling would take a suffix">switch on <Currency slug="omen-of-sinistral-erasure" /> too, so the Chaos only touches prefixes. Or remove the junk suffix with <Currency slug="omen-of-dextral-crystallisation" /> and <Currency slug="essence-of-the-abyss" />.</Branch>
+<Branch when="Accuracy is in the way">Accuracy is a high-level mod, so Whittling often skips it. Check which mod it will remove before clicking.</Branch>
+</Step>
+<Step title="Desecrate the prefix" icon="preserved-jawbone">
+Use an <Currency slug="ancient-jawbone" /> with <Currency slug="omen-of-sinistral-necromancy" /> and reveal at the Well of Souls with <Currency slug="omen-of-abyssal-echoes" /> on. You want increased Physical Damage.
+<Branch when="The reveal is junk">take the worst-rolled option and Whittle it off, then desecrate again. If Whittling would take something else, use <Currency slug="omen-of-light" /> with an <Currency slug="annul" /> (about 13 Divines).</Branch>
+<Branch when="Junk suffixes keep getting in the way">clear them with <Currency slug="omen-of-dextral-annulment" /> and an <Currency slug="annul" />, then work on the prefix alone.</Branch>
+<ItemCard rarity="rare" base="Kalguuran Shortsword" ilvl={82} mods={[
+ { t: "+3 to Level of all Melee Skills", k: "fractured", range: "(3)" },
+ { t: "72% increased Physical Damage, +160 to Accuracy Rating", k: "prefix", range: "(65–74) / (150–174)" },
+ { t: "Adds 32 to 55 Physical Damage", k: "prefix", range: "(26–39) / (44–66)" },
+ { t: "163% increased Physical Damage", k: "desecrated", range: "(155–169)" },
+]} note="the prefixes are done" />
+</Step>
+<Step title="Roll the suffixes" icon="greater-chaos-orb">
+Switch on <Currency slug="omen-of-dextral-erasure" /> (about 5 Divines each) and use a <Currency slug="greater-chaos-orb" />, so only suffixes change. Look for Attack Speed or Critical Hit Chance. <Currency slug="omen-of-whittling" /> helps when the junk suffix is the lowest mod. Turn it off when the lowest mod is a prefix.
+<Branch when="Critical Hit Chance lands">consider keeping it and taking Onslaught for speed instead of Attack Speed.</Branch>
+</Step>
+<Step title="Add Onslaught" icon="perfect-essence-of-haste">
+Use a <Currency slug="perfect-essence-of-haste" />. It removes a random mod and adds Onslaught on killing hits, which grants skill and movement speed for a few seconds. The fractured mod is safe, so with two other suffixes it is a 50/50 which one stays.
+<ItemCard rarity="rare" base="Kalguuran Shortsword" ilvl={82} mods={[
+ { t: "+3 to Level of all Melee Skills", k: "fractured", range: "(3)" },
+ { t: "163% increased Physical Damage", k: "desecrated", range: "(155–169)" },
+ { t: "72% increased Physical Damage, +160 to Accuracy Rating", k: "prefix", range: "(65–74) / (150–174)" },
+ { t: "Adds 32 to 55 Physical Damage", k: "prefix", range: "(26–39) / (44–66)" },
+ { t: "+3.42% to Critical Hit Chance", k: "suffix", range: "(3.11–3.8)" },
+ { t: "23% chance to gain Onslaught on Killing Hits with this Weapon", k: "suffix", range: "(20–25)" },
+]} note="all six mods in place" />
+</Step>
+<Step title="Divine, runes and quality" icon="divine">
+Use a <Currency slug="divine" /> for flat and percent Physical Damage first. Socket two <Currency slug="greater-iron-rune" /> and one <Currency slug="farruls-rune-of-the-hunt" />, which adds Attack Damage against Rare and Unique enemies and is limited to one. Then push quality past 20 with a <Currency slug="vaal-blacksmiths-infuser" />, up to 30.
+</Step>
+</CraftFlow>
+
+<Callout kind="warn" title="The infuser can corrupt">
+Each Vaal Blacksmith's Infuser can corrupt the sword, after which you cannot Divine it. Finish every other change first. The run shown reached 26% before it corrupted.
+</Callout>
+
+## Related
+- [One-hand sword and mace](../one-hand-sword-and-mace/) for the general method.
+- [+4 melee skills Spirit amulet](../melee-spirit-amulet/) for the amulet to match.
+
+## References
+- Diztoh, [How I Crafted a Massive 1 Handed Sword for my Duelist](https://youtu.be/bL2fKUsnooQ): prefixes [0:40](https://youtu.be/bL2fKUsnooQ?t=40), desecration [3:55](https://youtu.be/bL2fKUsnooQ?t=235), suffixes [6:23](https://youtu.be/bL2fKUsnooQ?t=383), Onslaught [9:00](https://youtu.be/bL2fKUsnooQ?t=540), runes and quality [9:26](https://youtu.be/bL2fKUsnooQ?t=566), price check [11:21](https://youtu.be/bL2fKUsnooQ?t=681).
+- poe2db: [Vaal Blacksmith's Infuser](https://poe2db.tw/us/Vaal_Blacksmiths_Infuser), [Perfect Essence of Haste](https://poe2db.tw/us/Perfect_Essence_of_Haste), [Farrul's Rune of the Hunt](https://poe2db.tw/us/Farruls_Rune_of_the_Hunt).

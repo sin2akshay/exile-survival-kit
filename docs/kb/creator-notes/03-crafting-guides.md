@@ -136,5 +136,16 @@ Added a "League materials" section and a flow step to `rare-crafting-basics.mdx`
 - Divine for spirit; Omen of the Blessed + Divine rerolls implicit (Gold Amulet rarity) [03:03-03:46, 07:54].
 - Site: section "Cheaper route" in melee-spirit-amulet.mdx.
 
+## N. Duelist one-hand sword (Diztoh bL2fKUsnooQ, 15:00, 12-23)
+- Base: Kalguuran Shortsword ilvl 82 (81 caps %phys at T2), fractured +melee levels, 3 sockets. ~200 div budget [00:00-01:00, 07:00].
+- Chaos for hybrid/flat phys, Exalt+Annul; Omen of Whittling + Chaos for the third prefix; Sinistral Erasure to force prefix side, or Dextral Crystallisation + Essence of the Abyss to move a junk suffix [00:40-03:55].
+- Desecrate prefix: Ancient Jawbone + Abyssal Echoes; junk reveal: whittle or Omen of Light (~13 div) + Annul; Dextral Annulment to clear junk suffixes [03:55-06:23]. (Sinistral Necromancy on the bone added by us for prefix.)
+- Suffixes: Omen of Dextral Erasure (~5 div each, 10 bought) + Greater Chaos; whittling when junk is lowest [06:23-08:40].
+- Perfect Essence of Haste (Onslaught on killing hits, 20-25%), 50/50 which unfractured suffix survives [09:00]. Kept crit chance T3 instead of attack speed.
+- Divine, 2x Greater Iron Rune + Farrul's Rune of the Hunt (caption "Feral's"), Vaal Blacksmith's Infuser ("blacksmith infusors") quality went 26 then corrupted [09:26-11:00].
+- Result ~750 pDPS, +3 melee; comparables with 4 levels ~2x the cost; +23k of 100k damage [11:30-12:40].
+- Caption fixes: "Calgarian/call gurin" = Kalguuran, "Dexterly Rangers" = Omen of Dextral Erasure, "sinister razer" = Sinistral Erasure, "dextrol anointment" = Dextral Annulment.
+- Site guide: `one-hand-sword-duelist-diztoh.mdx`.
+
 ## H. Not covered (no transcript)
 Lolcohol forgemark daggers, Mattjestic 2-socket gem crafts, GhazzyTV breach minion crafting, SaVeQ minion belt crafts, animeprincess caster crafts. See 00-README for ids. The Vaal-socket gamble from Mattjestic bnM6vFfedGY is in the investing notes.

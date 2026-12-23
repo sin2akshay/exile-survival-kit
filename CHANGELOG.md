@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.45.0 (2026-12-23)
+- New crafting guide: Duelist one-hand sword (Diztoh): fractured melee-level Kalguuran Shortsword, prefixes by Chaos and Whittling, desecrated physical damage, Perfect Essence of Haste, runes and the Vaal Blacksmith's Infuser. Linked from the one-hand sword guide.
+- KB: creator notes crafting section N.
+
 ## 0.44.2 (2026-12-23)
 - Castles: fixed Karui power estimates (full power is 1,300,000 at 29 castles, not one shared line for all factions). Named Shakari Bastion.
 
