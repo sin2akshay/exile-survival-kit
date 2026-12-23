@@ -12,7 +12,7 @@ Unique item icons (Headhunter, Mageblood) were copied by hand from the market he
 - Why this route: RePoE only gives `.dds` paths and the CDN URL contains a hash, so a hashless URL returns 404 (verified). Neither poe.ninja nor the market helper has base-type icons. The build sandbox can't reach `www.pathofexile.com`.
 
 ## Fan content
-GGG's terms allow fan sites to show game art as long as the site is free, non-commercial and not presented as official, and the art stays GGG's. We keep the disclaimer in the footer and on About. Please confirm against GGG's current developer and fan-content policy before adding ads or donations.
+GGG's terms allow fan sites to show game art as long as the site is free, non-commercial and not presented as official, and the art stays GGG's. We keep the disclaimer and the fan content policy credit in the footer. Please confirm against GGG's current developer and fan-content policy before adding ads or donations.
 
 
 ## Tile art for item types
