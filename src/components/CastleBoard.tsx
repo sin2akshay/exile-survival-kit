@@ -1,5 +1,5 @@
 import { useMemo, useState } from "preact/hooks";
-import { COL, FACTIONS, ago, hoursSince, softness, type Castle, type Faction, type Graph } from "../lib/castles";
+import { COL, FACTIONS, ago, hoursSince, softness, type Castle, type Faction, type Graph, power } from "../lib/castles";
 import { accountName, accountTag, castleName, garrisonPct, pct, sector, tiers } from "../lib/castle-view";
 import { Crest, Diamond } from "./CastleBits";
 import "../styles/castle-board.css";
@@ -57,7 +57,7 @@ export default function CastleBoard({ cs, g, clock, art, me, sel, onShow }: Boar
               <div class="cc-id">
                 <h3>{castleName(c)}</h3>
                 <p class="cown"><b>{accountName(c.account)}</b><small>{accountTag(c.account)}</small></p>
-                <p class="loc">{c.faction} · {sector(c)}</p>
+                <p class="loc">{sector(c)}</p>
               </div>
               <Diamond n={c.index} />
               <span class={`ctier ${t.k}`}>{t.label}</span>
@@ -67,15 +67,15 @@ export default function CastleBoard({ cs, g, clock, art, me, sel, onShow }: Boar
                 <b class="num">{c.commanders.toLocaleString("en-US")}</b>
               </div>
               <ul class="cc-ft">
-                <li><span>Strength</span><b>{pct(c)}%</b></li>
+                <li title="Estimated from the garrison strength; 940,000 is full"><span><img src={`${art}/icon-power.webp`} alt="" width="13" height="13" />Power</span><b>≈{power(c).toLocaleString("en-US")} <small>{pct(c)}%</small></b></li>
                 <li><span>Held</span><b>{ago(age)}</b></li>
                 <li class={fo ? "hot" : ""}><span>Borders</span><b>{fo ? `${fo} foe${fo > 1 ? "s" : ""}` : "none"}</b></li>
               </ul>
-              {(c.flags?.UnderAttack || age < 24 || c.flags?.BloodMoon) && <div class="cc-tags">
+              <div class="cc-tags">
                 {c.flags?.UnderAttack && <span class="ctag atk">Under attack</span>}
                 {age < 24 && <span class="ctag new">New</span>}
                 {c.flags?.BloodMoon && <span class="ctag bm">Blood moon</span>}
-              </div>}
+              </div>
             </div>
           );
         })}

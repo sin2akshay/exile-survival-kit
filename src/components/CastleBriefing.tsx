@@ -1,4 +1,4 @@
-import { COL, FACTIONS, ago, blocks, chokepoints, exposed, garrison, holder, holders, hoursSince, momentum, softness, strikeTargets, type Castle, type Faction, type Graph, type Hist } from "../lib/castles";
+import { COL, FACTIONS, ago, blocks, chokepoints, exposed, garrison, holder, holders, hoursSince, momentum, power, softness, strikeTargets, type Castle, type Faction, type Graph, type Hist } from "../lib/castles";
 import { accountName, castleName, pct, sector, tiers } from "../lib/castle-view";
 import { Crest, Diamond } from "./CastleBits";
 import "../styles/castle-board.css";
@@ -19,7 +19,7 @@ function Target({ c, note, art, onShow, rank, tier }: { tier: (c: Castle) => { k
         <span class="rk">{rank}</span>
         <Crest c={c} art={art} size={44} />
         <span class="tx"><b>{castleName(c)} <Diamond n={c.index} /></b><small>{accountName(c.account)} · {sector(c)}</small></span>
-        <span class="st"><span class={`ctier ${t.k}`}>{t.label}</span><small>{c.commanders} {c.commanders === 1 ? "commander" : "commanders"} · {note}</small></span>
+        <span class="st"><span class="tg-top"><span class="tg-pw" title="Estimated power"><img src={`${art}/icon-power.webp`} alt="Power" width="13" height="13" /><b>≈{power(c).toLocaleString("en-US")}</b> <small>{pct(c)}%</small></span><span class={`ctier ${t.k}`}>{t.label}</span></span><small>{c.commanders} {c.commanders === 1 ? "commander" : "commanders"} · {note}</small></span>
       </button>
     </li>
   );

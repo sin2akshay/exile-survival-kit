@@ -159,3 +159,11 @@
 .cc .cc-id .cown{grid-area:own;min-width:0;margin:0}
 .cc .cc-id p:not(.cown){grid-area:loc;margin:0}
 @media(max-width:700px){.cc.gframe.sm{grid-template-areas:"crest name name" "crest own dia" "crest loc tier" "gar gar gar" "ft ft ft" "tags tags tags"}}
+/* card footer: power needs the widest column; every card keeps a tag row so rows line up */
+.cc .cc-ft{grid-template-columns:1.55fr 1fr 1fr}
+.cc-ft span img{vertical-align:-2px;margin-right:.25rem}
+.cc-ft b small{font-size:.74em;font-weight:500;color:var(--dim)}
+.cc .cc-ft b,.cc .cc-id p.loc{white-space:nowrap}
+.tg-row .tg-top{display:flex;align-items:center;gap:.6rem}
+.tg-row .tg-pw{white-space:nowrap;font-variant-numeric:tabular-nums}.tg-row .tg-pw img{vertical-align:-2px;margin-right:.25rem}.tg-row .tg-pw b{font-size:.92rem;color:#fff}
+@media(max-width:700px){.tg-row .st{flex-wrap:wrap;row-gap:.2rem}.tg-row .st>small{flex-basis:100%}}

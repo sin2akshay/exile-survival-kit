@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.41.2 (2026-12-23)
+- Castles: castle cards and the Strike next and Defend first lists show each castle's estimated power. Card rows line up.
+
 ## 0.41.1 (2026-12-23)
 - Factions page: card names now use Fontin SmallCaps, the game's font, by Jos Buivenga (exljbris).
 
