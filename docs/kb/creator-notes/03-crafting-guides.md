@@ -129,5 +129,12 @@ Added a "League materials" section and a flow step to `rare-crafting-basics.mdx`
 - Result: listed 295 (comparable had T1 Life), would price 250-270; cost 80-100 div. Price check without max quality line / fractured filter [21:28-23:15].
 - Site guide: `melee-spirit-amulet.mdx`.
 
+## M. +4 melee Spirit amulet, cheaper route (Diztoh iCCO2VUEHgQ, 8:40, 12-23)
+- Base +3 melee, unfractured. Sinistral Annulment to open a prefix; Auric Gold on both prefixes (and optionally a bad suffix); Sinistral Crystallisation + Essence of the Breach swaps one mark for +20% max quality [00:00-01:21].
+- Desecrate BEFORE reforging: take Spirit, else a bad mod so the Greater Forgemark can't roll it; Abyssal Echoes on. Then reforge; then Reaver to 34% [01:21-02:58, 05:10].
+- Miss: Omen of Sinistral Erasure + Chaos (~5 div vs Omen of Light ~14) removes the desecrated prefix (others fractured); desecrate again (bone on a full item replaces the random prefix). Essence/alloy impossible (crafted mod used by Breach). Whittling can work but risky [05:50-06:59].
+- Divine for spirit; Omen of the Blessed + Divine rerolls implicit (Gold Amulet rarity) [03:03-03:46, 07:54].
+- Site: section "Cheaper route" in melee-spirit-amulet.mdx.
+
 ## H. Not covered (no transcript)
 Lolcohol forgemark daggers, Mattjestic 2-socket gem crafts, GhazzyTV breach minion crafting, SaVeQ minion belt crafts, animeprincess caster crafts. See 00-README for ids. The Vaal-socket gamble from Mattjestic bnM6vFfedGY is in the investing notes.

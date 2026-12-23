@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.44.1 (2026-12-23)
+- +4 melee amulet guide: added a cheaper route (Diztoh) with Auric Gold, Essence of the Breach, desecrate-before-reforge blocking and Omen of Sinistral Erasure rerolls.
+- Spirit cycling guide: clearer wording on what happens after the alloy.
+
 ## 0.44.0 (2026-12-23)
 - Castles: all 40 Maraketh castles show their in-game names. Power estimates now depend on how many castles a faction holds (940,000 full at 32, 700,000 at 40).
 
