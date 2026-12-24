@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.46.2 (2026-12-24)
+- Factions page: the Betray Faction cooldown is days long, likely 72 hours (from an in-game screenshot).
+
 ## 0.46.1 (2026-12-24)
 - Castles: seven more Maraketh castle names. Power estimates updated with the 36-castle reading (820,000).
 
