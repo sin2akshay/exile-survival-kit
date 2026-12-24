@@ -39,3 +39,6 @@ Update 2026-12-23 (about 09:28 UTC): Akshay sent the whole Ezomyte list (32 cast
 
 ## Castle count can change (2026-12-24)
 GGG's feed went from 99 to 100 castles (index 99, Karui, linked to 41 and 29). public/data/scene-layout.json only had 99, and the map crashed. Never assume a fixed count; CastleMap places unlisted castles beside their neighbours.
+
+## Maraketh list, 2026-12-24 about 06:00 UTC
+36 castles, full power 820,000 (700,000 at 40, so 30,000 per castle on Maraketh too). Seven new names: 10, 42, 50, 64, 70, 79, 91.

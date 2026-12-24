@@ -80,11 +80,11 @@ export function holders(cs: Castle[]) {
 /**
  * Last full power read in game for each faction, and how many castles it held then. It changes with the number of
  * castles (Ezomyte: 940,000 with 32, 910,000 with 33), but factions do not share one line: Karui had 1,300,000 with
- * 29. So each faction starts from its own reading, and the 30,000 step is only seen on Ezomyte.
+ * 29. So each faction starts from its own reading, and the 30,000 step is seen on Ezomyte and Maraketh (700,000 with 40, 820,000 with 36), not Karui.
  */
 const READ: Record<Faction, { held: number; full: number }> = {
   Ezomyte: { held: 32, full: 940_000 },
-  Maraketh: { held: 40, full: 700_000 },
+  Maraketh: { held: 36, full: 820_000 },
   Karui: { held: 29, full: 1_300_000 },
 };
 export const fullPower = (f: Faction, held = READ[f].held) => READ[f].full - 30_000 * (held - READ[f].held);

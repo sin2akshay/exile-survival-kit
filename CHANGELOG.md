@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.46.1 (2026-12-24)
+- Castles: seven more Maraketh castle names. Power estimates updated with the 36-castle reading (820,000).
+
 ## 0.46.0 (2026-12-24)
 - Updated for patch 1.0.1: new Sanguar essences, warlord beacons need Tier 15 maps, Sevira's pinnacle fight, Commander changes, Bloodvial of Eldra on shields and foci, Abyss and Temple Atlas passives, two troop changes.
 - Ring damage and amulet spell damage ranges refreshed from game data; tips on using a Divine Orb to update older jewellery.
