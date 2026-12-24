@@ -11,6 +11,7 @@ interface Props { base: string; art: string; guide: string }
 const OV = [["strength", "Strength gauges"], ["front", "Frontlines"], ["fresh", "Fresh captures"], ["attack", "Under attack"]] as const;
 type OvKey = (typeof OV)[number][0];
 const W = 200, H = 112;
+const NAMES_AT = 2.2; // zoom from which labels show castle names
 const TR = 4, TC = 8; // tiles of the rendered scene
 const nm = (i: number) => (names as Record<string, string>)[String(i)];
 const title = (i: number) => nm(i) ?? `Castle ${i}`;
@@ -191,7 +192,7 @@ function CastleView({ base, art, guide }: Props) {
       const s = front.reduce((a, o) => { const q = pos.get(o.index)!; return a + Math.max(0, 1 - Math.hypot((q[0] - p[0]) / 50, (q[1] - p[1]) / 30)); }, 0);
       if (s > bs) { bs = s; best = p; }
     }
-    const k = narrow ? 1.5 : 1.7;
+    const k = NAMES_AT;   // open close enough that castles show their names, not numbers
     setView(clampView({ k, x: W / 2 - k * best[0], y: H / 2 - k * best[1] }));
   };
   useEffect(() => {
@@ -408,7 +409,7 @@ function CastleView({ base, art, guide }: Props) {
                         <image href={`${art}/castle.webp`} x="-3.5" y="-3.5" width="7" height="7" />
                         <image class="hov" href={`${art}/castle-hover.webp`} x="-3.5" y="-3.5" width="7" height="7" />
                       </>}
-                      {showLbl && <text y={sc ? (narrow ? 15 : 19) / (s * view.k * pxu) : 6.4} text-anchor="middle" class="lbl" style={sc ? `font-size:${(narrow ? 12 : 15) / (s * view.k * pxu)}px;stroke-width:${4 / (s * view.k * pxu)}px` : undefined}>{view.k >= 2.2 && nm(c.index) ? nm(c.index) : c.index}</text>}
+                      {showLbl && <text y={sc ? (narrow ? 15 : 19) / (s * view.k * pxu) : 6.4} text-anchor="middle" class="lbl" style={sc ? `font-size:${(narrow ? 12 : 15) / (s * view.k * pxu)}px;stroke-width:${4 / (s * view.k * pxu)}px` : undefined}>{view.k >= NAMES_AT && nm(c.index) ? nm(c.index) : c.index}</text>}
                     </g>
                   </g>
                 );

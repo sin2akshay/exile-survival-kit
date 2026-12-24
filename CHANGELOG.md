@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.45.2 (2026-12-24)
+- Castles: the map now opens zoomed in far enough to show castle names.
+
 ## 0.45.1 (2026-12-24)
 - Castles: fixed "The castle map hit an error" after GGG added a 100th castle. A castle the map has no spot for is now placed beside its neighbours.
 
