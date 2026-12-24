@@ -446,7 +446,7 @@
     "perHour": 15
    },
    {
-    "name": "Druidic Spriggans",
+    "name": "Druidic Spriggan",
     "tags": [
      {
       "name": "Ranged",
@@ -681,7 +681,7 @@
     "name": "Draiocht Grove II",
     "cost": 13600,
     "needs": "Draiocht Grove I",
-    "troop": "Druidic Spriggans",
+    "troop": "Druidic Spriggan",
     "kind": "train",
     "effect": null
    },
