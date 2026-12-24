@@ -37,7 +37,7 @@ const CSC = (i: number) => 1.34 + ((i * 13) % 7) * 0.035;   // per-castle model 
 
 // A crash while drawing shows a message with a retry instead of leaving "Loading" on screen for ever.
 export default function CastleMap(props: Props) {
-  const [error, reset] = useErrorBoundary();
+  const [error, reset] = useErrorBoundary((e) => console.error("castle map:", e?.stack ?? e));
   if (error) return <p class="cm-load" role="alert">The castle map hit an error. <button onClick={() => { try { localStorage.removeItem("ck-castles"); } catch {} reset(); }}>Try again</button></p>;
   return <CastleView {...props} />;
 }
@@ -59,7 +59,7 @@ function CastleView({ base, art, guide }: Props) {
   const [asc, setAsc] = useState(false);
   const [lf, setLf] = useState<Faction | null>(null);
   const [mode, setMode] = useState<"map" | "scene">("map");
-  const [scene, setScene] = useState<{ pos: Map<number, number[]>; style: Map<number, string> } | null>(null);
+  const [layoutFile, setScene] = useState<{ pos: Map<number, number[]>; style: Map<number, string> } | null>(null);
   const [cuts, setCuts] = useState<Cuts | null>(null);
   const [win, setWin] = useState<24 | 168>(24);
   const [key, setKey] = useState(false);   // the legend inside the map: open on a first desktop visit, then as the visitor left it
@@ -110,6 +110,21 @@ function CastleView({ base, art, guide }: Props) {
   countCastles(cs);
   const g = useMemo(() => graph(cs), [now]);
   const flatPos = useMemo(() => (cs.length ? layout(cs) : new Map<number, number[]>()), [now]);
+  // The layout file lists the castles that existed when the scene was rendered. GGG can add more, so a castle
+  // missing from it is placed beside its neighbours, offset the same way as on the flat map.
+  const scene = useMemo(() => {
+    if (!layoutFile) return null;
+    const pos = new Map(layoutFile.pos), style = new Map(layoutFile.style);
+    for (const c of cs) {
+      if (pos.has(c.index)) continue;
+      const f = flatPos.get(c.index)!, nb = c.adjacent_castle_indices.filter((i) => layoutFile.pos.has(i) && flatPos.has(i));
+      const at = nb.length ? nb.map((i) => { const a = layoutFile.pos.get(i)!, b = flatPos.get(i)!; return [a[0] + f[0] - b[0], a[1] + f[1] - b[1]]; }) : [f];
+      const avg = (k: number) => at.reduce((s, p) => s + p[k], 0) / at.length;
+      pos.set(c.index, [Math.max(8, Math.min(W - 8, avg(0))), Math.max(8, Math.min(H - 10, avg(1)))]);
+      style.set(c.index, layoutFile.style.get(nb[0]) ?? "timber");
+    }
+    return { pos, style };
+  }, [now, layoutFile]);
   const pos = mode === "scene" && scene ? scene.pos : flatPos;
   const sceneOn = mode === "scene" && !!scene && !!cuts;
   const wantPx = Math.min(52, Math.max(23, pxu * 7.4));   // castle width on screen with the whole map in view

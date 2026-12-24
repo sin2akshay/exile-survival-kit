@@ -36,3 +36,6 @@ Update 2026-12-23 (about 09:28 UTC): Akshay sent the whole Ezomyte list (32 cast
 ## Correction: Karui full power (2026-12-23, about 17:30 UTC)
 - In-game card: Shakari Bastion (index 15, lazykilla123#5042, 20 commanders), Enemy Power 1,299,989 at strength 1.0, with Karui holding 29. The 1,900,000 - 30,000 x held line predicted 1,030,000, so it is wrong across factions.
 - The page now uses one reading per faction (lib/castles.ts READ) plus 30,000 per castle of change, seen only on Ezomyte. Open: whether "Enemy Power" equals the list's Power, and each faction's real step.
+
+## Castle count can change (2026-12-24)
+GGG's feed went from 99 to 100 castles (index 99, Karui, linked to 41 and 29). public/data/scene-layout.json only had 99, and the map crashed. Never assume a fixed count; CastleMap places unlisted castles beside their neighbours.
