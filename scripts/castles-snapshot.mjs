@@ -1,10 +1,11 @@
 // Copies the live castle state from GGG's public endpoint and keeps a small history next to it.
-// Usage: node scripts/castles-snapshot.mjs <dir>  (dir holds now.json and history.json from the last run, and gets the new ones)
+// Usage: node scripts/castles-snapshot.mjs <dir> [league]  (dir holds now.json and history.json from the last run, and gets the new ones)
 // The endpoint has no CORS header, so a browser can't read it; the Castles workflow runs this and publishes the result
 // on the `castle-data` branch, which the site reads from raw.githubusercontent.com.
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 
-const LEAGUE = "Conquerors of Wraeclast";
+// SSF is a separate war; the workflow runs this again with its league name and its own folder.
+const LEAGUE = process.argv[3] ?? "Conquerors of Wraeclast";
 const API = `https://web.poecdn.com/api/endgame-castles/${encodeURIComponent(LEAGUE)}`;
 const dir = process.argv[2] ?? "castle-data";
 mkdirSync(dir, { recursive: true });

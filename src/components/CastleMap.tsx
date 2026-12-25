@@ -2,7 +2,7 @@ import { useEffect, useErrorBoundary, useLayoutEffect, useMemo, useRef, useState
 import CastleBoard from "./CastleBoard";
 import CastleHero from "./CastleHero";
 import CastleBriefing from "./CastleBriefing";
-import names from "../data/castle-names.json";
+import { nameOf as nm, useNames } from "../lib/castle-names";
 import { COL, FACTIONS, ago, countCastles, blocks, chokepoints, exposed, garrison, graph, holder, holders, hoursSince, momentum, power, softness, strikeTargets, type Castle, type Faction, type Hist } from "../lib/castles";
 
 // Where the Castle snapshot workflow publishes (see .github/workflows/castles.yml). The sample is the fallback until it has run.
@@ -13,7 +13,6 @@ type OvKey = (typeof OV)[number][0];
 const W = 200, H = 112;
 const NAMES_AT = 2.2; // zoom from which labels show castle names
 const TR = 4, TC = 8; // tiles of the rendered scene
-const nm = (i: number) => (names as Record<string, string>)[String(i)];
 const title = (i: number) => nm(i) ?? `Castle ${i}`;
 
 // Keeps the game's own castle coordinates but spreads overlapping castles apart so every badge has room.
@@ -33,6 +32,27 @@ function layout(cs: Castle[]) {
   return pos;
 }
 
+// The scene's ground was rendered with a flat, lit spot for each trade-league castle. SSF has a different map, so
+// each of its castles takes the spot nearest to where it would sit, then pairs swap while that brings them closer.
+function onSpots(file: { pos: Map<number, number[]>; style: Map<number, string> }, cs: Castle[], want: Map<number, number[]>) {
+  const spots = [...file.pos.keys()], d = (c: Castle, s: number) => { const a = want.get(c.index)!, b = file.pos.get(s)!; return (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2; };
+  const pairs = cs.flatMap((c) => spots.map((s) => [d(c, s), c.index, s])).sort((a, b) => a[0] - b[0]);
+  const at = new Map<number, number>(), used = new Set<number>();
+  for (const [, i, s] of pairs) if (!at.has(i) && !used.has(s)) { at.set(i, s); used.add(s); }
+  const placed = cs.filter((c) => at.has(c.index));
+  for (let pass = 0; pass < 20; pass++) {
+    let swapped = false;
+    for (let i = 0; i < placed.length; i++) for (let j = i + 1; j < placed.length; j++) {
+      const a = placed[i], b = placed[j], sa = at.get(a.index)!, sb = at.get(b.index)!;
+      if (d(a, sb) + d(b, sa) < d(a, sa) + d(b, sb) - 0.01) { at.set(a.index, sb); at.set(b.index, sa); swapped = true; }
+    }
+    if (!swapped) break;
+  }
+  const pos = new Map<number, number[]>(), style = new Map<number, string>();
+  for (const c of cs) { const s = at.get(c.index); pos.set(c.index, s === undefined ? want.get(c.index)! : file.pos.get(s)!); style.set(c.index, (s !== undefined && file.style.get(s)) || "timber"); }
+  return { pos, style };
+}
+
 type Cuts = { upm: number; cs: number; items: Record<string, { w: number; h: number; ox: number; oy: number; body: number; mpp: number; fires?: [number, number, number][] }> };
 const CSC = (i: number) => 1.34 + ((i * 13) % 7) * 0.035;   // per-castle model scale used in the render
 
@@ -49,6 +69,9 @@ function CastleView({ base, art, guide }: Props) {
   const [live, setLive] = useState(false);
   const [saved, setSaved] = useState(false);     // showing the copy kept from an earlier visit
   const [failed, setFailed] = useState(false);
+  // /castles/?league=ssf shows the SSF war. The server-drawn page only says "Loading", so reading the address here is safe.
+  const [ssf] = useState(() => typeof location !== "undefined" && new URLSearchParams(location.search).get("league") === "ssf");
+  useNames(!ssf);
   const [tries, setTries] = useState(0);
   const [ov, setOv] = useState<Record<OvKey, boolean>>({ strength: false, front: true, fresh: false, attack: false });
   const [me, setMe] = useState<Faction | null>(null);
@@ -81,13 +104,14 @@ function CastleView({ base, art, guide }: Props) {
     try { const s = localStorage.getItem("ck-castle-faction"); if (s && FACTIONS.includes(s as Faction)) setMe(s as Faction); } catch {}
     const get = (u: string) => fetch(u, { cache: "no-cache", signal: AbortSignal.timeout?.(12000) }).then((r) => { if (!r.ok) throw 0; return r.json(); });
     setFailed(false);
-    // live data first, then the copy from the last visit, then the sample shipped with the site
-    get(`${DATA}/now.json`).then((d) => { setNow(d); setLive(true); setSaved(false); try { localStorage.setItem("ck-castles", JSON.stringify(d)); } catch {} })
+    // live data first, then the copy from the last visit, then (trade only) the sample shipped with the site
+    const from = ssf ? `${DATA}/ssf` : DATA, kept = ssf ? "ck-castles-ssf" : "ck-castles";
+    get(`${from}/now.json`).then((d) => { setNow(d); setLive(true); setSaved(false); try { localStorage.setItem(kept, JSON.stringify(d)); } catch {} })
       .catch(() => {
-        try { const d = JSON.parse(localStorage.getItem("ck-castles") || "null"); if (d?.data?.length) { setNow(d); setSaved(true); return; } } catch {}
-        get(`${base}/data/castles-sample.json`).then(setNow).catch(() => setFailed(true));
+        try { const d = JSON.parse(localStorage.getItem(kept) || "null"); if (d?.data?.length) { setNow(d); setSaved(true); return; } } catch {}
+        if (ssf) setFailed(true); else get(`${base}/data/castles-sample.json`).then(setNow).catch(() => setFailed(true));
       });
-    get(`${DATA}/history.json`).then(setHist).catch(() => {});
+    get(`${from}/history.json`).then(setHist).catch(() => {});
   }, [tries]);
   // /castles/?find=Khatal%20Keep (used by the site search) fills the map's find box and opens a single match
   useEffect(() => {
@@ -115,6 +139,7 @@ function CastleView({ base, art, guide }: Props) {
   // missing from it is placed beside its neighbours, offset the same way as on the flat map.
   const scene = useMemo(() => {
     if (!layoutFile) return null;
+    if (ssf) return onSpots(layoutFile, cs, flatPos);
     const pos = new Map(layoutFile.pos), style = new Map(layoutFile.style);
     for (const c of cs) {
       if (pos.has(c.index)) continue;
@@ -223,7 +248,7 @@ function CastleView({ base, art, guide }: Props) {
   const click = (i: number) => { if (!drag.current || drag.current.moved <= 6) setSel(i); };
 
   if (!now) return failed
-    ? <p class="cm-load" role="alert">The castle data didn't load. <button onClick={() => setTries(tries + 1)}>Try again</button></p>
+    ? <p class="cm-load" role="alert">{ssf ? "The SSF castle data didn't load." : "The castle data didn't load."} <button onClick={() => setTries(tries + 1)}>Try again</button>{ssf && <> <a href="?">Show trade</a></>}</p>
     : <p class="cm-load">Loading castles…</p>;
   const showOnMap = (i: number) => { setSel(i); document.querySelector(".cm-map")?.scrollIntoView({ behavior: "smooth", block: "center" }); };
   const clock = Date.parse(now.meta.fetched ?? now.meta.last_update) || Date.now();
@@ -310,6 +335,10 @@ function CastleView({ base, art, guide }: Props) {
           <div class="cm-chips" role="group" aria-label="Map overlays">
             {OV.map(([k, n]) => <button class={`chip ${ov[k] ? "on" : ""}`} aria-pressed={ov[k]} onClick={() => toggle(k)}>{n}{k === "attack" ? ` ${attacked.length}` : k === "fresh" ? ` ${freshCaps.length}` : ""}</button>)}
           </div>
+          <div class="cm-mode cm-league" role="group" aria-label="League">
+            <a class={ssf ? "" : "on"} aria-current={ssf ? undefined : "true"} href="?">Trade</a>
+            <a class={ssf ? "on" : ""} aria-current={ssf ? "true" : undefined} href="?league=ssf">SSF</a>
+          </div>
           <div class="cm-mode" role="group" aria-label="View">
             <button class={mode === "scene" ? "on" : ""} aria-pressed={mode === "scene"} disabled={!scene} onClick={() => setMode("scene")}>3D view</button>
             <button class={mode === "map" ? "on" : ""} aria-pressed={mode === "map"} onClick={() => setMode("map")}>Game map</button>
@@ -323,6 +352,7 @@ function CastleView({ base, art, guide }: Props) {
           </div>
           <div class="cm-meta">{cs.length} castles · {attacked.length} under attack · {live ? `updated ${updMin} min ago` : saved ? <>saved copy, {updMin} min old · <button class="lnk" onClick={() => setTries(tries + 1)}>retry</button></> : "sample snapshot"}</div>
         </div>
+        {ssf && <p class="cm-ssf">SSF has its own castle war on its own map. Castle names are only confirmed in trade, so castles show numbers here, and power is estimated from trade-league readings.</p>}
         <div class="cm-map gframe" onMouseLeave={hoverOff}>
           {notes.length > 0 && <p class="cm-note" role="status">{notes.join(" · ")}</p>}
           <svg ref={svgRef} viewBox={narrow ? `${(W - H) / 2} 0 ${H} ${H}` : `0 0 ${W} ${H}`} role="img" aria-label="Map of the castles, coloured by faction"

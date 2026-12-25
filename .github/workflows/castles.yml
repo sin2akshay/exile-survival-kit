@@ -33,10 +33,11 @@ jobs:
           git config --global user.email "castle-snapshot@users.noreply.github.com"
           for i in 1 2 3 4 5 6 7 8 9 10; do
             node scripts/castles-snapshot.mjs castle-data || echo "snapshot $i failed, keeping the last one"
+            node scripts/castles-snapshot.mjs castle-data/ssf "SSF Conquerors of Wraeclast" || echo "SSF snapshot $i failed, keeping the last one"
             (
               cd castle-data
               rm -rf .git && git init -q -b castle-data
-              git add now.json history.json
+              git add -A .
               git commit -q -m "Castle snapshot $(date -u +%FT%TZ)"
               git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" castle-data
             ) || echo "publish $i failed"

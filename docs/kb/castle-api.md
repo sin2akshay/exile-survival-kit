@@ -42,3 +42,6 @@ GGG's feed went from 99 to 100 castles (index 99, Karui, linked to 41 and 29). p
 
 ## Maraketh list, 2026-12-24 about 06:00 UTC
 36 castles, full power 820,000 (700,000 at 40, so 30,000 per castle on Maraketh too). Seven new names: 10, 42, 50, 64, 70, 79, 91.
+
+## Leagues (2026-12-25)
+The endpoint takes the league name: "Conquerors of Wraeclast", "SSF Conquerors of Wraeclast", "HC Conquerors of Wraeclast", "HC SSF Conquerors of Wraeclast" (all 200; HC SSF had 96 castles). Each is its own war with its own block coordinates and links, so index N is a different castle in each. The page shows trade and SSF; HC ones are not added. Trade names are not applied to SSF until confirmed in game.

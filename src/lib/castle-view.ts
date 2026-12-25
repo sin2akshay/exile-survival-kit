@@ -1,10 +1,9 @@
 // Display helpers shared by the castle list and the battle briefing.
-import names from "../data/castle-names.json";
+import { nameOf } from "./castle-names";
 import { softness, type Castle } from "./castles";
 
-const NAMES = names as Record<string, string>;
 /** Known name, or "<Faction> Castle" until the in-game name is confirmed (the number badge always identifies it). */
-export const castleName = (c: Castle) => NAMES[String(c.index)] ?? `${c.faction} Castle`;
+export const castleName = (c: Castle) => nameOf(c.index) ?? `${c.faction} Castle`;
 export const accountName = (a: string) => a.split("#")[0];
 export const accountTag = (a: string) => (a.includes("#") ? `#${a.split("#")[1]}` : "");
 

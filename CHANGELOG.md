@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.52.0 (2026-12-25)
+- Castles: Trade / SSF switch. SSF has its own castle war and map, snapshotted alongside trade.
+
 ## 0.51.1 (2026-12-25)
 - +2 Projectile gloves (budget): cycle with Cyclonic Alloy, which is cheaper than Perfect Essence of Opulence.
 
