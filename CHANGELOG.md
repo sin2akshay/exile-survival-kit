@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.51.1 (2026-12-25)
+- +2 Projectile gloves (budget): cycle with Cyclonic Alloy, which is cheaper than Perfect Essence of Opulence.
+
 ## 0.51.0 (2026-12-25)
 - Budget boots: added a Putrefaction batch as a second method for 35% movement speed.
 - Batch body armours: added a Putrefaction second chance for dead chests.

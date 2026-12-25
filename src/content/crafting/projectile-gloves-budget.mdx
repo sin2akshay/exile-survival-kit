@@ -1,6 +1,6 @@
 ---
 title: "+2 Projectile gloves (budget)"
-summary: "Mark two weak suffixes, fracture, reforge, then cycle the last suffix until +2 Projectile Skills lands. About 26 Divines for gloves listed from 60, if the reforge works."
+summary: "Mark two weak suffixes, fracture, reforge, then cycle the last suffix until +2 Projectile Skills lands. About 24 Divines for gloves listed from 60, if the reforge works."
 group: item
 slot: gloves-boots
 budget: budget
@@ -15,7 +15,7 @@ profit:
   inputs:
     - { slug: omen-of-dextral-necromancy, qty: 55, fallback: 0.215 }
     - { slug: preserved-rib, qty: 55, fallback: 0.026 }
-    - { slug: perfect-essence-of-opulence, qty: 55, fallback: 0.049 }
+    - { slug: cyclonic-alloy, qty: 55, fallback: 0.016 }
   sell: [60, 98]
   untested: true
   note: "The reforge step is from the video only. Cost is 10 Divines to prepare the pair and about 55 cycles. 60 is the cheapest asking price on 25 December for pairs with two good prefixes; 98 is a sale in the video."
@@ -23,6 +23,7 @@ profit:
 sources:
   - { title: "XTheFarmerX: The Two BEST Ways To Craft +2 Proj Gloves (YouTube)", url: "https://youtu.be/nMAnCiIoKEo" }
   - { title: "poe2db: Fracturing Orb", url: "https://poe2db.tw/us/Fracturing_Orb", note: "checked: needs four fracturable mods, not usable on fractured items" }
+  - { title: "poe2db: Gloves modifiers", url: "https://poe2db.tw/us/Gloves_dex", note: "checked: Cyclonic and Swift Alloy add a suffix on gloves" }
   - { title: "poe2db: Perfect Essence of Opulence", url: "https://poe2db.tw/us/Perfect_Essence_of_Opulence", note: "checked: removes a random modifier, adds a gold quantity suffix on gloves" }
 ---
 import Callout from "../../components/Callout.astro";
@@ -108,8 +109,8 @@ All six slots are full and two suffixes are fractured, so only **one suffix can 
 
 1. Switch on <Currency slug="omen-of-dextral-necromancy" /> and apply a <Currency slug="preserved-rib" />. The open suffix turns into an unrevealed Desecrated mod.
 2. Reveal it at the Well of Souls. If +2 Projectile Skills shows, you are done.
-3. If not, use a <Currency slug="perfect-essence-of-opulence" /> or the cheapest suffix Alloy. It removes a mod and adds its own suffix. The prefixes are full, so it has to remove a suffix, and the only suffix it can remove is the Desecrated one.
-4. Desecrate again. The Rib replaces the Essence or Alloy mod. Expect about **1 in 55** per desecration.
+3. If not, use a <Currency slug="cyclonic-alloy" />, or a Swift Alloy if that is cheaper. A <Currency slug="perfect-essence-of-opulence" /> also works but costs more. It removes a mod and adds its own suffix. The prefixes are full, so it has to remove a suffix, and the only suffix it can remove is the Desecrated one.
+4. Desecrate again. The Rib replaces the Alloy or Essence mod. Expect about **1 in 55** per desecration.
 
 </Step>
 </CraftFlow>
