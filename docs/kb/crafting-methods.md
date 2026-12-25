@@ -43,6 +43,16 @@ Techniques, separated from the item each video showed them on. Use this to desig
 ## 5. Fracture the expensive mod, finish around it
 Fracturing Orb (1 in 4 with four mods) or forge marks lock the costly roll, then Chaos, Exalt and omens finish. See the fracturing and forgemarks guides.
 
+## 6. Chaos for the key mod first, marks last
+- **Does:** rolls the one expensive mod while it is the only mod, then builds around it and replaces the bad mods in a single reforge. No Fracturing Orb, no Omen of Light.
+- **Order:** Transmute, Regal, Annul to one mod, Chaos until the key mod. Then Sinistral Exaltation + Greater Exaltation on a Perfect Exalt, a Crystallisation omen + Essence to swap a bad mod, an omen and Ancient Rib to desecrate, Exalts to fill. Mark every unwanted mod and reforge once, at the very end.
+- **Needs:** a key mod common enough to Chaos for (+2 Projectile on gloves with Kolr's Hunt: weight 500, about 300 to 400 Chaos per the video), cheap bases (about 1 Div, item level 75+, 79 best).
+- **Why last:** one reforge per item, so wait until every bad mod is known.
+- **Cost:** about 35 Div a pair in the video, asks 60 to 90.
+- **Breaks:** key mods too rare to Chaos for; a Chaos or desecration after marking can remove a mark.
+- **Elsewhere:** any armour, weapon or jewellery slot with one dominant mod that Chaos can hit. Price the finished item first.
+- **Source:** SaVeQ xXsnixRVxcY.
+
 ## Candidates from applying these (2026-12-25, no sale prices yet)
 | Craft | Method | Estimated cost per hit | Video for this target |
 |---|---|---|---|

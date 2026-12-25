@@ -1,0 +1,84 @@
+---
+title: "+2 Projectile gloves (chaos spam)"
+summary: "Chaos for +2 Projectile Skills first, build the other five mods around it, then mark what you do not want and reforge once. About 35 Divines a pair, listed from 60."
+group: item
+slot: gloves-boots
+budget: budget
+difficulty: intermediate
+itemTypes: [Gloves]
+icon: chaos
+validFor: "1.0"
+checked: 2026-12-25
+confidence: draft
+profit:
+  fixed: 35
+  sell: [60, 90]
+  note: "Cost is the video's 60 to 70 Divines for two pairs. 60 is the cheapest asking price on 25 December for pairs with two good prefixes; 90 is the video's price check on its better pair. Both are asking prices."
+  seen: 2026-12-25
+sources:
+  - { title: "SaVeQ: PoE 2 1.0 How to Craft +2 Projectile Gloves (YouTube)", url: "https://youtu.be/xXsnixRVxcY" }
+  - { title: "poe2db: Essence of Hysteria", url: "https://poe2db.tw/us/Essence_of_Hysteria", note: "checked: adds Critical Damage Bonus on gloves, a suffix" }
+  - { title: "poe2db: Omen of Sinistral Crystallisation", url: "https://poe2db.tw/us/Omen_of_Sinistral_Crystallisation", note: "checked: the next Perfect or Corrupted Essence or Alloy removes only prefixes" }
+  - { title: "poe2db: Omen of Greater Exaltation", url: "https://poe2db.tw/us/Omen_of_Greater_Exaltation", note: "checked: the next Exalted Orb adds two mods" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+
+**Target:** gloves with **+2 to Level of all Projectile Skills** and damage prefixes. No Fracturing Orb.
+
+<Callout kind="info" title="Bankroll">
+Bring **250 to 300 Divines** and craft several pairs. The rolls decide the price, and one pair can miss.
+</Callout>
+
+## The craft
+<CraftFlow>
+<Step title="Buy cheap bases" icon="transmute">
+About 1 Divine each. Item level **79** is best and 75 is enough.
+</Step>
+<Step title="One mod on a Rare" icon="regal">
+Socket Kolr's Hunt. Use a <Currency slug="transmute" /> and then a <Currency slug="regal" />. Without +2 Projectile Skills, use <Currency slug="annul" /> until **one mod** is left.
+</Step>
+<Step title="Chaos for +2 Projectile" icon="chaos">
+Spam <Currency slug="chaos" /> until **+2 to Level of all Projectile Skills** appears. Expect **300 to 400** of them. Set up a stash search for the mod and go slowly, so you do not roll past it.
+</Step>
+<Step title="Add two prefixes" icon="omen-of-greater-exaltation">
+Switch on <Currency slug="omen-of-sinistral-exaltation" /> and <Currency slug="omen-of-greater-exaltation" />, then use one <Currency slug="perfect-exalted-orb" />.
+</Step>
+<Step title="Remove a bad prefix" icon="essence-of-hysteria">
+Switch on <Currency slug="omen-of-sinistral-crystallisation" /> and use an <Currency slug="essence-of-hysteria" />. It removes a prefix and adds Critical Damage Bonus as a suffix. Then use another <Currency slug="perfect-exalted-orb" /> for a new prefix.
+<Branch when="Both prefixes are good">skip the Essence.</Branch>
+</Step>
+<Step title="Desecrate the last prefix" icon="ancient-rib">
+Switch on <Currency slug="omen-of-sinistral-necromancy" />, apply an <Currency slug="ancient-rib" /> and reveal at the Well of Souls. Look for flat damage, projectile speed or projectile damage. <Currency slug="omen-of-abyssal-echoes" /> rerolls the three choices once.
+</Step>
+<Step title="Fill the suffixes" icon="perfect-exalted-orb">
+Use <Currency slug="perfect-exalted-orb" />, with <Currency slug="omen-of-greater-exaltation" /> when two slots are open.
+</Step>
+<Step title="Mark everything you do not want" icon="incurable-hide">
+Do this last. Put an <Currency slug="incurable-hide" /> or Undying Hide on each mod you want gone, for example mana, plain evasion or a hybrid prefix. Never mark +2 Projectile Skills or a good damage mod.
+<Branch when="Mana, projectile damage and projectile speed">sell it as it is. Casters buy that.</Branch>
+</Step>
+<Step title="Reforge once" icon="scroll-of-wisdom">
+Reforge at Varric's bench. Every marked mod is replaced at the same time, and you only get one reforge, so place all the marks first.
+</Step>
+</CraftFlow>
+
+## What it sells for
+| Price | What it was |
+|---|---|
+| 60 to 65 Divines | Asking prices on trade, 25 December: two good prefixes |
+| 70 to 100 Divines | Sales in the video, with good resistances or Dexterity |
+| 80 to 90 Divines | The video's price check on the two pairs crafted in it |
+| 150 to 200 Divines | The video's estimate for much better prefixes and suffixes |
+
+## Related
+- [+2 Projectile gloves (budget)](../projectile-gloves-budget/)
+- [+2 Projectile gloves (high budget)](../projectile-gloves-essence-cycle/)
+- [Crimson Iron and Forgemarks](../crimson-iron-and-forgemarks/)
+
+## References
+- SaVeQ, [How to Craft +2 Projectile Gloves](https://youtu.be/xXsnixRVxcY): odds and Chaos cost [2:00](https://youtu.be/xXsnixRVxcY?t=120), prefixes [5:49](https://youtu.be/xXsnixRVxcY?t=349), suffixes and marks [8:11](https://youtu.be/xXsnixRVxcY?t=491), price check [9:31](https://youtu.be/xXsnixRVxcY?t=571).
+- Trade listings for +2 Projectile gloves, 25 December, seen by the project owner.

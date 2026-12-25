@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.50.0 (2026-12-25)
+- New crafting guide: +2 Projectile gloves (chaos spam), from SaVeQ's video. Chaos for +2 first, one reforge at the end. The other two glove guides are unchanged.
+- Crafting methods notes: added "Chaos for the key mod first, marks last".
+
 ## 0.49.1 (2026-12-25)
 - +3 Spirit quality amulet: added the fractured base price (65 to 70 Divines asking), the new total (102 to 128) and a warning.
 
