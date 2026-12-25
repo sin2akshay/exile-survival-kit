@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.48.4 (2026-12-25)
+- +2 Projectile gloves (budget): sale price now 60 to 98 Divines, from current trade listings and the video's sale. Two good prefixes are enough.
+
 ## 0.48.3 (2026-12-25)
 - +2 Projectile gloves split into budget and high budget guides. The budget one is back on the profit table as "Profit, untested", since its reforge step comes from the video only.
 

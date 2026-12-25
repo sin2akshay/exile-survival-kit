@@ -35,7 +35,7 @@ export default function ProfitBoard({ rows }: { rows: ProfitRow[] }) {
       </div>
       <p class="meta">
         {age === null ? "Using the prices written in the guides." : `Currency costs use live prices, ${age < 90 ? `${age} min` : `${Math.round(age / 60)} h`} old.`}{" "}
-        Sale prices are asking prices seen by the guide's creator and do not update, so check the trade site first. Averages assume average luck.
+        Sale prices are asking prices or sales seen when the guide was written and do not update, so check the trade site first. Averages assume average luck.
       </p>
     </div>
   );
