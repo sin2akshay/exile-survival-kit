@@ -84,10 +84,25 @@ Reforge at the bench so both marks become fractured suffixes.
 <Step title="Finish the prefixes" icon="chaos">
 Spam <Currency slug="chaos" /> for a good second prefix and use an <Currency slug="exalted" /> for the third. All three suffixes must be filled before the next step.
 </Step>
+<Step title="Fill all six slots" icon="omen-of-dextral-necromancy">
+Three prefixes and three suffixes, two of them fractured. The last suffix is the only one the next step can change.
+<ItemCard rarity="rare" base="Secured Wraps" ilvl={82} implicit={["+18% to Fire Resistance"]} mods={[
+ { t: "Adds 24 to 32 Cold damage to Attacks", k: "fractured", tier: 1 },
+ { t: "40% increased Projectile Damage", k: "prefix", tier: 1 },
+ { t: "Adds 29 to 38 Fire damage to Attacks", k: "prefix", tier: 1 },
+ { t: "+31 to Dexterity", k: "fractured" },
+ { t: "+22% to Cold Resistance", k: "fractured" },
+ { t: "Unrevealed Desecrated modifier", k: "unrevealed" },
+]} note="the last suffix waiting to be revealed" />
+</Step>
 <Step title="Cycle for +2 Projectile" icon="preserved-rib">
-1. Switch on <Currency slug="omen-of-dextral-necromancy" />, apply a <Currency slug="preserved-rib" /> and reveal.
-2. No +2 Projectile? Use a <Currency slug="perfect-essence-of-opulence" /> (or the cheapest suffix Perfect Essence or Alloy for gloves). It can only replace the unfractured suffix.
-3. Desecrate again. Expect about **1 in 55** per desecration.
+All six slots are full and two suffixes are fractured, so only **one suffix can ever change**. That is what replaces the costly Omen of Light.
+
+1. Switch on <Currency slug="omen-of-dextral-necromancy" /> and apply a <Currency slug="preserved-rib" />. The open suffix turns into an unrevealed Desecrated mod.
+2. Reveal it at the Well of Souls. If +2 Projectile Skills shows, you are done.
+3. If not, use a <Currency slug="perfect-essence-of-opulence" /> or the cheapest suffix Alloy. It removes a mod and adds its own suffix. The prefixes are full, so it has to remove a suffix, and the only suffix it can remove is the Desecrated one.
+4. Desecrate again. The Rib replaces the Essence or Alloy mod. Expect about **1 in 55** per desecration.
+
 </Step>
 </CraftFlow>
 
