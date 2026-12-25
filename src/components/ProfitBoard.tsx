@@ -12,7 +12,7 @@ export default function ProfitBoard({ rows }: { rows: ProfitRow[] }) {
   const rates = live ?? { exPerDiv: 312, chaosPerDiv: 24.5 };
   const money = (d: number) => (Math.abs(d) < 0.005 ? "0" : (d < 0 ? "-" : "") + formatPrice(Math.abs(d), rates, unit));
   const list = rows
-    .map((r) => { const cost = craftCost(r.profit, live?.divine); const [lo, hi] = r.profit.sell; return { ...r, cost, v: verdict(cost, r.profit.sell), ret: (lo - cost) / cost, lo, hi }; })
+    .map((r) => { const cost = craftCost(r.profit, live?.divine); const [lo, hi] = r.profit.sell; return { ...r, cost, v: r.profit.untested && verdict(cost, r.profit.sell).id === "good" ? { id: "risky", label: "Profit, untested", rank: 1 } : verdict(cost, r.profit.sell), ret: (lo - cost) / cost, lo, hi }; })
     .sort((a, b) => a.v.rank - b.v.rank || b.ret - a.ret);
   const age = live ? Math.max(0, Math.round((Date.now() / 1000 - live.fetchedAt) / 60)) : null;
   return (

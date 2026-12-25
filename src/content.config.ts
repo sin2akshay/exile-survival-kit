@@ -31,6 +31,7 @@ const profit = z.object({
   inputs: z.array(z.object({ slug: z.string(), qty: z.number(), fallback: z.number() })).default([]), // fallback = price of one in Divines on `seen`
   sell: z.tuple([z.number(), z.number()]), // low and high asking price of the finished item
   per: z.string().default("item"),
+  untested: z.boolean().default(false), // a step comes only from a video and has not been tried in game
   note: z.string(), // what the figure depends on
   seen: z.coerce.date(), // date of the creator's prices
 });

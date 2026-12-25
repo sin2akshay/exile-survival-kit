@@ -1,0 +1,99 @@
+---
+title: "+2 Projectile gloves (budget)"
+summary: "Mark two weak suffixes, fracture, reforge, then cycle the last suffix until +2 Projectile Skills lands. About 26 Divines for gloves that sold at 98, if the reforge works."
+group: item
+slot: gloves-boots
+budget: budget
+difficulty: advanced
+itemTypes: [Gloves]
+icon: preserved-rib
+validFor: "1.0"
+checked: 2026-12-25
+confidence: draft
+profit:
+  fixed: 10
+  inputs:
+    - { slug: omen-of-dextral-necromancy, qty: 55, fallback: 0.215 }
+    - { slug: preserved-rib, qty: 55, fallback: 0.026 }
+    - { slug: perfect-essence-of-opulence, qty: 55, fallback: 0.049 }
+  sell: [98, 98]
+  untested: true
+  note: "The reforge step is from the video only. Cost is 10 Divines to prepare the pair and about 55 cycles. One pair sold at 98."
+  seen: 2026-12-23
+sources:
+  - { title: "XTheFarmerX: The Two BEST Ways To Craft +2 Proj Gloves (YouTube)", url: "https://youtu.be/nMAnCiIoKEo" }
+  - { title: "poe2db: Fracturing Orb", url: "https://poe2db.tw/us/Fracturing_Orb", note: "checked: needs four fracturable mods, not usable on fractured items" }
+  - { title: "poe2db: Perfect Essence of Opulence", url: "https://poe2db.tw/us/Perfect_Essence_of_Opulence", note: "checked: removes a random modifier, adds a gold quantity suffix on gloves" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+import ItemCard from "../../components/ItemCard.astro";
+
+**Target:** gloves with **+2 to Level of all Projectile Skills** and three damage prefixes.
+
+<Callout kind="warn" title="The reforge is not tested by us">
+The video shows the Fracturing Orb working on marked gloves and then reforges them. A fractured pair has been refused at the bench before, so put the marks on **before** the orb and try one cheap pair first.
+</Callout>
+
+## The craft
+<CraftFlow>
+<Step title="Start with a top prefix and suffix" icon="transmute">
+Socket Kolr's Hunt. On a Magic pair, get a top flat damage, projectile speed or projectile damage prefix and a good suffix such as a high resistance.
+<ItemCard rarity="magic" base="Secured Wraps" ilvl={82} implicit={["+18% to Fire Resistance"]} mods={[
+ { t: "Adds 24 to 32 Cold damage to Attacks", k: "prefix", tier: 1 },
+ { t: "+43% to Cold Resistance", k: "suffix", tier: 1 },
+]} note="the starting pair" />
+</Step>
+<Step title="Make it Rare" icon="essence-of-the-infinite">
+Use an <Currency slug="essence-of-the-infinite" />.
+</Step>
+<Step title="Fill the suffixes" icon="omen-of-dextral-exaltation">
+Add the third suffix with <Currency slug="omen-of-dextral-exaltation" /> and a <Currency slug="greater-exalted-orb" />. Weak rolls are fine, because both get marked.
+<ItemCard rarity="rare" base="Secured Wraps" ilvl={82} implicit={["+18% to Fire Resistance"]} mods={[
+ { t: "Adds 24 to 32 Cold damage to Attacks", k: "prefix", tier: 1 },
+ { t: "+43% to Cold Resistance", k: "suffix", tier: 1 },
+ { t: "+15% to Chaos Resistance", k: "suffix", tier: 4 },
+ { t: "+27 to Dexterity", k: "suffix", tier: 4 },
+]} note="before the marks" />
+</Step>
+<Step title="Mark both weak suffixes" icon="fracturing-orb">
+Put an Incurable Hide on each. Do not reforge yet: once the bench reveals the marks they are fractured mods, and a Fracturing Orb can no longer be used. The order is **mark, fracture, reforge**.
+<ItemCard rarity="rare" base="Secured Wraps" ilvl={82} implicit={["+18% to Fire Resistance"]} mods={[
+ { t: "Adds 24 to 32 Cold damage to Attacks", k: "prefix", tier: 1 },
+ { t: "+43% to Cold Resistance", k: "suffix", tier: 1 },
+ { t: "Greater Forgemark", k: "marked" },
+ { t: "Greater Forgemark", k: "marked" },
+]} note="two marks on, four mods in total" />
+</Step>
+<Step title="Fracture" icon="fracturing-orb">
+Use a <Currency slug="fracturing-orb" />. A marked mod becomes fractured at the reforge anyway, so an orb that lands on a mark loses nothing. An orb that lands on a good mod is the bonus, and the prefix is the best hit.
+<ItemCard rarity="rare" base="Secured Wraps" ilvl={82} implicit={["+18% to Fire Resistance"]} mods={[
+ { t: "Adds 24 to 32 Cold damage to Attacks", k: "fractured" },
+ { t: "+45% to Fire Resistance", k: "suffix" },
+ { t: "Greater Forgemark", k: "marked" },
+ { t: "Greater Forgemark", k: "marked" },
+]} note="prefix fractured, resistance fluxed to fire" />
+</Step>
+<Step title="Reforge" icon="scroll-of-wisdom">
+Reforge at the bench so both marks become fractured suffixes.
+<Branch when="The bench refuses">stop here. The gloves cannot be cycled this way.</Branch>
+</Step>
+<Step title="Finish the prefixes" icon="chaos">
+Spam <Currency slug="chaos" /> for a good second prefix and use an <Currency slug="exalted" /> for the third. All three suffixes must be filled before the next step.
+</Step>
+<Step title="Cycle for +2 Projectile" icon="preserved-rib">
+1. Switch on <Currency slug="omen-of-dextral-necromancy" />, apply a <Currency slug="preserved-rib" /> and reveal.
+2. No +2 Projectile? Use a <Currency slug="perfect-essence-of-opulence" /> (or the cheapest suffix Perfect Essence or Alloy for gloves). It can only replace the unfractured suffix.
+3. Desecrate again. Expect about **1 in 55** per desecration.
+</Step>
+</CraftFlow>
+
+## Related
+- [+2 Projectile gloves (high budget)](../projectile-gloves-essence-cycle/)
+
+## References
+- XTheFarmerX, [The Two BEST Ways To Craft +2 Proj Gloves](https://youtu.be/nMAnCiIoKEo): budget route [9:04](https://youtu.be/nMAnCiIoKEo?t=544) onwards, cycle [14:35](https://youtu.be/nMAnCiIoKEo?t=875) to [17:31](https://youtu.be/nMAnCiIoKEo?t=1051), odds and price [18:30](https://youtu.be/nMAnCiIoKEo?t=1110) to [20:01](https://youtu.be/nMAnCiIoKEo?t=1201).
+- Why the marks go on first, and the example rolls: taken from the video by the project owner.

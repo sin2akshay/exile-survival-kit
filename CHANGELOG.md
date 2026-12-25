@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.48.3 (2026-12-25)
+- +2 Projectile gloves split into budget and high budget guides. The budget one is back on the profit table as "Profit, untested", since its reforge step comes from the video only.
+
 ## 0.48.2 (2026-12-25)
 - +2 Projectile gloves rewritten around the route that needs no reforge, with example rolls and average cost against asking price.
 - The cheaper +4 melee amulet route is back, marked unresolved.

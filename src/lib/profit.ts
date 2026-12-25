@@ -3,6 +3,7 @@ export interface CraftProfit {
   inputs: { slug: string; qty: number; fallback: number }[];
   sell: [number, number];
   per: string;
+  untested?: boolean;
   note: string;
 }
 

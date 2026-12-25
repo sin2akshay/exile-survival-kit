@@ -51,3 +51,4 @@ Astrid's Creativity is a Warping rune: an extra crafted mod in an Augment Socket
 ## Reforging and fractured items (2026-12-25)
 - A fractured item can't be reforged (the project owner tried in game). Unresolved: whether this also applies when the marks were placed before the fracture, as two videos show. poe2db: Fracturing Orb "Cannot be used on Fractured items". A Fracturing Orb can't go on an already reforged (fractured) item. Essence of the Breach also counts as a fracture.
 - Videos that show it anyway: XTheFarmerX nMAnCiIoKEo (+2 Projectile gloves), Diztoh iCCO2VUEHgQ (Breach then reforge).
+- Rule from the project owner (2026-12-25): once the bench reveals marks they are fractured mods, so no Fracturing Orb after that. Order: mark, fracture, reforge.
