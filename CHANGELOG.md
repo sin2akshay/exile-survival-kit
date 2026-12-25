@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.47.1 (2026-12-25)
+- Fixed blank step icons and missing currency icons in five crafting guides (eight items). The icon check now reads whole guides, not only their headers.
+
 ## 0.47.0 (2026-12-25)
 - Crafting: new "Which crafts make money" table. Each craft with published figures shows cost, sale price, profit and a verdict, with currency costs repriced live. The same panel is on the craft's own page.
 - New guides: +2 Projectile gloves by essence cycling, and the Putrefaction glove batch (XTheFarmerX).
