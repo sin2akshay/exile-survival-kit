@@ -52,3 +52,6 @@ Fracturing Orb (1 in 4 with four mods) or forge marks lock the costly roll, then
 | +2 melee gloves | 3 | about 3.5, against ~30 by cycling | none found |
 
 "None found" means a few YouTube searches, not proof. Some videos could not be read (YouTube blocked the captions).
+
+## Checked and rejected
+- **2026-12-25, fracture flip for a fractured +3 Projectile Gold Amulet (asks 65 to 70 Div).** The only unfractured +3 bases listed had six mods, at 12 to 14 Div (the 12 and 13 were Sanctified, so unusable). Orb at six mods, or two random Annuls then the orb, are both 1 in 6 overall (2/3 that +3 survives, then 1 in 4). About 100 Div per hit at a 14 Div base, so it needs misses to resell for more than about 7 Div. Reopen if four-mod bases appear at 10 Div or less.
