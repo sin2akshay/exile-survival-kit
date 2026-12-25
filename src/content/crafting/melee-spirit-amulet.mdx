@@ -1,6 +1,6 @@
 ---
 title: "+4 melee skills Spirit amulet"
-summary: "+4 Melee Skills with Spirit: fracture +3 first, then add Spirit, Life and attributes. The cheaper Auric Gold route does not work."
+summary: "Two routes to +4 Melee Skills with Spirit: a cheaper one with Auric Gold and desecration, and a premium one that fractures +3 first and ends with Life and attributes."
 group: item
 slot: jewellery
 budget: endgame
@@ -33,13 +33,57 @@ import ItemCard from "../../components/ItemCard.astro";
 
 | Route | What you get | What it costs |
 |---|---|---|
-| [Cheaper: Auric Gold](#cheaper-route-auric-gold-and-desecration) | Not possible as published | See the warning |
+| [Cheaper: Auric Gold](#cheaper-route-auric-gold-and-desecration) | +4, Spirit, and whatever the bench fractures | No Fracturing Orb or Chaos spam |
 | [Premium: Fracturing Orb](#premium-route-fracture-the-skill-level) | +4, 50 Spirit, high Life, all Attributes and a desecrated suffix | About 80 to 100 Divines |
 
 ## Cheaper route: Auric Gold and desecration
-<Callout kind="warn" title="Does not work as published">
-This route marks mods with Auric Gold, adds quality with Essence of the Breach, then reforges. Essence of the Breach adds a **fractured** mod, and a fractured item can't be reforged. Use the premium route below.
+<Callout kind="warn" title="Unresolved: test before you spend">
+This route marks mods, adds a fractured mod with Essence of the Breach, then reforges. The bench has refused a fractured item before. It is not yet known whether marks placed before the fracture change that, so try it on a cheap amulet first.
 </Callout>
+
+**Base:** an amulet with **+3 to Level of all Melee Skills** and suffixes you like, not fractured or corrupted. A Gold Amulet adds Rarity through its implicit.
+
+<CraftFlow>
+<Step title="Open a prefix" icon="annul">
+Use <Currency slug="omen-of-sinistral-annulment" /> with an <Currency slug="annul" /> to remove one prefix.
+</Step>
+<Step title="Mark with Auric Gold" icon="fracturing-orb">
+Put an <Currency slug="auric-gold" /> on **both remaining prefixes**. You can mark one unwanted suffix too, but keep the +3.
+<ItemCard rarity="rare" base="Gold Amulet" ilvl={75} implicit={["13% increased Rarity of Items found"]} mods={[
+ { t: "+3 to Level of all Melee Skills", k: "suffix", range: "(3)" },
+ { t: "38% increased Critical Hit Chance", k: "suffix", range: "(35–40)" },
+ { t: "Greater Forgemark", k: "marked" },
+ { t: "Greater Forgemark", k: "marked" },
+ { t: "Greater Forgemark", k: "marked" },
+]} note="two prefixes and one suffix marked" />
+</Step>
+<Step title="Add maximum quality" icon="essence-of-the-breach">
+Switch on <Currency slug="omen-of-sinistral-crystallisation" />, then use <Currency slug="essence-of-the-breach" />. It swaps one marked prefix for **+20% to Maximum Quality**. Without the omen it can remove a suffix instead.
+</Step>
+<Step title="Desecrate before you reforge" icon="ancient-collarbone">
+Desecrate the open prefix and reveal at the Well of Souls, with <Currency slug="omen-of-abyssal-echoes" /> active for one reroll of the options. Take **Spirit** if it shows. If not, take a mod you hate, such as Spell Damage or Accuracy: while it is on the amulet, the Greater Forgemark cannot roll it.
+</Step>
+<Step title="Reforge" icon="fracturing-orb">
+Reforge at the bench. Each mark becomes a random fractured mod. An item can be reforged only once.
+<ItemCard rarity="rare" base="Gold Amulet" ilvl={75} implicit={["13% increased Rarity of Items found"]} mods={[
+ { t: "+3 to Level of all Melee Skills", k: "suffix", range: "(3)" },
+ { t: "38% increased Critical Hit Chance", k: "suffix", range: "(35–40)" },
+ { t: "+17% to Lightning Resistance", k: "fractured" },
+ { t: "+75 to maximum Energy Shield", k: "fractured" },
+ { t: "+20% to Maximum Quality", k: "fractured" },
+ { t: "+46 to Spirit", k: "desecrated", range: "(43–46)", tier: 2 },
+]} note="Spirit landed on the first reveal" />
+</Step>
+<Step title="Missed Spirit? Reroll the prefix" icon="chaos">
+Switch on <Currency slug="omen-of-sinistral-erasure" /> and use a <Currency slug="chaos" />. The other prefixes are fractured, so it can only remove the desecrated one. Then desecrate again. Repeat until Spirit lands.
+<Branch when="You reveal global Armour, Evasion and Energy Shield">don't keep it. Reroll it the same way.</Branch>
+<Branch when="You want to use an Omen of Light or an essence">the omen costs about 14 Divines against about 5 for Sinistral Erasure. An essence or alloy does not work, because the amulet already has its crafted mod.</Branch>
+<Branch when="You think about Omen of Whittling">it removes the lowest-level mod, which may not be the desecrated one. Only use it when no other unfractured mod is lower.</Branch>
+</Step>
+<Step title="Turn +3 into +4" icon="reaver-catalyst">
+Apply Reaver Catalysts to **34% quality**. Finish with a <Currency slug="divine" /> if Spirit or another roll is low, and <Currency slug="omen-of-the-blessed" /> with a Divine Orb to reroll only the implicit.
+</Step>
+</CraftFlow>
 
 ## Premium route: fracture the skill level
 

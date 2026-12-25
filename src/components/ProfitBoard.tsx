@@ -10,7 +10,7 @@ export default function ProfitBoard({ rows }: { rows: ProfitRow[] }) {
   const unit = useUnit();
   useEffect(() => { loadPrices().then(setLive); }, []);
   const rates = live ?? { exPerDiv: 312, chaosPerDiv: 24.5 };
-  const money = (d: number) => (d < 0 ? "-" : "") + formatPrice(Math.abs(d), rates, unit);
+  const money = (d: number) => (Math.abs(d) < 0.005 ? "0" : (d < 0 ? "-" : "") + formatPrice(Math.abs(d), rates, unit));
   const list = rows
     .map((r) => { const cost = craftCost(r.profit, live?.divine); const [lo, hi] = r.profit.sell; return { ...r, cost, v: verdict(cost, r.profit.sell), ret: (lo - cost) / cost, lo, hi }; })
     .sort((a, b) => a.v.rank - b.v.rank || b.ret - a.ret);

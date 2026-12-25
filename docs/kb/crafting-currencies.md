@@ -49,5 +49,5 @@ Also confirmed by Akshay: one reforge per item; the item must not be corrupted o
 Astrid's Creativity is a Warping rune: an extra crafted mod in an Augment Socket, replaceable. Katla's Gloom, Kolr's Hunt, Uhtred's Sidereus, Vorana's Carnage, Thrud's Might and Medved's Tending unlock extra mod pools. See `warping-runes.md`.
 
 ## Reforging and fractured items (2026-12-25)
-- A fractured item can't be reforged (the project owner tried in game). poe2db: Fracturing Orb "Cannot be used on Fractured items". So an orb and a bench reforge never go on the same item in that order or the reverse. Essence of the Breach also counts as a fracture.
+- A fractured item can't be reforged (the project owner tried in game). Unresolved: whether this also applies when the marks were placed before the fracture, as two videos show. poe2db: Fracturing Orb "Cannot be used on Fractured items". A Fracturing Orb can't go on an already reforged (fractured) item. Essence of the Breach also counts as a fracture.
 - Videos that show it anyway: XTheFarmerX nMAnCiIoKEo (+2 Projectile gloves), Diztoh iCCO2VUEHgQ (Breach then reforge).

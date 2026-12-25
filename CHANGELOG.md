@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.48.2 (2026-12-25)
+- +2 Projectile gloves rewritten around the route that needs no reforge, with example rolls and average cost against asking price.
+- The cheaper +4 melee amulet route is back, marked unresolved.
+
 ## 0.48.1 (2026-12-25)
 - A fractured item can't be reforged: the +2 Projectile gloves guide is off the profit table and marked as not working, and the cheaper +4 melee amulet route is withdrawn.
 
