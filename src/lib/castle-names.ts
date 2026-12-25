@@ -1,7 +1,6 @@
 import names from "../data/castle-names.json";
 
-// The names were all confirmed in the trade league. SSF has its own map, so they are not used there.
+// Confirmed in the trade league. SSF uses the same names (Akshay, 2026-12-25) and they are matched by castle number;
+// the SSF map places and links those numbers differently, and no SSF name has been checked in game yet.
 const NAMES = names as Record<string, string>;
-let on = true;
-export const useNames = (trade: boolean) => { on = trade; };
-export const nameOf = (i: number): string | undefined => (on ? NAMES[String(i)] : undefined);
+export const nameOf = (i: number): string | undefined => NAMES[String(i)];

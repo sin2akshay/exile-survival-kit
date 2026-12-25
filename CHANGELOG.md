@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.52.1 (2026-12-25)
+- Castles: the SSF view shows the trade castle names, matched by castle number.
+
 ## 0.52.0 (2026-12-25)
 - Castles: Trade / SSF switch. SSF has its own castle war and map, snapshotted alongside trade.
 

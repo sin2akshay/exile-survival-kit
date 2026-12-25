@@ -2,7 +2,7 @@ import { useEffect, useErrorBoundary, useLayoutEffect, useMemo, useRef, useState
 import CastleBoard from "./CastleBoard";
 import CastleHero from "./CastleHero";
 import CastleBriefing from "./CastleBriefing";
-import { nameOf as nm, useNames } from "../lib/castle-names";
+import { nameOf as nm } from "../lib/castle-names";
 import { COL, FACTIONS, ago, countCastles, blocks, chokepoints, exposed, garrison, graph, holder, holders, hoursSince, momentum, power, softness, strikeTargets, type Castle, type Faction, type Hist } from "../lib/castles";
 
 // Where the Castle snapshot workflow publishes (see .github/workflows/castles.yml). The sample is the fallback until it has run.
@@ -71,7 +71,6 @@ function CastleView({ base, art, guide }: Props) {
   const [failed, setFailed] = useState(false);
   // /castles/?league=ssf shows the SSF war. The server-drawn page only says "Loading", so reading the address here is safe.
   const [ssf] = useState(() => typeof location !== "undefined" && new URLSearchParams(location.search).get("league") === "ssf");
-  useNames(!ssf);
   const [tries, setTries] = useState(0);
   const [ov, setOv] = useState<Record<OvKey, boolean>>({ strength: false, front: true, fresh: false, attack: false });
   const [me, setMe] = useState<Faction | null>(null);
@@ -352,7 +351,7 @@ function CastleView({ base, art, guide }: Props) {
           </div>
           <div class="cm-meta">{cs.length} castles · {attacked.length} under attack · {live ? `updated ${updMin} min ago` : saved ? <>saved copy, {updMin} min old · <button class="lnk" onClick={() => setTries(tries + 1)}>retry</button></> : "sample snapshot"}</div>
         </div>
-        {ssf && <p class="cm-ssf">SSF has its own castle war on its own map. Castle names are only confirmed in trade, so castles show numbers here, and power is estimated from trade-league readings.</p>}
+        {ssf && <p class="cm-ssf">SSF has its own castle war on its own map. Castle names are the trade ones, matched by castle number and not yet checked in SSF. Power is estimated from trade-league readings.</p>}
         <div class="cm-map gframe" onMouseLeave={hoverOff}>
           {notes.length > 0 && <p class="cm-note" role="status">{notes.join(" · ")}</p>}
           <svg ref={svgRef} viewBox={narrow ? `${(W - H) / 2} 0 ${H} ${H}` : `0 0 ${W} ${H}`} role="img" aria-label="Map of the castles, coloured by faction"
