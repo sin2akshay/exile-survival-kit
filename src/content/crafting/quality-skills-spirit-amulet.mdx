@@ -1,0 +1,119 @@
+---
+title: "+3 Spirit amulet with +5% quality of all skills"
+summary: "A +3 Projectile Skills amulet with Spirit and the desecrated +5% to Quality of all Skills. Not tried in game yet. About 37 to 58 Divines plus the base."
+group: item
+slot: jewellery
+budget: endgame
+difficulty: advanced
+itemTypes: [Amulet]
+icon: omen-of-the-blackblooded
+validFor: "1.0"
+checked: 2026-12-25
+confidence: draft
+sources:
+  - { title: "poe2db: Amulet modifiers", url: "https://poe2db.tw/us/Amulets", note: "checked: +(3–5)% to Quality of all Skills is a Kurgal desecrated suffix" }
+  - { title: "poe2db: Omen of the Blackblooded", url: "https://poe2db.tw/us/Omen_of_the_Blackblooded", note: "checked" }
+  - { title: "poe2wiki: Desecrated modifier", url: "https://www.poe2wiki.net/wiki/Desecrated_modifier", note: "checked: one desecrated mod per item" }
+  - { title: "poe2wiki: Sanctified", url: "https://www.poe2wiki.net/wiki/Sanctified", note: "checked: 0.78x to 1.22x per mod, rounded up" }
+  - { title: "poe2db: Paragon", url: "https://poe2db.tw/us/Paragon", note: "checked: +5% to Quality of all Skills, +5 to all Attributes" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+import ItemCard from "../../components/ItemCard.astro";
+
+**Target:** +3 to Level of all Projectile Skills, Spirit and **+5% to Quality of all Skills**, with two other prefixes and one other suffix of your choice.
+
+**Cost:** about 37 to 58 Divines plus the base, at 25 December 2026 prices, including about 9 Divines for the Paragon anoint.
+
+<Callout kind="warn" title="Not tried in game yet">
+The steps and costs come from the currency and modifier data. Price the base before you buy any currency.
+</Callout>
+
+<Callout kind="note" title="Only one desecrated mod">
+An item holds one desecrated mod. Quality of all Skills is desecrated, so **Spirit has to come from Chaos Orbs**, not from desecration.
+</Callout>
+
+## Pick the base
+An amulet with a **fractured** +3 to Level of all Projectile Skills, item level 75 or higher. A Gold Amulet adds Rarity through its implicit.
+
+The fracture matters: it lets you remove a missed desecration without any risk to the +3. If you can find a base that already has Spirit and no other suffix, buy it and start at step 3.
+
+## The craft
+<CraftFlow>
+<Step title="Clear the base" icon="annul">
+Use <Currency slug="annul" /> until only the fractured +3 and one other mod are left.
+</Step>
+<Step title="Roll Spirit" icon="chaos">
+Use <Currency slug="chaos" /> until Spirit appears. Budget about 400 for the top tier.
+<ItemCard rarity="rare" base="Gold Amulet" ilvl={81} implicit={["15% increased Rarity of Items found"]} mods={[
+ { t: "+3 to Level of all Projectile Skills", k: "fractured", range: "(3)" },
+ { t: "+48 to Spirit", k: "prefix", range: "(47–50)", tier: 1 },
+]} note="only these two: +3 is the one suffix" />
+</Step>
+<Step title="Fill the two prefixes" icon="omen-of-catalysing-exaltation">
+Do this once per prefix:
+
+1. Add catalyst quality: <Currency slug="flesh-catalyst" /> for Life, <Currency slug="carapace-catalyst" /> for Armour (it also favours Evasion and Energy Shield).
+2. Switch on <Currency slug="omen-of-catalysing-exaltation" /> and <Currency slug="omen-of-sinistral-exaltation" />.
+3. Use one <Currency slug="exalted" />.
+
+The Exalt uses up all the quality, so add catalysts again before the second one.
+<ItemCard rarity="rare" base="Gold Amulet" ilvl={81} implicit={["15% increased Rarity of Items found"]} mods={[
+ { t: "+3 to Level of all Projectile Skills", k: "fractured", range: "(3)" },
+ { t: "+48 to Spirit", k: "prefix", range: "(47–50)", tier: 1 },
+ { t: "7% increased maximum Life", k: "prefix", range: "(7–8)" },
+ { t: "37% increased Armour", k: "prefix", range: "(33–38)" },
+]} note="all three prefixes filled, two suffixes open" />
+</Step>
+<Step title="Desecrate for quality" icon="preserved-collarbone">
+Switch on <Currency slug="omen-of-the-blackblooded" /> (guarantees a Kurgal option) and <Currency slug="omen-of-dextral-necromancy" /> (forces a suffix), then use a <Currency slug="preserved-collarbone" />. At the Well of Souls, have <Currency slug="omen-of-abyssal-echoes" /> active for one reroll of the options.
+<ItemCard rarity="rare" base="Gold Amulet" ilvl={81} implicit={["15% increased Rarity of Items found"]} mods={[
+ { t: "+3 to Level of all Projectile Skills", k: "fractured", range: "(3)" },
+ { t: "+4% to Quality of all Skills", k: "desecrated", range: "(3–5)" },
+ { t: "+48 to Spirit", k: "prefix", range: "(47–50)", tier: 1 },
+ { t: "7% increased maximum Life", k: "prefix", range: "(7–8)" },
+ { t: "37% increased Armour", k: "prefix", range: "(33–38)" },
+]} note="quality landed, one suffix still open" />
+<Branch when="No Quality of all Skills">switch on <Currency slug="omen-of-dextral-annulment" /> and use an <Currency slug="annul" />. The only suffix it can remove is the desecrated one, because +3 is fractured. Then desecrate again. A miss costs about 5 Divines.</Branch>
+</Step>
+<Step title="Slam the last suffix" icon="exalted">
+Pick one target and add its quality: <Currency slug="adaptive-catalyst" /> for Attributes, or <Currency slug="xophs-catalyst" />, <Currency slug="tuls-catalyst" /> or <Currency slug="eshs-catalyst" /> for all Elemental Resistances (use the cheapest). Switch on <Currency slug="omen-of-catalysing-exaltation" /> and use one <Currency slug="exalted" />. The prefixes are full, so it adds a suffix.
+</Step>
+<Step title="Finish" icon="divine">
+Use <Currency slug="divine" /> until Quality shows **5%** (it rolls 3 to 5). Each one also rerolls your other mods, apart from the fractured one. Put <Currency slug="flesh-catalyst" /> quality back on to raise the Life roll.
+<ItemCard rarity="rare" base="Gold Amulet" ilvl={81} implicit={["15% increased Rarity of Items found"]} mods={[
+ { t: "+3 to Level of all Projectile Skills", k: "fractured", range: "(3)" },
+ { t: "+5% to Quality of all Skills", k: "desecrated", range: "(3–5)" },
+ { t: "+14% to all Elemental Resistances", k: "suffix", range: "(12–14)" },
+ { t: "+50 to Spirit", k: "prefix", range: "(47–50)", tier: 1 },
+ { t: "7% increased maximum Life", k: "prefix", range: "(7–8)" },
+ { t: "37% increased Armour", k: "prefix", range: "(33–38)" },
+]} note="the finished amulet" />
+</Step>
+</CraftFlow>
+
+## Optional extras
+**Paragon anoint:** another +5% to Quality of all Skills and +5 to all Attributes, from <Currency slug="potent-liquid-ferocity" price />, <Currency slug="concentrated-liquid-isolation" price /> and <Currency slug="liquid-despair" price />.
+
+**Sanctify:** <Currency slug="omen-of-sanctification" /> with a <Currency slug="divine" /> multiplies each mod by 0.78 to 1.22, rounded up, and locks the item. A 5% Quality roll becomes 6% or more about half the time. Spirit and your other mods can go down.
+
+## Where the money goes
+| Part | About |
+|---|---|
+| Chaos Orbs for Spirit | 16 Divines |
+| Desecrating until Quality lands | 8 to 29 Divines |
+| Catalysts, Exalts and Divines | 4 Divines |
+| Paragon anoint | 9 Divines |
+
+The quality step is luck: one of eight Kurgal suffixes is the one you want, and the omen only promises one Kurgal option among the three.
+
+## Cheaper alternative: skip the desecrated quality
+[Spirit cycling on +3 level amulets](../amulet-spirit-cycling-profit/) gets +3 and Spirit by desecration instead. With the Paragon anoint it gives one +5% to Quality of all Skills, for about 44 Divines with the base. It cannot also take the desecrated quality mod.
+
+## References
+- poe2db: [Amulet modifiers](https://poe2db.tw/us/Amulets), [Omen of the Blackblooded](https://poe2db.tw/us/Omen_of_the_Blackblooded), [Omen of Catalysing Exaltation](https://poe2db.tw/us/Omen_of_Catalysing_Exaltation), [Paragon](https://poe2db.tw/us/Paragon).
+- poe2wiki: [Desecrated modifier](https://www.poe2wiki.net/wiki/Desecrated_modifier), [Sanctified](https://www.poe2wiki.net/wiki/Sanctified).
+- Steps 1 to 6 are our own route and have not been tested in game. The 400 Chaos figure comes from nightbreakpoe, [+4 Melee skills amulets](https://youtu.be/v3XNbKY28U4), 7:25 to 9:10, on a different base. The quality desecration range assumes each Kurgal option is equally likely.

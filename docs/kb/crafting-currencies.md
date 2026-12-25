@@ -52,3 +52,9 @@ Astrid's Creativity is a Warping rune: an extra crafted mod in an Augment Socket
 - A fractured item can't be reforged (the project owner tried in game). Unresolved: whether this also applies when the marks were placed before the fracture, as two videos show. poe2db: Fracturing Orb "Cannot be used on Fractured items". A Fracturing Orb can't go on an already reforged (fractured) item. Essence of the Breach also counts as a fracture.
 - Videos that show it anyway: XTheFarmerX nMAnCiIoKEo (+2 Projectile gloves), Diztoh iCCO2VUEHgQ (Breach then reforge).
 - Rule from the project owner (2026-12-25): once the bench reveals marks they are fractured mods, so no Fracturing Orb after that. Order: mark, fracture, reforge.
+
+## Quality of all Skills and one desecrated mod (2026-12-25)
+- "+(3-5)% to Quality of all Skills" is a Kurgal desecrated suffix on amulets (poe2db Amulets). Kurgal has 8 amulet suffixes.
+- An item holds one desecrated mod (poe2wiki Desecrated modifier; Omen of Putrefaction is the exception).
+- Omen of the Blackblooded guarantees one Kurgal option. Omen of Catalysing Exaltation makes the next Exalt use up catalyst quality to favour that mod type (poe2db).
+- Sanctify multiplies each mod by 0.78x to 1.22x and rounds up (poe2wiki Sanctified).

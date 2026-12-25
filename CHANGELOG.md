@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.49.0 (2026-12-25)
+- New crafting guide: +3 Projectile amulet with Spirit and the desecrated +5% Quality of all Skills, with the Paragon anoint and sanctify options. Marked draft, not tried in game.
+- Catalyst, Liquid Despair and Liquid Ferocity icons added.
+
 ## 0.48.4 (2026-12-25)
 - +2 Projectile gloves (budget): sale price now 60 to 98 Divines, from current trade listings and the video's sale. Two good prefixes are enough.
 
