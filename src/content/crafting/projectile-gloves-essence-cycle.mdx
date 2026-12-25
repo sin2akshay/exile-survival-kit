@@ -1,6 +1,6 @@
 ---
 title: "+2 Projectile gloves by essence cycling"
-summary: "Fracture three mods, then desecrate and cycle the last suffix until +2 Projectile Skills lands. About 26 Divines on average for gloves listed near 100."
+summary: "The video route does not work, because fractured gloves can't be reforged. What is left is an untested cycle on two reforged suffixes, with no known cost."
 group: item
 slot: gloves-boots
 budget: endgame
@@ -10,15 +10,6 @@ icon: preserved-rib
 validFor: "1.0"
 checked: 2026-12-25
 confidence: draft
-profit:
-  fixed: 10
-  inputs:
-    - { slug: omen-of-dextral-necromancy, qty: 55, fallback: 0.215 }
-    - { slug: preserved-rib, qty: 55, fallback: 0.026 }
-    - { slug: perfect-essence-of-opulence, qty: 55, fallback: 0.049 }
-  sell: [98, 98]
-  note: "About 55 cycles to hit +2 Projectile, after 10 Divines spent getting the gloves ready. One pair sold at 98."
-  seen: 2026-12-23
 sources:
   - { title: "XTheFarmerX: The Two BEST Ways To Craft +2 Proj Gloves (YouTube)", url: "https://youtu.be/nMAnCiIoKEo" }
   - { title: "poe2db: Perfect Essence of Opulence", url: "https://poe2db.tw/us/Perfect_Essence_of_Opulence", note: "checked: removes a random modifier, adds a gold quantity suffix on gloves" }
@@ -32,46 +23,30 @@ import Branch from "../../components/Branch.astro";
 
 **Target:** gloves with **+2 to Level of all Projectile Skills** and three damage prefixes (flat damage, projectile damage or projectile speed).
 
-**Check first:** price the finished gloves on trade. Without +2 Projectile they are worth only about 3 to 5 Divines, so the whole profit sits in the last step.
-
-<Callout kind="warn" title="Test the bench on a cheap pair">
-This route uses a Fracturing Orb and a bench reforge on the same gloves. Try it on a cheap marked pair first, so a refused reforge costs little.
+<Callout kind="warn" title="No known profit: do not buy materials for this yet">
+The video marks two suffixes, uses a Fracturing Orb, then reforges. The reforge is refused, because a fractured item can't be reforged (checked in game). The other order fails too: a Fracturing Orb can't be used on a fractured item. The cost and sale figures belonged to that route, so they are gone from the profit table.
 </Callout>
 
-## The craft
+## What could still work (untested)
+The cycle itself only needs **two fractured suffixes**, which two marks and one reforge give without a Fracturing Orb. The prefixes then stay unlocked, so they are much harder to finish and the cost is unknown.
+
 <CraftFlow>
-<Step title="Socket the rune, then get one good prefix and one suffix" icon="transmute">
-Socket Kolr's Hunt, which lets the projectile mods roll on gloves and cannot be removed. On a magic pair, roll until a top flat damage, projectile speed or projectile damage prefix lands, with any good suffix (resistance or Rarity).
+<Step title="Get three good prefixes" icon="chaos">
+Socket Kolr's Hunt, which lets the projectile mods roll on gloves and cannot be removed. Build a Rare with three good damage prefixes. Price this before you go on.
 </Step>
-<Step title="Fill the suffixes" icon="essence-of-the-infinite">
-Use an <Currency slug="essence-of-the-infinite" /> to make the pair Rare. Add the third suffix with <Currency slug="omen-of-dextral-exaltation" /> and a <Currency slug="greater-exalted-orb" />.
-</Step>
-<Step title="Mark the two dead suffixes" icon="fracturing-orb">
-Put an Incurable Hide on each of the two useless suffixes. Keep the good resistance or Rarity suffix unmarked. Even out resistance rolls with flux now.
-</Step>
-<Step title="Fracture, then reforge" icon="fracturing-orb">
-Use a <Currency slug="fracturing-orb" />. The **prefix** is the best hit. Then reforge at the bench so the two marks become two more fractured suffixes. You now have one fractured prefix and two fractured suffixes.
-<Branch when="The good suffix fractured instead">desecrate a suffix, then reforge. The prefixes are harder to finish but the craft still works.</Branch>
-<Branch when="A mark fractured">the gloves are worth little. Sell them and start another pair.</Branch>
-</Step>
-<Step title="Finish the prefixes" icon="chaos">
-Spam <Currency slug="chaos" /> for a good second prefix and slam an <Currency slug="exalted" /> for the third. Tier 2 or 3 is enough.
+<Step title="Mark two suffixes and reforge" icon="fracturing-orb">
+Put an Incurable Hide on two suffixes, then reforge once at the bench. Both become random fractured suffixes. Do not use a Fracturing Orb at any point.
 </Step>
 <Step title="Fill the last suffix" icon="exalted">
-All three suffixes must be filled before you cycle. If the third one is empty, fill it with any mod using an <Currency slug="exalted" />.
+All three suffixes must be filled before you cycle.
 </Step>
 <Step title="Cycle for +2 Projectile" icon="preserved-rib">
-1. Switch on <Currency slug="omen-of-dextral-necromancy" />, apply a <Currency slug="preserved-rib" /> and reveal. The open suffix becomes a Desecrated mod.
+1. Switch on <Currency slug="omen-of-dextral-necromancy" />, apply a <Currency slug="preserved-rib" /> and reveal.
 2. No +2 Projectile? Use a <Currency slug="perfect-essence-of-opulence" /> (or the cheapest suffix Perfect Essence or Alloy for gloves). It can only replace the unfractured suffix.
-3. Desecrate again. Repeat until +2 Projectile Skills shows.
+3. Desecrate again. Expect about **1 in 55** per desecration.
 </Step>
 </CraftFlow>
 
-## Odds and cost
-- Expect about **1 in 55** per desecration.
-- One cycle is one omen, one Rib and one Essence. The panel at the top prices 55 cycles at live rates.
-- Before each new batch, compare the cost left with what the gloves would sell for. Buy the gloves instead if that is cheaper.
-
 ## References
-- XTheFarmerX, [The Two BEST Ways To Craft +2 Proj Gloves](https://youtu.be/nMAnCiIoKEo): budget route 9:04 onwards, cycle 14:35 to 17:31, odds and cost 18:30 to 20:01.
-- The reforge after a Fracturing Orb is as shown in the video and has not been tried by us.
+- XTheFarmerX, [The Two BEST Ways To Craft +2 Proj Gloves](https://youtu.be/nMAnCiIoKEo): budget route 9:04 onwards, cycle 14:35 to 17:31, odds 18:30 to 20:01.
+- poe2db, [Fracturing Orb](https://poe2db.tw/us/Fracturing_Orb): cannot be used on Fractured items.

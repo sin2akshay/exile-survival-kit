@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.48.1 (2026-12-25)
+- A fractured item can't be reforged: the +2 Projectile gloves guide is off the profit table and marked as not working, and the cheaper +4 melee amulet route is withdrawn.
+
 ## 0.48.0 (2026-12-25)
 - Four profit crafts found through poebuilds.cc: batch body armours, finishing a bought great sword, Bloodmark Darkness amulets, and two-socket gems with +1 level. All are marked draft and judged on asking prices.
 - New icons: Greater Essence of Haste, uncut skill gems, Bloodvial of Sevira and Incurable Hide.
