@@ -1,0 +1,66 @@
+---
+title: "Bloodmark amulets: hit a rare mod and sell it"
+summary: "Apply a Bloodvial of Sevira to a stack of cheap Magic amulets and reforge until the chaos Darkness mod lands. A gamble: three hits in 88 tries paid well, one hit would not."
+group: item
+slot: jewellery
+budget: budget
+difficulty: beginner
+itemTypes: [Amulet]
+icon: omen-of-abyssal-echoes
+validFor: "1.0"
+checked: 2026-12-25
+confidence: draft
+profit:
+  inputs:
+    - { slug: bloodvial-of-sevira, qty: 88, fallback: 0.366 }
+  sell: [28, 84]
+  per: "88 amulets (1 to 3 hits)"
+  note: "Amulet bases and gold are extra. The low figure is one hit, the high one three. Asking prices."
+  seen: 2026-12-24
+sources:
+  - { title: "SnooBAE85: Lots of Currency to be Made with Bloodvials Crafting (YouTube)", url: "https://youtu.be/HfnC7Rz8-jw", note: "24 Dec 2026" }
+  - { title: "poe2db: Amulet modifiers (Bloodmarks)", url: "https://poe2db.tw/us/Amulets", note: "checked 2026-12-25: Gain 1 Darkness on Hit with Chaos Skills, from Bloodvial of Sevira, mod level 65" }
+  - { title: "poebuilds.cc: PoE 2 crafting guides", url: "https://www.poebuilds.cc/poe2/crafting", note: "where this video was found" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+
+**Target:** a Magic amulet with **Gain 1 Darkness on Hit with Chaos Skills**, which chaos builds pay about 30 Divines for.
+
+<Callout kind="warn" title="Check the price first">
+The creator says margins drop fast once people copy this. Search the mod on the trade site before you buy a single vial.
+</Callout>
+
+**Use the Bloodvial of Sevira.** The cheaper Bloodvial of Rithva is also for amulets but cannot roll this mod. The creator lost about 50 Divines learning that.
+
+<Callout kind="note" title="Test one amulet first">
+The video reforges Magic amulets. Some guides say the bench only takes Rare items, so try a single one before you buy a stack.
+</Callout>
+
+<CraftFlow>
+<Step title="Buy Magic gold amulets" icon="scroll-of-wisdom">
+Item level **65 or higher**, with one suffix you don't care about. Keep them Magic: buyers pay more because they can still shape the item.
+</Step>
+<Step title="Apply the vial" icon="scroll-of-wisdom">
+Use a Bloodvial of Sevira and pick the suffix to replace.
+</Step>
+<Step title="Reforge" icon="scroll-of-wisdom">
+Reforge at the Reforging Bench to reveal the Bloodmark. It arrives fractured, so later crafting can't remove it.
+<Branch when="You hit Darkness">stop and list it.</Branch>
+<Branch when="You miss">keep it for recycling.</Branch>
+</Step>
+<Step title="Recycle the misses" icon="scroll-of-wisdom">
+Put three dead amulets into one at the bench and try again with the result. It saves buying new bases and the gold that goes with them.
+</Step>
+</CraftFlow>
+
+## The run in the video
+- 60 amulets, recycled into 88 tries, gave **3 hits**.
+- Listings for the mod started at 28 Divines when he checked. He had not sold all of his.
+- Daggers have a matching chaos suffix, and belts have far bigger prizes, but he only showed the amulet run.
+
+## References
+- SnooBAE85, [Lots of Currency to be Made with Bloodvials Crafting](https://youtu.be/HfnC7Rz8-jw): which vial, the run and the recycling.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.48.0 (2026-12-25)
+- Four profit crafts found through poebuilds.cc: batch body armours, finishing a bought great sword, Bloodmark Darkness amulets, and two-socket gems with +1 level. All are marked draft and judged on asking prices.
+- New icons: Greater Essence of Haste, uncut skill gems, Bloodvial of Sevira and Incurable Hide.
+
 ## 0.47.2 (2026-12-25)
 - Fixed item names copied from video captions: Astrid's Creativity (was "Astri's") and Bloodvial of Komaki (was "Blood Vial of Kamaki"). A new spelling check compares typed item names with the game's names.
 

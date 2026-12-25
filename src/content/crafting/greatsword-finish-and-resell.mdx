@@ -1,0 +1,64 @@
+---
+title: "Finish a bought great sword and resell"
+summary: "Buy a Magic great sword that already has the two expensive mods, finish it with an Essence, Exalts and a Jawbone. About 85 Divines in, one reported sale at 120."
+group: item
+slot: weapon
+budget: endgame
+difficulty: intermediate
+itemTypes: [Two-hand sword]
+icon: ancient-jawbone
+validFor: "1.0"
+checked: 2026-12-25
+confidence: draft
+profit:
+  fixed: 68.5
+  inputs:
+    - { slug: ancient-jawbone, qty: 1, fallback: 5.62 }
+    - { slug: sovereign-iron, qty: 1, fallback: 4.68 }
+    - { slug: perfect-exalted-orb, qty: 2, fallback: 2.15 }
+  sell: [120, 200]
+  per: "sword"
+  note: "120 is a sale the creator reports; 200 is a price check. Assumes a base bought at 68."
+  seen: 2026-12-20
+sources:
+  - { title: "StarGazr44: Sword Crafting Guide, craft for 90 Divines (YouTube)", url: "https://youtu.be/bzDUm-TC8bU" }
+  - { title: "poebuilds.cc: PoE 2 crafting guides", url: "https://www.poebuilds.cc/poe2/crafting", note: "where this video was found" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+
+**Target:** a great sword with physical damage, +skill levels, attack speed and critical damage.
+
+<Callout kind="warn" title="The base decides everything">
+The money is in the Magic base: a high +level roll and **Tier 2 or better** percent physical damage (about 68 Divines). With a lower physical tier the creator says you just lose the money. Check what finished swords sell for before you buy.
+</Callout>
+
+<CraftFlow>
+<Step title="Buy the base" icon="divine">
+A Magic great sword with the +level roll (the video says +4) and Tier 2 physical damage.
+</Step>
+<Step title="Add attack speed" icon="greater-essence-of-haste">
+Use a <Currency slug="greater-essence-of-haste" />. The sword turns Rare with attack speed, which great swords are short of.
+</Step>
+<Step title="Fill the last suffix" icon="omen-of-dextral-exaltation">
+<Currency slug="omen-of-dextral-exaltation" /> with a <Currency slug="perfect-exalted-orb" />. A critical damage roll is the good result here.
+</Step>
+<Step title="Desecrate a prefix" icon="ancient-jawbone">
+With all suffixes full, an <Currency slug="ancient-jawbone" /> can only add a prefix. Reveal with <Currency slug="omen-of-abyssal-echoes" /> and take the best physical or damage roll.
+</Step>
+<Step title="Fill the last prefix" icon="perfect-exalted-orb">
+Use a second <Currency slug="perfect-exalted-orb" />.
+</Step>
+<Step title="Re-roll the weak prefix" icon="sovereign-iron">
+If one prefix is poor (he hit low lightning damage), mark it with <Currency slug="sovereign-iron" /> and reforge at the Reforging Bench. He got elemental damage, which Cyclone builds want. It can also come out worse, and the sword can't be reforged again.
+</Step>
+<Step title="Finish" icon="greater-iron-rune">
+Quality to 20%, add sockets and two <Currency slug="greater-iron-rune" />s, then price it.
+</Step>
+</CraftFlow>
+
+## References
+- StarGazr44, [Sword Crafting Guide: craft for 90 Divines, sell for 130+](https://youtu.be/bzDUm-TC8bU): one full craft with the base price, materials and final price check.

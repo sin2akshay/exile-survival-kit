@@ -39,3 +39,9 @@ Maxroll PoE2, YouTube creators, Reddit, and creator spreadsheets were not readab
 - Greater/Perfect orb minimum mod levels come from one source.
 - Mirror of Kalandra from Expedition is reported by players but not confirmed by any 1.0 source we read.
 - Whether Alchemy works on Magic items differs between sources.
+
+## poebuilds.cc crafting list (checked 2026-12-25)
+https://www.poebuilds.cc/poe2/crafting links 69 YouTube crafting guides for 1.0, sorted by item slot. It is blocked from the cloud; the built-in browser on Akshay's PC loads it. Read for profit crafts on 2026-12-25:
+- Used: WFF_LFMm-yg (batch body armours), bzDUm-TC8bU (finish a great sword), HfnC7Rz8-jw (Bloodmark amulets), 7UXU-WAddgg (two-socket gems).
+- Not used: zaOe0KiaHLM (footage and prices from before 1.0), TOIvwOOmsD8 (+4 Minion sceptre, captions too garbled for exact steps), qcHPlPUTYik (magic boot and belt flips, no costs totalled), dMXYtfgida8 (+3 amulet, no sale price; same method as the Spirit cycling guide), g79Xzq3wIgs (boot re-rolls with Forgemarks, no clear profit).
+- Not read: 1f372lsqgX0 (minion belts, captions would not download) and the build-gear videos without sale figures.

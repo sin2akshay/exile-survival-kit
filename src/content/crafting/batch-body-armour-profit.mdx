@@ -1,0 +1,68 @@
+---
+title: "Batch body armours for profit"
+summary: "Roll a stack-tab of cheap level 81 chests with Perfect orbs, throw away the dead ones early, and sell the rest. Three batches cost about 40 Divines and were valued near 80."
+group: item
+slot: body-armour
+budget: budget
+difficulty: beginner
+itemTypes: [Body armour]
+icon: perfect-orb-of-transmutation
+validFor: "1.0"
+checked: 2026-12-25
+confidence: draft
+profit:
+  fixed: 40
+  sell: [50, 80]
+  per: "three batches of 24 chests"
+  note: "The creator's totals at asking prices, not completed sales. One chest at about 40 carries much of it."
+  seen: 2026-12-19
+sources:
+  - { title: "Arnaut: Cheap Body Armours Craft for Beginners (YouTube)", url: "https://youtu.be/WFF_LFMm-yg", note: "prices dated 19 Dec 2026" }
+  - { title: "poebuilds.cc: PoE 2 crafting guides", url: "https://www.poebuilds.cc/poe2/crafting", note: "where this video was found" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+
+**Target:** a few chests with high defences and resistances, plus many cheap ones that sell for about a Divine.
+
+<Callout kind="note" title="It is a numbers game">
+About half the chests die at each early step. The creator does at least a full batch of 24, never a handful.
+</Callout>
+
+**Base:** a Normal chest at **item level 81**: Abyssal Cuirass (armour), Slipstrike Vest (evasion) or Vaal Regalia (Energy Shield). Item level 81 allows the top special mods and costs a third to a fifth of item level 82, which only adds the top resistance tier.
+
+**Keep:** flat defence, percent defence, or the two-stat defence roll. On armour a top-tier Life roll is also fine. **Bin:** Thorns, and Life on evasion or Energy Shield.
+
+<CraftFlow>
+<Step title="Perfect Transmutation on every chest" icon="perfect-orb-of-transmutation">
+Use a <Currency slug="perfect-orb-of-transmutation" />. It only rolls high-level mods.
+</Step>
+<Step title="Augment only the good ones" icon="perfect-orb-of-augmentation">
+If the first mod is a good prefix, use a <Currency slug="perfect-orb-of-augmentation" />. If it isn't, stop there and save the orb.
+</Step>
+<Step title="Make it Rare with a resistance" icon="greater-essence-of-insulation">
+A Greater Essence such as <Currency slug="greater-essence-of-insulation" /> turns it Rare and adds a resistance the chest doesn't have yet.
+</Step>
+<Step title="Add two mods at once" icon="omen-of-greater-exaltation">
+<Currency slug="omen-of-greater-exaltation" /> with a <Currency slug="greater-exalted-orb" />.
+<Branch when="It rolled Thorns or a bad Life prefix">set the chest aside. Only fix it if the rest is very good.</Branch>
+</Step>
+<Step title="Desecrate the last prefix" icon="preserved-rib">
+Use a <Currency slug="preserved-rib" /> and reveal at the Well of Souls. If you already have flat defence, take percent, and the other way round. If you have both, take the two-stat roll.
+<Branch when="One of the three prefixes is bad">fill all prefixes with an Exalted Orb, then use <Currency slug="omen-of-sinistral-necromancy" /> with the Rib. It removes one prefix at random, so you have a one in three chance of hitting the bad one.</Branch>
+</Step>
+<Step title="Runes, then price" icon="iron-rune">
+Socket <Currency slug="iron-rune" />s. Search by defence value and total elemental resistance, using the bottom of each tier. The trade site already counts 20% quality, so multiply an unqualitied chest by 1.2 and skip the quality currency on cheap ones. List a little under the others.
+</Step>
+</CraftFlow>
+
+## What it paid
+- About 15 Divines per batch of 24 at 19 December prices, bases included. The orbs have moved since, so price them before you start.
+- Across three batches he spent 30 to 40 Divines and expected about 80 back. His best single sale before the video was 60.
+- Evasion chests did worst in the video: most were worth 1 to 4 Divines.
+
+## References
+- Arnaut, [Cheap Body Armours Craft for Beginners](https://youtu.be/WFF_LFMm-yg): bases, orbs, Energy Shield batch, then armour and evasion, then totals.

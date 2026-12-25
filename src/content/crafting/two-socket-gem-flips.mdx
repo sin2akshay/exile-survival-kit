@@ -1,0 +1,58 @@
+---
+title: "Two-socket skill gems with +1 level"
+summary: "Vaal cheap low level gems at 20% quality, keep the ones that gain a level, raise those to level 20 and sell them at 21. Under 4 Divines a gem, listed at 5 to 18."
+group: general
+budget: budget
+difficulty: beginner
+itemTypes: [Gem]
+icon: uncut-skill-gem-20
+validFor: "1.0"
+checked: 2026-12-25
+confidence: draft
+profit:
+  fixed: 0.5
+  inputs:
+    - { slug: uncut-skill-gem-20, qty: 1, fallback: 3.34 }
+  sell: [5, 18]
+  per: "successful gem"
+  note: "The 0.5 covers failed attempts. Price your own gem first: many skills sell for less than they cost."
+  seen: 2026-12-22
+sources:
+  - { title: "Mattjestic: How To Craft 2 Socket Gems (YouTube)", url: "https://youtu.be/7UXU-WAddgg", note: "22 Dec 2026" }
+  - { title: "poebuilds.cc: PoE 2 crafting guides", url: "https://www.poebuilds.cc/poe2/crafting", note: "where this video was found" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+
+**Target:** a level 21, 20% quality gem with the normal two sockets. Some builds only need the level (triggered skills, curses, minion gems), so they buy these and skip the expensive extra sockets.
+
+<CraftFlow>
+<Step title="Pick a gem that sells" icon="divine">
+Search the trade site for the skill at level 21 and 20% quality. Go on only if it sells for well above an <Currency slug="uncut-skill-gem-20" price fallbackDivine={3.34} />. Curses and trigger skills are good places to look.
+</Step>
+<Step title="Cut a stack of low level gems" icon="uncut-skill-gem-17">
+Buy <Currency slug="uncut-skill-gem-17" />s, about an Exalted Orb each, and cut them into the skill. Any level works if it can make that skill. Never start with level 20 gems.
+</Step>
+<Step title="Quality to 20%" icon="gemcutters-prism">
+Use <Currency slug="gemcutters-prism" />s on each.
+</Step>
+<Step title="Vaal them all" icon="vaal">
+Use a <Currency slug="vaal" /> on each. Keep the ones that gained **+1 level** and bin the rest.
+</Step>
+<Step title="Raise the winners and list" icon="uncut-skill-gem-20">
+Use a level 20 uncut gem on each winner. It becomes level 21. Undercut the cheapest listing.
+</Step>
+</CraftFlow>
+
+<Callout kind="warn" title="Thin markets">
+Only a handful of each gem may be listed. A few extra sellers can drop the price below your cost, so make a few, sell them, then make more.
+</Callout>
+
+## What it paid
+The creator spent under 2 Divines on a stack of about 50 cheap gems, quality and Vaal Orbs, then about 2 to 3 per finished gem. He listed them at 5 to 18 Divines and put the batch at over 70.
+
+## References
+- Mattjestic, [How To Craft 2 Socket Gems](https://youtu.be/7UXU-WAddgg): ingredients, the batch, pricing and which gems to look for.
