@@ -65,3 +65,9 @@ Fracturing Orb (1 in 4 with four mods) or forge marks lock the costly roll, then
 
 ## Checked and rejected
 - **2026-12-25, fracture flip for a fractured +3 Projectile Gold Amulet (asks 65 to 70 Div).** The only unfractured +3 bases listed had six mods, at 12 to 14 Div (the 12 and 13 were Sanctified, so unusable). Orb at six mods, or two random Annuls then the orb, are both 1 in 6 overall (2/3 that +3 survives, then 1 in 4). About 100 Div per hit at a 14 Div base, so it needs misses to resell for more than about 7 Div. Reopen if four-mod bases appear at 10 Div or less.
+
+## Optimisation pass over the site guides (2026-12-25)
+- Abyssal Echoes (2.34) cost 35 to 40 Putrefaction attempts (0.06 each): skip on weak items.
+- +2 Projectile gloves by Putrefaction: **rejected**. Kolr's Hunt (0.36) on every base, +2 about 4.5% per pair (scaled from the video's 1 in 55), two good prefixes about 17% (model, marksman weights unpublished): about 1 in 128, or 60 Div a hit, corrupted. Chaos method is about 35.
+- +2 Projectile cycling: a suffix Alloy (Cyclonic, Swift ~.016) is cheaper than Perfect Essence of Opulence (.049); saves about 2 Div over 55 cycles.
+- +4 melee amulet cheaper route: the Erasure + Chaos reroll loop averages 40 to 70 Div.

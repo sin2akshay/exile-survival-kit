@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.51.0 (2026-12-25)
+- Budget boots: added a Putrefaction batch as a second method for 35% movement speed.
+- Batch body armours: added a Putrefaction second chance for dead chests.
+- Putrefaction gloves: when not to spend an Abyssal Echoes. Melee amulet: what the reroll loop costs.
+
 ## 0.50.0 (2026-12-25)
 - New crafting guide: +2 Projectile gloves (chaos spam), from SaVeQ's video. Chaos for +2 first, one reforge at the end. The other two glove guides are unchanged.
 - Crafting methods notes: added "Chaos for the key mod first, marks last".
