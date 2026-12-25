@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Tile from "../../components/Tile.astro";
+import ProfitBoard from "../../components/ProfitBoard.tsx";
 import { url, baseIconByName } from "../../lib/site";
 const all = (await getCollection("crafting")).sort((a, b) => a.data.title.localeCompare(b.data.title));
 // Item types shown as tiles. `icon` is a base name we already fetch art for, if any.
@@ -21,10 +22,16 @@ const forType = (name: string) => items.filter((e) => e.data.itemTypes.some((t) 
 const groups = GROUPS.map((g) => ({ ...g, types: g.types.map((t) => ({ ...t, art: baseIconByName(t.icon), list: forType(t.name) })) }));
 const techniques = all.filter((e) => e.data.group === "technique");
 const general = all.filter((e) => e.data.group === "general");
+const priced = all.flatMap((e) => (e.data.profit ? [{ title: e.data.title, href: url(`/crafting/${e.id}/`), profit: e.data.profit }] : []));
 ---
 <Base title="Crafting guides" nav="crafting">
   <h1>Crafting <span>guides</span></h1>
   <p class="lead">Step by step, with the orb to use at each step and what to do when a step goes wrong.</p>
+  <section class="csec" id="profit">
+    <h2>Which crafts make money</h2>
+    <p class="lead" style="font-size:1rem">Every craft with published cost and sale figures, best first. Guides not listed here have no sale figures yet, so treat them as gear for your own character.</p>
+    <ProfitBoard client:load rows={priced} />
+  </section>
   <div class="filters" role="group" aria-label="Filter guides by budget" id="bfilter">
     <span>Show</span>
     <button class="chip on" data-b="all" aria-pressed="true">All</button>

@@ -9,6 +9,9 @@ The home board and `/farming/` rank strategies by live prices (`src/lib/rank.ts`
 ## Stack
 Astro 7 (static) + MDX content + Preact islands + Pagefind. Prices load in the browser from [poe-market-helper](https://github.com/sin2akshay/poe-market-helper)'s Pages JSON (under /data/); if that fails the page shows the guide's own price or a dash.
 
+## Craft profit figures
+A crafting guide with published cost and sale figures declares `profit:` in its frontmatter (`fixed` Divines, `inputs` currencies repriced live, `sell` low and high, `per`, `note`, `seen`). `src/lib/profit.ts` gives the verdict: "Profit" only when the lowest sale clears the cost by 20%. These are shown on `/crafting/` and on the guide page.
+
 ## Writing a guide
 Add `src/content/farming/<slug>.mdx` or `src/content/crafting/<slug>.mdx`. The frontmatter is type-checked (see `src/content.config.ts`): sources are required, and `confidence` is `verified`, `consensus` or `draft`. Farming guides list what they can drop in `drops` (slug, group, `flag: chase` or `unconfirmed`, `priced`), which feeds the board, cards and the guide's price panel; `boons` lists permanent bonuses. In MDX use `<Currency slug="exalted" />`, `<CraftFlow>` with `<Step title icon>` and `<Branch>`, `<Callout>` and `<MasterGrid master lit={[[row,col],...]}>` (a master's 3 by 4 upgrade grid with picks marked). Write guides as direct steps, put credits and video timestamps under a `## References` heading at the bottom, and keep unverified flags short and neutral (style rules in `docs/kb/README.md`). Restate facts in your own words and cite sources; don't copy text.
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.47.0 (2026-12-25)
+- Crafting: new "Which crafts make money" table. Each craft with published figures shows cost, sale price, profit and a verdict, with currency costs repriced live. The same panel is on the craft's own page.
+- New guides: +2 Projectile gloves by essence cycling, and the Putrefaction glove batch (XTheFarmerX).
+- Spirit amulet cycling: at current omen prices the cycle costs far more than when the guide was written, so it no longer reads as a safe profit.
+
 ## 0.46.3 (2026-12-24)
 - Factions page: confirmed in game that you rebuild your buildings after betraying your faction.
 

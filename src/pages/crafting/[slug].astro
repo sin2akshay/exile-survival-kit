@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Tile from "../../components/Tile.astro";
+import ProfitBoard from "../../components/ProfitBoard.tsx";
 import { url, guideBaseIcon } from "../../lib/site";
 const baseIcon = guideBaseIcon(Astro.props.entry.id);
 export async function getStaticPaths() {
@@ -22,6 +23,7 @@ const conf = { verified: "Verified in game.", consensus: "Creator consensus. Not
     {d.itemTypes.length > 0 && <div><small>Items</small><b style="font-size:1.1rem">{d.itemTypes.join(", ")}</b></div>}
     <div><small>Checked</small><b>{d.validFor} · {d.checked.toISOString().slice(0, 10)}</b></div>
   </div>
+  {d.profit && <section><h2 class="s2">Cost against sale price</h2><ProfitBoard client:load rows={[{ title: d.title, profit: d.profit }]} /></section>}
   <div class="cols">
     <div class="prose"><Content /></div>
     <aside class="side">

@@ -259,3 +259,9 @@ dialog#spal::backdrop{background:#000a;backdrop-filter:blur(3px)}
 .valcell{white-space:nowrap}.valcell .val{display:block;font:700 1.25rem "Barlow Condensed";color:var(--amber);margin-bottom:.3rem}
 .cardval{color:var(--mute);font-size:.85rem}.cardval b{font:700 1.15rem "Barlow Condensed";color:var(--amber);margin-right:.2rem}
 @media(max-width:700px){tr.row td.valcell{text-align:right}.valcell .val{margin-bottom:.35rem}}
+.profit{margin:1rem 0}.profit-scroll{overflow-x:auto}.profit table{width:100%;border-collapse:collapse;min-width:34rem}
+.profit td small{display:block;color:var(--mute);font-size:.8rem;margin-top:.2rem;max-width:30rem}.profit td+td{white-space:nowrap}
+.verdict{display:inline-block;border:1px solid currentColor;border-radius:99px;padding:.1rem .6rem;font:600 .85rem "Barlow Condensed"}
+.verdict.good{color:var(--up)}.verdict.risky{color:var(--amber)}.verdict.bad{color:var(--dn)}
+@media(max-width:640px){.profit table,.profit tbody,.profit tr,.profit td{display:block;min-width:0}.profit thead{display:none}
+.profit tr{border-bottom:1px solid var(--line);padding:.6rem 0}.profit td{border:0;padding:.15rem 0}.profit td[data-l]::before{content:attr(data-l) ": ";color:var(--mute)}.profit td+td{white-space:normal}}

@@ -1,6 +1,6 @@
 ---
 title: "Spirit cycling on +3 level amulets"
-summary: "Put about 35 Divines into a +3 level amulet to sell it for about 30 to 50: fracture two prefixes with Auric Gold, then desecrate and cycle the last prefix until Spirit lands. Not for +4."
+summary: "A +3 level amulet with Spirit, sold for about 30 to 45 Divines. Check the live cost first, because the margin is thin: fracture two prefixes with Auric Gold, then desecrate and cycle the last prefix until Spirit lands. Not for +4."
 group: technique
 slot: jewellery
 budget: endgame
@@ -10,6 +10,16 @@ icon: gnawed-collarbone
 validFor: "1.0"
 checked: 2026-12-22
 confidence: draft
+profit:
+  fixed: 21.6
+  inputs:
+    - { slug: auric-gold, qty: 2, fallback: 2.07 }
+    - { slug: omen-of-sinistral-necromancy, qty: 22, fallback: 0.49 }
+    - { slug: preserved-collarbone, qty: 22, fallback: 0.24 }
+    - { slug: perfect-essence-of-enhancement, qty: 22, fallback: 0.088 }
+  sell: [30, 45]
+  note: "About 22 cycles to hit Spirit. The Sinistral Necromancy omen is most of the cost."
+  seen: 2026-12-22
 sources:
   - { title: "SaVeQ: PoE 2 1.0 Insane Amulet Crafting Tech That Made Me 400 Divines (YouTube)", url: "https://youtu.be/76zbAAsFcRI" }
   - { title: "XTheFarmerX: How To Craft Spirit +3 Amulets With The Double Fracture Essence Cycle Tech (YouTube)", url: "https://youtu.be/laE4-h21Fg4" }
@@ -26,7 +36,7 @@ import ItemCard from "../../components/ItemCard.astro";
 
 **Target:** a **+3 level** amulet (Projectile, Melee, Minion, Trap or Spell) with **45 or more Spirit**, two good suffixes and two fractured prefixes. The loop does not work for +4 amulets, because the alloy or essence you cycle with adds a crafted mod that blocks the +4 step.
 
-**Capital:** about 35 Divines per amulet on a gold base, less on a budget one. Expect roughly 10 Divines of cycling to land Spirit.
+**Capital:** about 35 Divines per amulet on a gold base, less on a budget one. The cycling cost moves with the omen price, so check the panel above before you start.
 
 **Why it pays:** Spirit is the prefix buyers want, and the Omen of Light you would normally need (17 Divines) is replaced by a cheap alloy cycle.
 
@@ -102,7 +112,7 @@ The Sinistral Necromancy omen is the only reason the desecration lands on a pref
 ## Odds and cost
 - Blocking Life and Armour leaves about 60,000 total prefix weight. The tier 1 and 2 Spirit mods weigh about 500 and 400, so roughly **1 in 60** per roll.
 - Each desecration shows several revealed options (about 11 possible mods, each around 1,000 weight) and you see up to three, so about **1 in 20 to 25** per reveal for tier 2 Spirit or better.
-- A cycle costs about half a Divine, so Spirit costs **about 10 Divines** on average.
+- A cycle costs one Sinistral Necromancy omen, one Collarbone and one Essence or Alloy. The panel at the top prices about 22 cycles at live rates. Stop if the total passes what the amulet sells for.
 - The first reveal can land Spirit quickly (one run took five tries), but streaks of misses happen.
 
 ## Pricing it

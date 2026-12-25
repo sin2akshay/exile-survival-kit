@@ -1,0 +1,60 @@
+---
+title: "Putrefaction glove batch"
+summary: "Desecrate a stack of good glove bases with Omen of Putrefaction, sell the few that hit. A cheap batch craft: most pairs are worthless, one or two pay for all."
+group: item
+slot: gloves-boots
+budget: budget
+difficulty: beginner
+itemTypes: [Gloves]
+icon: omen-of-putrefaction
+validFor: "1.0"
+checked: 2026-12-25
+confidence: draft
+profit:
+  fixed: 5
+  inputs:
+    - { slug: omen-of-putrefaction, qty: 64, fallback: 0.037 }
+    - { slug: preserved-rib, qty: 64, fallback: 0.026 }
+  sell: [30, 55]
+  per: "batch of 64 pairs"
+  note: "Depends on one or two big hits. The best pairs were listed at 45 to 55."
+  seen: 2026-12-22
+sources:
+  - { title: "XTheFarmerX: Zero To Mirror Hideout Only Ep. 3 (YouTube)", url: "https://youtu.be/PGc2pmDroDg" }
+  - { title: "poe2db: Omen of Putrefaction", url: "https://poe2db.tw/us/Omen_of_Putrefaction", note: "checked: next Desecration replaces all modifiers with up to 6 unrevealed ones and corrupts the item" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+
+**Target:** a few pairs out of a large batch with high armour, resistances and Rarity, sold for 20 to 50 Divines each.
+
+<Callout kind="warn" title="Do everything else first">
+Putrefaction corrupts the item. Add quality and sockets before the Rib.
+</Callout>
+
+## The batch
+<CraftFlow>
+<Step title="Buy the bases" icon="scroll-of-wisdom">
+Buy about 60 of the armour glove base popular builds use, **item level 82**, so the top resistance tiers can roll. They cost about a Chaos each.
+</Step>
+<Step title="Quality and sockets" icon="scrap">
+Bring each pair to 20% quality and add a socket.
+</Step>
+<Step title="Putrefy" icon="omen-of-putrefaction">
+Activate <Currency slug="omen-of-putrefaction" />, then use a <Currency slug="preserved-rib" />. All mods are replaced by up to six unrevealed Desecrated mods.
+</Step>
+<Step title="Reveal and sort" icon="omen-of-abyssal-echoes">
+Reveal at the Well of Souls. Keep pairs with strong armour, resistance and Rarity rolls.
+<Branch when="The first reveals are strong">spend an <Currency slug="omen-of-abyssal-echoes" /> to reroll a weak option. Skip it on a poor pair.</Branch>
+<Branch when="The rolls are dead">drop the pair and move on.</Branch>
+</Step>
+<Step title="Price and sell" icon="divine">
+Put runes in before you price check, because trade filters count them. List high, then lower the price every couple of hours.
+</Step>
+</CraftFlow>
+
+## References
+- XTheFarmerX, [Zero To Mirror Hideout Only Ep. 3](https://youtu.be/PGc2pmDroDg): batch setup and costs, then reveals and listing prices.

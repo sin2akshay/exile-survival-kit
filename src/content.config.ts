@@ -25,6 +25,16 @@ const source = z.object({
   note: z.string().optional(),
 });
 
+// What a craft costs against what it sells for, in Divines. Currency inputs are repriced live.
+const profit = z.object({
+  fixed: z.number().default(0), // base and everything not listed in `inputs`
+  inputs: z.array(z.object({ slug: z.string(), qty: z.number(), fallback: z.number() })).default([]), // fallback = price of one in Divines on `seen`
+  sell: z.tuple([z.number(), z.number()]), // low and high asking price of the finished item
+  per: z.string().default("item"),
+  note: z.string(), // what the figure depends on
+  seen: z.coerce.date(), // date of the creator's prices
+});
+
 // Something a strategy can drop. Shown as an icon on cards and the board, and
 // as a row in the guide's drop panel (with a live price when `priced` is true).
 const drop = z.object({
@@ -75,6 +85,7 @@ export const collections = {
       slot: z.enum(["weapon", "body-armour", "helmet", "gloves-boots", "shield", "jewellery"]).optional(),
       budget: z.enum(["budget", "endgame"]).optional(),
       icon: z.string().optional(),
+      profit: profit.optional(),
     }),
   }),
 };
