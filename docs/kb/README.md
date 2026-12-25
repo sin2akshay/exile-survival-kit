@@ -8,6 +8,7 @@ Read this first when writing or fixing a guide, so facts don't have to be fetche
 | `warping-runes.md` | Socketable Warping runes (Katla's Gloom and others) that unlock extra mod pools; which rune goes in which slot | RePoE and poe2db, 2026-12-21 |
 | `mod-rules.md` | Rules for reading the mod files, and the hard rules a guide must not break | RePoE and poe2db, 2026-12-21 |
 | `crafting-currencies.md` | What each orb, essence, omen, bone and Forgemark does, with the gotchas we hit | poe2db pages read 2026-12-21, outputlag, allthings.how, pathofexile2wiki, creator notes |
+| `crafting-methods.md` | The techniques behind the videos (cycling, short-sided bases, Putrefaction batch, catalyst slams), with odds and candidate crafts | Videos, poe2db weights, market prices, 2026-12-25 |
 | `drop-sources.md` | What each farming strategy can drop, and what is unconfirmed | poe2db and creator videos, 2026-12-21 |
 | `audit-2026-12-21.md` | Wrong claims found in the crafting guides on 2026-12-21, and their fixes | RePoE audit |
 | `creator-sheet-1.0-league-strats.md` | The PoE2 1.0 tab of Akshay's published Google Sheet: day 1 plan (decoded Atlas tree), Breach Hiveblood, three Abyss budgets, Grand Mirror Delirium, map rushing, master grid positions, what the screenshots do not show | Published sheet, 2026-12-21 |

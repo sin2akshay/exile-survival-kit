@@ -1,5 +1,8 @@
 # Changelog
 
+## Knowledge base (2026-12-25)
+- Added docs/kb/crafting-methods.md: the techniques taught in the videos, what each needs and where it breaks, and candidate crafts to price. No site change.
+
 ## 0.49.0 (2026-12-25)
 - New crafting guide: +3 Projectile amulet with Spirit and the desecrated +5% Quality of all Skills, with the Paragon anoint and sanctify options. Marked draft, not tried in game.
 - Catalyst, Liquid Despair and Liquid Ferocity icons added.

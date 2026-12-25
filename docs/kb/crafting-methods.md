@@ -1,0 +1,54 @@
+---
+name: crafting-methods
+description: The techniques behind the videos, what each needs, and where else they apply
+---
+# Crafting methods
+
+Techniques, separated from the item each video showed them on. Use this to design crafts for items nobody has filmed. Costs are market helper prices on 2026-12-25 (Divine). Hit odds are our model from poe2db mod weights, not tested in game. A method is not a profit: check the sale price first (+2 melee gloves asked 3 to 5 Div on the day +2 Projectile gloves asked 60 to 65).
+
+## Rules every method obeys
+- One desecrated mod per item (Omen of Putrefaction is the exception). One crafted (Essence or Alloy) mod per item.
+- Marks, then Fracturing Orb, then reforge. One reforge per item.
+- A bone on a full item replaces a mod that is not fractured; a Necromancy omen picks the side.
+- A Perfect Essence or Alloy removes a mod and adds its own. If its side is full, it must remove from that side.
+
+## 1. Desecrate and cycle (replaces Omen of Light)
+- **Does:** rerolls one slot at the Well of Souls until the target is offered.
+- **Needs:** one side full, every other mod on that side fractured, a Necromancy omen, bones, and a cheap same-side Alloy or Perfect Essence. No other crafted mod.
+- **Why:** the desecrated mod is the only one on that side that can be removed.
+- **Cost per try:** bone + omen + cycler. Sinistral omen .489, Dextral .215. Preserved Rib .026, Jawbone .011, Collarbone .24.
+- **Breaks:** +4 amulet steps that need the crafted slot; an existing essence mod; no cycler for that side and slot (belts and rings have few).
+- **Sources:** XTheFarmerX laE4-h21Fg4, nMAnCiIoKEo; SaVeQ 76zbAAsFcRI.
+- **Cyclers by side (poe2db):** gloves prefix: Prismatic, Sovereign; suffix: Adaptive, Expansive, Swift, Cyclonic, Mystic, Perfect Grounding, Perfect Opulence. Boots prefix: Sovereign. Body prefix: Sovereign, Perfect Body, Perfect Ruin. Amulet suffix: Perfect Infinite. Ring suffix: Swift. Two-hand mace suffix: Prismatic, Protective, Sovereign, Transcendent, Runefather's, Perfect Battle, Perfect Haste.
+
+## 2. Short-sided bases (one fracture instead of two)
+- **Does:** method 1 on a base whose implicit removes a slot, so only one other mod needs fracturing.
+- **Needs:** Absent Amulet (2 prefixes, 2 suffixes) or Dusk Ring (2 suffixes).
+- **Source:** SaVeQ 4hte2QTnbBI (patch 0.5.5).
+- **Extrapolation:** Penumbra Amulet and Ring (1 suffix) and Tenebrous (1 prefix) would need no fracture at all. They are in the game data, but we have not confirmed they can be obtained.
+
+## 3. Putrefaction batch
+- **Does:** Omen of Putrefaction (.037) + bone on any item fills all six slots with desecrated mods and corrupts it. Three reveals per side, three options each.
+- **Needs:** quality and sockets first. Cheap bases. Abyssal Echoes (2.34) only on a near miss.
+- **Good when:** the target is a common mod and the other mods can be anything.
+- **Breaks:** no Divine, sockets or changes afterwards.
+- **Hit odds per item:** body armour Spirit 47+ 23%; boots 35% move speed 22%; helmet +2 minion 5%; gloves +2 melee 3%.
+- **Sources:** XTheFarmerX mgylemFtDzM (helmets, mentions bodies and boots; 0.5.5), JOuM4nTre38 (boots; older patch).
+
+## 4. Guaranteed mod, then slam with a catalyst
+- **Does:** Essence gives the key suffix, then Omen of Dextral or Sinistral Exaltation + Omen of Catalysing Exaltation biases the Exalt toward the catalyst's mod type.
+- **Needs:** jewellery, a good Magic base (two strong mods), a catalyst.
+- **Sources:** XTheFarmerX kE8Tn32yNp0 (rarity attack rings; older patch); SaVeQ, nightbreakpoe (amulets).
+
+## 5. Fracture the expensive mod, finish around it
+Fracturing Orb (1 in 4 with four mods) or forge marks lock the costly roll, then Chaos, Exalt and omens finish. See the fracturing and forgemarks guides.
+
+## Candidates from applying these (2026-12-25, no sale prices yet)
+| Craft | Method | Estimated cost per hit | Video for this target |
+|---|---|---|---|
+| Body armour with 47+ Spirit | 3 | about 0.5 to 1 Div plus bases | none found |
+| Two-hand mace +4 or +5 melee | 1 | cycling ~9.5 (1 in 37) plus ~10 preparation | none found |
+| Absent Amulet with Spirit 43+ | 2 | cycling ~22 (1 in 27) plus one mark | method only (0.5.5) |
+| +2 melee gloves | 3 | about 3.5, against ~30 by cycling | none found |
+
+"None found" means a few YouTube searches, not proof. Some videos could not be read (YouTube blocked the captions).
