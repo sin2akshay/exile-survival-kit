@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.49.1 (2026-12-25)
+- +3 Spirit quality amulet: added the fractured base price (65 to 70 Divines asking), the new total (102 to 128) and a warning.
+
 ## Knowledge base (2026-12-25)
 - Added docs/kb/crafting-methods.md: the techniques taught in the videos, what each needs and where it breaks, and candidate crafts to price. No site change.
 
