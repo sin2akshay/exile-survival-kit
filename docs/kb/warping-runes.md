@@ -18,7 +18,7 @@ A **Warping rune** is socketed into an empty **Augment Socket**. Katla's Gloom i
 | Thrud's Might | Weapon | `destruction` pool: physical, fire, cold, lightning, chaos, mana and elemental modifier effect | No |
 | Medved's Tending | Body Armour | `soul` pool: life, mana and spirit percent, hybrid spirit or mana defences, resistance pairs with chaos | No |
 | Serle's Triumph | Any equipment | an additional suffix (RePoE description; effect text not read) | No |
-| Astrid's Creativity (Astri's) | Any equipment | an additional crafted mod | Yes, can be replaced by other Augment items |
+| Astrid's Creativity | Any equipment | an additional crafted mod | Yes, can be replaced by other Augment items |
 | Aldur's Legacy | Kalguuran or Ezomyte unique | destroys the unique to create a new Rune | n/a |
 
 All have drop level 65 in RePoE except where noted. Pool contents with tiers are in `mods/rune-pools.md` (generated). Tiers there are 45 and 75 for decay and marksman, 65 for soul and destruction.

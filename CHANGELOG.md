@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.47.2 (2026-12-25)
+- Fixed item names copied from video captions: Astrid's Creativity (was "Astri's") and Bloodvial of Komaki (was "Blood Vial of Kamaki"). A new spelling check compares typed item names with the game's names.
+
 ## 0.47.1 (2026-12-25)
 - Fixed blank step icons and missing currency icons in five crafting guides (eight items). The icon check now reads whole guides, not only their headers.
 

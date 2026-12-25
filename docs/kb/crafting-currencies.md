@@ -22,7 +22,7 @@ Sources and dates are on each line. "poe2db" means a poe2db.tw page read on 2026
 - Sinistral means prefix, Dextral means suffix.
 - Sinistral/Dextral Exaltation, Annulment, Erasure, Coronation; Greater Exaltation (two mods); Whittling (Chaos removes the lowest-level mod); Abyssal Echoes (one reroll of a Desecration reveal); Light (Annulment removes only a Desecrated mod); Putrefaction (replaces every mod, risky). (outputlag, allthings.how, wiki)
 - Omen of Sinistral Crystallisation: the next Alloy, Perfect or Corrupted Essence removes only prefixes (poe2db 2026-12-21).
-- Omen of Leech and the Bloodvial of Kamaki (Komaki?) pages would not load: **unverified**.
+- Omen of Leech and the Bloodvial of Komaki pages would not load: **unverified**.
 
 ## Desecration
 - Bones (Gnawed, Preserved, Ancient; Jawbone, Rib, Collarbone slots) add an unrevealed Desecrated mod, revealed at the Well of Souls. Gnawed Collarbone works on amulet, ring or belt up to item level 64 (poe2db 2026-12-21).
@@ -46,4 +46,4 @@ All the new league currency (Forgemarks, upgrading marks, Bloodvials) only adds 
 Also confirmed by Akshay: one reforge per item; the item must not be corrupted or already fractured. Full list with sources in the crimson-iron-and-forgemarks guide. Unsettled: Magic items (PoExile says players reforged them), marking Desecrated mods (opiest says blocked, creator crafts do it).
 
 ## Warping runes
-Astri's Creativity is a Warping rune: an extra crafted mod in an Augment Socket, replaceable. Katla's Gloom, Kolr's Hunt, Uhtred's Sidereus, Vorana's Carnage, Thrud's Might and Medved's Tending unlock extra mod pools. See `warping-runes.md`.
+Astrid's Creativity is a Warping rune: an extra crafted mod in an Augment Socket, replaceable. Katla's Gloom, Kolr's Hunt, Uhtred's Sidereus, Vorana's Carnage, Thrud's Might and Medved's Tending unlock extra mod pools. See `warping-runes.md`.

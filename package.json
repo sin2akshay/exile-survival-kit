@@ -9,7 +9,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "icons": "node scripts/sync-icons.mjs",
-    "check:icons": "node scripts/check-icons.mjs",
+    "check:icons": "node scripts/check-icons.mjs && node scripts/check-names.mjs",
     "check:guides": "node scripts/check-guides.mjs",
     "prepare": "git config core.hooksPath .githooks || true"
   },
