@@ -45,6 +45,7 @@ export function loadPrices(): Promise<Prices | null> {
       const divine: Record<string, number> = {};
       for (const l of cur.lines as { item_id: string; primary_value: number }[]) divine[l.item_id] = l.primary_value;
       divine.divine = 1;
+      divine["gemcutters-prism"] ??= divine.gcp; // the market feed uses the trade short name
       return { fetchedAt: cur.fetchedAt > 1e11 ? cur.fetchedAt / 1000 : cur.fetchedAt, divine, exPerDiv: sum.exaltedPerDivine ?? null, chaosPerDiv: sum.chaosPerDivine ?? null };
     } catch {
       return null;

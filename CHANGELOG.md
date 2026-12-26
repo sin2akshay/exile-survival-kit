@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.56.0 (2026-12-26)
+- Gem flip guide: added spirit gems (four-socket step, Vaal odds, cost per +1 gem, double corrupting, price table). The profit panel now shows the spirit gem craft.
+- Gemcutter's Prism now shows a live price.
+- Crafting methods notes: added "Vaal many cheap, finish only the winners".
+
 ## 0.55.0 (2026-12-26)
 - Castles: the Game map is now a heat map, with a glow in each holder's colour that is brighter where castle power is higher. Badges and names there no longer pile up when zoomed in.
 

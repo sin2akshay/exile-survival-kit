@@ -1,25 +1,32 @@
 ---
-title: "Two-socket skill gems with +1 level"
-summary: "Vaal cheap low level gems at 20% quality, keep the ones that gain a level, raise those to level 20 and sell them at 21. Under 4 Divines a gem, listed at 5 to 18."
+title: "+1 level skill and spirit gem flips"
+summary: "Vaal cheap low level gems at 20% quality, keep the ones that gain a level, raise only those to level 20 and sell them at 21. Spirit gems cost about 4 Divines each and were listed or sold at 6 to 19."
 group: general
 budget: budget
 difficulty: beginner
 itemTypes: [Gem]
-icon: uncut-skill-gem-20
+icon: uncut-spirit-gem-20
 validFor: "1.0"
-checked: 2026-12-25
+checked: 2026-12-26
 confidence: draft
 profit:
-  fixed: 0.5
+  fixed: 0
   inputs:
-    - { slug: uncut-skill-gem-20, qty: 1, fallback: 3.34 }
-  sell: [5, 18]
-  per: "successful gem"
-  note: "The 0.5 covers failed attempts. Price your own gem first: many skills sell for less than they cost."
-  seen: 2026-12-22
+    - { slug: uncut-spirit-gem-20, qty: 1, fallback: 3.12 }
+    - { slug: uncut-spirit-gem-18, qty: 8, fallback: 0.023 }
+    - { slug: gemcutters-prism, qty: 32, fallback: 0.0097 }
+    - { slug: greater-jewellers-orb, qty: 8, fallback: 0.0053 }
+    - { slug: vaal, qty: 8, fallback: 0.0153 }
+  sell: [6, 10]
+  per: "+1 spirit gem (8 tries on average)"
+  note: "Assumes each Vaal outcome is 1 in 4. Failures that sell are not counted. The video is new, so prices are likely to fall as others copy it."
+  seen: 2026-12-26
 sources:
-  - { title: "Mattjestic: How To Craft 2 Socket Gems (YouTube)", url: "https://youtu.be/7UXU-WAddgg", note: "22 Dec 2026" }
-  - { title: "poebuilds.cc: PoE 2 crafting guides", url: "https://www.poebuilds.cc/poe2/crafting", note: "where this video was found" }
+  - { title: "Mattjestic: How To Craft 2-4 Socket SPIRIT Gems (YouTube)", url: "https://youtu.be/CkPiqm51FpU", note: "26 Dec 2026" }
+  - { title: "Mattjestic: 2-4s Gem Divine Making Guide", url: "https://docs.google.com/document/d/1jV4uwAbPTmztdpLGWDaQK017XIiKjX3X2ei1P6mcKfU/edit", note: "written steps for the same video" }
+  - { title: "Mattjestic: How To Craft 2 Socket Gems (YouTube)", url: "https://youtu.be/7UXU-WAddgg", note: "22 Dec 2026, skill gems" }
+  - { title: "poe2wiki: Corrupted, gem outcomes", url: "https://www.poe2wiki.net/wiki/Corrupted" }
+  - { title: "poe2db: Spirit Gems", url: "https://poe2db.tw/us/Spirit_Gems", note: "gem tiers" }
 ---
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
@@ -27,32 +34,87 @@ import CraftFlow from "../../components/CraftFlow.astro";
 import Step from "../../components/Step.astro";
 import Branch from "../../components/Branch.astro";
 
-**Target:** a level 21, 20% quality gem with the normal two sockets. Some builds only need the level (triggered skills, curses, minion gems), so they buy these and skip the expensive extra sockets.
+**Target:** a level 21, 20% quality gem. It works for skill gems and for spirit gems. Spirit gems were the better market on 26 December.
 
+## Pick the gem
 <CraftFlow>
-<Step title="Pick a gem that sells" icon="divine">
-Search the trade site for the skill at level 21 and 20% quality. Go on only if it sells for well above an <Currency slug="uncut-skill-gem-20" price fallbackDivine={3.34} />. Curses and trigger skills are good places to look.
+<Step title="Find what builds use" icon="uncut-spirit-gem-20">
+On poe.ninja's builds page, read **Spirit Skills** (for skill gems, Main Skills). Skip the top few, which are contested. Look at gems used by about 1% to 19% of characters.
 </Step>
-<Step title="Cut a stack of low level gems" icon="uncut-skill-gem-17">
-Buy <Currency slug="uncut-skill-gem-17" />s, about an Exalted Orb each, and cut them into the skill. Any level works if it can make that skill. Never start with level 20 gems.
-</Step>
-<Step title="Quality to 20%" icon="gemcutters-prism">
-Use <Currency slug="gemcutters-prism" />s on each.
-</Step>
-<Step title="Vaal them all" icon="vaal">
-Use a <Currency slug="vaal" /> on each. Keep the ones that gained **+1 level** and bin the rest.
-</Step>
-<Step title="Raise the winners and list" icon="uncut-skill-gem-20">
-Use a level 20 uncut gem on each winner. It becomes level 21. Undercut the cheapest listing.
+<Step title="Price it and count the sellers" icon="divine">
+Search the trade site for the gem at level 21 and 20% quality, then at level 20 for comparison. Go on only if level 21 sells for well above the level 20 uncut gem. Avoid gems with more than 30 to 40 listings.
 </Step>
 </CraftFlow>
+
+Prefer gems that buyers run without your support sockets. The creator's example is a banner cast automatically by an item (Enduring Legacy): those buyers pay for the level and ignore the sockets.
+
+## Craft
+<CraftFlow>
+<Step title="Cut a stack of cheap low level gems" icon="uncut-spirit-gem-18">
+Buy uncut gems in bulk and cut them into the skill. If the gem is missing from the list, switch to **all skills**. Check the exchange first, because the price jumps between levels. On 26 December an <Currency slug="uncut-spirit-gem-18" price fallbackDivine={0.023} /> was cheap and levels 14 to 16 cost six times as much or more.
+</Step>
+<Step title="Quality to 20%" icon="gemcutters-prism">
+Use <Currency slug="gemcutters-prism" price fallbackDivine={0.0097} /> on each gem until it reads 20%.
+</Step>
+<Step title="Optional: four sockets" icon="greater-jewellers-orb">
+A <Currency slug="greater-jewellers-orb" price fallbackDivine={0.0053} /> takes a two-socket gem straight to four. It costs almost nothing, wins against a two-socket listing at the same price, and gives failed gems a chance to reach five sockets.
+</Step>
+<Step title="Vaal them all" icon="vaal">
+Use a <Currency slug="vaal" price fallbackDivine={0.0153} /> on each.
+<Branch when="+1 level" result="good" label="Winner">Keep it at its low level until you are ready to list it.</Branch>
+<Branch when="Five sockets" result="good" label="Sell">List at about 0.5 Divine.</Branch>
+<Branch when="23% quality" result="good" label="Sell or gamble">List at 0.5 to 1 Divine, or see double corrupting below.</Branch>
+<Branch when="Anything else" result="stop" label="Bin">Vendor it.</Branch>
+</Step>
+<Step title="Raise a winner and list it" icon="uncut-spirit-gem-20">
+Use a level 20 <Currency slug="uncut-spirit-gem-20" price fallbackDivine={3.12} /> (or a level 20 uncut skill gem for a skill gem) on the +1 gem. It becomes level 21. Undercut the cheapest listing.
+</Step>
+</CraftFlow>
+
+**Sell slowly.** List three or four at a time and keep the rest unraised in your stash. When one sells, raise another and list it. This also keeps Divines out of level 20 gems that have not sold. Test about ten different gems, two or three of each, and repeat the ones that sell fastest.
+
+## Odds and cost
+A Vaal Orb on a gem does one of four things: nothing, one level up or down, one socket up or down, or up to 10% quality up or down (capped at 23%). The odds are not published. If each is 1 in 4:
+
+| Result from a 20%, four-socket gem | About |
+|---|---|
+| +1 level | 1 in 8 |
+| Five sockets | 1 in 8 |
+| 23% quality | 1 in 10 |
+
+One try costs about 0.08 Divine (gem, four prisms, both orbs), so eight tries are about 0.65. Add the level 20 spirit gem and a finished +1 gem costs about 3.8 Divines.
+
+## Double corrupting (only for expensive gems)
+A <Currency slug="crystallised-corruption" price fallbackDivine={0.39} /> destroys a corrupted gem half the time, and otherwise gives it a second outcome.
+
+- Use it on a **23% quality** gem, hoping to add +1 level. Never risk a +1 gem on it.
+- The creator puts the chance of +1 at 1 in 6 and says the +1, 23% gem should sell for over 6 Divines.
+- By our reading it may be nearer **1 in 12** (half destroyed, then three other outcomes with level split up or down). At that rate the finished gem needs to sell for about **20 Divines**.
+- He sold one +1, 23% Defiance Banner at 14 and thought 20 was possible.
+
+## Which spirit gems
+The creator's sales and prices on 26 December. These will be the most copied.
+
+| Spirit gem | Tier | Price seen (level 21) | Listings |
+|---|---|---|---|
+| War Banner | 4 | 7 sold, 10 cheapest | 12 |
+| Defiance Banner | 8 | 16 to 19 in the US morning, lower later | 11 |
+| Dread Banner | 14 | 16 to 19 in the US morning, lower later | 7 |
+| Time of Need | 8 | some near 20 | 20 |
+| Eternal Rage | 14 | about 7 | 19 |
+
+**Not in the video, worth price checking** (share of characters on poe.ninja, 26 December): Herald of Ice 17%, Mana Remnants 16%, Scavenged Plating 15%, Charge Regulation 11%. We have no sale prices for these yet.
+
+## Skill gems
+The same steps work with <Currency slug="uncut-skill-gem-17" />s and a level 20 uncut skill gem. Curses and trigger skills are good places to look. In the 22 December video the creator spent under 2 Divines on about 50 cheap gems, quality and Vaal Orbs, then about 2 to 3 per finished gem. He listed them at 5 to 18 Divines and put the batch at over 70.
 
 <Callout kind="warn" title="Thin markets">
 Only a handful of each gem may be listed. A few extra sellers can drop the price below your cost, so make a few, sell them, then make more.
 </Callout>
 
 ## What it paid
-The creator spent under 2 Divines on a stack of about 50 cheap gems, quality and Vaal Orbs, then about 2 to 3 per finished gem. He listed them at 5 to 18 Divines and put the batch at over 70.
+The creator showed over 100 Divines of sales from one night of spirit gems, with two-socket gems selling at 7, 14, 16 and 19 and failed ones at 0.5 to 2.
 
 ## References
-- Mattjestic, [How To Craft 2 Socket Gems](https://youtu.be/7UXU-WAddgg): ingredients, the batch, pricing and which gems to look for.
+- Mattjestic, [How To Craft 2-4 Socket SPIRIT Gems](https://youtu.be/CkPiqm51FpU): choosing gems [3:21](https://youtu.be/CkPiqm51FpU?t=201), supply [7:21](https://youtu.be/CkPiqm51FpU?t=441), crafting [10:28](https://youtu.be/CkPiqm51FpU?t=628), listing [14:10](https://youtu.be/CkPiqm51FpU?t=850), double corrupting [16:39](https://youtu.be/CkPiqm51FpU?t=999).
+- Mattjestic, [How To Craft 2 Socket Gems](https://youtu.be/7UXU-WAddgg): the skill gem batch.

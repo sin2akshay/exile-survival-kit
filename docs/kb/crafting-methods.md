@@ -61,6 +61,13 @@ Fracturing Orb (1 in 4 with four mods) or forge marks lock the costly roll, then
 - **Elsewhere:** every tablet type (see the tablet crafting guide for each jackpot). Not tried: waystones and other cheap bulk items. Price the hits first.
 - **Source:** Sheepishly oeQmOsWNpFM.
 
+## 8. Vaal many cheap, finish only the winners
+- **Does:** splits a craft into a cheap gamble and an expensive finish. Gems: Vaal low level uncut-cut gems at 20% quality, then use the level 20 uncut gem (about 3.1 Div) only on +1 winners; the +1 carries over, giving level 21.
+- **Needs:** a finishing step that still works on a corrupted item and keeps the Vaal result, and a gamble base far cheaper than the finish. About 0.08 Div a try, 1 in 8 for +1 (assumed four equal outcomes).
+- **Also:** raise winners one at a time as listings sell. Double corrupt the 23% quality by-product, never the winner.
+- **Elsewhere:** any skill or spirit gem. Pick by poe.ninja usage (about 1 to 19%), under 30 to 40 listings, ideally gems cast by an item so sockets do not matter. Unpriced candidates (2026-12-26): Herald of Ice, Mana Remnants, Scavenged Plating, Charge Regulation. Not checked: any non-gem item with a finishing step that survives corruption.
+- **Source:** Mattjestic CkPiqm51FpU and 7UXU-WAddgg.
+
 ## Candidates from applying these (2026-12-25, no sale prices yet)
 | Craft | Method | Estimated cost per hit | Video for this target |
 |---|---|---|---|
