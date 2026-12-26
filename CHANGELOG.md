@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.55.0 (2026-12-26)
+- Castles: the Game map is now a heat map, with a glow in each holder's colour that is brighter where castle power is higher. Badges and names there no longer pile up when zoomed in.
+
 ## 0.54.2 (2026-12-26)
 - Castles: Trade / SSF and 3D view / Game map are now two joined switches instead of four buttons.
 

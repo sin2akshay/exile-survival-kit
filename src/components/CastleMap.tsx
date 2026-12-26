@@ -306,6 +306,8 @@ function CastleView({ base, art, guide }: Props) {
       const x = v(a), y = v(b); return (x < y ? -1 : x > y ? 1 : b.commanders - a.commanders) * (asc ? 1 : -1);
     });
   const needle = q.trim().toLowerCase();
+  const powers = cs.map(power), pLo = Math.min(...powers), pHi = Math.max(...powers, pLo + 1);
+  const heat = (c: Castle) => (power(c) - pLo) / (pHi - pLo); // 0 weakest castle on the map, 1 strongest
   const hit = needle ? new Set(cs.filter((c) => `${title(c.index)} ${c.account} ${c.index}`.toLowerCase().includes(needle)).map((c) => c.index)) : null;
   const hitOwners = hit ? new Set(cs.filter((c) => hit.has(c.index)).map((c) => c.account)).size : 0;
   const fitHits = () => {
@@ -365,7 +367,13 @@ function CastleView({ base, art, guide }: Props) {
                   const vx0 = -view.x / view.k, vy0 = -view.y / view.k, vx1 = vx0 + W / view.k, vy1 = vy0 + H / view.k;
                   return x + w > vx0 && x < vx1 && y + h > vy0 && y < vy1 ? <image key={n} href={`${art}/scene/t_${r}_${c}.webp?v=3`} x={x} y={y} width={w + 0.05} height={h + 0.05} preserveAspectRatio="none" /> : null;
                 })}
-              </> : <image href={`${art}/terrain.webp`} x="0" y="0" width={W} height={H} preserveAspectRatio="none" />}
+              </> : <>
+                <image href={`${art}/terrain.webp`} x="0" y="0" width={W} height={H} preserveAspectRatio="none" />
+                {/* heat map: a glow in the holder's colour under each castle, wider and brighter the more power it has */}
+                <rect x="0" y="0" width={W} height={H} fill="#05040a" opacity=".45" />
+                <defs>{FACTIONS.map((f) => <radialGradient key={f} id={`cmheat-${f}`}><stop offset="0" stop-color={COL[f]} stop-opacity=".95" /><stop offset=".45" stop-color={COL[f]} stop-opacity=".5" /><stop offset="1" stop-color={COL[f]} stop-opacity="0" /></radialGradient>)}</defs>
+                <g class="cm-heat" pointer-events="none">{cs.map((c) => { const p = pos.get(c.index)!, t = heat(c); return <circle key={c.index} cx={p[0]} cy={p[1]} r={9 + 8 * t} fill={`url(#cmheat-${c.faction})`} opacity={(fac && c.faction !== fac) ? 0.08 : 0.3 + 0.7 * t} />; })}</g>
+              </>}
               {cs.flatMap((c) => c.adjacent_castle_indices.filter((j) => j > c.index && g.by.has(j)).map((j) => {
                 const o = g.by.get(j)!, p = geo(c).node, q = geo(o).node, fr = o.faction !== c.faction && ov.front;
                 const sc3 = mode === "scene";
@@ -402,7 +410,7 @@ function CastleView({ base, art, guide }: Props) {
                 const k = sc ? 1 : 0.92 + Math.min(0.3, Math.log10(1 + c.commanders) * 0.13), r = 3.9, a = c.relative_strength * Math.PI * 2, hue = Math.round(120 * (1 - softness(c)));
                 const tg = targetSet.has(c.index), mineHere = me && c.faction === me;
                 // Rendered view: the node keeps one screen size at any zoom (counter-scale) and sits in front of the castle sprite.
-                const s = sc ? Math.min(8, Math.max(5.5, pxu * 0.9)) / (3.75 * pxu * view.k) : 1;
+                const s = sc ? Math.min(8, Math.max(5.5, pxu * 0.9)) / (3.75 * pxu * view.k) : 1 / Math.max(1, view.k / 1.2); // flat badges stop growing when zoomed, so names don't pile up
                 const wu = G.wu || 6, cy = sc ? -(0.26 * wu + 0.3 * wu) / s : 0, ring = sc ? (0.62 * wu) / s / 5 : 1;
                 const showLbl = !sc || view.k >= 2 || sel === c.index || found || tip?.i === c.index;
                 return (
@@ -449,6 +457,7 @@ function CastleView({ base, art, guide }: Props) {
           <div class={`cm-key ${key ? "open" : ""}`}>
             {key && <ul id="cm-keylist" class="gplate">
               {(["Maraketh", "Ezomyte", "Karui"] as Faction[]).map((f) => <li key={f}><i class="dot" style={`background:${COL[f]}`} />{f} <b>{cs.filter((c) => c.faction === f).length}</b></li>)}
+              {mode === "map" && <li class="tipline">Glow: who holds the area. Brighter means more castle power.</li>}
               <li><i class="road" />Road between castles</li>
               {ov.front && <li><i class="front" />Frontline: two factions meet</li>}
               {me && <li><i class={mode === "scene" ? "beam" : "gring"} />{mode === "scene" ? "Gold beam" : "Gold ring"}: strike target for {me}</li>}
