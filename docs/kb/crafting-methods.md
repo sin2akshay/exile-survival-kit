@@ -53,6 +53,14 @@ Fracturing Orb (1 in 4 with four mods) or forge marks lock the costly roll, then
 - **Elsewhere:** any armour, weapon or jewellery slot with one dominant mod that Chaos can hit. Price the finished item first.
 - **Source:** SaVeQ xXsnixRVxcY.
 
+## 7. Second roll on the misses (cheap equal-weight items)
+- **Does:** Transmute + Augment, keep the hits (Regal, Exalt), then Alchemy the misses, which replaces both mods with four new ones. Up to six different mods looked at per item. Reforge 3 junk into 1, or list it.
+- **Needs:** a cheap item bought or farmed in bulk, a few mods that carry nearly all the value, and a stash search that finds them.
+- **Orb cost:** about 1.5 Div per 340 tablets (2026-12-26), so the base price decides the profit.
+- **Numbers (Expedition, 2026-12-25):** 339 tablets at about 1c, about 57 Div sold and 3 listed. Reforging 300 junk gave about 5 good (6 to 7 Div), less than selling them at 1c (about 12 Div).
+- **Elsewhere:** every tablet type (see the tablet crafting guide for each jackpot). Not tried: waystones and other cheap bulk items. Price the hits first.
+- **Source:** Sheepishly oeQmOsWNpFM.
+
 ## Candidates from applying these (2026-12-25, no sale prices yet)
 | Craft | Method | Estimated cost per hit | Video for this target |
 |---|---|---|---|

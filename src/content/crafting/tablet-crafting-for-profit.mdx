@@ -1,20 +1,27 @@
 ---
-title: "Tablet crafting for profit (Delirium, Ritual, Abyss)"
-summary: "Buy cheap tablets for 5 to 14 Chaos, roll them to four mods, and sell the ones with valuable modifier pairs. Delirium is the safest, Ritual has the biggest jackpots."
+title: "Tablet crafting for profit (Expedition, Delirium, Ritual, Abyss)"
+summary: "Roll cheap or farmed tablets to four mods and sell the valuable modifier pairs. Includes Expedition leftovers, Ritual, Delirium and Abyss."
 group: general
 difficulty: intermediate
 itemTypes: [Tablet]
 icon: precursor-tablet
 validFor: "1.0"
-checked: 2026-12-22
+checked: 2026-12-26
 confidence: draft
 profit:
-  fixed: 33
-  sell: [83, 83]
-  per: "batch of 100 Ritual tablets"
-  note: "One lucky additional-rerolls hit is inside this figure."
-  seen: 2026-12-18
+  inputs:
+    - { slug: chaos, qty: 339, fallback: 0.0399 }
+    - { slug: transmute, qty: 339, fallback: 0.00076 }
+    - { slug: aug, qty: 339, fallback: 0.00071 }
+    - { slug: alch, qty: 300, fallback: 0.0031 }
+    - { slug: regal, qty: 40, fallback: 0.0027 }
+    - { slug: exalted, qty: 40, fallback: 0.0028 }
+  sell: [57, 60]
+  per: "batch of 339 Expedition tablets"
+  note: "Cost counts the tablets at 1 Chaos each, what they sell for unrolled in bulk, plus orbs (the Alchemy, Regal and Exalt counts are estimates). Sales are one batch: about 57 Divines sold and 3 still listed, with one tablet bringing 19."
+  seen: 2026-12-25
 sources:
+  - { title: "Sheepishly: I made 60 Divines crafting leftover expedition tablets (YouTube)", url: "https://youtu.be/oeQmOsWNpFM", note: "Expedition steps, prices and batch result, 25 December" }
   - { title: "Vascor: How to Get Rich With Tablets, Tablet Crafting Guide for PoE2 1.0 (YouTube)", url: "https://youtu.be/tclJRwqDLHM", note: "prices one week into the league; the creator keeps his search regexes in the video description" }
   - { title: "Maxroll: Tablet Farming Strategy (BawLoch)", url: "https://maxroll.gg/poe2/currency/tablet-farming-strategy", note: "crafting steps, jackpot modifiers, search strings" }
   - { title: "BawLoch: How I made 500+ Divines Farming/Crafting Every Single Tablet (YouTube)", url: "https://youtu.be/QBpjmvO_3sw", note: "reforging, extra tablet types" }
@@ -30,7 +37,7 @@ import ItemCard from "../../components/ItemCard.astro";
 import RegexList from "../../components/RegexList.astro";
 
 <Callout kind="warn" title="Prices move">
-Prices below were seen on 18 December, one week into the league. Open the trade site and check each modifier pair before you buy. Some good modifiers sell slowly, so keep some currency spare.
+Expedition prices were seen on 25 December, all other prices on 18 December. Open the trade site and check each modifier pair before you buy. Some good modifiers sell slowly, so keep some currency spare.
 </Callout>
 
 ## Before you start
@@ -71,7 +78,50 @@ A normal tablet shows up to six different modifiers (two from Transmute and Augm
 ## Searching the stash
 Use the stash search with the strings below. Copy each one exactly, quotation marks included. Strings with several quoted parts only match tablets that have all of those parts. Where a list has several lines, enter them one search at a time.
 
-## Delirium tablets (safest, most profit)
+## Expedition tablets (your Grand Expedition leftovers)
+These pile up while you farm [Grand Expedition](../../farming/grand-expedition/). Identify them all, then run the loop above: <Currency slug="transmute" /> and <Currency slug="aug" />, search, <Currency slug="regal" /> and <Currency slug="exalted" /> the hits, <Currency slug="alch" /> the misses, search again.
+
+<RegexList items={[
+ { label: "Magic tablets (step 2)", text: '"(xped)" "nca|ndo|^uniq|ant$"' },
+ { label: "Rare tablets (step 5)", text: '"(xped)" "ndo|^uniq|ant$"' },
+]} />
+
+The searches find: the extra Verisium Remnant chance, 1 additional random Modifier, unique monsters with an extra Rare modifier, and (first search only) the boss encased in ice.
+
+### What sells
+| Tablet | Asking price |
+|---|---|
+| Verisium Remnant chance and two juicing modifiers | 10 to 20 Divines |
+| Verisium Remnant chance and one juicing modifier | 1 to 3 Divines (many sell for 40 to 65 Chaos) |
+| Verisium Remnant chance alone | about 28 Chaos to 1 Divine |
+| Boss encased in ice and unique monsters with an extra Rare modifier | 7 to 10 Divines |
+
+**Juicing modifiers** are Monster Rarity, monster Effectiveness and Rarity of Items found. A high roll matters. When price checking, leave out filler such as explosive area or buried Strongboxes.
+
+The boss encased in ice is worth nothing without the unique monsters modifier, and the other way round.
+
+<ItemCard rarity="rare" name="Expedition Precursor Tablet" base="Expedition Precursor Tablet" mods={[
+ { t: "Map has 19% increased Monster Rarity", k: "prefix", range: "(15–20)" },
+ { t: "Monsters have 11% increased Effectiveness", k: "prefix", range: "(10–15)" },
+ { t: "Expeditions have +40% Surpassing chance to contain an additional Verisium Remnant", k: "suffix", range: "(30–40)" },
+ { t: "Expeditions have 8% increased Explosive Area of Effect in Map", k: "suffix", range: "(5–10)" },
+]} note="the jackpot: two juicing modifiers and the Remnant chance" />
+
+### The tablets that hit nothing
+| Option | What you get |
+|---|---|
+| List them | Start at 1 Chaos each, then lower to 5, 3 and 1 Exalted Orbs over a day or two |
+| Reforge 3 into 1 at the Reforging Bench | About 6 to 7 Divines of hits from 300 junk tablets, for a lot of clicking |
+| Run them yourself | Extra Expeditions while you travel the Atlas |
+
+<Callout kind="tip" title="Sell before you reforge">
+300 junk tablets sold at 1 Chaos each are about 12 Divines, more than reforging them returns. Reforge only the ones that do not sell.
+</Callout>
+
+### Profit
+A batch of 339 sold for about 57 Divines with 3 more listed, against about 15 Divines for the tablets at 1 Chaos each plus orbs. One tablet brought 19 Divines, so expect less from a small batch.
+
+## Delirium tablets
 Normal and Magic tablets cost about 14 Chaos. A Rare with no good modifiers resells for about 13 Chaos.
 
 [Open the Delirium tablet trade search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACq2Sy2rDMBBFf6XMWoTRyCNLWvcTuivBOLFSBH5hSSUl-N-Lm6SbYJxFVlqM7rlnhC4QU51yBHeBYUxh6MFB9Mc81YfWwywg_YweHLz7Nkwhd28fyyCB-AtGcJ-X-5W6b0DAKbTJT9dBaMDBGH1uht31qPrcHfxUDacqRx-ryXd16EP_BQK-6zb7RaQLPTiJ8yxuCH8e23AMabd0VooZpTZkLAhoQlyEGnBpyn4lQaiZEUk-Jh5rBXT1GZzk1f7SKsmMhjZpxDeaWqWRQo1Iptx2M3c1WlWzmqxGRLO96L_a6kMzSyyQbPEKmDJKM0tpy1fQLKJViuUTMLrBSK-qqVKiYV3KZz8UG8OSCvNYP-_n_fwLZJwICVYDAAA)
@@ -192,10 +242,10 @@ A normal Abyss tablet costs about 6 Chaos and a Magic one about 5. A Rare with n
 ## Other tablet types
 - **Breach:** the key modifier is unstable Breaches spawning 2 additional rare monsters when stabilised. It needs a roll of 2, and each effectiveness modifier added to it roughly doubles the price. Quantity of Hiveblood and Wombgifts are only worth it at 50% or more, and are worth more together. Prefix pairs from effectiveness, rarity, monster rarity and number of rare monsters all sell.
 - **Irradiated:** the jackpot is 1 additional random Modifier on the suffix, which Expedition players use. With effectiveness it sells for 10 to 15 Divines. Double rarity and effectiveness rolls are cheap on their own.
-- **Expedition:** the jackpot is the chance to contain an additional Verisium Remnant. It needs one or two more juicing modifiers, such as duplicated Runic monsters, an additional Runic modifier, monster rarity or effectiveness, to sell for a lot. 1 additional random Modifier with another Expedition modifier is also solid.
+- **Expedition:** see the Expedition section above. Juicing modifiers also include duplicated Runic monsters and an additional Runic modifier, and 1 additional random Modifier with another Expedition modifier is solid.
 - **Temple:** only the 5 to 10% chance to gain an additional Crystal from Vaal Beacons matters. Price the roll strictly, because a 10% roll can sell for over a Divine more than a 5% roll. The other modifiers are nearly worthless.
 - **Overseer (Spirits):** additional Azmeri Spirits on both a prefix and a suffix is worth about 12 Divines, and about 18 with Strongboxes added. Strongboxes alone sell for nothing.
-- **Delirium:** sell uncrafted. Delirium tablets are rare, and crafting them had the lowest return.
+- **Delirium:** price an uncrafted one before you craft. They are rare and can be worth close to a Divine as they are.
 
 ## Searches for the other tablet types
 Enter the first line, price check each hit, then enter the second line on the tablets that are left. The searches cover the main jackpot modifiers, not every valuable pair, so price check each highlighted tablet by its other modifiers too.
@@ -205,8 +255,6 @@ Enter the first line, price check each hit, then enter the second line on the ta
  { label: "Ritual: rerolls or Omen chance", text: '"allo|l fa"' },
  { label: "Ritual: deferring and rerolling Tribute", text: '"rri" "^rer"' },
  { label: "Temple: extra Crystal or extra Rare modifier", text: '"o g|^uniq"' },
- { label: "Expedition: additional modifier or Verisium Remnant", text: '"ndo|ant$"' },
- { label: "Expedition: Boss encased in ice with Rare modifier", text: '"nca|^uniq"' },
  { label: "Abyss: depths, per-pit effectiveness, Rogue Exile", text: '"nh|t,|ead"' },
  { label: "Abyss: rare monsters with monster rarity", text: '"rity$" "r of ra"' },
 ]} />
@@ -227,6 +275,7 @@ Enter the first line, price check each hit, then enter the second line on the ta
 Result: about 70 Divines of listings plus about 13 Divines for the leftovers, close to 50 Divines of profit after the tablet cost. Hitting additional rerolls twice in 100 tablets was lucky. Expect about one per 150.
 
 ## References
+- Sheepishly, [I made 60 Divines crafting leftover expedition tablets](https://youtu.be/oeQmOsWNpFM) (YouTube), Expedition section: steps [0:40](https://youtu.be/oeQmOsWNpFM?t=40), Alchemy on the misses [1:39](https://youtu.be/oeQmOsWNpFM?t=99), Remnant prices [2:37](https://youtu.be/oeQmOsWNpFM?t=157), ice boss pair [5:23](https://youtu.be/oeQmOsWNpFM?t=323), junk tablets [6:09](https://youtu.be/oeQmOsWNpFM?t=369), batch result [8:05](https://youtu.be/oeQmOsWNpFM?t=485). Search strings from the video's comments.
 - Vascor, [How to Get Rich With Tablets, Tablet Crafting Guide for PoE2 1.0](https://youtu.be/tclJRwqDLHM) (YouTube, 11:12).
   - Requirements and starting capital: [0:30](https://youtu.be/tclJRwqDLHM?t=30), [0:44](https://youtu.be/tclJRwqDLHM?t=44), price-check overlay [1:02](https://youtu.be/tclJRwqDLHM?t=62), buying rarity [1:31](https://youtu.be/tclJRwqDLHM?t=91).
   - The loop and the Chaos warning: [1:49](https://youtu.be/tclJRwqDLHM?t=109), [2:20](https://youtu.be/tclJRwqDLHM?t=140), search order [3:36](https://youtu.be/tclJRwqDLHM?t=216).

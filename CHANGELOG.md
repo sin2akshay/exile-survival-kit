@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.53.0 (2026-12-26)
+- Tablet crafting guide: new Expedition section (search strings, sale prices, profit for a batch of 339). The profit panel now shows that batch.
+- Crafting methods notes: added "Second roll on the misses".
+
 ## 0.52.1 (2026-12-25)
 - Castles: the SSF view shows the trade castle names, matched by castle number.
 
