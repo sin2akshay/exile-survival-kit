@@ -1,6 +1,6 @@
 ---
 title: Castle farming (Conquerors of Wraeclast)
-summary: Take castles from the Karui, Ezomyte and Maraketh factions for rarity buffs, fast travel, Hunting Grounds and treasury keys. Keeping your army at the bare minimum made about 34 Divines in an hour in one run.
+summary: Take castles from the Karui, Ezomyte and Maraketh factions for rarity buffs, fast travel, Hunting Grounds and treasury keys. Keep your army at the bare minimum and farm the warlord that pays most. One four-hour run made about 136 Divines.
 tier: B
 investment: medium
 speed: medium
@@ -8,9 +8,13 @@ risk: medium
 build: Any build that can clear a garrison, plus gold to recruit troops
 icon: precursor-tablet
 validFor: "1.0"
-checked: 2026-12-23
+checked: 2026-12-26
 confidence: draft
 drops:
+  - { slug: seviras-first-signet, group: "Warlords", note: "Eldra" }
+  - { slug: seviras-second-signet, group: "Warlords", note: "Rithva" }
+  - { slug: seviras-third-signet, group: "Warlords", note: "Laukoto" }
+  - { slug: bloodvial-of-komaki, group: "Warlords", note: "Laukoto" }
   - { slug: crimson-iron, group: "Treasury chests", priced: false, note: "Forgemark for items up to level 64, per one third-party guide" }
   - { slug: scarlet-hide, group: "Treasury chests", priced: false }
   - { slug: vermilion-gold, group: "Treasury chests", priced: false }
@@ -19,6 +23,8 @@ drops:
   - { slug: sanguar-resin, group: "Quest rewards", priced: false, note: "poe2db quest reward" }
   - { slug: waystone-tier-15, label: "Tier 5 Waystone", group: "Quest rewards", priced: false, note: "reward from The Sovereign of Silas, per poe2db. The icon shows a higher tier waystone" }
 sources:
+  - { title: "Fridgely: How I got RICH Farming Conquerors of Wraeclast (YouTube)", url: "https://youtu.be/auWZKPIM_PQ" }
+  - { title: "GameTruth: Beckon Warlord and Sevira's Signets", url: "https://www.gametruth.com/guides/path-of-exile-2-beckon-warlord-sevira-signets/" }
   - { title: "Explosive Paddle: Make EASY Currency with this Low Army Power Strat (YouTube)", url: "https://youtu.be/wMeCSL5KFAg" }
   - { title: "GhazzyTV: Conquerors of Wraeclast castle mechanic (YouTube, 18 Dec 2026)", url: "https://youtu.be/F5t722lnsGU" }
   - { title: "poe2db: Conquerors of Wraeclast league", url: "https://poe2db.tw/Conquerors_of_Wraeclast_league", note: "castle missions, troops and costs, Jade buildings, quest rewards (game data; no drop table for castles)" }
@@ -28,41 +34,80 @@ sources:
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 
+<Callout>Since patch 1.0.1, **warlords can only be beckoned in Tier 15 or higher maps.** Use Tier 15 Waystones for every battle you want a warlord from.</Callout>
+
 ## How it works
 Castles are the army side of the league. The Karui, Ezomyte and Maraketh factions contest 100 or more castles, and Sanguar castles are the top tier. You recruit troops, break the garrison, and defeat the commander. The troops and their gold costs are listed on poe2db, along with two castle missions (Ezomyte and Maraketh) with one of every troop type for that faction.
 
 ## Setup
 
 - **Setup:** reach the Last Bastion on the Atlas, your castle hub with a quest chain, and pick a faction. Maraketh is preferred, but that is a social choice.
-- **League boss:** the quest chain has three commanders, one from each of Moruka, Lazarin and Wrathmire castles, and each castle gives a signet. Put all three in the Sangu Sanctuary device to spawn the league boss, which has very large drops.
-- **Repeating it:** signets are expensive and the quest version cannot be sold. Win other castle encounters, including the burning nodes. At the end of each, a beacon brings one warlord back (since patch 1.0.1, only in Tier 15 or higher maps), so three wins let you redo all three castles and then the boss, or sell the signets.
+- **League boss:** the quest chain has three warlords: Eldra (Rathmire Castle), Rithva (Lazarin Castle) and Laukoto (Morukoa Castle), and each drops a signet. Put all three in the Sanguar Sanctuary device to spawn the league boss, which has very large drops.
+- **Repeating it:** signets are expensive and the quest version cannot be sold. Win other castle battles and use Beckon Warlord at the end to bring a warlord back (Tier 15 or higher). Then redo the castles for the boss, or sell the signets. See the warlord loop below.
 - **Troops:** build unit-production buildings first, then upgrade the trading post (hourly troop income), then upgrade units. One recruit pass reached about 152,000 to 170,000 power. Recruitment outposts give 5,000 to 6,000 power each if you clear the connected map yourself, best with high waystone quality, Tier 16 and three tablets.
 - **Battles scale to your power.** Bringing far more than required makes the next fight harder, so use the fewest, tankiest units (healers, self-resurrecting spear blood vampires). See the low army power farm below. If you are losing, log out to the hideout to reset the fight and your losses, though you still pay the supply and map cost. That is not possible in castle PvP.
-- **Rewards follow the map tier for item level, but not for chest amount.** Several Divines dropped from white Tier 1 maps, the same as Tier 15 with six mods. Run low-tier maps with few units.
+- **Rewards follow the map tier for item level, but not for chest amount.** Tier 1 maps drop Divines too, so use them for battles where you do not need a warlord.
 - **Mark of Silas (an item):** puts a blood moon on a castle and cuts its garrison power by about 80%, needs a connecting tower. None were on the market. One sniped for 400 Divines, and about 350 Divines went into farming them. It rewards pooling currency.
 - **Sieges want overkill power.** Factions with fewer castles or members defend and siege more easily. Karui castles had millions of power and the others 500,000 to 1 million. Commanders sent on maps gave weak rewards and may lose troops. Patch 1.0.1 lowered the power they need and use, and they now restart their queue on their own once they can run the next map.
 
-## Low army power farm
-Your build does the fighting and the army only meets the minimum. Each battle shows the enemy power and your **required army power**, and going in with just enough pushes the requirement down on later fights. In one run it fell from 4,348 on the first castle to about 1,700 on the next, then about 1,200. Bringing 30,000 or more instead scales the enemies up fast and drains your troops.
+## Stock up first
 
-1. Open your army before each battle and remove troops until you are just above the required power. **Shift-click** a stack to split it.
-2. Run the three signet castles on Tier 15 Waystones (one of them did not need it). Run other encounters on low tiers to make them quick.
-3. Don't worry about placing troops well. Flank and kill the garrison yourself. Losing troops is fine here.
-4. Loot the treasury room and the War Provisions chest before leaving, and break the gargoyle for Bloodvials.
-5. Put all three signets in the sanctuary, kill the pinnacle boss, then beacon the warlords back from other encounters (Tier 15 or higher) and go again.
+- Build up about **100,000 Supplies** before a long session, plus Gold for troops. A battle costs about 750 Supplies with a Tier 1 Waystone and about 3,500 with a Tier 15.
+- Get Supplies from the chest in ordinary Tier 15 maps (about 1,000 to 4,000 each): find the chest, take it, move to the next map. Or bank them while farming something else.
+- War Supplies maps hold three chests. They only appear around your Last Bastion and the story castles, and do not come back once run.
+- Bookmark your castles on the Atlas (right-click a map next to each) so you can jump between them.
 
-**Waystones and tablets.** Early in the league, use two to four modifiers on the signet castles: if you fail one, it drops no signet even if you reload the map, and you have to beacon the warlord back. Once the required power is low, a strong build can run six modifiers. Tablets add their content to the castle (Abyss, Ritual), and Irradiated Tablets with Rarity and gold found help pay for troops. Tier 1 and 2 Waystones make fights very easy and can still drop Divines, but expect fewer valuable league drops such as the Omen of Whittling.
+## Low army power
+Your build does the fighting and the army only meets the minimum. Each battle shows the enemy power and your **required army power**.
 
-**What one run made.** Just over an hour on a strong build ended at about **34 Divines** after selling everything, including about 25 from 690 Chaos at that day's rate. Prices on 23 Dec 2026:
+- Bring **more than the required power but less than the enemy power**, as close to the requirement as you can. The requirement then drops on later battles until it reaches a floor (about 1,200).
+- Bring more than the enemy power and the next enemy gets stronger. Bringing 30,000 or more scales enemies up fast and drains your troops.
+- **Shift-click** a stack to split it.
+- Keep two armies ready: one trimmed for ordinary battles and one for the higher requirement at the warlord castles.
 
-| Drop | Sold for |
+## Which troops
+
+- **Ezomyte:** stack Seraphs of Blind Devotion side by side. Each has 9,000 Life and gives the troops next to it Endurance. Leave one slot free for battles with a siege machine.
+- **Maraketh (untested):** no Maraketh troop gives Endurance. Put Chained Chimeras in front (4,912 Life, 31 power, weak to lightning) and fill with Faridun Heavy Infantry (1,163 Life, 22 Gold, takes 75% less damage from enemy ranged troops).
+
+In a battle, run to the weakest end of your line first, then kill the enemy archers and casters while your front line holds. Kill the garrison yourself to save troops.
+
+## Warlord loop
+
+1. Beckon warlords until all three story castles have one (blue map with a crown).
+2. Price each signet plus its Bloodvial (below) and pick the warlord worth the most. **Leave the other two alive**: your next beckon then has to refill the one you farm.
+3. Kill that warlord on a Tier 15 Waystone. Loot the treasury and War Provisions chests, and use the statue for the Bloodvial.
+4. Win a battle on the Atlas and beckon. Burning crossed swords always offer Beckon Warlord; ordinary ones only sometimes (about half). Check the end boss room and the treasury before leaving.
+5. Repeat steps 3 and 4.
+
+| Warlord | Castle | Signet | Bloodvial |
+|---|---|---|---|
+| Eldra | Rathmire | <Currency slug="seviras-first-signet" price /> | <Currency slug="bloodvial-of-eldra" price /> |
+| Rithva | Lazarin | <Currency slug="seviras-second-signet" price /> | <Currency slug="bloodvial-of-rithva" price /> |
+| Laukoto | Morukoa | <Currency slug="seviras-third-signet" price /> | <Currency slug="bloodvial-of-komaki" price /> |
+
+<Callout>Do not die to a warlord: you get no signet, even if you reload. You can still take the key and the Bloodvial.</Callout>
+
+**Waystones and tablets.** Any Tier 15 Waystone will do: modifiers, tablets and Atlas passives made no clear difference to chest or warlord loot. Use two to four modifiers while your build is weak. Irradiated Tablets with gold found help pay for troops.
+
+## What it makes
+
+**Four hours farming Laukoto** (24 kills) sold for about 3,700 Chaos, or **136 Divines** at that day's rate. The same main drops were worth about the same on 26 Dec.
+
+| Drop | Chaos |
 |---|---|
-| Spare Signet (first, second) | 51 and 55 Chaos |
-| <Currency slug="omen-of-whittling" /> | 108 Chaos |
-| <Currency slug="auric-gold" /> | 61 Chaos each |
-| Sanguine Iron (four) | 90 Chaos |
-| Bloodvial of Komaki / Eldra / Sevira | about 16 / 11 / 10 Chaos each |
-| Precursor Tablets with good rolls | 50 to 60 Chaos |
+| 23 <Currency slug="seviras-third-signet" name="third signets" /> | 1,403 |
+| 14 raw <Currency slug="divine" /> | 385 |
+| 7 <Currency slug="auric-gold" /> | 364 |
+| 24 <Currency slug="bloodvial-of-komaki" /> | 348 |
+| 12 <Currency slug="sanguine-iron" /> | 300 |
+| 4 <Currency slug="seviras-second-signet" name="second signets" /> | 280 |
+| 19 <Currency slug="incurable-hide" /> | 237 |
+| Everything else (19 <Currency slug="annul" />, lineage gems, orbs) | about 420 |
+
+That is about 34 Divines an hour of battles and kills. **With gathering Supplies it is nearer 25 to 30 an hour** (estimate: one to two more hours to bank 100,000).
+
+**A shorter run** of just over an hour on a strong build made about 34 Divines, including a <Currency slug="omen-of-whittling" /> and Precursor Tablets with good rolls.
 
 The hides, irons and golds are explained in [Crimson Iron and Forgemarks](../../crafting/crimson-iron-and-forgemarks/).
 
@@ -81,5 +126,8 @@ Troops cost gold to recruit and upgrade (75 to 1,000 gold each on the Atlas), an
 ## References
 - [1.0.1 patch notes](https://poe2db.tw/us/Version_1.0.1): warlord beacons, Commander changes and the Sevira fight.
 - GhazzyTV, [Castle mechanics](https://youtu.be/F5t722lnsGU) (early-league findings): [0:41](https://youtu.be/F5t722lnsGU?t=41), [1:47](https://youtu.be/F5t722lnsGU?t=107), [2:37](https://youtu.be/F5t722lnsGU?t=157), [10:14](https://youtu.be/F5t722lnsGU?t=614), [11:27](https://youtu.be/F5t722lnsGU?t=687), [13:04](https://youtu.be/F5t722lnsGU?t=784), [15:02](https://youtu.be/F5t722lnsGU?t=902), [7:05](https://youtu.be/F5t722lnsGU?t=425), [16:15](https://youtu.be/F5t722lnsGU?t=975).
+- Fridgely, [warlord farm](https://youtu.be/auWZKPIM_PQ): Tier 15 rule [5:58](https://youtu.be/auWZKPIM_PQ?t=358), Supplies [15:21](https://youtu.be/auWZKPIM_PQ?t=921), required power [15:42](https://youtu.be/auWZKPIM_PQ?t=942), troops [19:10](https://youtu.be/auWZKPIM_PQ?t=1150), warlord loop [22:37](https://youtu.be/auWZKPIM_PQ?t=1357), loot and total [33:10](https://youtu.be/auWZKPIM_PQ?t=1990).
+- Troop stats: the [Factions page](../../factions/).
+- GameTruth, [warlords, castles and signets](https://www.gametruth.com/guides/path-of-exile-2-beckon-warlord-sevira-signets/).
 - Explosive Paddle, [Low Army Power Strat](https://youtu.be/wMeCSL5KFAg): army setup [0:30](https://youtu.be/wMeCSL5KFAg?t=30), [2:35](https://youtu.be/wMeCSL5KFAg?t=155), failing a castle [2:05](https://youtu.be/wMeCSL5KFAg?t=125), sales and total [24:45](https://youtu.be/wMeCSL5KFAg?t=1485).
 - Third-party castle rewards guide (boosting site), [poe2db castles](https://poe2db.tw/us/Castle), ConquestCapped.

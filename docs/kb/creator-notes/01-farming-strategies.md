@@ -83,3 +83,10 @@ Guide on the site: farming/tablet-farming-irradiated. Maxroll's tablet farming p
 - Beacons come from other castle encounters; one boss failed to drop its signet once (bug). T2 waystones: easier but no Omen of Whittling; "T1 + low power drops more divs" is his own theory, not used on the site [09:28, 20:07-22:03].
 - ~1 h+: ended 34 div (690 chaos = 25 div, +4 div from tablet sales, +5 raw). Chaos prices: spare signets 51/55, Omen of Whittling 108, Auric Gold 61, 4 Sanguine Iron 90, Komaki 16, Eldra 11, Sevira ~10, tablets 50-60 [24:45-26:56].
 - Pinnacle unique seen: Cradle of Blood flask.
+
+## 12. Castle farming, one-warlord loop (Fridgely, youtu.be/auWZKPIM_PQ, read 2026-12-26 from Akshay's .srt)
+- Ezomyte. 4 h, 24 Laukoto kills, 3,740 chaos (136 div), incl. a 55c quest signet that can't be sold. Supply gathering not clearly in the 4 h.
+- Recorded before 1.0.1; creator's own correction at 5:58: T15+ only for beckons. His T1 battle clips are out of date for that.
+- Single-source: fiery nodes always beckon, normal about 50%; waystone mods, tablets, atlas made no difference; required power floor about 1,200.
+- Warlord/castle pairs (GameTruth, poe2db): Eldra/Rathmire/first, Rithva/Lazarin/second, Laukoto/Morukoa/third. Vial pairing (Komaki with Laukoto) is from the video.
+- Maraketh army on the site is our own pick from troop stats, untested.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.54.0 (2026-12-26)
+- Castle farming guide: added the one-warlord loop with live signet and Bloodvial prices, a four-hour run's loot and hourly estimate, Supplies stocking, and troops for Ezomyte and Maraketh. Tier 1 advice corrected for patch 1.0.1; warlord and castle names fixed.
+- Added icons for Sevira's Signets, Sanguine Iron, Bloodvial of Rithva and Raw Bloodstone.
+
 ## 0.53.0 (2026-12-26)
 - Tablet crafting guide: new Expedition section (search strings, sale prices, profit for a batch of 339). The profit panel now shows that batch.
 - Crafting methods notes: added "Second roll on the misses".
