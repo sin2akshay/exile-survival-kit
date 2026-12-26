@@ -15,3 +15,4 @@ From vaal.tools (`/mechanics/conquerors-of-wraeclast/`, 256x149, all 69 levels),
 On 23 Dec 2026 its Supplies costs matched ours for all 69. poe2db and poe2wiki have no building art; wikily.gg has some but
 its terms forbid copying. vaal.tools has no terms page; its robots.txt turns away AI crawlers, so only run the script by hand.
 Faction picker art (`public/img/factions/towns/`) is cropped from the in-game "Choose your faction" window.
+- **Seraph of Blind Devotion** also revives: its card says "Adjacent allied troops will be reborn" (pathofexile2.th.gl, poe2conquerors.com, wikily.gg). "Once" comes from vaal.tools' card only (Rebirth), read 2026-12-26; the Fridgely video says they revive and that more neighbours add to it. poe2db lists only Endurance. Added by `EXTRA` in build_factions.py. Other troops may have abilities poe2db leaves out; not audited.

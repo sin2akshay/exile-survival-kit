@@ -411,6 +411,10 @@
     "full": "troops/LargePortraitAngel.webp",
     "lines": [
      {
+      "text": "Adjacent Allied Troops are reborn once",
+      "icon": "icons/FeatureIconBuffAlliedLife.webp"
+     },
+     {
       "text": "Adjacent Allied Troops have Endurance",
       "icon": "icons/FeatureIconBuffAlliedLife.webp"
      }

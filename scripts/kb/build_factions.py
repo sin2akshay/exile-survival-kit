@@ -87,6 +87,9 @@ def parse_troops(cols):
         if props.get("Atlas Cost"): t["outpost"] = int(props["Atlas Cost"].split()[0])
     return troops
 
+# abilities on the troop card that poe2db leaves out
+EXTRA = {"Seraph of Blind Devotion": "Adjacent Allied Troops are reborn once"}
+
 out = {}
 for f in FACTIONS:
     s = BeautifulSoup(get(f"https://poe2db.tw/us/{f}"), "html.parser")
@@ -117,6 +120,8 @@ for f in FACTIONS:
                     assert t["from"], (name, raw)
         elif name.startswith(("Ritual Site", "Spearfighter Garrison II", "Pā Bulwark III")): b["kind"] = "speed"
         buildings[name] = b
+    for name, text in EXTRA.items():
+        if name in troops: troops[name]["lines"].insert(0, {"text": text, "icon": troops[name]["lines"][0]["icon"]})
     grid = GRID[f]
     listed = [n for c in grid for n in c if n]
     assert sorted(listed) == sorted(buildings), (f, set(listed) ^ set(buildings))
