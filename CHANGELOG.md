@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.54.2 (2026-12-26)
+- Castles: Trade / SSF and 3D view / Game map are now two joined switches instead of four buttons.
+
 ## 0.54.1 (2026-12-26)
 - Castle farming guide: added the two battle types and treasury loot, rarity per castle, troop slots, Commanders, Supply chest amounts, and Sanguar troop options.
 - Seraph of Blind Devotion: adjacent troops are reborn once (guide and Factions page).
