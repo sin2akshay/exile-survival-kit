@@ -25,6 +25,10 @@ Claims 1000+ divines; hard content, lots of rare gear sales (1-5 div each) [dhq3
 - Profit snapshot: Audience ~34-35c, drops Head of the King ~40c plus belt and chance at Whittling/Sinister omens (Whittling ~54c); Breachstone 13-14c, drops Breachlord Sceptre/"suck" ~96c [fyya 01:53-04:28]. Citadels/Matriarch halls drop fragments worth 50-60c; Origin Cradle ~19c, spark ~59c [fyya 05:38-06:25].
 - Take towers for atlas visibility; easy waystones are fine [fyya 04:56, 06:36]. Fragments expected to rise in price [fyya 07:56].
 
+## 4b. Ritual farming (Fubgun YeWhDxU3HnU, 26 Dec 2026)
+- Merged into src/content/farming/ritual.mdx on 27 Dec. Mid budget: Freedom of Faith + "+3 rerolls" tablet + omen chance 50%+/reduced cost 26%+; T15 6-mod 20% pack; Head of the King chain; boss ritual first, summoning circle second.
+- Method to reuse: sell surplus T16 waystones (up to 1 div), vendor T14, keep T15.
+
 ## 4. Ritual farming (ronarray mj7NNNy13Y8)
 - Do the Ritual quest at Karui Shores (36/36 points). Use Head of the King (~32c; or fight boss with Audience) to apply "Right of the Nameless" to up to 6 maps, in city biome maps; it resurrects previously killed bosses [mj7N 00:35-02:28].
 - Tablets: Freedom of Faith is mandatory (2 uses). Cheap: 1 tablet with ritual favors + omens chance (~10c), 1 with cheaper reroll/more tribute. Mid: omens+tribute plus omens+reduced reroll cost. Expensive (4 tablets via precursor citadel change): ritual altars that allow extra reroll, 7-17 div each, risky [mj7N 02:28-08:05].

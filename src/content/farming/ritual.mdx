@@ -7,19 +7,22 @@ speed: medium
 risk: medium
 build: Fast boss killing
 validFor: "1.0"
-checked: 2026-12-21
+checked: 2026-12-27
 confidence: consensus
 icon: omen-of-chance
 drops:
   - { slug: headhunter, group: Chase uniques, flag: chase, priced: false, note: "a belt; most likely from Tainted Rituals with Spreading Darkness" }
   - { slug: mageblood, group: Chase uniques, flag: chase, priced: false, note: "a rare offer from the Rite of the Nameless" }
-  - { slug: omen-of-chance, group: Omens, fallbackDivine: 19 }
-  - { slug: omen-of-sinistral-erasure, group: Omens, fallbackDivine: 2.5 }
+  - { slug: omen-of-chance, group: Omens, fallbackDivine: 9 }
+  - { slug: omen-of-sinistral-erasure, group: Omens, fallbackDivine: 6 }
+  - { slug: omen-of-dextral-erasure, group: Omens, fallbackDivine: 5 }
   - { slug: omen-of-sanctification, group: Omens, priced: true }
-  - { slug: omen-of-whittling, group: Omens, fallbackDivine: 2 }
-  - { slug: head-of-the-king, group: Boss, fallbackDivine: 2.8 }
+  - { slug: omen-of-whittling, group: Omens, fallbackDivine: 4.5 }
+  - { slug: head-of-the-king, group: Boss, fallbackDivine: 2.5 }
+  - { slug: fracturing-orb, group: Boss, fallbackDivine: 2.7, note: "a chance from Summoning Circle bosses with the right Atlas node" }
   - { slug: pragmatism, group: King uniques, priced: false, note: "also Ingenuity, From Nothing and The Burden of Shadows" }
 sources:
+  - { title: "Fubgun: How to farm Ritual in 1.0 (YouTube, 26 Dec 2026)", url: "https://youtu.be/YeWhDxU3HnU", note: "mid-budget tablets, Rite paths, map order, what to defer; prices and roll targets are his" }
   - { title: "ronarray: Ritual farming (YouTube, 20 Dec 2026)", url: "https://youtu.be/mj7NNNy13Y8", note: "tablets by budget, master, atlas, in-map rerolling; some item names garbled" }
   - { title: "poe2db: Ritual", url: "https://poe2db.tw/Ritual", note: "King in the Mists uniques, omens; it does not list Headhunter or Mageblood" }
   - { title: "ConquestCapped: PoE 2 1.0 farming tier list", url: "https://conquestcapped.com/guides/path-of-exile-2/farming-tier-list/", note: "tier, investment, drop values (13 Dec 2026)" }
@@ -31,12 +34,14 @@ import Callout from "../../components/Callout.astro";
 
 ## What it is
 
-Ritual pays out omens and sometimes unique items. Omens are bought with Tribute. The investment is medium: tablets and a Head of the King.
+Ritual pays out omens and sometimes unique items. Omens are bought with Tribute. The investment is medium: tablets and a Head of the King. It costs a few Divines to start, and cheaper setups exist.
 
 ## What to expect
 
 - **It is random.** Expect dry streaks. Plan for variance, not an hourly average.
-- **Pack size helps.** More monsters and respawns mean more Tribute.
+- **Pack size helps.** More monsters and respawns mean more Tribute. It is the main map stat that matters here.
+- **Item rarity is optional.** The main loot is the Favours window, which rarity does not change. Rarity only helps with normal drops.
+- **One omen covers the setup.** Fubgun expects at least one in about six maps and several in ten, mostly worth about 4 to 5 Divine each at the time.
 
 ## Chase items
 
@@ -51,7 +56,7 @@ Ritual pays out omens and sometimes unique items. Omens are bought with Tribute.
 
 ## Prices
 
-Live prices appear on the right. The fallback figures are about 19 Divine for an Omen of Chance and about 2 to 2.7 each for the Whittling, Annulment and Erasure omens.
+Live prices appear on the right. The fallback figures (27 Dec) are about 9 Divine for an Omen of Chance, 5 to 6 for the Erasure omens and 4.5 for Whittling.
 
 ## Full drop list
 
@@ -60,10 +65,64 @@ The poe2db Ritual page lists the King's uniques: Pragmatism (body armour), The B
 
 ## Setup
 - **Unlock:** finish the Ritual quest at Karui Shores. Use a Head of the King (about 32 Chaos at the time), or fight the boss with Audience, to apply the Rite of the Nameless to up to six maps, in city biome maps. It resurrects bosses you already killed.
-- **Tablets:** a tablet called Freedom of Faith is mandatory, with two uses. A cheap set is one tablet for ritual favors and omen chance (about 10 Chaos) and one for cheaper rerolls or more tribute. A mid set pairs omens plus tribute with omens plus reduced reroll cost. An expensive four-tablet set (7 to 17 Divines each) allows extra rerolls and is risky.
-- **Master and atlas:** Jado with Partial Translations (0 to 40% increased effect of tablet modifiers). Take the Tainted node (belts, a chance at Headhunter and Mageblood) and the revived-monsters node with a smaller tribute penalty.
-- **In the map:** kill the boss first, reroll often, and defer only the valuable items: Omens of Whittling, Sinistral and Dextral Erasure, Annulment and Crystallisation. Buy them when they are cheap.
+- **Tablets:** a tablet called Freedom of Faith is mandatory, with two uses. It lets you reroll Favours twice as many times. See the two budgets below.
+- **Master and atlas:** Jado with Partial Translations (0 to 40% increased effect of tablet modifiers). Take the Tainted node (belts, a chance at Headhunter and Mageblood). The other choices are under Atlas below.
+
+### Tablets
+
+- **Cheap** (ronarray): one tablet for ritual Favours and omen chance (about 10 Chaos) and one for cheaper rerolls or more Tribute.
+- **Mid budget** (Fubgun), three tablets:
+  1. **Freedom of Faith.**
+  2. A tablet with **reroll Favours 3 additional times** (the top roll). Nothing else is needed; cheaper rerolls, cheaper deferring or more omen chance are bonuses.
+  3. A tablet with **increased omen chance** (aim for 50 to 55% or more) and **reduced Tribute cost** (26% or more).
+- **In a city map:** use a second reroll tablet with the reduced-cost one.
+- **Expensive** (ronarray): four tablets at 7 to 17 Divine each, for extra rerolls. It is risky.
+
+### Waystones
+
+- Fubgun runs **tier 15 with six modifiers**, which he says is needed to use three tablets, and **20% pack size or more**.
+- Roll them in bulk: Orb of Alchemy, then Exalted Orbs.
+- Vendor tier 14s. Sell tier 16s: he has sold several for 1 Divine, but check each one's rolls.
+- Keep tier 15s without the pack size for another strategy, such as Expedition.
+
+### Head of the King
+
+It is not mandatory, but Fubgun strongly recommends it and says its guaranteed rewards usually repay it.
+
+- Carry the Head in your inventory, go to the ritual area and attach it. You then pick up to six maps in a chain, and they give extra rerolls and Tribute.
+- Each step shows its reward: a guaranteed Divine Orb or omen, 20% more Favours, 25% more Tribute, and sometimes Headhunter or Mageblood.
+- **Try several paths before committing.** The rewards follow the path you take, not the map, so different starting picks show different totals. Open ground around you shows more options.
+- Some chains end at a locked map that you cannot finish until you unlock it.
+- Run your Ritual maps on the maps in the chain.
+- City maps are optional. Fubgun says cities are weaker on the atlas in 1.0, so a normal atlas is fine.
+
+## In the map
+
+1. Rush to the boss and do no Rituals on the way.
+2. Kill the boss, then do the boss's Ritual first. With the Head of the King the boss returns inside it and gives a lot of bonus Tribute.
+3. If a Ritual has a Summoning Circle, do it second: its boss also comes back for more Tribute.
+4. Do the other Rituals.
+
+## What to buy and defer
+
+Reroll often. Take every good omen (Whittling, Sinistral and Dextral Erasure, Annulment, Crystallisation). Fubgun only defers items worth 0.5 Divine or more, with these limits:
+
+| Favour cost | Worth taking if |
+| --- | --- |
+| Under 8k | worth 0.5 to 1 Divine or more |
+| Over 10k | worth 2 Divine or more |
+| 20k or more | worth 5 to 10 Divine or more |
+
+- A deferred item stays away for at least one map, sometimes several, and gets cheaper each time you defer it.
+- A **red outline** means the item will be gone next time unless you defer it.
+
+## Atlas
+
+- **Jado:** Partial Translations is the only node that matters for Ritual. Long Days (20% more chance of random extra content) is worth taking because it can add Summoning Circles.
+- **Ritual tree:** Tainted, then "altar skills deal 50% increased damage, 10% more Favours". Fubgun calls this the best choice if your character survives it. ronarray takes the revived-monsters node with the smaller Tribute penalty.
+- **Base tree:** Summoning Circles (extra monster packs), magic and overall pack size, and more rare monsters. In random content choices pick the Summoning Circle. One Summoning Circle node gives its bosses a chance to drop Fracturing Orbs.
 
 ## References
 - ronarray, [Ritual setup](https://youtu.be/mj7NNNy13Y8) : [0:35](https://youtu.be/mj7NNNy13Y8?t=35), [2:28](https://youtu.be/mj7NNNy13Y8?t=148), [8:05](https://youtu.be/mj7NNNy13Y8?t=485), [8:39](https://youtu.be/mj7NNNy13Y8?t=519), [9:48](https://youtu.be/mj7NNNy13Y8?t=588).
+- Fubgun, [Ritual farm](https://youtu.be/YeWhDxU3HnU) : [2:05](https://youtu.be/YeWhDxU3HnU?t=125) tablets, [3:38](https://youtu.be/YeWhDxU3HnU?t=218) waystones, [5:06](https://youtu.be/YeWhDxU3HnU?t=306) Head of the King, [8:09](https://youtu.be/YeWhDxU3HnU?t=489) map order, [8:42](https://youtu.be/YeWhDxU3HnU?t=522) deferring, [9:58](https://youtu.be/YeWhDxU3HnU?t=598) atlas.
 - ConquestCapped rewards guide, [poe2db Ritual](https://poe2db.tw/us/Ritual), Musabots tier list.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.58.0 (2026-12-27)
+- Ritual guide: added Fubgun's mid-budget setup: three tablets with roll targets, waystone rolling and selling, Head of the King paths, map order, what to defer by Favour cost, and atlas choices.
+- Ritual guide: refreshed the fallback omen and Head of the King prices; added Omen of Dextral Erasure and Fracturing Orb to the drop list.
+
 ## 0.57.0 (2026-12-27)
 - New crafting guide: reforging soul cores for profit, with a live calculator (cost and average return per reforge, what to sell or reforge again) for soul cores and catalysts.
 - Added soul core and catalyst icons. Crafting methods notes: added "3-into-1 arbitrage".
