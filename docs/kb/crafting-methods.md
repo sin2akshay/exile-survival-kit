@@ -86,3 +86,9 @@ Fracturing Orb (1 in 4 with four mods) or forge marks lock the costly roll, then
 - +2 Projectile gloves by Putrefaction: **rejected**. Kolr's Hunt (0.36) on every base, +2 about 4.5% per pair (scaled from the video's 1 in 55), two good prefixes about 17% (model, marksman weights unpublished): about 1 in 128, or 60 Div a hit, corrupted. Chaos method is about 35.
 - +2 Projectile cycling: a suffix Alloy (Cyclonic, Swift ~.016) is cheaper than Perfect Essence of Opulence (.049); saves about 2 Div over 55 cycles.
 - +4 melee amulet cheaper route: the Erasure + Chaos reroll loop averages 40 to 70 Div.
+
+## 3-into-1 arbitrage (reforging)
+Source: EODGamerz (2026-12-24, tS5QMLEfCYE) and Tenkiei (early access, Jan 2025, ckmlrI8Pd98). Buy the cheapest member of a pool, reforge three into one random member, sell what is worth more than a third of the average, feed the rest back. Value = sum of odds x max(price, value/3); compare with 3 x cheapest.
+- Applies to: soul cores, catalysts, runes, essences (random result); liquid emotions (fixed next tier, so it is exact arithmetic).
+- 2026-12-27: basic soul cores about +30% to +50% on old odds; catalysts about +60% on equal odds (unmeasured); emotions under 10%.
+- Unknown: 1.0 weights, and whether the named soul cores are in any pool.

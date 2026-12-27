@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.57.0 (2026-12-27)
+- New crafting guide: reforging soul cores for profit, with a live calculator (cost and average return per reforge, what to sell or reforge again) for soul cores and catalysts.
+- Added soul core and catalyst icons. Crafting methods notes: added "3-into-1 arbitrage".
+
 ## 0.56.0 (2026-12-26)
 - Gem flip guide: added spirit gems (four-socket step, Vaal odds, cost per +1 gem, double corrupting, price table). The profit panel now shows the spirit gem craft.
 - Gemcutter's Prism now shows a live price.

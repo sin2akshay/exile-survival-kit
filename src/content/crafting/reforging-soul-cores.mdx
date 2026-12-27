@@ -1,0 +1,75 @@
+---
+title: "Reforging soul cores for profit"
+summary: "Buy cheap soul cores, reforge three into one, sell the good results. A live calculator shows whether it pays today, and the same trick on catalysts."
+group: general
+difficulty: beginner
+itemTypes: [Soul cores, Catalysts]
+icon: soul-core-of-azcapa
+validFor: "1.0"
+checked: 2026-12-27
+confidence: draft
+sources:
+  - { title: "EODGamerz: How To Make 50 Divine/Hour Without Gear (YouTube, 1.0)", url: "https://youtu.be/tS5QMLEfCYE" }
+  - { title: "Tenkiei: Soul Core Reforging Odds Tested (YouTube, early access)", url: "https://youtu.be/ckmlrI8Pd98" }
+  - { title: "Maxroll: Reforging Bench guide", url: "https://maxroll.gg/poe2/resources/reforging-bench-guide" }
+profit:
+  inputs:
+    - { slug: soul-core-of-vizoma, qty: 3, fallback: 0.048 }
+  sell: [0.188, 0.216]
+  per: reforge (average of many)
+  untested: true
+  note: "Uses early access odds. The low figure assumes Soul Core of Jiquani is a rare result."
+  seen: 2026-12-27
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+import ReforgeCalc from "../../components/ReforgeCalc.tsx";
+
+<Callout kind="warn" title="A volume gamble">
+One reforge usually loses. The profit is the average over hundreds, and the odds below have not been measured again in 1.0.
+</Callout>
+
+## Steps
+
+<CraftFlow>
+<Step title="Check the calculator" icon="divine">
+Go on only if it shows a profit at today's prices.
+</Step>
+<Step title="Buy one kind in bulk" icon="exalted">
+Buy the cheapest core on the Currency Exchange. All three in a reforge must be the same core. Tenkiei and EODGamerz both buy with Exalted Orbs or Chaos Orbs, not Divines. Watch the gold fee.
+</Step>
+<Step title="Reforge three into one" icon="soul-core-of-vizoma">
+Put three in the bench (the Forgemaster's Bench in 1.0). One random soul core comes out.
+</Step>
+<Step title="Sell or feed back" icon="soul-core-of-azcapa">
+Sell what the table marks "Sell". Stack the rest by kind and reforge every three again.
+</Step>
+</CraftFlow>
+
+## Is it worth it today?
+<ReforgeCalc client:load pool="basic" />
+
+Start with about 100 reforges and write down what comes out. A small run can easily lose: <Currency slug="soul-core-of-azcapa" /> is about 1 result in 25.
+
+## Why it will not make 50 Divines an hour
+At the prices of 27 Dec 2026 one reforge gains about 0.07 Divines on average, so 50 Divines takes about 700 reforges and well over 1,000 cheap cores. The cheap cores trade a few hundred a day each, and prices move once you buy that many. The 50 Divine figure is the video's claim.
+
+## Same method: catalysts
+Three of one catalyst also reforge into a random catalyst. No video here covers it and nobody has published odds we could find, so try 100 reforges first.
+
+<ReforgeCalc client:load pool="catalysts" />
+
+## Not yet known
+- **The newer named cores** (for example Jiquani's Soul Core of Severing, about 10 Divines). We don't know whether reforging can give them, so they are left out of the figures. Three of a cheap one such as <Currency slug="cholotls-soul-core-of-war" /> costs very little to test.
+- **1.0 odds.** EODGamerz keeps a newer table for channel members only.
+
+## Liquid emotions have a fixed result
+Three of one liquid emotion give the next tier, so there is no gamble. On 27 Dec 2026 the best step gained about 6%, too little to cover the spread. Check again after large price swings.
+
+## References
+- EODGamerz, [How To Make 50 Divine/Hour Without Gear](https://youtu.be/tS5QMLEfCYE) (YouTube): the method [0:39](https://youtu.be/tS5QMLEfCYE?t=39), sell or reforge again [2:49](https://youtu.be/tS5QMLEfCYE?t=169), gold [3:14](https://youtu.be/tS5QMLEfCYE?t=194).
+- Tenkiei, [Soul Core Reforging Odds Tested](https://youtu.be/ckmlrI8Pd98) (YouTube, Jan 2025): 8,500 cores, results [2:09](https://youtu.be/ckmlrI8Pd98?t=129).
+- Maxroll, [Reforging Bench guide](https://maxroll.gg/poe2/resources/reforging-bench-guide): catalysts and emotions.

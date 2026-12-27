@@ -45,3 +45,7 @@ https://www.poebuilds.cc/poe2/crafting links 69 YouTube crafting guides for 1.0,
 - Used: WFF_LFMm-yg (batch body armours), bzDUm-TC8bU (finish a great sword), HfnC7Rz8-jw (Bloodmark amulets), 7UXU-WAddgg (two-socket gems), CkPiqm51FpU with its Google Doc (spirit gems, added to the gem flip guide 26 Dec).
 - Not used: zaOe0KiaHLM (footage and prices from before 1.0), TOIvwOOmsD8 (+4 Minion sceptre, captions too garbled for exact steps), qcHPlPUTYik (magic boot and belt flips, no costs totalled), dMXYtfgida8 (+3 amulet, no sale price; same method as the Spirit cycling guide), g79Xzq3wIgs (boot re-rolls with Forgemarks, no clear profit).
 - Not read: 1f372lsqgX0 (minion belts, captions would not download) and the build-gear videos without sale figures.
+
+## Reforging arbitrage (2026-12-27)
+- EODGamerz, https://youtu.be/tS5QMLEfCYE: method only; the odds table is for channel members.
+- Tenkiei, https://youtu.be/ckmlrI8Pd98 and https://youtu.be/Er51Q-jXHlE: early access soul core odds. Attribute cores (Atmohua, Cholotl, Zantipi) could not be used as input then; EODGamerz LRC-vIvO8Fs says a later patch fixed that.
