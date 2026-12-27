@@ -76,6 +76,12 @@ Fracturing Orb (1 in 4 with four mods) or forge marks lock the costly roll, then
 - **Not yet priced:** the body armour craft on Armour/Evasion and Armour/Energy Shield chests (same key suffix), and helmets, gloves or shields with fractured Armour also applies to Elemental Damage.
 - **Source:** video prQjetKypAA; level table from our mod files, 2026-12-27.
 
+## 10. Minimum-level bone on the last open slot
+- **Does:** fill every other slot, then desecrate with an Ancient bone (minimum modifier level 40), so the target can only roll its high tiers.
+- **Sceptre numbers (2026-12-27):** 38 tries, one Abyssal Echoes each except one: Spirit 25 (plain 12, with Mana 13). Our model from poe2db weights says 60% for Spirit, observed 66%; plain Spirit 45%+ model 36%, observed 32%. Good sign that reveals follow the normal weights.
+- **Preserved bone (model, untested):** Spirit 27%+ about as often, 45%+ only 13%, and saves about 6 Div a try.
+- **Elsewhere:** any weapon or quiver slot with one wanted family on the open side.
+
 ## Candidates from applying these (2026-12-25, no sale prices yet)
 | Craft | Method | Estimated cost per hit | Video for this target |
 |---|---|---|---|

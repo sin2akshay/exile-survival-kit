@@ -8,10 +8,10 @@ domains are skipped. Desecrated and essence-only mods are NOT separable in this 
 import json,sys,re,collections,datetime
 d=json.load(open(sys.argv[1]))
 SLOTS={'bow':'bow','crossbow':'crossbow','staff':'staff','wand':'wand','one_hand_weapon':'one-hand-weapon','two_hand_weapon':'two-hand-weapon',
- 'body_armour':'body-armour','helmet':'helmet','gloves':'gloves','boots':'boots','shield':'shield','amulet':'amulet','ring':'ring','belt':'belt'}
+ 'body_armour':'body-armour','helmet':'helmet','gloves':'gloves','boots':'boots','shield':'shield','amulet':'amulet','ring':'ring','belt':'belt','sceptre':'sceptre'}
 EXTRA={'body_armour':['armour'],'helmet':['armour'],'gloves':['armour'],'boots':['armour'],'shield':['armour'],
  'bow':['weapon','ranged'],'crossbow':['weapon','ranged'],'staff':['weapon','two_hand_weapon'],'wand':['weapon'],'one_hand_weapon':['weapon'],'two_hand_weapon':['weapon'],
- 'amulet':[],'ring':[],'belt':[]}
+ 'amulet':[],'ring':[],'belt':[],'sceptre':[]}
 DEF=['str_armour','dex_armour','int_armour','str_dex_armour','str_int_armour','dex_int_armour']
 def fmt(m):
     return '/'.join((f"{s['min']}" if s['min']==s['max'] else f"{s['min']}-{s['max']}") for s in m['stats'])

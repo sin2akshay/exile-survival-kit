@@ -57,4 +57,4 @@ Astrid's Creativity is a Warping rune: an extra crafted mod in an Augment Socket
 - "+(3-5)% to Quality of all Skills" is a Kurgal desecrated suffix on amulets (poe2db Amulets). Kurgal has 8 amulet suffixes.
 - An item holds one desecrated mod (poe2wiki Desecrated modifier; Omen of Putrefaction is the exception).
 - Omen of the Blackblooded guarantees one Kurgal option. Omen of Catalysing Exaltation makes the next Exalt use up catalyst quality to favour that mod type (poe2db).
-- Sanctify multiplies each mod by 0.78x to 1.22x and rounds up (poe2wiki Sanctified).
+- Sanctify multiplies each mod by 0.78x to 1.22x (poe2wiki Sanctified, poe2db). Rounding is disputed: we first noted "rounds up"; exiledesk.com says nearest, which would let a +4 become +3 (about 1 in 5). Treat +3 as possible until checked in game (2026-12-27).

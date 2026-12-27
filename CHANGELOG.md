@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.62.0 (2026-12-27)
+- New crafting guide: +4 minion Spirit sceptre, with odds from a 38-sceptre run, a profit figure and what the big sales do and do not show.
+- Added sceptre mod tables to the knowledge base, and Greater Essence of Command and Rabbit Idol icons.
+
 ## 0.61.1 (2026-12-27)
 - Castles: fixed the data not updating since 26 December (a castle with no owner broke the snapshot). Skothe Palace and Lani Hua Palace named; 35-castle power reading; note on the power needed to attack.
 

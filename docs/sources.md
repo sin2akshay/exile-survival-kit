@@ -40,6 +40,9 @@ Maxroll PoE2, YouTube creators, Reddit, and creator spreadsheets were not readab
 - Mirror of Kalandra from Expedition is reported by players but not confirmed by any 1.0 source we read.
 - Whether Alchemy works on Magic items differs between sources.
 
+## +4 minion sceptre (2026-12-27)
+- A written guide with a result chart and three sale screenshots, pasted by the project owner; no link. Guide: minion-sceptre. Author not named on the site.
+
 ## poebuilds.cc crafting list (checked 2026-12-25)
 https://www.poebuilds.cc/poe2/crafting links 69 YouTube crafting guides for 1.0, sorted by item slot. It is blocked from the cloud; the built-in browser on Akshay's PC loads it. Read for profit crafts on 2026-12-25:
 - Used: WFF_LFMm-yg (batch body armours), bzDUm-TC8bU (finish a great sword), HfnC7Rz8-jw (Bloodmark amulets), 7UXU-WAddgg (two-socket gems), CkPiqm51FpU with its Google Doc (spirit gems, added to the gem flip guide 26 Dec).
