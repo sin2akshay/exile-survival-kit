@@ -46,6 +46,9 @@ https://www.poebuilds.cc/poe2/crafting links 69 YouTube crafting guides for 1.0,
 - Not used: zaOe0KiaHLM (footage and prices from before 1.0), TOIvwOOmsD8 (+4 Minion sceptre, captions too garbled for exact steps), qcHPlPUTYik (magic boot and belt flips, no costs totalled), dMXYtfgida8 (+3 amulet, no sale price; same method as the Spirit cycling guide), g79Xzq3wIgs (boot re-rolls with Forgemarks, no clear profit).
 - Not read: 1f372lsqgX0 (minion belts, captions would not download) and the build-gear videos without sale figures.
 
+## 3000 armour body armour (2026-12-27)
+- SaVeQ, https://youtu.be/prQjetKypAA: .srt from the project owner. Guide: armour-body-armour. Sale figures are one reported sale (210 to 220 Div) and two asking prices. The captions do not name the omen used beside Omen of Light on the second chest; the guide leaves it out.
+
 ## Reforging arbitrage (2026-12-27)
 - EODGamerz, https://youtu.be/tS5QMLEfCYE: method only; the odds table is for channel members.
 - Tenkiei, https://youtu.be/ckmlrI8Pd98 and https://youtu.be/Er51Q-jXHlE: early access soul core odds. Attribute cores (Atmohua, Cholotl, Zantipi) could not be used as input then; EODGamerz LRC-vIvO8Fs says a later patch fixed that.

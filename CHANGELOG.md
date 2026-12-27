@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.61.0 (2026-12-27)
+- New crafting guide: 3000 armour body armour (fractured Armour also applies to Elemental Damage, two top resistances, Whittling on the prefixes), with a profit figure.
+- Crafting methods notes: added "level-locked suffixes" and the slots it works on.
+
 ## 0.60.0 (2026-12-27)
 - Guides no longer name any creator: guide titles, text, source lists and profit notes are neutral, and video links are titled by topic.
 - Three guide addresses changed to drop names: `greatsword-budget`, `one-hand-sword-duelist` and `two-hand-sword-1000-divine`.

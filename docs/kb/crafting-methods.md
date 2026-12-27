@@ -68,6 +68,14 @@ Fracturing Orb (1 in 4 with four mods) or forge marks lock the costly roll, then
 - **Elsewhere:** any skill or spirit gem. Pick by poe.ninja usage (about 1 to 19%), under 30 to 40 listings, ideally gems cast by an item so sockets do not matter. Unpriced candidates (2026-12-26): Herald of Ice, Mana Remnants, Scavenged Plating, Charge Regulation. Not checked: any non-gem item with a finishing step that survives corruption.
 - **Source:** Mattjestic CkPiqm51FpU and 7UXU-WAddgg.
 
+## 9. Level-locked suffixes (free Whittling side)
+- **Does:** fills the suffixes with mods whose required level is above every prefix, so Omen of Whittling + Chaos can only remove prefixes. No Sinistral Erasure omen needed.
+- **Needs:** tier 1 suffixes (level 81 or 82) or a fractured one, item level 82. One low suffix breaks it (tier 2 elemental resistance is level 71).
+- **Order:** fracture the key suffix, Chaos and Dextral Exaltation for two top suffixes, then Exalt and Whittle the prefixes, desecrate the last.
+- **Where (RePoE normal pools, highest prefix level against suffixes above it):** body armour (80), helmet, gloves and shield (79), belt (80), ring (75) all qualify with resistances at 82 or Chaos at 81. Amulet, boots and weapons do not (prefixes reach 82). Desecrated and Warping rune mods not checked.
+- **Not yet priced:** the body armour craft on Armour/Evasion and Armour/Energy Shield chests (same key suffix), and helmets, gloves or shields with fractured Armour also applies to Elemental Damage.
+- **Source:** video prQjetKypAA; level table from our mod files, 2026-12-27.
+
 ## Candidates from applying these (2026-12-25, no sale prices yet)
 | Craft | Method | Estimated cost per hit | Video for this target |
 |---|---|---|---|

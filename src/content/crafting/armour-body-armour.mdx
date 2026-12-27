@@ -1,0 +1,105 @@
+---
+title: "3000 armour body armour"
+summary: "An exceptional armour chest with a fractured Armour also applies to Elemental Damage, two top resistances and three prefixes. Whittling can then only touch the prefixes."
+group: item
+slot: body-armour
+budget: endgame
+difficulty: advanced
+itemTypes: [Body armour]
+icon: omen-of-whittling
+validFor: "1.0"
+checked: 2026-12-27
+confidence: draft
+profit:
+  fixed: 150
+  sell: [210, 300]
+  per: "finished chest"
+  note: "The higher end of the reported 80 to 150 Divines a chest, at older prices. One chest sold for about 210; 260 and 300 are asking prices."
+  seen: 2026-12-27
+sources:
+  - { title: "Video: 3000 armour body armour craft (YouTube)", url: "https://youtu.be/prQjetKypAA" }
+  - { title: "poe2db: Vaal Armourer's Infuser", url: "https://poe2db.tw/us/Vaal_Armourer's_Infuser", note: "checked: quality up to 10% over maximum, with a chance to corrupt" }
+  - { title: "poe2db: armour body armour bases", url: "https://poe2db.tw/us/Body_Armours_str" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+import ItemCard from "../../components/ItemCard.astro";
+
+**Target:** around **3000 armour** with Armour also applies to Elemental Damage and two high resistances, for Strength characters.
+
+**Budget:** 80 to 150 Divines a chest, depending on luck. Start with **four or more bases**, because only about one in four takes the fracture you want.
+
+**Base:** an **Abyssal Cuirass** or **Warlord Cuirass**, **item level 82**. Exceptional bases give the best result; normal ones are far cheaper.
+
+| Item level | What you lose |
+|---|---|
+| 82 | Nothing |
+| 81 | Fire, Cold and Lightning Resistance stop at tier 2 |
+| 80 | Also, Armour also applies to Elemental Damage stops at tier 2 (38 to 43%) |
+
+<CraftFlow>
+<Step title="Add quality" icon="vaal-armourers-infuser">
+Take quality to 20%, then use <Currency slug="vaal-armourers-infuser" />s up to about **24 or 25%**. Each one can corrupt the chest. Sell the corrupted ones and craft the rest.
+</Step>
+<Step title="Chaos for the key suffix" icon="chaos">
+Use a <Currency slug="perfect-orb-of-transmutation" />, then a <Currency slug="regal" />. <Currency slug="annul" /> down to one mod, then spam <Currency slug="chaos" /> until **Armour also applies to Elemental Damage** shows at tier 1 (44 to 50%). Expect about 700 Chaos for four bases. Then <Currency slug="divine" /> it close to 50%.
+</Step>
+<Step title="Fill the prefixes" icon="omen-of-greater-exaltation">
+Use <Currency slug="omen-of-sinistral-exaltation" /> and <Currency slug="omen-of-greater-exaltation" /> with a <Currency slug="perfect-exalted-orb" />, then one more <Currency slug="omen-of-sinistral-exaltation" /> Exalt. You now have four mods.
+<Branch when="The prefixes on a base are weak">use a <Currency slug="greater-exalted-orb" /> to save money.</Branch>
+</Step>
+<Step title="Fracture" icon="fracturing-orb">
+Use a <Currency slug="fracturing-orb" />. It is a **1 in 4** chance to lock Armour also applies to Elemental Damage.
+<Branch when="It locked something else">finish the chest cheaply and sell it, see below.</Branch>
+</Step>
+<Step title="Force two top resistances" icon="omen-of-dextral-exaltation">
+<Currency slug="annul" /> until only the fractured mod and one other are left. Spam <Currency slug="chaos" /> until a **tier 1 resistance** lands. Then use <Currency slug="omen-of-dextral-exaltation" /> with a <Currency slug="greater-exalted-orb" /> or <Currency slug="perfect-exalted-orb" /> for the second.
+<Branch when="The second suffix is junk"><Currency slug="annul" /> and go again. This can remove the good resistance, in which case Chaos for it again.</Branch>
+<ItemCard rarity="rare" base="Abyssal Cuirass" ilvl={82} mods={[
+ { t: "+49% of Armour also applies to Elemental Damage", k: "fractured", range: "(44–50)" },
+ { t: "+43% to Cold Resistance", k: "suffix", range: "(41–45)" },
+ { t: "+25% to Chaos Resistance", k: "suffix", range: "(24–27)" },
+]} note="all three suffixes are now above level 80" />
+</Step>
+<Step title="Add two prefixes" icon="perfect-exalted-orb">
+Use <Currency slug="omen-of-greater-exaltation" /> with a <Currency slug="perfect-exalted-orb" />. The suffixes are full, so it can only add prefixes.
+</Step>
+<Step title="Whittle the bad prefixes" icon="omen-of-whittling">
+Use <Currency slug="omen-of-whittling" /> with a <Currency slug="greater-chaos-orb" /> until you like both prefixes. Whittling removes the lowest level mod. Prefixes stop at level 80, and your suffixes are level 81 or 82, so **only prefixes can be hit**.
+<Branch when="You kept a tier 2 resistance">it is level 71, so Whittling can take it. Check which mod is marked before you click.</Branch>
+</Step>
+<Step title="Desecrate the last prefix" icon="ancient-rib">
+Use an <Currency slug="ancient-rib" /> and reveal at the Well of Souls. Only a prefix slot is open, so no Necromancy omen is needed. <Currency slug="omen-of-abyssal-echoes" /> gives one reroll. Take maximum Life, flat or percent Armour, the Armour and Life roll, or Spirit.
+<Branch when="The reveal is weak and the chest is worth it">use <Currency slug="omen-of-light" /> with an <Currency slug="annul" /> to remove only the desecrated mod, then desecrate again. Price the omen first.</Branch>
+<ItemCard rarity="rare" base="Abyssal Cuirass" ilvl={82} mods={[
+ { t: "+49% of Armour also applies to Elemental Damage", k: "fractured", range: "(44–50)" },
+ { t: "+238 to maximum Life", k: "prefix", range: "(225–250)" },
+ { t: "85% increased Armour", k: "prefix", range: "(80–91)" },
+ { t: "+263 to Armour", k: "desecrated", range: "(249–277)" },
+ { t: "+43% to Cold Resistance", k: "suffix", range: "(41–45)" },
+ { t: "+25% to Chaos Resistance", k: "suffix", range: "(24–27)" },
+]} note="a finished chest" />
+</Step>
+<Step title="Runes and Divine" icon="perfect-iron-rune">
+Socket <Currency slug="perfect-iron-rune" />s, then <Currency slug="divine" /> if the flat Armour rolled low.
+</Step>
+</CraftFlow>
+
+## Chests that missed the fracture
+Spend little on these. Keep a fractured Life or percent Armour, add one or two cheap suffixes with a <Currency slug="greater-exalted-orb" />, and fill or replace a weak prefix with a <Currency slug="preserved-rib" /> or <Currency slug="ancient-rib" />. <Currency slug="omen-of-sinistral-necromancy" /> keeps the bone on the prefixes. The two in the run below were listed at 50 and about 10 Divines.
+
+## What it paid
+- Four bases gave two finished chests, listed at 300 and 260 Divines, plus two salvaged ones.
+- The whole run cost a little under 200 Divines.
+- An earlier chest with tier 1 flat Armour, percent Armour and Life sold for about 210 Divines.
+
+## Related
+- [Batch body armours for profit](../batch-body-armour-profit/) for a much cheaper route.
+- [Fracturing](../fracturing/) and [omens](../omens/).
+
+## References
+- Video: [3000 armour body armour craft](https://youtu.be/prQjetKypAA): bases [0:39](https://youtu.be/prQjetKypAA?t=39), quality [2:33](https://youtu.be/prQjetKypAA?t=153), key suffix [3:55](https://youtu.be/prQjetKypAA?t=235), fracture [6:23](https://youtu.be/prQjetKypAA?t=383), salvage [8:10](https://youtu.be/prQjetKypAA?t=490), suffixes [10:59](https://youtu.be/prQjetKypAA?t=659), whittling [13:11](https://youtu.be/prQjetKypAA?t=791), desecration [14:57](https://youtu.be/prQjetKypAA?t=897), price check [22:31](https://youtu.be/prQjetKypAA?t=1351).
+- poe2db: [Vaal Armourer's Infuser](https://poe2db.tw/us/Vaal_Armourer's_Infuser), [armour body armours](https://poe2db.tw/us/Body_Armours_str).
