@@ -12,7 +12,7 @@ const { entry } = Astro.props;
 const d = entry.data;
 const { Content } = await render(entry);
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
-const conf = { verified: "Verified in game.", consensus: "Creator consensus. Not yet verified in game.", draft: "Draft. Details are still missing." }[d.confidence];
+const conf = { verified: "Verified in game.", consensus: "Community consensus. Not yet verified in game.", draft: "Draft. Details are still missing." }[d.confidence];
 ---
 <Base title={d.title} description={d.summary} nav="crafting">
   <div class="crumb"><a href={url("/crafting/")}>Crafting</a> / {d.title}</div>

@@ -25,8 +25,9 @@ When a guide disagrees with this folder, trust the RePoE tiers for numbers and a
 Item cards: generate mod lines with `scripts/kb/mod_line.py` (reads RePoE `mods.json`) so wording, prefix/suffix and ranges match the tables.
 
 ## Writing style rules for guides (Akshay, 2026-12-21)
+- **Never name creators anywhere on the site** (Akshay, 2026-12-27). A guide is a collection of data from many videos, not one person's: no names in titles, summaries, body, references, profit notes or file names, and no "the creator says". Video links are titled `Video: <topic>`. Who made which video is recorded only in `docs/sources.md` and the KB notes.
 - Guide bodies are **direct, imperative steps**: "Socket Katla's Gloom", "Use a Perfect Essence of Battle". Never write "X says", "he uses", "per the video", "the source gives", or the creator's name in the body.
-- **Credits, links and video timestamps go in a compact `## References` section at the bottom**, one line per source with the step it backs (for example "Steps 1 to 2: Diztoh, [0:43](url)"). The frontmatter `sources` list stays too.
+- **Credits, links and video timestamps go in a compact `## References` section at the bottom**, one line per source with the step it backs (for example "Steps 1 to 2: Video, [0:43](url)"). The frontmatter `sources` list stays too.
 - **No meta commentary in the body** (Akshay, 2026-12-21): no notes about caption misspellings, "one creator's method", "part of the data is from the previous league", "this stays a draft", "unverified" or "reported" hedges. Use the correct names and state the steps. A draft badge on the guide is fine; the body does not explain it.
 - Keep provenance (single-source flags, caption problems, stale data, what is unconfirmed) in the KB files and in the `## References` section only. Gameplay warnings that change what the reader does (cost, retries, risk) stay as short neutral callouts.
 - Use game wording and the mod lines from `mods/` for cards. Restate in our own words and never copy text.

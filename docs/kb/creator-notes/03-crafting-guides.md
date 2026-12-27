@@ -145,7 +145,7 @@ Added a "League materials" section and a flow step to `rare-crafting-basics.mdx`
 - Divine, 2x Greater Iron Rune + Farrul's Rune of the Hunt (caption "Feral's"), Vaal Blacksmith's Infuser ("blacksmith infusors") quality went 26 then corrupted [09:26-11:00].
 - Result ~750 pDPS, +3 melee; comparables with 4 levels ~2x the cost; +23k of 100k damage [11:30-12:40].
 - Caption fixes: "Calgarian/call gurin" = Kalguuran, "Dexterly Rangers" = Omen of Dextral Erasure, "sinister razer" = Sinistral Erasure, "dextrol anointment" = Dextral Annulment.
-- Site guide: `one-hand-sword-duelist-diztoh.mdx`.
+- Site guide: `one-hand-sword-duelist.mdx`.
 
 ## H. Not covered (no transcript)
 Lolcohol forgemark daggers, Mattjestic 2-socket gem crafts, GhazzyTV breach minion crafting, SaVeQ minion belt crafts, animeprincess caster crafts. See 00-README for ids. The Vaal-socket gamble from Mattjestic bnM6vFfedGY is in the investing notes.

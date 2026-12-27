@@ -33,7 +33,7 @@ const profit = z.object({
   per: z.string().default("item"),
   untested: z.boolean().default(false), // a step comes only from a video and has not been tried in game
   note: z.string(), // what the figure depends on
-  seen: z.coerce.date(), // date of the creator's prices
+  seen: z.coerce.date(), // date of the reported prices
 });
 
 // Something a strategy can drop. Shown as an icon on cards and the board, and

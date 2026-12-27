@@ -1,11 +1,16 @@
 # Changelog
 
+## 0.60.0 (2026-12-27)
+- Guides no longer name any creator: guide titles, text, source lists and profit notes are neutral, and video links are titled by topic.
+- Three guide addresses changed to drop names: `greatsword-budget`, `one-hand-sword-duelist` and `two-hand-sword-1000-divine`.
+- The guide check now fails a video source that is not titled `Video: <topic>`.
+
 ## 0.59.0 (2026-12-27)
 - Tablet searches: linked the poe2.re tablet regex builder from the tablet crafting, Ritual and Irradiated guides, with new searches for the Ritual run tablets and the Irradiated farming tablets. Breach and Abyss guides link the existing searches.
 - Ritual guide: the third tablet's discount is on rerolling.
 
 ## 0.58.0 (2026-12-27)
-- Ritual guide: added Fubgun's mid-budget setup: three tablets with roll targets, waystone rolling and selling, Head of the King paths, map order, what to defer by Favour cost, and atlas choices.
+- Ritual guide: added a mid-budget setup: three tablets with roll targets, waystone rolling and selling, Head of the King paths, map order, what to defer by Favour cost, and atlas choices.
 - Ritual guide: refreshed the fallback omen and Head of the King prices; added Omen of Dextral Erasure and Fracturing Orb to the drop list.
 
 ## 0.57.0 (2026-12-27)
@@ -50,7 +55,7 @@
 - Putrefaction gloves: when not to spend an Abyssal Echoes. Melee amulet: what the reroll loop costs.
 
 ## 0.50.0 (2026-12-25)
-- New crafting guide: +2 Projectile gloves (chaos spam), from SaVeQ's video. Chaos for +2 first, one reforge at the end. The other two glove guides are unchanged.
+- New crafting guide: +2 Projectile gloves (chaos spam), from a video. Chaos for +2 first, one reforge at the end. The other two glove guides are unchanged.
 - Crafting methods notes: added "Chaos for the key mod first, marks last".
 
 ## 0.49.1 (2026-12-25)
@@ -88,7 +93,7 @@
 
 ## 0.47.0 (2026-12-25)
 - Crafting: new "Which crafts make money" table. Each craft with published figures shows cost, sale price, profit and a verdict, with currency costs repriced live. The same panel is on the craft's own page.
-- New guides: +2 Projectile gloves by essence cycling, and the Putrefaction glove batch (XTheFarmerX).
+- New guides: +2 Projectile gloves by essence cycling, and the Putrefaction glove batch.
 - Spirit amulet cycling: at current omen prices the cycle costs far more than when the guide was written, so it no longer reads as a safe profit.
 
 ## 0.46.3 (2026-12-24)
@@ -111,25 +116,25 @@
 - Castles: fixed "The castle map hit an error" after GGG added a 100th castle. A castle the map has no spot for is now placed beside its neighbours.
 
 ## 0.45.0 (2026-12-23)
-- New crafting guide: Duelist one-hand sword (Diztoh): fractured melee-level Kalguuran Shortsword, prefixes by Chaos and Whittling, desecrated physical damage, Perfect Essence of Haste, runes and the Vaal Blacksmith's Infuser. Linked from the one-hand sword guide.
+- New crafting guide: Duelist one-hand sword: fractured melee-level Kalguuran Shortsword, prefixes by Chaos and Whittling, desecrated physical damage, Perfect Essence of Haste, runes and the Vaal Blacksmith's Infuser. Linked from the one-hand sword guide.
 - KB: creator notes crafting section N.
 
 ## 0.44.2 (2026-12-23)
 - Castles: fixed Karui power estimates (full power is 1,300,000 at 29 castles, not one shared line for all factions). Named Shakari Bastion.
 
 ## 0.44.1 (2026-12-23)
-- +4 melee amulet guide: added a cheaper route (Diztoh) with Auric Gold, Essence of the Breach, desecrate-before-reforge blocking and Omen of Sinistral Erasure rerolls.
+- +4 melee amulet guide: added a cheaper route with Auric Gold, Essence of the Breach, desecrate-before-reforge blocking and Omen of Sinistral Erasure rerolls.
 - Spirit cycling guide: clearer wording on what happens after the alloy.
 
 ## 0.44.0 (2026-12-23)
 - Castles: all 40 Maraketh castles show their in-game names. Power estimates now depend on how many castles a faction holds (940,000 full at 32, 700,000 at 40).
 
 ## 0.43.1 (2026-12-23)
-- Castle farming guide: low army power farm (Explosive Paddle) with army setup, Waystone and tablet choices, and one run's sale prices (about 34 Divines in an hour).
+- Castle farming guide: low army power farm with army setup, Waystone and tablet choices, and one run's sale prices (about 34 Divines in an hour).
 - KB: creator notes farming section 10.
 
 ## 0.43.0 (2026-12-23)
-- New crafting guide: +4 melee skills Spirit amulet (nightbreakpoe): fracture +3 on a Solar Amulet, chaos for Spirit, Essence of the Breach for 40% quality, catalysts for Life, attributes and the +4, then an Ancient Collarbone. Linked from the other amulet guides.
+- New crafting guide: +4 melee skills Spirit amulet: fracture +3 on a Solar Amulet, chaos for Spirit, Essence of the Breach for 40% quality, catalysts for Life, attributes and the +4, then an Ancient Collarbone. Linked from the other amulet guides.
 - KB: creator notes crafting section L.
 
 ## 0.42.1 (2026-12-23)
@@ -274,7 +279,7 @@
 - KB: `crafting-currencies.md` league materials section, creator notes section L.
 
 ## 0.24.0 (2026-12-22)
-- New crafting guide: Spirit cycling on +3 level amulets (SaVeQ, XTheFarmerX): Auric Gold fractures two prefixes, then desecrate with the Sinistral Necromancy omen and cycle with a cheap alloy until Spirit. Includes base checklist, building your own base, odds and cost, and pricing. Linked to the other amulet guides.
+- New crafting guide: Spirit cycling on +3 level amulets: Auric Gold fractures two prefixes, then desecrate with the Sinistral Necromancy omen and cycle with a cheap alloy until Spirit. Includes base checklist, building your own base, odds and cost, and pricing. Linked to the other amulet guides.
 - KB: creator notes crafting section K.
 
 ## 0.23.1 (2026-12-22)
@@ -305,7 +310,7 @@
 - KB: creator notes farming section 9 and crafting section J.
 
 ## 0.19.2 (2026-12-22)
-- New crafting guide: Oil Grenade crossbow (Redviles), with a Regal prefix/suffix branch and item cards. New icons: Bloodvial of Komaki, Sovereign Alloy, Prismatic Alloy, Passion of Aldur, Extravagant Crossbow art.
+- New crafting guide: Oil Grenade crossbow, with a Regal prefix/suffix branch and item cards. New icons: Bloodvial of Komaki, Sovereign Alloy, Prismatic Alloy, Passion of Aldur, Extravagant Crossbow art.
 
 ## 0.19.1 (2026-12-22)
 - Tablet guide: prices updated to the 18 December values, stash search strings with a copy button for each, and trade search links per tablet type. New `RegexList` component.
@@ -351,10 +356,10 @@
 - Item cards on every item crafting guide that lacked them (base, mid-craft and finished), plus Rare crafting basics. Mod wording, prefix or suffix side and value ranges come from the RePoE tables in `docs/kb/mods/`. Added `scripts/kb/mod_line.py` to generate card lines from those tables. Item levels left as given, values are example rolls.
 
 ## 0.11.2 (2026-12-21)
-- KB creator notes now include six more transcripts: Diztoh 2H sword and great hammer crafts, the full ElektroPOE 1000-div sword clip, Mattjestic Vaal-socket flips, GhazzyTV's castle mechanic, and a 0.5.5 ignite gloves craft flagged for 1.0 changes. No guide changes.
+- KB creator notes now include six more transcripts: 2H sword and great hammer crafts, the full 1000-div sword clip, Vaal-socket flips, a castle mechanic video, and a 0.5.5 ignite gloves craft flagged for 1.0 changes. No guide changes.
 
 ## 0.12.0 (2026-12-21)
-- New crafting guides from the creator notes: Great sword budget craft (Diztoh), Great hammer (two-hand mace) craft (Diztoh), Mirror-tier two-hand sword (ElektroPOE), Ignite gloves for Gemling Flameblast (draft, adapted from 0.5.5), and Vaal Orb socket flips (Mattjestic). Castle farming gets GhazzyTV's setup and findings. Creator notes in `docs/kb/creator-notes/` refreshed. New Two-hand mace tile on the crafting index.
+- New crafting guides from the creator notes: Great sword budget craft, Great hammer (two-hand mace) craft, Mirror-tier two-hand sword, Ignite gloves for Gemling Flameblast (draft, adapted from 0.5.5), and Vaal Orb socket flips. Castle farming gets a video's setup and findings. Creator notes in `docs/kb/creator-notes/` refreshed. New Two-hand mace tile on the crafting index.
 
 ## 0.11.1 (2026-12-21)
 - Mod wording fixes from the audit: staff cast speed range (43-48), boots life example. Item-level corrections intentionally not applied (this league's currency can bypass level gates). KB notes this.
@@ -369,8 +374,8 @@
 - The crafting page is split into sections by slot: Weapons, Body armour, Helmets, Gloves and boots, Shields, Jewellery, then Techniques and Gearing and pricing. Jump links with counts at the top, and Budget and Endgame filter chips. Guides have `slot` and optional `budget` fields in their frontmatter.
 
 ## 0.8.0 (2026-12-21)
-- Creator setups folded into Grand Expedition (two fubgun videos), Ritual and the boss rush (ronarray), Abyss (redviles against MisoxShiru) and Breach gifts (SaVeQ), each linked to the video and timestamp. Ritual, boss rush and Abyss move from draft to creator consensus. Breach stays draft because part of its data is from the previous league.
-- New crafting guides: budget physical bow (fubgun) and greatsword (ronarray), with item cards. Belt and Forgemarks guides now carry SaVeQ's and Belton's material and move out of draft.
+- Creator setups folded into Grand Expedition, Ritual and the boss rush, Abyss (two videos) and Breach gifts, each linked to the video and timestamp. Ritual, boss rush and Abyss move from draft to creator consensus. Breach stays draft because part of its data is from the previous league.
+- New crafting guides: budget physical bow and greatsword, with item cards. Belt and Forgemarks guides now carry video  material and move out of draft.
 - Castle farming now shows Forgemark, Bloodvial and quest reward icons fetched from the trade site's static data.
 - Names heard in captions were checked on poe2db: Sanguine Iron (Greater Forgemark), Perfect Essence of Battle (+2 on bows, +3 on two-hand weapons), Omen of Sinistral Necromancy (the captions say "Sinister"). Omen of Leech and Bloodvial of Kamaki pages weren't readable, so those names are marked unverified.
 
@@ -395,7 +400,7 @@
 - Mobile pass at 360 and 430 px on every page type: the header wraps cleanly (brand, links, then league badge) and is no longer sticky on phones, the strategy board becomes stacked cards with drop icons and labeled meters, craft flows use a narrower icon column, and long currency names wrap instead of overflowing. No horizontal scrolling on any page.
 
 ## 0.5.1 (2026-12-21)
-- New guide: budget boots with 35% movement speed (community Reddit method by u/Exoskeleton78), restated with item cards, checked against poe2db (Essence of Hysteria, Sanguar Thread, Sinistral Crystallisation) and the game's Movement Speed tiers (35% is the top tier, from item level 82). Tagged draft: one source, and the author expects a nerf.
+- New guide: budget boots with 35% movement speed (community Reddit method ), restated with item cards, checked against poe2db (Essence of Hysteria, Sanguar Thread, Sinistral Crystallisation) and the game's Movement Speed tiers (35% is the top tier, from item level 82). Tagged draft: one source, and the author expects a nerf.
 - Item cards gained a "Forgemark" tag for marked mods.
 
 ## 0.5.0 (2026-12-21)

@@ -88,6 +88,8 @@ for (const dir of ["crafting", "farming"]) {
       if (!ignore.some((i) => i.file === file && i.text === text)) found.push(`${dir}/${file}:${line} "${text}" ${problem}`);
     };
     source.split("\n").forEach((line, n) => {
+      const video = line.match(/title: "([^"]*)", url: "https:\/\/(?:youtu\.be|www\.youtube\.com)/);
+      if (video && !video[1].startsWith("Video: ")) report(n + 1, video[1], 'video sources are titled "Video: <topic>", never by creator');
       for (const m of line.matchAll(/\{ t: "([^"]*)"([^}]*)\}/g)) {
         checked++;
         const [, text, rest] = m;

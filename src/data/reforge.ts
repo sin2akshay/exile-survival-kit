@@ -2,7 +2,7 @@
 export interface ReforgePool { id: string; title: string; note: string; confirmed: boolean; items: { slug: string; odds: number; fallback: number }[] }
 
 export const REFORGE_POOLS: ReforgePool[] = [
-  { id: "basic", title: "Basic soul cores", confirmed: true, note: "Odds from about 3,700 reforges in early access (Tenkiei, Jan 2025). Vizoma is new in 1.0 and assumed common.", items: [
+  { id: "basic", title: "Basic soul cores", confirmed: true, note: "Odds from about 3,700 reforges in early access (Jan 2025). Vizoma is new in 1.0 and assumed common.", items: [
     { slug: "soul-core-of-vizoma", odds: 0.0725, fallback: 0.0477 },
     { slug: "soul-core-of-tacati", odds: 0.0725, fallback: 0.2579 },
     { slug: "soul-core-of-opiloti", odds: 0.0725, fallback: 0.0631 },
