@@ -1,4 +1,4 @@
-import { COL, FACTIONS, ago, blocks, chokepoints, exposed, garrison, holder, holders, hoursSince, momentum, power, softness, strikeTargets, type Castle, type Faction, type Graph, type Hist } from "../lib/castles";
+import { COL, owned, FACTIONS, ago, blocks, chokepoints, exposed, garrison, holder, holders, hoursSince, momentum, power, softness, strikeTargets, type Castle, type Faction, type Graph, type Hist } from "../lib/castles";
 import { accountName, castleName, pct, sector, tiers } from "../lib/castle-view";
 import { Crest, Diamond } from "./CastleBits";
 import "../styles/castle-board.css";
@@ -28,7 +28,7 @@ function Target({ c, note, art, onShow, rank, tier }: { tier: (c: Castle) => { k
 export default function CastleBriefing({ cs, g, clock, art, me, hist, pick, onShow, guide }: BriefProps) {
   const tier = tiers(cs);
   const foesOf = (c: Castle) => g.nb(c).filter((n) => n.faction !== c.faction).length;
-  const counts = Object.fromEntries(FACTIONS.map((f) => [f, cs.filter((c) => c.faction === f).length])) as Record<Faction, number>;
+  const counts = Object.fromEntries(FACTIONS.map((f) => [f, cs.filter((c) => c.faction === f && owned(c)).length])) as Record<Faction, number>;
   const strike = me ? strikeTargets(g, cs, me).slice(0, 5).map(({ c, links }) => ({ c, note: `touches ${links} of yours` })) : [];
   const defend = me ? exposed(g, cs, me).slice(0, 5).map(({ c, foes }) => ({ c, note: `${foes} hostile link${foes > 1 ? "s" : ""}` })) : [];
   const open = !me ? [...cs].filter((c) => foesOf(c) > 0).sort((a, b) => softness(b) - softness(a)).slice(0, 5).map((c) => ({ c, note: `${foesOf(c)} foe link${foesOf(c) > 1 ? "s" : ""}` })) : [];

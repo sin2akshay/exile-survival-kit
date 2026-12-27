@@ -16,6 +16,8 @@ if (!res.ok) throw new Error(`castle API answered ${res.status}`);
 const body = await res.json();
 const castles = body.data;
 if (!Array.isArray(castles) || castles.length < 50) throw new Error("castle API returned an unexpected shape");
+// A castle with no owner comes with a null account.
+for (const c of castles) c.account ??= "";
 const updated = body.meta?.last_update ?? new Date().toISOString();
 
 const prev = read("now.json", null);
@@ -38,7 +40,7 @@ hist.events = [...evs.sort((a, b) => b.t.localeCompare(a.t)), ...hist.events].sl
 
 // One point per hour: castle count per faction, for the trend lines.
 const counts = {};
-for (const c of castles) counts[c.faction] = (counts[c.faction] ?? 0) + 1;
+for (const c of castles) if (c.account) counts[c.faction] = (counts[c.faction] ?? 0) + 1;
 const last = hist.series.at(-1);
 if (!last || Date.parse(T) - Date.parse(last.t) >= 55 * 60 * 1000) hist.series.push({ t: T, ...counts });
 hist.series = hist.series.slice(-24 * 14);

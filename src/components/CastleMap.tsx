@@ -3,7 +3,7 @@ import CastleBoard from "./CastleBoard";
 import CastleHero from "./CastleHero";
 import CastleBriefing from "./CastleBriefing";
 import { nameOf as nm } from "../lib/castle-names";
-import { COL, FACTIONS, ago, countCastles, blocks, chokepoints, exposed, garrison, graph, holder, holders, hoursSince, momentum, power, softness, strikeTargets, type Castle, type Faction, type Hist } from "../lib/castles";
+import { COL, owned, FACTIONS, ago, countCastles, blocks, chokepoints, exposed, garrison, graph, holder, holders, hoursSince, momentum, power, softness, strikeTargets, type Castle, type Faction, type Hist } from "../lib/castles";
 
 // Where the Castle snapshot workflow publishes (see .github/workflows/castles.yml). The sample is the fallback until it has run.
 const DATA = "https://raw.githubusercontent.com/sin2akshay/exile-survival-kit/castle-data";
@@ -251,7 +251,7 @@ function CastleView({ base, art, guide }: Props) {
     : <p class="cm-load">Loading castles…</p>;
   const showOnMap = (i: number) => { setSel(i); document.querySelector(".cm-map")?.scrollIntoView({ behavior: "smooth", block: "center" }); };
   const clock = Date.parse(now.meta.fetched ?? now.meta.last_update) || Date.now();
-  const counts = Object.fromEntries(FACTIONS.map((f) => [f, cs.filter((c) => c.faction === f).length])) as Record<Faction, number>;
+  const counts = Object.fromEntries(FACTIONS.map((f) => [f, cs.filter((c) => c.faction === f && owned(c)).length])) as Record<Faction, number>;
   const hold = holders(cs);
   const hostile = (c: Castle) => g.nb(c).filter((n) => n.faction !== c.faction).length;
   const attacked = cs.filter((c) => c.flags?.UnderAttack);
@@ -285,7 +285,7 @@ function CastleView({ base, art, guide }: Props) {
     return t ? `Strike target for ${me}: ${Math.round(c.relative_strength * 100)}% strength, next to ${t.links} ${me} castle${t.links > 1 ? "s" : ""}` : "";
   };
   const mine = me ? exposed(g, cs, me) : [];
-  const fallbackTargets = cs.filter((c) => hostile(c) > 0).sort((a, b) => softness(b) - softness(a)).slice(0, 6).map((c) => ({ c, links: hostile(c) }));
+  const fallbackTargets = cs.filter((c) => owned(c) && hostile(c) > 0).sort((a, b) => softness(b) - softness(a)).slice(0, 6).map((c) => ({ c, links: hostile(c) }));
   const strike = (me ? targets : fallbackTargets).slice(0, 6);
   const choke = chokepoints(g, cs).slice(0, 5);
   const gar = garrison(cs, clock), mom = momentum(cs, clock);
@@ -456,7 +456,7 @@ function CastleView({ base, art, guide }: Props) {
           </svg>
           <div class={`cm-key ${key ? "open" : ""}`}>
             {key && <ul id="cm-keylist" class="gplate">
-              {(["Maraketh", "Ezomyte", "Karui"] as Faction[]).map((f) => <li key={f}><i class="dot" style={`background:${COL[f]}`} />{f} <b>{cs.filter((c) => c.faction === f).length}</b></li>)}
+              {(["Maraketh", "Ezomyte", "Karui"] as Faction[]).map((f) => <li key={f}><i class="dot" style={`background:${COL[f]}`} />{f} <b>{cs.filter((c) => c.faction === f && owned(c)).length}</b></li>)}
               {mode === "map" && <li class="tipline">Glow: who holds the area. Brighter means more castle power.</li>}
               <li><i class="road" />Road between castles</li>
               {ov.front && <li><i class="front" />Frontline: two factions meet</li>}
@@ -510,6 +510,7 @@ function CastleView({ base, art, guide }: Props) {
 /** A plain-words read of one castle for the detail card. */
 function verdict(c: Castle, hostile: number, clock: number) {
   const s = softness(c), h = hoursSince(c.captured, clock);
+  if (!c.account) return "Nobody owns this castle right now, and the in-game list leaves it out of its faction's count.";
   if (c.flags?.UnderAttack) return "Already under attack: someone is on it, expect it to change hands soon.";
   if (s > 0.6) return `Soft. ${c.commanders} commanders at ${Math.round(c.relative_strength * 100)}% strength${hostile ? "; a good attack target" : "; deep inside its own territory, so hard to reach"}.`;
   if (h < 24) return `Newly taken ${ago(h)} ago. Garrisons grow with time held, so this one is easier now than it will be tomorrow.`;
@@ -533,7 +534,7 @@ function Tip({ c, x, y, clock, hostile, why }: { c: Castle; x: number; y: number
     <div class="cm-tip gplate" ref={box} style={`left:${at[0]}px;top:${at[1]}px;visibility:${at[2] ? "visible" : "hidden"}`}>
       <h3>{title(c.index)}{nm(c.index) && <small> · #{c.index}</small>}</h3>
       <p class="g">Faction: <span style={`color:${COL[c.faction]}`}>{c.faction}</span></p>
-      <p class="g">Owned by: <span class="own">{c.account}</span></p>
+      <p class="g">Owned by: <span class="own">{c.account || "No owner"}</span></p>
       <p class="g">Stationed commanders: <span>{c.commanders}</span></p>
       <p class="g pw">Enemy power: <span>≈{power(c).toLocaleString("en-US")}</span></p>
       <div class="sep" />

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.61.1 (2026-12-27)
+- Castles: fixed the data not updating since 26 December (a castle with no owner broke the snapshot). Skothe Palace and Lani Hua Palace named; 35-castle power reading; note on the power needed to attack.
+
 ## 0.61.0 (2026-12-27)
 - New crafting guide: 3000 armour body armour (fractured Armour also applies to Elemental Damage, two top resistances, Whittling on the prefixes), with a profit figure.
 - Crafting methods notes: added "level-locked suffixes" and the slots it works on.

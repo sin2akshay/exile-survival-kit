@@ -1,5 +1,5 @@
 import { useState } from "preact/hooks";
-import { COL, FACTIONS, ago, holder, hoursSince, type Castle, type Faction, type Hist } from "../lib/castles";
+import { COL, owned, FACTIONS, ago, holder, hoursSince, type Castle, type Faction, type Hist } from "../lib/castles";
 import "../styles/castle-board.css";
 
 export interface HeroProps { cs: Castle[]; clock: number; art: string; guide: string; hist: Hist | null; live: boolean; updMin: number; fac: Faction | null; setFac: (f: Faction | null) => void; me: Faction | null; pick: (f: Faction | null) => void }
@@ -7,7 +7,7 @@ export interface HeroProps { cs: Castle[]; clock: number; art: string; guide: st
 export default function CastleHero({ cs, clock, art, guide, hist, live, updMin, fac, setFac, me, pick }: HeroProps) {
   const [win, setWin] = useState<24 | 168>(24);
   const n = cs.length || 1;
-  const count = (f: Faction) => cs.filter((c) => c.faction === f).length;
+  const count = (f: Faction) => cs.filter((c) => c.faction === f && owned(c)).length;
   const grabbed = (f: Faction) => cs.filter((c) => c.faction === f && hoursSince(c.captured, clock) < 24).length;
   const evs = (hist?.events ?? []).filter((e) => e.k === "capture" && e.from && e.to && hoursSince(e.t, clock) < win);
   const haveWar = evs.length > 0;
@@ -38,7 +38,7 @@ export default function CastleHero({ cs, clock, art, guide, hist, live, updMin, 
 
       <div class="hr-fac">
         {FACTIONS.map((f) => {
-          const holders = new Set(cs.filter((c) => c.faction === f).map((c) => holder(c.account))).size;
+          const holders = new Set(cs.filter((c) => c.faction === f && owned(c)).map((c) => holder(c.account))).size;
           const d = haveWar ? took(f) - lost(f) : grabbed(f);
           return (
             <article class={`hp gplate ${fac === f ? "on" : ""}`} style={`--c:${COL[f]}`}>

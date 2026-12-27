@@ -4,7 +4,7 @@ import { softness, type Castle } from "./castles";
 
 /** Known name, or "<Faction> Castle" until the in-game name is confirmed (the number badge always identifies it). */
 export const castleName = (c: Castle) => nameOf(c.index) ?? `${c.faction} Castle`;
-export const accountName = (a: string) => a.split("#")[0];
+export const accountName = (a: string) => a.split("#")[0] || "No owner";
 export const accountTag = (a: string) => (a.includes("#") ? `#${a.split("#")[1]}` : "");
 
 /** Where on the map a castle lies, from its block coordinates (x -22 to 21, y 0 to 21, y grows northwards). */

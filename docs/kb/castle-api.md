@@ -45,3 +45,9 @@ GGG's feed went from 99 to 100 castles (index 99, Karui, linked to 41 and 29). p
 
 ## Leagues (2026-12-25)
 The endpoint takes the league name: "Conquerors of Wraeclast", "SSF Conquerors of Wraeclast", "HC Conquerors of Wraeclast", "HC SSF Conquerors of Wraeclast" (all 200; HC SSF had 96 castles). Each is its own war with its own block coordinates and links, so index N is a different castle in each. The page shows trade and SSF; HC ones are not added. SSF shows the trade names by castle number (Akshay says the names are the same). By number, positions and links differ (8 of 100 positions and 10 links coincide), so verify with an SSF card.
+
+## Ownerless castles (2026-12-27)
+`account` can be null (castle 43, strength 0, since 2026-12-26 19:07 UTC). That crashed castles-snapshot.mjs, and the data froze for about 23 h while runs still reported success. The script now writes "". The in-game list does not count it (35 vs 36 in the feed).
+
+## Readings, 2026-12-27
+Maraketh 850,000 full with 35. Karui card: Skothe Garrison 1,262,934 (fits 1,300,000 full), needs a Siege Weapon and 841,956 power, exactly 2/3 (one card only). New names: 11 Skothe Palace, 94 Lani Hua Palace.

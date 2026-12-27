@@ -1,5 +1,5 @@
 import { useMemo, useState } from "preact/hooks";
-import { COL, FACTIONS, ago, hoursSince, softness, type Castle, type Faction, type Graph, power } from "../lib/castles";
+import { COL, owned, FACTIONS, ago, hoursSince, softness, type Castle, type Faction, type Graph, power } from "../lib/castles";
 import { accountName, accountTag, castleName, garrisonPct, pct, sector, tiers } from "../lib/castle-view";
 import { Crest, Diamond } from "./CastleBits";
 import "../styles/castle-board.css";
@@ -17,7 +17,7 @@ export default function CastleBoard({ cs, g, clock, art, me, sel, onShow }: Boar
   const [mineOnly, setMineOnly] = useState(false);
   const [shown, setShown] = useState(STEP);
   const foes = (c: Castle) => g.nb(c).filter((n) => n.faction !== c.faction).length;
-  const counts = Object.fromEntries(FACTIONS.map((x) => [x, cs.filter((c) => c.faction === x).length])) as Record<Faction, number>;
+  const counts = Object.fromEntries(FACTIONS.map((x) => [x, cs.filter((c) => c.faction === x && owned(c)).length])) as Record<Faction, number>;
 
   const tier = useMemo(() => tiers(cs), [cs]);
   const rows = useMemo(() => {
