@@ -21,6 +21,7 @@ profit:
   note: "Cost counts the tablets at 1 Chaos each, what they sell for unrolled in bulk, plus orbs (the Alchemy, Regal and Exalt counts are estimates). Sales are one batch: about 57 Divines sold and 3 still listed, with one tablet bringing 19."
   seen: 2026-12-25
 sources:
+  - { title: "poe2.re: tablet regex builder", url: "https://poe2.re/tablet", note: "stash search strings by tablet type, modifier and minimum roll" }
   - { title: "Sheepishly: I made 60 Divines crafting leftover expedition tablets (YouTube)", url: "https://youtu.be/oeQmOsWNpFM", note: "Expedition steps, prices and batch result, 25 December" }
   - { title: "Vascor: How to Get Rich With Tablets, Tablet Crafting Guide for PoE2 1.0 (YouTube)", url: "https://youtu.be/tclJRwqDLHM", note: "prices one week into the league; the creator keeps his search regexes in the video description" }
   - { title: "Maxroll: Tablet Farming Strategy (BawLoch)", url: "https://maxroll.gg/poe2/currency/tablet-farming-strategy", note: "crafting steps, jackpot modifiers, search strings" }
@@ -77,6 +78,8 @@ A normal tablet shows up to six different modifiers (two from Transmute and Augm
 
 ## Searching the stash
 Use the stash search with the strings below. Copy each one exactly, quotation marks included. Strings with several quoted parts only match tablets that have all of those parts. Where a list has several lines, enter them one search at a time.
+
+**Build your own:** [poe2.re/tablet](https://poe2.re/tablet) makes these strings for you. Tick the tablet type, click the modifiers you want, type a minimum roll if you care, choose **Match any** or **Match all**, then press Copy.
 
 ## Expedition tablets (your Grand Expedition leftovers)
 These pile up while you farm [Grand Expedition](../../farming/grand-expedition/). Identify them all, then run the loop above: <Currency slug="transmute" /> and <Currency slug="aug" />, search, <Currency slug="regal" /> and <Currency slug="exalted" /> the hits, <Currency slug="alch" /> the misses, search again.
@@ -187,6 +190,12 @@ A tablet with additional rerolls and a good second Ritual suffix sells for much 
  { label: "Deferring and Tribute gained", text: '"rri" "iced"' },
  { label: "Deferring and Rerolling", text: '"rri" "^rer"' },
  { label: "Tribute gained and Rerolling", text: '"iced" "^rer"' },
+]} />
+
+**For your own [Ritual runs](../../farming/ritual/):** these find the two tablets that go with Freedom of Faith.
+<RegexList items={[
+ { label: "Rerolls 3 additional times", text: '"(tual)" "allo.*3\\("' },
+ { label: "Omen chance 50%+ and reroll cost 26%+", text: '"(tual)" "^rer.*(2[6-9]|[3-9]\\d|\\d\\d\\d)\\(" "l fa.*([5-6]\\d|70)\\("' },
 ]} />
 
 **Pricing the rest:** list a bit over what you paid, then drop to the minimum with any modifiers after about an hour.

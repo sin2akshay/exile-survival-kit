@@ -22,6 +22,7 @@ drops:
   - { slug: fracturing-orb, group: Boss, fallbackDivine: 2.7, note: "a chance from Summoning Circle bosses with the right Atlas node" }
   - { slug: pragmatism, group: King uniques, priced: false, note: "also Ingenuity, From Nothing and The Burden of Shadows" }
 sources:
+  - { title: "poe2.re: tablet regex builder", url: "https://poe2.re/tablet", note: "stash search strings by tablet type, modifier and minimum roll" }
   - { title: "Fubgun: How to farm Ritual in 1.0 (YouTube, 26 Dec 2026)", url: "https://youtu.be/YeWhDxU3HnU", note: "mid-budget tablets, Rite paths, map order, what to defer; prices and roll targets are his" }
   - { title: "ronarray: Ritual farming (YouTube, 20 Dec 2026)", url: "https://youtu.be/mj7NNNy13Y8", note: "tablets by budget, master, atlas, in-map rerolling; some item names garbled" }
   - { title: "poe2db: Ritual", url: "https://poe2db.tw/Ritual", note: "King in the Mists uniques, omens; it does not list Headhunter or Mageblood" }
@@ -31,6 +32,7 @@ sources:
   - { title: "Musabots: PoE2 currency farming at 1.0 launch", url: "https://musabots.com/blog/poe2-currency-farming", note: "currency-seller blog; income claims are player reports" }
 ---
 import Callout from "../../components/Callout.astro";
+import RegexList from "../../components/RegexList.astro";
 
 ## What it is
 
@@ -74,9 +76,15 @@ The poe2db Ritual page lists the King's uniques: Pragmatism (body armour), The B
 - **Mid budget** (Fubgun), three tablets:
   1. **Freedom of Faith.**
   2. A tablet with **reroll Favours 3 additional times** (the top roll). Nothing else is needed; cheaper rerolls, cheaper deferring or more omen chance are bonuses.
-  3. A tablet with **increased omen chance** (aim for 50 to 55% or more) and **reduced Tribute cost** (26% or more).
-- **In a city map:** use a second reroll tablet with the reduced-cost one.
+  3. A tablet with **increased omen chance** (aim for 50 to 55% or more) and **rerolling costs reduced Tribute** (26% or more).
+- **In a city map:** use a second reroll tablet with the reduced reroll cost one.
 - **Expensive** (ronarray): four tablets at 7 to 17 Divine each, for extra rerolls. It is risky.
+
+Stash searches for the second and third tablets. Copy each one with its quotation marks. Build other combinations at [poe2.re/tablet](https://poe2.re/tablet), and see [Tablet crafting for profit](../../crafting/tablet-crafting-for-profit/) to roll your own.
+<RegexList items={[
+ { label: "Rerolls 3 additional times", text: '"(tual)" "allo.*3\\("' },
+ { label: "Omen chance 50%+ and reroll cost 26%+", text: '"(tual)" "^rer.*(2[6-9]|[3-9]\\d|\\d\\d\\d)\\(" "l fa.*([5-6]\\d|70)\\("' },
+]} />
 
 ### Waystones
 

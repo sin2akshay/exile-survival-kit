@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.59.0 (2026-12-27)
+- Tablet searches: linked the poe2.re tablet regex builder from the tablet crafting, Ritual and Irradiated guides, with new searches for the Ritual run tablets and the Irradiated farming tablets. Breach and Abyss guides link the existing searches.
+- Ritual guide: the third tablet's discount is on rerolling.
+
 ## 0.58.0 (2026-12-27)
 - Ritual guide: added Fubgun's mid-budget setup: three tablets with roll targets, waystone rolling and selling, Head of the King paths, map order, what to defer by Favour cost, and atlas choices.
 - Ritual guide: refreshed the fallback omen and Head of the King prices; added Omen of Dextral Erasure and Fracturing Orb to the drop list.

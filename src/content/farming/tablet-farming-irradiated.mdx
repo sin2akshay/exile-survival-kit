@@ -14,6 +14,7 @@ drops:
   - { slug: precursor-tablet, label: "Tablets", group: Tablets, priced: false, note: "Expedition, Ritual, Breach, Abyss and Temple tablets; sell them crafted" }
   - { slug: divine, group: Side drops, note: "raw Divines from the juiced maps" }
 sources:
+  - { title: "poe2.re: tablet regex builder", url: "https://poe2.re/tablet", note: "stash search strings by tablet type, modifier and minimum roll" }
   - { title: "Maxroll: Tablet Farming Strategy (BawLoch)", url: "https://maxroll.gg/poe2/currency/tablet-farming-strategy", note: "Atlas passives, Jado, rolls, biome, where tablets drop" }
   - { title: "BawLoch: How I made 500+ Divines Farming/Crafting Every Single Tablet (YouTube)", url: "https://youtu.be/QBpjmvO_3sw", note: "mid-budget setup, where each tablet drops, Atlas picks, 100-map sample" }
   - { title: "The_Benderr: The BEST Tablet Farming Strat and the strongest mods (YouTube, German)", url: "https://youtu.be/S7SbzomemL0", note: "low-budget setups, biome and Atlas picks, batch crafting" }
@@ -36,7 +37,7 @@ Tablet drops are random. One map can give 12 tablets and the next none. Judge th
 ## Setup
 1. **Atlas:** complete the Atlas tree, with the picks below. The farm uses every mechanic, so each mechanic tree needs to be at least partly done.
 2. **Master:** Jado, with Partial Translations (0 to 40% increased effect of tablet modifiers, a reward for killing the Arbiter of Divinity) and Unexpected Missions (corrupted waystones open maps with 1 additional random modifier). The map layout reroll keeps the Mountain bonus from the biome you opened.
-3. **Tablets:** three Irradiated Tablets. Every tablet needs 30 to 40% increased Quantity of Waystones and monsters with 10 to 15% increased Effectiveness. They cost about 2 to 3 Chaos each. Extra modifiers, in order: 1 to 2 additional random map modifiers, more rare monsters, 15% or more monster rarity, 8% or more item rarity.
+3. **Tablets:** three Irradiated Tablets. Every tablet needs 30 to 40% increased Quantity of Waystones and monsters with 10 to 15% increased Effectiveness. They cost about 2 to 3 Chaos each. Extra modifiers, in order: 1 to 2 additional random map modifiers, more rare monsters, 15% or more monster rarity, 8% or more item rarity. To find them in your stash, search `"(rra)" "(3\d|40)\(.*es f" "^monsters h.*1[0-5]\("` (quotation marks included), or build your own at [poe2.re/tablet](https://poe2.re/tablet).
 4. **Waystone:** Tier 15, 100% or more waystone drop chance and 29% or more monster effectiveness, <Currency slug="exalted" /> to six modifiers and <Currency slug="vaal" /> to corrupt. Buy these on the trade site, because they are hard to craft. Do not use Greater <Currency slug="exalted" /> orbs. Sell a map with very high effectiveness or rarity instead of running it.
 5. **Gear:** about 100% increased Rarity of Items found on your gear. It does not raise tablet drops, but it raises the value of everything else.
 6. **Biome:** Mountain. The Mountain Mastery passive gives 50% increased quantity of tablets found.
