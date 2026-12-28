@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.66.0 (2026-12-28)
+- Finish a bought great sword: trade search links for the Magic base and for finished swords, with the cheapest asking prices seen on 28 December.
+
 ## 0.65.0 (2026-12-28)
 - Finish a bought great sword: item cards now follow one example sword through every step, from the Magic base to the reforged, finished item.
 
