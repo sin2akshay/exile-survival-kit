@@ -18,7 +18,12 @@ const castles = Object.entries(names as Record<string, string>).filter(([k]) => 
     <div id="sres" class="sp-res" role="listbox"><p class="sp-hint">Type to search farming, crafting and castle guides.</p></div>
   </div>
 </dialog>
+<script>
+  import { moneyHtml } from "../lib/money";
+  (window as any).eskMoney = moneyHtml;
+</script>
 <script is:inline define:vars={{ bundle: url("/pagefind/pagefind.js"), root: url("/"), castles, castlePage: url("/castles/") }}>
+  const money = (t) => (window.eskMoney ? window.eskMoney(t.replace(/<mark>((?:divines?|div|exalts?|chaos|ex)\b[^<]*)<\/mark>/gi, "$1")) : t);
 (() => {
   const d = document.getElementById("spal"), q = document.getElementById("sq"), res = document.getElementById("sres");
   let pf, items = [], sel = -1, tok = 0;
@@ -70,7 +75,7 @@ const castles = Object.entries(names as Record<string, string>).filter(([k]) => 
     const groups = {};
     data.forEach(x => (groups[group(x.url)] ||= []).push(x));
     res.innerHTML = (found.length ? ["Castles", "Farming", "Crafting", "Factions", "Other"] : ["Farming", "Crafting", "Factions", "Castles", "Other"]).filter(g => groups[g]).map(g =>
-      `<h3>${g}</h3>` + groups[g].map(x => `<a href="${x.url}" role="option"><b>${esc(x.meta.title || x.url)}</b><span>${x.excerpt}</span></a>`).join("")).join("");
+      `<h3>${g}</h3>` + groups[g].map(x => `<a href="${x.url}" role="option"><b>${money(esc(x.meta.title || x.url))}</b><span>${money(x.excerpt)}</span></a>`).join("")).join("");
     items = [...res.querySelectorAll("a")]; sel = 0; paint();
   });
   d.addEventListener("close", () => { q.value = ""; res.innerHTML = '<p class="sp-hint">Type to search farming, crafting and castle guides.</p>'; items = []; });

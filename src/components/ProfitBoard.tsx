@@ -1,3 +1,4 @@
+import Money from "./Money";
 import { useEffect, useState } from "preact/hooks";
 import { formatPrice, loadPrices, useUnit, type Prices } from "../lib/prices";
 import { craftCost, verdict, type CraftProfit } from "../lib/profit";
@@ -18,7 +19,12 @@ export default function ProfitBoard({ rows, compact = false }: { rows: ProfitRow
   const list = rows
     .map((r) => { const cost = craftCost(r.profit, live?.divine); const [lo, hi] = r.profit.sell; return { ...r, cost, v: r.profit.untested && verdict(cost, r.profit.sell).id === "good" ? { id: "risky", label: "Profit, untested", rank: 1 } : verdict(cost, r.profit.sell), ret: (lo - cost) / cost, lo, hi }; })
     .sort((a, b) => a.v.rank - b.v.rank || b.ret - a.ret);
-  const span = (a: number, b: number) => (a === b ? money(a) : `${money(a)} to ${money(b)}`);
+  // A range in one currency names it once: "30 to 55 div".
+  const span = (a: number, b: number) => {
+    if (a === b) return money(a);
+    const from = money(a), to = money(b), unit = to.slice(to.lastIndexOf(" "));
+    return `${from.endsWith(unit) ? from.slice(0, -unit.length) : from} to ${to}`;
+  };
   // The list is already in "best" order; the other two sorts keep it for ties.
   const sorted = sort === "best" ? list : [...list].sort((a, b) => (sort === "profit" ? b.lo - b.cost - (a.lo - a.cost) : a.cost - b.cost));
   const table = (
@@ -28,10 +34,10 @@ export default function ProfitBoard({ rows, compact = false }: { rows: ProfitRow
         <tbody>
           {sorted.map((r) => (
             <tr key={r.title}>
-              <td>{r.href ? <a href={r.href}>{r.title}</a> : r.title}{!compact && <small>Per {r.profit.per}. {r.profit.note}</small>}</td>
-              <td data-l="Cost">{money(r.cost)}</td>
-              <td data-l="Sells for">{span(r.lo, r.hi)}</td>
-              <td data-l="Profit">{span(r.lo - r.cost, r.hi - r.cost)}</td>
+              <td>{r.href ? <a href={r.href}><Money text={r.title} /></a> : <Money text={r.title} />}{!compact && <small><Money text={`Per ${r.profit.per}. ${r.profit.note}`} /></small>}</td>
+              <td data-l="Cost"><Money text={money(r.cost)} /></td>
+              <td data-l="Sells for"><Money text={span(r.lo, r.hi)} /></td>
+              <td data-l="Profit"><Money text={span(r.lo - r.cost, r.hi - r.cost)} /></td>
               <td><b class={`verdict ${r.v.id}`}>{r.v.label}</b></td>
             </tr>
           ))}
@@ -47,9 +53,9 @@ export default function ProfitBoard({ rows, compact = false }: { rows: ProfitRow
           <div class="ptop">
             {list.slice(0, 3).map((r) => (
               <a key={r.title} class="pcard" href={r.href}>
-                <b>{r.title}</b>
-                <span class={`pgain ${r.v.id}`}>+{span(r.lo - r.cost, r.hi - r.cost)}</span>
-                <small>Costs {money(r.cost)}, sells for {span(r.lo, r.hi)}</small>
+                <b><Money text={r.title} /></b>
+                <span class={`pgain ${r.v.id}`}><Money text={`+${span(r.lo - r.cost, r.hi - r.cost)}`} /></span>
+                <small><Money text={`Costs ${money(r.cost)}, sells for ${span(r.lo, r.hi)}`} /></small>
               </a>
             ))}
           </div>

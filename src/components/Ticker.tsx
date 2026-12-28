@@ -1,3 +1,4 @@
+import Money from "./Money";
 import { useEffect, useState } from "preact/hooks";
 import { formatPrice, loadPrices, useUnit, type Prices } from "../lib/prices";
 
@@ -13,7 +14,7 @@ export default function Ticker({ items }: { items: Item[] }) {
   const shown = items.filter((i) => !(p && p.divine[i.slug] !== undefined && ["divine", "exalted", "chaos"].includes(i.slug) && /^1 (div|ex|c)$/.test(formatPrice(p.divine[i.slug], p, unit))));
   const one = (copy: number) => shown.map((i) => {
     const v = p?.divine[i.slug];
-    return <span class="tk" key={i.slug} aria-hidden={copy ? "true" : undefined}><img src={i.icon} alt="" />{i.name} {v !== undefined && <em>{formatPrice(v, p!, unit)}</em>}</span>;
+    return <span class="tk" key={i.slug} aria-hidden={copy ? "true" : undefined}><img src={i.icon} alt="" />{i.name} {v !== undefined && <em><Money text={formatPrice(v, p!, unit)} /></em>}</span>;
   });
   return (
     <div class="ticker" role="region" aria-label={`Live prices${ago !== null ? `, updated ${ago} minutes ago` : ""}`} title={ago !== null ? `Prices updated ${ago} min ago. Hover to pause.` : "Hover to pause"} style={`--n:${shown.length}`}>

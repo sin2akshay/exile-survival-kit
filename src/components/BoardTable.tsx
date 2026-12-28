@@ -1,3 +1,4 @@
+import Money from "./Money";
 import { useMemo, useState } from "preact/hooks";
 import { formatPrice, useUnit } from "../lib/prices";
 import { dropValue, priceNote, usePrices } from "../lib/rank";
@@ -41,15 +42,15 @@ export default function BoardTable({ rows }: { rows: Row[] }) {
             <tr class="row" key={r.href}>
               <td><a class="who" href={r.href}>
                 <div class={`tile sm ${r.tier}`}>{r.icon ? <img src={r.icon} alt="" /> : <span class="ph">?</span>}</div>
-                <div>{r.title}{r.incomplete && <span class="wip">Not finished</span>}<small>{r.blurb}</small></div></a>
-                {r.methods && r.methods.length > 0 && <div class="mlinks">{r.methods.map((m) => <a href={m.href}>{m.title}</a>)}</div>}</td>
-              <td class="valcell"><b class="val">{v !== null ? formatPrice(v, p!, unit) : "–"}</b><span class={`tier ${r.tier}`}>{r.tier}</span></td>
+                <div><Money text={r.title} />{r.incomplete && <span class="wip">Not finished</span>}<small><Money text={r.blurb} /></small></div></a>
+                {r.methods && r.methods.length > 0 && <div class="mlinks">{r.methods.map((m) => <a href={m.href}><Money text={m.title} /></a>)}</div>}</td>
+              <td class="valcell"><b class="val"><Money text={v !== null ? formatPrice(v, p!, unit) : "–"} /></b><span class={`tier ${r.tier}`}>{r.tier}</span></td>
               <td>{r.drops.length ? (
                 <div class="drops">{r.drops.slice(0, 6).map((d) => <div class={`dr ${d.flag ?? ""}`} title={d.label}><img src={d.src} alt={d.label} /></div>)}
                   {r.drops.length > 6 && <div class="dr more">+{r.drops.length - 6}</div>}</div>
               ) : <span class="none">Drop list not written yet</span>}</td>
-              <td class="hide"><div class="meters">{r.meters.map((m) => <span class={`pm ${m.tone}`}><small>{m.label}</small> {m.value}</span>)}</div></td>
-              <td class="hide meta">{r.build}</td>
+              <td class="hide"><div class="meters">{r.meters.map((m) => <span class={`pm ${m.tone}`}><small>{m.label}</small> <Money text={m.value} /></span>)}</div></td>
+              <td class="hide meta"><Money text={r.build} /></td>
             </tr>
           ))}
           {!shown.length && <tr><td colSpan={5} class="meta">No strategies match.</td></tr>}

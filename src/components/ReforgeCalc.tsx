@@ -1,3 +1,4 @@
+import Money from "./Money";
 import { useEffect, useState } from "preact/hooks";
 import { formatPrice, loadPrices, useUnit, type Prices } from "../lib/prices";
 import { reforgeValue } from "../lib/reforge";
@@ -23,8 +24,8 @@ export default function ReforgeCalc({ pool }: { pool: string }) {
   return (
     <div class="profit">
       <p>
-        Buy <b>{currencyName(r.cheapest.slug)}</b> (cheapest now). One reforge costs <b>{money(r.cost)}</b> and returns <b>{money(r.back)}</b> on average:{" "}
-        <b>{money(r.back - r.cost)}</b> a reforge. <b class={`verdict ${cls}`}>{label}</b>
+        Buy <b>{currencyName(r.cheapest.slug)}</b> (cheapest now). One reforge costs <b><Money text={money(r.cost)} /></b> and returns <b><Money text={money(r.back)} /></b> on average:{" "}
+        <b><Money text={money(r.back - r.cost)} /></b> a reforge. <b class={`verdict ${cls}`}>{label}</b>
       </p>
       <div class="profit-scroll">
         <table>
@@ -33,7 +34,7 @@ export default function ReforgeCalc({ pool }: { pool: string }) {
             {rows.map((o) => (
               <tr key={o.slug}>
                 <td><span class="cur"><img src={currencyIcon(o.slug)} alt="" loading="lazy" /><span>{currencyName(o.slug)}</span></span></td>
-                <td data-l="Price">{money(o.price)}</td>
+                <td data-l="Price"><Money text={money(o.price)} /></td>
                 <td data-l="Odds">{(o.odds * 100).toFixed(o.odds < 0.07 ? 0 : 1)}%</td>
                 <td data-l="What to do">{o.price >= r.keep ? "Sell" : "Reforge again"}</td>
               </tr>
@@ -42,7 +43,7 @@ export default function ReforgeCalc({ pool }: { pool: string }) {
         </table>
       </div>
       <p class="meta">
-        {age === null ? "Using prices from 27 Dec 2026." : `Live prices, ${age < 90 ? `${age} min` : `${Math.round(age / 60)} h`} old.`} {p.note} Buy and sell spread and the gold fee are not included.
+        {age === null ? "Using prices from 27 Dec 2026." : `Live prices, ${age < 90 ? `${age} min` : `${Math.round(age / 60)} h`} old.`} <Money text={p.note} /> Buy and sell spread and the gold fee are not included.
       </p>
     </div>
   );

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.64.0 (2026-12-28)
+- Amounts of currency now show the Divine, Exalted and Chaos Orb icons instead of words, across prices, profit figures, guide text and search results.
+
 ## 0.63.0 (2026-12-28)
 - Crafting page: the long profit table is now three cards for the best returns, with the full comparison (one line per craft, sortable) behind "Compare all". Each guide keeps its own profit panel and notes.
 

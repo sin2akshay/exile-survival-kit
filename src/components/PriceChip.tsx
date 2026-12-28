@@ -1,3 +1,4 @@
+import Money from "./Money";
 import { useEffect, useState } from "preact/hooks";
 import { formatPrice, loadPrices, useUnit, type Prices } from "../lib/prices";
 
@@ -11,8 +12,8 @@ export default function PriceChip({ slug, qty = 1, fallbackDivine, exPerDivFallb
   const v = live?.divine[slug];
   if (live && v !== undefined) {
     const ago = Math.max(0, Math.round((Date.now() / 1000 - live.fetchedAt) / 60));
-    return <span class="chip price" title={`Live from poe.ninja via market helper, ${ago} min old`}>{formatPrice(v * qty, live, unit)}</span>;
+    return <span class="chip price" title={`Live from poe.ninja via market helper, ${ago} min old`}><Money text={formatPrice(v * qty, live, unit)} /></span>;
   }
   if (fallbackDivine === undefined) return <span class="chip price stale" title="Live price unavailable">–</span>;
-  return <span class="chip price stale" title="Price written in the guide; live price unavailable">~{formatPrice(fallbackDivine * qty, { exPerDiv: exPerDivFallback, chaosPerDiv: exPerDivFallback / 12 }, unit)}</span>;
+  return <span class="chip price stale" title="Price written in the guide; live price unavailable"><Money text={`~${formatPrice(fallbackDivine * qty, { exPerDiv: exPerDivFallback, chaosPerDiv: exPerDivFallback / 12 }, unit)}`} /></span>;
 }

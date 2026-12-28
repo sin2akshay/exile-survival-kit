@@ -12,6 +12,9 @@ Astro 7 (static) + MDX content + Preact islands + Pagefind. Prices load in the b
 ## Craft profit figures
 A crafting guide with published cost and sale figures declares `profit:` in its frontmatter (`fixed` Divines, `inputs` currencies repriced live, `sell` low and high, `per`, `note`, `seen`, and `untested: true` when a step has only been seen in a video). `src/lib/profit.ts` gives the verdict: "Profit" only when the lowest sale clears the cost by 20%. `/crafting/` shows the three best returns as cards, with every craft in a collapsed, sortable table without notes; the guide page shows the figures with the note.
 
+## Orb icons
+Write amounts as plain text ("40 Divines", "8 ex", "2 Chaos"). `src/middleware.ts` swaps the unit for the orb icon when pages are built (`src/lib/money.ts`). Text rendered by a Preact island must go through `<Money text={...} />`, since islands are skipped.
+
 ## Reforge calculator
 `<ReforgeCalc client:load pool="basic" />` prices a 3-into-1 reforge from live data. Pools and their odds are in `src/data/reforge.ts`; the maths is `src/lib/reforge.ts`.
 

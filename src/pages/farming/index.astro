@@ -27,6 +27,7 @@ const farming = (await getCollection("farming")).sort(bySort);
 </Base>
 <script>
   import { formatPrice, getUnit, loadPrices, type Prices } from "../../lib/prices";
+  import { moneyHtml } from "../../lib/money";
   import { dropValue, priceNote } from "../../lib/rank";
 
   const box = document.getElementById("cards")!;
@@ -40,7 +41,7 @@ const farming = (await getCollection("farming")).sort(bySort);
     for (const { el, v } of rows) {
       const line = el.querySelector<HTMLElement>(".cardval")!;
       line.hidden = v === null;
-      if (v !== null) line.querySelector("b")!.textContent = formatPrice(v, prices!, getUnit());
+      if (v !== null) line.querySelector("b")!.innerHTML = moneyHtml(formatPrice(v, prices!, getUnit()));
     }
     if (sort === "value") rows.sort((a, b) => (b.v ?? -1) - (a.v ?? -1));
     box.append(...rows.map((r) => r.el));
