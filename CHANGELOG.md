@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.63.0 (2026-12-28)
+- Crafting page: the long profit table is now three cards for the best returns, with the full comparison (one line per craft, sortable) behind "Compare all". Each guide keeps its own profit panel and notes.
+
 ## 0.62.1 (2026-12-28)
 - Castles: searching or filtering the map now fades the other castles instead of making them nearly invisible.
 

@@ -265,3 +265,11 @@ dialog#spal::backdrop{background:#000a;backdrop-filter:blur(3px)}
 .verdict.good{color:var(--up)}.verdict.risky{color:var(--amber)}.verdict.bad{color:var(--dn)}
 @media(max-width:640px){.profit table,.profit tbody,.profit tr,.profit td{display:block;min-width:0}.profit thead{display:none}
 .profit tr{border-bottom:1px solid var(--line);padding:.6rem 0}.profit td{border:0;padding:.15rem 0}.profit td[data-l]::before{content:attr(data-l) ": ";color:var(--mute)}.profit td+td{white-space:normal}}
+.ptop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+.pcard{display:flex;flex-direction:column;gap:.2rem;padding:.7rem .85rem;border:1px solid var(--line);color:inherit;text-decoration:none}
+.pcard:hover{border-color:var(--gold)}.pcard b{font-weight:500;line-height:1.3}
+.pgain{font:600 1.35rem "Barlow Condensed";color:#5fd98a;margin-top:auto}.pgain.risky{color:var(--amber)}.pgain.bad{color:var(--mute)}
+.pcard small,.profit.compact .meta{color:var(--mute);font-size:.8rem}
+.profit details{margin-top:.7rem}.profit summary{cursor:pointer;color:var(--gold);padding:.4rem 0}
+.profit.compact td{padding-top:.35rem;padding-bottom:.35rem}.profit.compact td small{display:none}
+@media(max-width:700px){.ptop{grid-template-columns:1fr}}

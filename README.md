@@ -10,7 +10,7 @@ The home board and `/farming/` rank strategies by live prices (`src/lib/rank.ts`
 Astro 7 (static) + MDX content + Preact islands + Pagefind. Prices load in the browser from [poe-market-helper](https://github.com/sin2akshay/poe-market-helper)'s Pages JSON (under /data/); if that fails the page shows the guide's own price or a dash.
 
 ## Craft profit figures
-A crafting guide with published cost and sale figures declares `profit:` in its frontmatter (`fixed` Divines, `inputs` currencies repriced live, `sell` low and high, `per`, `note`, `seen`, and `untested: true` when a step has only been seen in a video). `src/lib/profit.ts` gives the verdict: "Profit" only when the lowest sale clears the cost by 20%. These are shown on `/crafting/` and on the guide page.
+A crafting guide with published cost and sale figures declares `profit:` in its frontmatter (`fixed` Divines, `inputs` currencies repriced live, `sell` low and high, `per`, `note`, `seen`, and `untested: true` when a step has only been seen in a video). `src/lib/profit.ts` gives the verdict: "Profit" only when the lowest sale clears the cost by 20%. `/crafting/` shows the three best returns as cards, with every craft in a collapsed, sortable table without notes; the guide page shows the figures with the note.
 
 ## Reforge calculator
 `<ReforgeCalc client:load pool="basic" />` prices a 3-into-1 reforge from live data. Pools and their odds are in `src/data/reforge.ts`; the maths is `src/lib/reforge.ts`.
