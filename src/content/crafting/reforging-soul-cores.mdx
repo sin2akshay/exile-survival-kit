@@ -1,16 +1,20 @@
 ---
 title: "Reforging soul cores for profit"
-summary: "Buy cheap soul cores, reforge three into one, sell the good results. A live calculator shows whether it pays today, and the same trick on catalysts."
+summary: "Buy cheap soul cores, reforge three into one, sell the good results. A live calculator shows whether it pays today, the same trick on catalysts, and the Core Destabiliser gamble."
 group: general
 difficulty: beginner
 itemTypes: [Soul cores, Catalysts]
 icon: soul-core-of-azcapa
 validFor: "1.0"
-checked: 2026-12-27
+checked: 2026-12-28
 confidence: draft
 sources:
   - { title: "Video: Soul core reforging without gear (YouTube, 1.0)", url: "https://youtu.be/tS5QMLEfCYE" }
   - { title: "Video: Soul core reforging odds test (YouTube, early access)", url: "https://youtu.be/ckmlrI8Pd98" }
+  - { title: "poe2db: Core Destabiliser", url: "https://poe2db.tw/us/Core_Destabiliser" }
+  - { title: "Video: Core Destabiliser gamble in 1.0", url: "https://youtu.be/ahUqhVRkm6w" }
+  - { title: "Video: 1,000 Core Destabiliser test (patch 0.5)", url: "https://youtu.be/9iy3Wqz8H4U" }
+  - { title: "Video: 150 Core Destabiliser run (patch 0.5)", url: "https://youtu.be/jzA1yL5ZQpI" }
   - { title: "Maxroll: Reforging Bench guide", url: "https://maxroll.gg/poe2/resources/reforging-bench-guide" }
 profit:
   inputs:
@@ -27,6 +31,7 @@ import CraftFlow from "../../components/CraftFlow.astro";
 import Step from "../../components/Step.astro";
 import Branch from "../../components/Branch.astro";
 import ReforgeCalc from "../../components/ReforgeCalc.tsx";
+import DestabCalc from "../../components/DestabCalc.tsx";
 
 <Callout kind="warn" title="A volume gamble">
 One reforge usually loses. The profit is the average over hundreds, and the odds below have not been measured again in 1.0.
@@ -66,6 +71,32 @@ Three of one catalyst also reforge into a random catalyst. No source here covers
 - **The newer named cores** (for example Jiquani's Soul Core of Severing, about 10 Divines). We don't know whether reforging can give them, so they are left out of the figures. Three of a cheap one such as <Currency slug="cholotls-soul-core-of-war" /> costs very little to test.
 - **1.0 odds.** A newer table exists but is not public.
 
+## Core Destabiliser: the big gamble
+A <Currency slug="core-destabiliser" /> used on a soul core does one of four things: destroys it, doubles it, turns it into another core of the same tier, or turns it into an **ancient core** (a Thesis). Reforging does not give Theses. They are where the money is.
+
+**Verdict: a coin flip at best.** It only pays if ancient cores come at close to 2 in 100 or better, and test runs land anywhere from 1 to 2 in 100. Reforging is the safer use of your Divines.
+
+<DestabCalc client:visible />
+
+| Test run | Ancient cores per 100 tries | Result |
+| --- | --- | --- |
+| Patch 0.5, 1,000 tries | about 1 | about half the money lost |
+| Patch 0.5, about 600 tries | about 2 | profit |
+| 1.0, size not given | about 2 (Jiquani's or Guatelitzi's) | profit |
+
+If you still try it:
+
+<CraftFlow>
+<Step title="Use a cheap core" icon="cholotls-soul-core-of-war">
+Buy the cheapest named soul cores. Jiquani's cores are a good pick.
+</Step>
+<Step title="One core per slot" icon="core-destabiliser">
+Split the stack and use one Destabiliser on each. A core can change in place, so stop clicking when it turns into something worth keeping.
+</Step>
+</CraftFlow>
+
+At 2 in 100, a run of 100 tries (about 90 Divines) still gets no ancient core 13% of the time. At 1 in 100 that is 37%.
+
 ## Liquid emotions have a fixed result
 Three of one liquid emotion give the next tier, so there is no gamble. On 27 Dec 2026 the best step gained about 6%, too little to cover the spread. Check again after large price swings.
 
@@ -73,3 +104,7 @@ Three of one liquid emotion give the next tier, so there is no gamble. On 27 Dec
 - Video: [Soul core reforging without gear](https://youtu.be/tS5QMLEfCYE) (YouTube): the method [0:39](https://youtu.be/tS5QMLEfCYE?t=39), sell or reforge again [2:49](https://youtu.be/tS5QMLEfCYE?t=169), gold [3:14](https://youtu.be/tS5QMLEfCYE?t=194).
 - Video: [Soul core reforging odds test](https://youtu.be/ckmlrI8Pd98) (YouTube, Jan 2025): 8,500 cores, results [2:09](https://youtu.be/ckmlrI8Pd98?t=129).
 - Maxroll, [Reforging Bench guide](https://maxroll.gg/poe2/resources/reforging-bench-guide): catalysts and emotions.
+- [poe2db: Core Destabiliser](https://poe2db.tw/us/Core_Destabiliser): the four outcomes and the four ancient cores.
+- Video: [Core Destabiliser gamble](https://youtu.be/ahUqhVRkm6w) (YouTube): cores to use [0:46](https://youtu.be/ahUqhVRkm6w?t=46), rolling them [1:33](https://youtu.be/ahUqhVRkm6w?t=93), odds [2:19](https://youtu.be/ahUqhVRkm6w?t=139).
+- Video: [1,000 Core Destabiliser test](https://youtu.be/9iy3Wqz8H4U) (YouTube): hit rate [4:43](https://youtu.be/9iy3Wqz8H4U?t=283), result [9:24](https://youtu.be/9iy3Wqz8H4U?t=564).
+- Video: [150 Core Destabiliser run](https://youtu.be/jzA1yL5ZQpI) (YouTube): rolling [1:33](https://youtu.be/jzA1yL5ZQpI?t=93), odds [6:20](https://youtu.be/jzA1yL5ZQpI?t=380).

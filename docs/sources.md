@@ -55,3 +55,4 @@ https://www.poebuilds.cc/poe2/crafting links 69 YouTube crafting guides for 1.0,
 ## Reforging arbitrage (2026-12-27)
 - EODGamerz, https://youtu.be/tS5QMLEfCYE: method only; the odds table is for channel members.
 - Tenkiei, https://youtu.be/ckmlrI8Pd98 and https://youtu.be/Er51Q-jXHlE: early access soul core odds. Attribute cores (Atmohua, Cholotl, Zantipi) could not be used as input then; EODGamerz LRC-vIvO8Fs says a later patch fixed that.
+- Core Destabiliser (2026-12-28): Bedzy https://youtu.be/ahUqhVRkm6w (1.0), EODGamerz https://youtu.be/9iy3Wqz8H4U and LilBotQ https://youtu.be/jzA1yL5ZQpI (0.5).
