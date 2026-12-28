@@ -29,6 +29,17 @@ import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
 import Step from "../../components/Step.astro";
 import Branch from "../../components/Branch.astro";
+import ItemCard from "../../components/ItemCard.astro";
+
+export const phys = { t: "164% increased Physical Damage", k: "prefix", range: "(155–169)", tier: 2 };
+export const flat = { t: "Adds 38 to 64 Physical Damage", k: "desecrated", range: "(34–51) to (58–86)" };
+export const lightning = { t: "Adds 3 to 94 Lightning Damage", k: "prefix", range: "(1–6) to (85–112)" };
+export const elemental = { t: "108% increased Elemental Damage with Attacks", k: "fractured", range: "(100–119)" };
+export const levels = { t: "+4 to Level of all Melee Skills", k: "suffix" };
+export const speed = { t: "24% increased Attack Speed", k: "suffix", range: "(23–25)" };
+export const crit = { t: "+21% to Critical Damage Bonus", k: "suffix", range: "(20–22)" };
+
+The item cards follow one sword through the craft. The rolls are examples.
 
 **Target:** a great sword with physical damage, +skill levels, attack speed and critical damage.
 
@@ -39,24 +50,32 @@ The money is in the Magic base: a high +level roll and **Tier 2 or better** perc
 <CraftFlow>
 <Step title="Buy the base" icon="divine">
 A Magic great sword with the +level roll (+4 in the worked example) and Tier 2 physical damage.
+<ItemCard rarity="magic" base="Claymore" ilvl={81} mods={[phys, levels]} note="the Magic base as bought" />
 </Step>
 <Step title="Add attack speed" icon="greater-essence-of-haste">
 Use a <Currency slug="greater-essence-of-haste" />. The sword turns Rare with attack speed, which great swords are short of.
+<ItemCard rarity="rare" base="Claymore" ilvl={81} mods={[phys, levels, speed]} note="Rare, with attack speed added" />
 </Step>
 <Step title="Fill the last suffix" icon="omen-of-dextral-exaltation">
 <Currency slug="omen-of-dextral-exaltation" /> with a <Currency slug="perfect-exalted-orb" />. A critical damage roll is the good result here.
+<ItemCard rarity="rare" base="Claymore" ilvl={81} mods={[phys, levels, speed, crit]} note="all three suffixes full" />
 </Step>
 <Step title="Desecrate a prefix" icon="ancient-jawbone">
 With all suffixes full, an <Currency slug="ancient-jawbone" /> can only add a prefix. Reveal with <Currency slug="omen-of-abyssal-echoes" /> and take the best physical or damage roll.
+<ItemCard rarity="rare" base="Claymore" ilvl={81} mods={[phys, flat, levels, speed, crit]} note="flat physical revealed from the Jawbone" />
 </Step>
 <Step title="Fill the last prefix" icon="perfect-exalted-orb">
 Use a second <Currency slug="perfect-exalted-orb" />.
+<ItemCard rarity="rare" base="Claymore" ilvl={81} mods={[phys, flat, lightning, levels, speed, crit]} note="full, with a weak lightning prefix" />
 </Step>
 <Step title="Re-roll the weak prefix" icon="sovereign-iron">
 If one prefix is poor (low lightning damage, say), mark it with <Currency slug="sovereign-iron" /> and reforge at the Reforging Bench. Elemental damage is a good result, since Cyclone builds want it. It can also come out worse, and the sword can't be reforged again.
+<ItemCard rarity="rare" base="Claymore" ilvl={81} mods={[phys, flat, { ...lightning, k: "marked" }, levels, speed, crit]} note="lightning marked, before the reforge" />
+<ItemCard rarity="rare" base="Claymore" ilvl={81} mods={[phys, flat, elemental, levels, speed, crit]} note="after the reforge, a good result" />
 </Step>
 <Step title="Finish" icon="greater-iron-rune">
 Quality to 20%, add sockets and two <Currency slug="greater-iron-rune" />s, then price it.
+<ItemCard rarity="rare" base="Claymore" ilvl={81} quality={20} implicit={["36% increased Physical Damage (two Greater Iron Runes)"]} mods={[phys, flat, elemental, levels, speed, crit]} note="finished, ready to price" />
 </Step>
 </CraftFlow>
 

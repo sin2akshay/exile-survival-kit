@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.65.0 (2026-12-28)
+- Finish a bought great sword: item cards now follow one example sword through every step, from the Magic base to the reforged, finished item.
+
 ## 0.64.0 (2026-12-28)
 - Amounts of currency now show the Divine, Exalted and Chaos Orb icons instead of words, across prices, profit figures, guide text and search results.
 
