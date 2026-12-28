@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.67.0 (2026-12-28)
+- +4 minion Spirit sceptre: repriced from trade listings. Rattling bases are cheaper (7 to 8 Divines), finished prices are now shown by Spirit roll, and the guide says to buy the Rattling base.
+
 ## 0.66.0 (2026-12-28)
 - Finish a bought great sword: trade search links for the Magic base and for finished swords, with the cheapest asking prices seen on 28 December.
 

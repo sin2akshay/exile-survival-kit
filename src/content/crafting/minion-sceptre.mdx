@@ -1,6 +1,6 @@
 ---
 title: "+4 minion Spirit sceptre"
-summary: "Buy a magic +4 minion sceptre, add the ally damage with an essence, then desecrate the last prefix for Spirit. A batch of four is a gamble and the big sales carry it."
+summary: "Buy a magic +4 Rattling Sceptre, add the ally damage with an essence, then desecrate the last prefix for Spirit. A batch of four is a gamble and the plain Spirit hits carry it."
 group: item
 slot: weapon
 budget: endgame
@@ -8,10 +8,10 @@ difficulty: intermediate
 itemTypes: [Sceptre]
 icon: ancient-jawbone
 validFor: "1.0"
-checked: 2026-12-27
+checked: 2026-12-28
 confidence: draft
 profit:
-  fixed: 52
+  fixed: 34
   inputs:
     - { slug: ancient-jawbone, qty: 4, fallback: 6.02 }
     - { slug: omen-of-abyssal-echoes, qty: 4, fallback: 1.94 }
@@ -19,10 +19,10 @@ profit:
     - { slug: omen-of-dextral-exaltation, qty: 4, fallback: 0.029 }
     - { slug: omen-of-greater-exaltation, qty: 4, fallback: 0.014 }
     - { slug: greater-exalted-orb, qty: 4, fallback: 0.016 }
-  sell: [65, 110]
+  sell: [60, 100]
   per: "batch of 4 sceptres"
-  note: "Random. The lower figure is about 2.6 Spirit sceptres at 25 Divines each. The higher one adds rare big sales like those in a 38-sceptre run. Sold examples are not typical prices."
-  seen: 2026-12-27
+  note: "Random. Average asking prices for a batch of four Rattling Sceptres on 28 December 2026, from the cheapest listings (low) to the tenth cheapest (high). Asking prices are not sales."
+  seen: 2026-12-28
 sources:
   - { title: "poe2db: sceptre modifiers", url: "https://poe2db.tw/us/Sceptres", note: "checked: essence line, mod weights, idols" }
   - { title: "poe2db: Greater Essence of Command", url: "https://poe2db.tw/us/Greater_Essence_of_Command" }
@@ -40,14 +40,14 @@ import ItemCard from "../../components/ItemCard.astro";
 **Target:** a Rattling Sceptre with **+4 to Level of all Minion Skills**, 75% or more ally damage and **145 or more Spirit**.
 
 <Callout kind="warn" title="This is a gamble">
-A batch of four costs about **80 to 90 Divines**. If nothing big drops, each Spirit sceptre has to sell for **30 to 36 Divines** just to break even, and about one batch in five has no plain Spirit hit, only hybrids or misses. Start with **100 Divines or more** that you can afford to lose.
+A batch of four costs about **65 to 70 Divines**. About one batch in five has no plain Spirit hit, only hybrids or misses, and that batch usually loses. Start with **100 Divines or more** that you can afford to lose.
 </Callout>
 
 ## What you need for four sceptres
 | Item | For | Cost in Divines |
 |---|---|---|
-| 4× magic sceptre with +4 to Level of all Minion Skills, item level 78 or higher (82 is best) | base | 40 to 56 |
-| 4× <Currency slug="ancient-jawbone" /> | Spirit | about 24 |
+| 4× magic **Rattling** Sceptre with +4 to Level of all Minion Skills, item level 78 or higher (82 is best) | base | 28 to 32 |
+| 4× <Currency slug="ancient-jawbone" /> | Spirit | about 25 |
 | 4× <Currency slug="omen-of-abyssal-echoes" /> | one reroll each | up to 8 |
 | Essences, omens and Exalts | the rest | under 1 |
 | <Currency slug="rabbit-idol" /> for each hit | +15% Spirit | 0.25 each |
@@ -57,7 +57,11 @@ A batch of four costs about **80 to 90 Divines**. If nothing big drops, each Spi
 
 <CraftFlow>
 <Step title="Buy four magic +4 bases" icon="perfect-orb-of-augmentation">
-Buy four **magic** sceptres with the +4 prefix. If the suffix is empty, add one with a <Currency slug="perfect-orb-of-augmentation" />.
+Buy four **magic** Rattling Sceptres with the +4 prefix. If the suffix is empty, add one with a <Currency slug="perfect-orb-of-augmentation" />.
+
+<Callout kind="warn" title="Buy the Rattling base">
+Other +4 bases cost a few Chaos, but finished plain Spirit sceptres on those bases are listed from about 8 Divines. On a Rattling Sceptre they start at about 36.
+</Callout>
 <ItemCard rarity="magic" base="Rattling Sceptre" ilvl={82} mods={[
  { t: "+4 to Level of all Minion Skills", k: "prefix", range: "(4)" },
  { t: "Allies in your Presence have 29% increased Critical Hit Chance", k: "suffix", range: "(25–29)" },
@@ -114,7 +118,19 @@ A <Currency slug="preserved-jawbone" /> costs under 0.01 Divine instead of 6. By
 </Callout>
 
 ## Selling
-Sales from the same run, all sanctified:
+Cheapest asking prices for unsanctified Rattling Sceptres with +4 and 75% or more ally damage, on 28 December 2026:
+
+| Sceptre | Ten cheapest listings | Listed |
+|---|---|---|
+| Plain Spirit, 51% or more | 50 to 66 Divines | 140 |
+| Plain Spirit, 46% or more | 36 to 50 Divines | 228 |
+| 145 or more total Spirit, any kind | 20 to 35 Divines | 319 |
+| 127 to 144 total Spirit, mostly Spirit with Mana | 7 to 13 Divines | 242 |
+| Any Spirit, including none | about 2 to 3 Divines | 1222 |
+
+These are what sellers ask, not what buyers paid. Price yours near the low end if you want it to sell.
+
+Sales from the 38-sceptre run, all sanctified, so they are the best results and not typical ones:
 
 | Sceptre | Sold for |
 |---|---|
@@ -122,9 +138,8 @@ Sales from the same run, all sanctified:
 | +5 minion skills, 36% Spirit with Mana (151 total) | 78 Divines |
 | +4 minion skills, 54% Spirit (169 total) | 50 Divines |
 
-These are the best results, not typical ones. Three sales like these bring in about 486 of the roughly 800 Divines the 38 sceptres cost. The other 22 Spirit sceptres would need to average about **14 Divines** to break even, so a long run can pay while a single batch often does not.
-
 ## References
-- A 38-sceptre result log and three sale records, shared by the project owner, dated before 27 December 2026. Base prices (10 to 14 Divines each) are from the same notes.
-- Currency prices: market data, 27 December 2026.
+- A 38-sceptre result log and three sale records, shared by the project owner, dated before 27 December 2026.
+- Base and sceptre asking prices: official trade site, 28 December 2026, instant buyout listings, not corrupted or sanctified.
+- Currency prices: market data, 28 December 2026.
 - Odds with the Preserved bone and Ancient bone come from a model of [poe2db](https://poe2db.tw/us/Sceptres) weights and are not tested in game.
