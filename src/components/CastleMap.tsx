@@ -12,6 +12,7 @@ const OV = [["strength", "Strength gauges"], ["front", "Frontlines"], ["fresh", 
 type OvKey = (typeof OV)[number][0];
 const W = 200, H = 112;
 const NAMES_AT = 2.2; // zoom from which labels show castle names
+const FADED = 0.5; // castles outside a search or filter: clearly in the background, still visible
 const TR = 4, TC = 8; // tiles of the rendered scene
 const title = (i: number) => nm(i) ?? `Castle ${i}`;
 
@@ -385,7 +386,7 @@ function CastleView({ base, art, guide }: Props) {
                 const G = geo(c); if (!G.it) return null;
                 const dim = (fac && c.faction !== fac) || (hit && !hit.has(c.index)) || (focus && !focus.has(c.index));
                 const glowOp = 0.42 * Math.min(1, Math.max(0.3, (3.2 - view.k) / 1.6));
-                return <g key={c.index} opacity={dim ? 0.18 : 1} pointer-events="none">
+                return <g key={c.index} opacity={dim ? FADED : 1} pointer-events="none">
                   <circle cx={G.org[0]} cy={G.org[1] - 0.2 * G.wu} r={0.8 * G.wu} fill="url(#cmfire)" opacity={glowOp} />
                   <image href={`${art}/scene/cut/${scene!.style.get(c.index)}${(c.index * 7) % 3}.webp`} x={G.org[0] - G.it.ox * G.upx} y={G.org[1] - G.it.oy * G.upx} width={G.it.w * G.upx} height={G.it.h * G.upx} class={scene!.style.get(c.index) === "timber" ? "cm-timber" : undefined} />
                   {G.it.fires?.map((f, n) => {
@@ -414,7 +415,7 @@ function CastleView({ base, art, guide }: Props) {
                 const wu = G.wu || 6, cy = sc ? -(0.26 * wu + 0.3 * wu) / s : 0, ring = sc ? (0.62 * wu) / s / 5 : 1;
                 const showLbl = !sc || view.k >= 2 || sel === c.index || found || tip?.i === c.index;
                 return (
-                  <g class="node" transform={`translate(${p[0]} ${p[1]}) scale(${k * s})`} opacity={dim ? 0.18 : 1} tabIndex={0} role="button" aria-label={`Castle ${c.index}, ${c.faction}, strength ${Math.round(c.relative_strength * 100)} percent, ${c.commanders} commanders`}
+                  <g class="node" transform={`translate(${p[0]} ${p[1]}) scale(${k * s})`} opacity={dim ? FADED : 1} tabIndex={0} role="button" aria-label={`Castle ${c.index}, ${c.faction}, strength ${Math.round(c.relative_strength * 100)} percent, ${c.commanders} commanders`}
                     onClick={() => { if (!narrow) click(c.index); }} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setSel(c.index)}
                     onMouseMove={(e) => {
                       const b = (e.currentTarget as SVGGElement).ownerSVGElement!.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;

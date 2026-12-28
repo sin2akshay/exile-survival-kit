@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.62.1 (2026-12-28)
+- Castles: searching or filtering the map now fades the other castles instead of making them nearly invisible.
+
 ## 0.62.0 (2026-12-27)
 - New crafting guide: +4 minion Spirit sceptre, with odds from a 38-sceptre run, a profit figure and what the big sales do and do not show.
 - Added sceptre mod tables to the knowledge base, and Greater Essence of Command and Rabbit Idol icons.
