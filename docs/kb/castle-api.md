@@ -51,3 +51,6 @@ The endpoint takes the league name: "Conquerors of Wraeclast", "SSF Conquerors o
 
 ## Readings, 2026-12-27
 Maraketh 850,000 full with 35. Karui card: Skothe Garrison 1,262,934 (fits 1,300,000 full), needs a Siege Weapon and 841,956 power, exactly 2/3 (one card only). New names: 11 Skothe Palace, 94 Lani Hua Palace.
+
+## Rongokurai Manor card (2026-12-28 about 14:20 UTC)
+Index 72 (lazykilla123, 24 commanders, strength 1, linked only to 15). Enemy Power 1,600,002, needs Siege Weapon and 1,066,668 (2/3, second card; poexile.com reports the same). Karui held 28, yet earlier Karui cards fit 1,300,000 full (23 and 27 Dec). Unexplained: per-castle difference, viewer-dependent "Enemy Power", or a change. 1.0.1 patch notes mention no castle power change. A second Karui card from another castle would tell. READ.Karui left at 1,300,000.

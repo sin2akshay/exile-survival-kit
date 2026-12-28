@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.67.1 (2026-12-28)
+- Castles: named Rongokurai Manor; second card supports the two-thirds attack minimum; noted an unexplained 1,600,002 Karui reading.
+
 ## 0.67.0 (2026-12-28)
 - +4 minion Spirit sceptre: repriced from trade listings. Rattling bases are cheaper (7 to 8 Divines), finished prices are now shown by Spirit roll, and the guide says to buy the Rattling base.
 
