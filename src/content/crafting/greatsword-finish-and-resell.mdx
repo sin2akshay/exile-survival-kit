@@ -1,6 +1,6 @@
 ---
 title: "Finish a bought great sword and resell"
-summary: "Buy a Magic great sword that already has the two expensive mods, finish it with an Essence, Exalts and a Jawbone. About 85 Divines in, one reported sale at 120."
+summary: "Buy a Magic great sword that already has the two expensive mods, finish it with an Essence, Exalts and a Jawbone. About 56 Divines in. It only pays if the sword gets strong physical damage and critical damage."
 group: item
 slot: weapon
 budget: endgame
@@ -8,18 +8,19 @@ difficulty: intermediate
 itemTypes: [Two-hand sword]
 icon: ancient-jawbone
 validFor: "1.0"
-checked: 2026-12-25
+checked: 2026-12-28
 confidence: draft
 profit:
-  fixed: 68.5
+  fixed: 35
   inputs:
-    - { slug: ancient-jawbone, qty: 1, fallback: 5.62 }
-    - { slug: sovereign-iron, qty: 1, fallback: 4.68 }
-    - { slug: perfect-exalted-orb, qty: 2, fallback: 2.15 }
-  sell: [120, 200]
+    - { slug: ancient-jawbone, qty: 1, fallback: 7.51 }
+    - { slug: sovereign-iron, qty: 1, fallback: 6.24 }
+    - { slug: perfect-exalted-orb, qty: 2, fallback: 2.45 }
+    - { slug: omen-of-abyssal-echoes, qty: 1, fallback: 2.18 }
+  sell: [30, 110]
   per: "sword"
-  note: "120 is a reported sale; 200 is a price check. Assumes a base bought at 68."
-  seen: 2026-12-20
+  note: "Asking prices on 28 Dec: about 30 for an ordinary result, 110 or more with 650 physical DPS and critical damage. Assumes a base bought at 35."
+  seen: 2026-12-28
 sources:
   - { title: "Video: Great sword finishing craft (YouTube)", url: "https://youtu.be/bzDUm-TC8bU" }
   - { title: "poebuilds.cc: PoE 2 crafting guides", url: "https://www.poebuilds.cc/poe2/crafting", note: "where this video was found" }
@@ -44,14 +45,14 @@ The item cards follow one sword through the craft. The rolls are examples.
 **Target:** a great sword with physical damage, +skill levels, attack speed and critical damage.
 
 <Callout kind="warn" title="The base decides everything">
-The money is in the Magic base: a high +level roll and **Tier 2 or better** percent physical damage (about 68 Divines). With a lower physical tier you just lose the money. Check what finished swords sell for before you buy.
+The money is in the Magic base: a high +level roll and **Tier 2 or better** percent physical damage (27 to 40 Divines for the cheapest on 28 Dec). With a lower physical tier you just lose the money. Check what finished swords sell for before you buy.
 </Callout>
 
 <CraftFlow>
 <Step title="Buy the base" icon="divine">
 A Magic great sword with the +level roll (+4 in the worked example) and Tier 2 physical damage.
 
-[Open the trade search for this base](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WP0Q6CMAxF_6XPxAhCBH7FGFNHIUsGW7YiGtJ_d8gLRH1re3t6b2cIjDwGqGewjrUdoIZAavR4NwSSfPQoX2bgl6Oo4tBAAq02TH4VdBPH9HRGK82HBbilxbFKT3mWlXH3gWakxaHX8XxaFCLJT6pKy3NeZV9ILnKV68Z0DXPb9JtSIVNn_Wv300To7HDgyYbJ-mb5zKPXvN_qsdMKJOaLxkH9M7Dej46p2bEtmkALK_IGfKlg3VYBAAA): Magic two-hand swords with +4 melee skill levels and at least 155% physical damage. On 28 Dec the cheapest asked 30 Divines.
+[Open the trade search for this base](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WP0Q6CMAxF_6XPxAhCBH7FGFNHIUsGW7YiGtJ_d8gLRH1re3t6b2cIjDwGqGewjrUdoIZAavR4NwSSfPQoX2bgl6Oo4tBAAq02TH4VdBPH9HRGK82HBbilxbFKT3mWlXH3gWakxaHX8XxaFCLJT6pKy3NeZV9ILnKV68Z0DXPb9JtSIVNn_Wv300To7HDgyYbJ-mb5zKPXvN_qsdMKJOaLxkH9M7Dej46p2bEtmkALK_IGfKlg3VYBAAA): Magic two-hand swords with +4 melee skill levels and at least 155% physical damage. On 28 Dec the cheapest asked 27 Divines.
 <ItemCard rarity="magic" base="Claymore" ilvl={81} mods={[phys, levels]} note="the Magic base as bought" />
 </Step>
 <Step title="Add attack speed" icon="greater-essence-of-haste">
@@ -77,11 +78,21 @@ If one prefix is poor (low lightning damage, say), mark it with <Currency slug="
 </Step>
 <Step title="Finish" icon="greater-iron-rune">
 Quality to 20%, add sockets and two <Currency slug="greater-iron-rune" />s, then price it.
-[Open the trade search for finished swords](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WQ3Q6CMAyF36XXhLABIryKIWZCNUsmW7YiGrJ3t-gNBL1re_r158wQSNEYoJnBOtJ2gAYCdqNXF4MQk4_O8mkGejlkVQ09JHDVhtB_Bd1zGZ_O6E5TugBnUWa1yAspj9z7UGbEZcNd83hRljEmP6laHKuiljuk-AdIkWWH6pCXO0TmMbaxXR36feC8yldhpwhv1r82PkyonB1SmmyYrO8XN7zymrZdXGKj-EJeHLp_8633oyPsN-hVmfBhY3wDvM-LrYkBAAA): Rare two-hand swords with the same two mods and at least 23% attack speed. On 28 Dec there were 622, and the cheapest asked 20 Divines, less than the base. Add your critical damage and third damage mod to the search before you price yours.
-
 <ItemCard rarity="rare" base="Claymore" ilvl={81} quality={20} implicit={["36% increased Physical Damage (two Greater Iron Runes)"]} mods={[phys, flat, elemental, levels, speed, crit]} note="finished, ready to price" />
 </Step>
 </CraftFlow>
+
+## What finished swords ask
+
+Asking prices on 28 Dec, not sales. Every row has +4 melee skill levels, at least 155% physical damage and at least 23% attack speed.
+
+| Finished sword | Listed | Cheapest asks | Against about 56 Divines spent |
+| --- | --- | --- | --- |
+| Any other mods | 612 | 12 to 33 Divines | Loss |
+| [650+ physical DPS](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WQ3Y7CIBCF32WuG1NoqdZXMcZgGTckWBAGq2l4d6luNm3ccjXMme_MzwiBJMUA-xGsI2172EPALnp5NgipeOtZPoxAT4dZlb2CAi7aEPqPoFVO48MZ3WnaTMCJibJlVc35LtfepYk4dbjqbM-ESKn4l2rZblu3_Aup1wDOyrLZNpX4QniV0jEdZ4N-FjjN_rOwk4Q_1j8XdxhQOttvaLBhsF5N1_DSa1pW5VQ-VJ4wNw7dmr_1PjpCtUAv0oRfFm9Ruyv2tGLglAt_yzWiTNN7Ae_Iy-e-AQAA) | 494 | 60 to 99 Divines | About break even at the low end |
+| [650+ physical DPS and 20%+ critical damage](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WQ0W7DIAxF_4XnqAoEaNJfmaqKBXdCSgMDs6yK-Pc56zQlasMT-Ppccz2zhAZzYqeZ-YDOj-zEEvQ5mvcBWKl-dZLfZob3AKSa0bKKXd2AEB-Cs1SG7zC43uFhAS5c1R1vpBAt9X6ZIcMy4ebInitVSvWS6nh7lJ14QuQeIHhd66Nu1BMiml1Gd1K2QqsXUF3KuZxX6R6pL6v36tobhA8f75vlTWCCHw84-TT5aJcVRhMdbruoRNulL9Lg1O_5-xhzQLAb9GqG9MfCZ3bhBiPuGAQb0n84rSgdnR-EZFO_8wEAAA) | 14 | 110 to 170 Divines | Profit |
+
+So the sword needs both. The Jawbone and the Exalts have to bring physical damage, and the suffix Exalt has to hit critical damage. We have no trustworthy odds for either, so treat this as a gamble and not as steady income.
 
 ## References
 - Video: [Great sword finishing craft](https://youtu.be/bzDUm-TC8bU): one full craft with the base price, materials and final price check.
