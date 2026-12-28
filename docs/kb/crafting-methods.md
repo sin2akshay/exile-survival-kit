@@ -106,3 +106,6 @@ Source: EODGamerz (2026-12-24, tS5QMLEfCYE) and Tenkiei (early access, Jan 2025,
 - Applies to: soul cores, catalysts, runes, essences (random result); liquid emotions (fixed next tier, so it is exact arithmetic).
 - 2026-12-27: basic soul cores about +30% to +50% on old odds; catalysts about +60% on equal odds (unmeasured); emotions under 10%.
 - Unknown: 1.0 weights, and whether the named soul cores are in any pool.
+
+## Core Destabiliser (ancient soul cores), 2026-12-28
+Outcomes (poe2db): destroy, double, another core of the same tier, or one of four Thesis cores. Reported ancient rate: ~1% of 1,000 (EODGamerz 9iy3Wqz8H4U, 0.5), ~2% of ~600 (LilBotQ jzA1yL5ZQpI, 0.5), ~2% for Jiquani's or Guatelitzi's (Bedzy ahUqhVRkm6w, 1.0, estimate). Break-even ~1.8% with other results at zero.

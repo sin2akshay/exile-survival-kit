@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.68.0 (2026-12-28)
+- Soul core guide: added the Core Destabiliser gamble (outcomes, reported odds, live break-even rate and verdict).
+
 ## 0.67.1 (2026-12-28)
 - Castles: named Rongokurai Manor; second card supports the two-thirds attack minimum; noted an unexplained 1,600,002 Karui reading.
 
