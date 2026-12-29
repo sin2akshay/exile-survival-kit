@@ -119,3 +119,8 @@ Source: EODGamerz (2026-12-24, tS5QMLEfCYE) and Tenkiei (early access, Jan 2025,
 
 ## Core Destabiliser (ancient soul cores), 2026-12-28
 Outcomes (poe2db): destroy, double, another core of the same tier, or one of four Thesis cores. Reported ancient rate: ~1% of 1,000 (EODGamerz 9iy3Wqz8H4U, 0.5), ~2% of ~600 (LilBotQ jzA1yL5ZQpI, 0.5), ~2% for Jiquani's or Guatelitzi's (Bedzy ahUqhVRkm6w, 1.0, estimate). Break-even ~1.8% with other results at zero.
+
+## Sinew Belt with Purity (2026-12-29)
+- Guide: crafting/sinew-belt-purity. Essence of Insanity (belt suffix) makes a Vaal Orb give two enchantments.
+- A desecrated mod that is the only unfractured mod on its side can be removed with a plain or sided Annulment; no Omen of Light needed.
+- Untested: Omen of Sinistral Crystallisation + Essence of the Abyss to remove a desecrated prefix.

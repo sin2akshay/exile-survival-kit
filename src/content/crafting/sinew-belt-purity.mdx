@@ -1,0 +1,115 @@
+---
+title: "Strength and Life Sinew Belt with Purity"
+summary: "Start from a Purity Sinew Belt, Chaos Orb for top Strength, then finish it with Life and a double corruption, or with Chaos Resistance."
+group: item
+slot: jewellery
+budget: endgame
+difficulty: advanced
+itemTypes: [Belt]
+icon: essence-of-insanity
+validFor: "1.0"
+checked: 2026-12-29
+confidence: draft
+profit:
+  fixed: 2
+  inputs:
+    - { slug: annul, qty: 5, fallback: 0.42 }
+    - { slug: chaos, qty: 110, fallback: 0.056 }
+    - { slug: essence-of-insanity, qty: 1, fallback: 0.13 }
+    - { slug: omen-of-sinistral-crystallisation, qty: 1, fallback: 0.19 }
+    - { slug: ancient-collarbone, qty: 2, fallback: 2.34 }
+    - { slug: omen-of-abyssal-echoes, qty: 2, fallback: 2.47 }
+    - { slug: omen-of-sinistral-annulment, qty: 1, fallback: 7.86 }
+    - { slug: divine, qty: 6, fallback: 1 }
+    - { slug: omen-of-the-blessed, qty: 2, fallback: 0.2 }
+  sell: [60, 250]
+  per: "finished corrupted belt"
+  note: "Corruption route with average luck, using the reset that is known to work. Very few finished belts are listed: 60 with Purity of Fire and low Life, 250 with Purity of Lightning and top Life. A Purity belt without Strength asks about 5 Divines. These are asking prices, not sales."
+  seen: 2026-12-29
+sources:
+  - { title: "Aurabot build guide, belt section (Mobalytics)", url: "https://mobalytics.gg/poe-2/builds/allie-s-squire-aurabot-guide" }
+  - { title: "poe2db: Essence of Insanity", url: "https://poe2db.tw/us/Essence_of_Insanity" }
+  - { title: "poe2db: Omens", url: "https://poe2db.tw/us/Omen" }
+  - { title: "poe2db: Belts", url: "https://poe2db.tw/us/Belts" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+import ItemCard from "../../components/ItemCard.astro";
+
+**Target:** a **Sinew Belt** with a **Purity** skill, **top Strength** and **high Life**.
+
+**Base:** item level **81 or higher**, with the Purity you want, not corrupted ([trade search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVRXYvDIBD8K8c-S4m2ubQ-3l-4x6OI1Q0IRsWPXo_gfz9suBC41JdVZnZm3J0hZZlLAj6DD9l4BxwSqhLlzSJUAvknIHD4NA6_3z7QZiDPngT8a_5DlS-uAaOxGeMCGQ0c8BGsUSYfWougPTt27PJOB6hkl3FktO9P3anrXzHY0F_YmQ1N40rgLm3Bln4yDjitBLRJLbsGPkqbsMn8ixUSFu0PSxGuTDeMwo9ijFLlElGLyesEW3n52Je_riOSTsMuvtov8xKb9-Zq7N2uHznTWiuByST1gq58jCXkZrRZ3dMTaju_P2C9g9sBAAA)). Purity of Fire or Ice belts with junk mods ask 1 to 2 Divines. The fewer mods it has, the fewer Annulments you spend.
+
+<Callout kind="tip" title="Take the corruption route">
+It costs less than the Chaos Resistance route, because a missed Life roll is cheaper to remove than a missed prefix from an Exalted Orb.
+</Callout>
+
+## Shared start
+<CraftFlow>
+<Step title="Strip the belt" icon="annul">
+Use <Currency slug="annul" /> until only the Purity and one other mod are left. The Purity is fractured, so it cannot be removed.
+</Step>
+<Step title="Chaos for Strength" icon="chaos">
+Use <Currency slug="chaos" /> until **34 to 36 Strength** shows. Each one can only replace the unfractured mod. The chance is about **1 in 110**, so about 6 Divines.
+<Branch when="You can live with 28 or more Strength">stop early. That is about 1 in 36, so about 2 Divines.</Branch>
+<Branch when="You think of using Greater or Perfect Chaos">don't. Their better odds cost more than they save.</Branch>
+<ItemCard rarity="rare" base="Sinew Belt" ilvl={81} implicit={["+17 to Strength"]} mods={[
+ { t: "Grants Skill: Purity of Fire", k: "fractured" },
+ { t: "+35 to Strength", k: "suffix", range: "(34–36)" },
+]} />
+</Step>
+</CraftFlow>
+
+## Route A: Life and two enchantments
+<CraftFlow>
+<Step title="Put a throwaway prefix on" icon="omen-of-sinistral-exaltation">
+<Currency slug="omen-of-sinistral-exaltation" /> with an <Currency slug="exalted" />.
+</Step>
+<Step title="Swap it for the enchantment mod" icon="essence-of-insanity">
+Turn on <Currency slug="omen-of-sinistral-crystallisation" /> and use <Currency slug="essence-of-insanity" />. It removes the throwaway prefix, keeps your Strength, and adds a suffix that makes corruption give **two enchantments**.
+</Step>
+<Step title="Desecrate for Life" icon="ancient-collarbone">
+Use an <Currency slug="ancient-collarbone" />. All suffixes are full, so it can only add a prefix. Turn on <Currency slug="omen-of-abyssal-echoes" /> before you reveal. With its reroll you have about a **3 in 5** chance of 100 or more Life, and about **1 in 6** of 160 or more.
+<Branch when="No Life">turn on <Currency slug="omen-of-sinistral-annulment" /> and use an <Currency slug="annul" />. The bad mod is the only prefix, so it is the one removed. This is far cheaper than <Currency slug="omen-of-light" />.</Branch>
+<ItemCard rarity="rare" base="Sinew Belt" ilvl={81} implicit={["+17 to Strength"]} mods={[
+ { t: "+170 to maximum Life", k: "desecrated", range: "(160–179)" },
+ { t: "Grants Skill: Purity of Fire", k: "fractured" },
+ { t: "+35 to Strength", k: "suffix", range: "(34–36)" },
+ { t: "On Corruption, Item gains two Enchantments", k: "suffix" },
+]} />
+</Step>
+<Step title="Fill, then tune the numbers" icon="divine">
+Fill the two open prefixes with <Currency slug="omen-of-greater-exaltation" /> and a <Currency slug="greater-exalted-orb" />. Use <Currency slug="divine" /> until Strength and Life are high enough. Then use <Currency slug="divine" /> with <Currency slug="omen-of-the-blessed" />, which rerolls only the implicit, for **19 or 20 Strength**. Do all of this now: you cannot change the belt after the next step.
+</Step>
+<Step title="Corrupt" icon="vaal">
+Use a <Currency slug="vaal" />. The belt gets two enchantments. About **1 in 3** to get extra Life or extra Strength, and about 1 in 66 to get both.
+<Branch when="Neither shows">the belt is still a finished Purity, Strength and Life belt.</Branch>
+</Step>
+</CraftFlow>
+
+<Callout title="Cheaper reset to try, untested">
+Instead of the sided Annulment, turn on <Currency slug="omen-of-sinistral-crystallisation" /> and use <Currency slug="essence-of-the-abyss" /> on the bad Life reveal. It should remove that prefix and leave a mark that your next Collarbone replaces. It costs about 0.25 Divines instead of 8. Nobody has confirmed that the game allows it on a belt that already holds a desecrated mod. If it works, use a <Currency slug="preserved-collarbone" /> without Echoes, and a whole route costs about half.
+</Callout>
+
+## Route B: Chaos Resistance
+Start from the shared start. This gives Chaos Resistance but no enchantments.
+<CraftFlow>
+<Step title="Desecrate a suffix" icon="omen-of-the-sovereign">
+Turn on <Currency slug="omen-of-the-sovereign" /> and <Currency slug="omen-of-dextral-necromancy" />, then use a <Currency slug="preserved-collarbone" />. You get about a **3 in 8** chance of Chaos Resistance, or **3 in 5** with <Currency slug="omen-of-abyssal-echoes" />. An <Currency slug="ancient-collarbone" /> costs about 20 times more and barely changes this.
+<Branch when="No Chaos Resistance">use a plain <Currency slug="annul" />. Half the time it removes the bad mod. Half the time it removes Strength: Chaos the bad mod until Strength is back. This costs about 3.5 Divines on average, against 18 for <Currency slug="omen-of-light" />.</Branch>
+<ItemCard rarity="rare" base="Sinew Belt" ilvl={81} implicit={["+17 to Strength"]} mods={[
+ { t: "Grants Skill: Purity of Fire", k: "fractured" },
+ { t: "+35 to Strength", k: "suffix", range: "(34–36)" },
+ { t: "+15% to Lightning and Chaos Resistances", k: "desecrated", range: "(13–17)" },
+]} />
+</Step>
+<Step title="Exalt for Life" icon="greater-exalted-orb">
+Use <Currency slug="greater-exalted-orb" /> on the three open prefixes: about **1 in 3** to see 120 or more Life for almost nothing. Using <Currency slug="omen-of-greater-exaltation" /> with a <Currency slug="perfect-exalted-orb" /> first raises that to about 45% for about 5 Divines more.
+<Branch when="No good Life">sell it, or clear the prefixes one at a time with <Currency slug="omen-of-sinistral-annulment" />. All three cost about 25 Divines, so only do it for your own character.</Branch>
+</Step>
+</CraftFlow>
+
+Odds are estimates from community mod weights.

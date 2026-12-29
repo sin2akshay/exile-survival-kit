@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.74.0 (2026-12-29)
+- New crafting guide: Strength and Life Sinew Belt with Purity, with a corruption route, a Chaos Resistance route and a profit figure.
+
 ## 0.73.0 (2026-12-29)
 - New crafting guides: minion Spirit body armour (Corvus Mantle with Medved's Tending), Strength armour boots (Essence of Horror) and +2 melee attack gloves, each with a profit figure.
 
