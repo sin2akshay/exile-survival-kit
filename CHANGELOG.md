@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.78.5 (2026-12-29)
+- Faster pages: item art and currency icons are less than half their old size.
+- Castles: dragging the map is smoother, mostly noticeable on phones.
+- Castles: a blocked or slow web font no longer shows "Part of this page didn't load".
+- Bosses: the currency price file is asked for once instead of twice.
+- Tidy-up: removed leftover castle map code and unused styles.
+
 ## 0.78.4 (2026-12-29)
 - Castles: the legend starts closed on the Game map so the whole map is visible.
 

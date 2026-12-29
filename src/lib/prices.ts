@@ -33,15 +33,20 @@ export function useUnit(): Unit {
   return u;
 }
 
+const feeds = new Map<string, Promise<any>>();
+/** One market helper file, fetched once per page however many parts of it ask. */
+export function feed(path: string): Promise<any> {
+  let f = feeds.get(path);
+  if (!f) feeds.set(path, (f = fetch(`${PRICE_API}/${path}`).then((r) => (r.ok ? r.json() : Promise.reject(r.status)))));
+  return f;
+}
+
 let cached: Promise<Prices | null> | null = null;
 
 export function loadPrices(): Promise<Prices | null> {
   cached ??= (async () => {
     try {
-      const [cur, sum] = await Promise.all([
-        fetch(`${PRICE_API}/currency/all.json`).then((r) => (r.ok ? r.json() : Promise.reject(r.status))),
-        fetch(`${PRICE_API}/summary.json`).then((r) => (r.ok ? r.json() : Promise.reject(r.status))),
-      ]);
+      const [cur, sum] = await Promise.all([feed("currency/all.json"), feed("summary.json")]);
       const divine: Record<string, number> = {};
       for (const l of cur.lines as { item_id: string; primary_value: number }[]) divine[l.item_id] = l.primary_value;
       divine.divine = 1;

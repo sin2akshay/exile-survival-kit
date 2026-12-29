@@ -1,5 +1,5 @@
 // Looks up one normal-rarity example of each base named in src/data/bases.json and src/data/tile-bases.json through the public trade2 API,
-// then downloads its icon from GGG's CDN into public/img/bases/<slug>.png. Run by the "Fetch base icons"
+// then downloads its icon from GGG's CDN into public/img/bases/<slug>.png (optimize-icons.py turns it into .webp). Run by the "Fetch base icons"
 // GitHub Action (the trade site is not reachable from the build sandbox). One request every few seconds,
 // honouring Retry-After, with a descriptive User-Agent.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
@@ -24,7 +24,7 @@ async function call(url, init = {}, tries = 4) {
 const failed = [];
 for (const name of names) {
   const out = `public/img/bases/${slugify(name)}.png`;
-  if (existsSync(out) && !process.env.FORCE) { console.log("have", name); continue; }
+  if ((existsSync(out) || existsSync(out.replace(/png$/, "webp"))) && !process.env.FORCE) { console.log("have", name); continue; }
   try {
     let sj;
     for (const rarity of ["normal", "nonunique"]) {

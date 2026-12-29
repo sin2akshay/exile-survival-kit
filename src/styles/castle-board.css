@@ -1,5 +1,4 @@
 /* Castle list and battle briefing. Game-UI look: dark stone plates, gilt hairlines, faction crests. Numbers carry the weight. */
-@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap");
 .cb,.bf{--gilt:#c9a35a;--gilt2:#f0d592;--ink:#dbd8ce;--dim:#9a917f;--plate:linear-gradient(#1b1610,#0d0a07);--hair:#3a2e21;--soft:#6fd07a;--guard:#e8b04a;--fort:#e0624e;color:var(--ink);margin:2.2rem 0;font-family:Barlow,system-ui,sans-serif}
 .cb h2,.bf h2{font:600 clamp(1.6rem,3vw,2.2rem) Cinzel,Georgia,serif;color:var(--gilt2);margin:.1rem 0 0;letter-spacing:.04em;display:block}
 .cb-eye{margin:0;font:600 .78rem "Barlow Condensed",sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gilt)}

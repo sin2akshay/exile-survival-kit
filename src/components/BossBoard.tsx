@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState } from "preact/hooks";
 import Money from "./Money";
-import { formatPrice, useUnit, loadPrices, type Prices } from "../lib/prices";
+import { formatPrice, useUnit, loadPrices, feed, type Prices } from "../lib/prices";
 import { bossVerdict, chances, entryCost, returns, runs, RARE, type Boss, type BossItem } from "../lib/bosses";
-import { PRICE_API } from "../lib/site";
 
 interface Props { bosses: Boss[]; items: Record<string, BossItem>; seen: string; icons: string; base: string }
 interface Market { price: Record<string, number>; thin: Set<string> }
@@ -12,8 +11,7 @@ const BASIS = { log: "Logged kills", community: "Community estimate", old: "Olde
 
 async function loadMarket(items: Record<string, BossItem>): Promise<Market | null> {
   try {
-    const get = (f: string) => fetch(`${PRICE_API}/${f}`).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
-    const [cur, uni] = await Promise.all([get("currency/all.json"), get("items/all.json")]);
+    const [cur, uni] = await Promise.all([feed("currency/all.json"), feed("items/all.json")]);
     const c = new Map<string, any>(cur.lines.map((l: any) => [l.item_id, l]));
     const u = new Map<string, any>(uni.lines.map((l: any) => [l.details_id, l]));
     const price: Record<string, number> = {}, thin = new Set<string>();

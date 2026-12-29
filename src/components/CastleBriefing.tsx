@@ -1,4 +1,4 @@
-import { COL, owned, FACTIONS, ago, blocks, chokepoints, exposed, garrison, holder, holders, hoursSince, momentum, power, softness, strikeTargets, type Castle, type Faction, type Graph, type Hist } from "../lib/castles";
+import { COL, owned, FACTIONS, ago, blocks, chokepoints, exposed, garrison, holders, hoursSince, momentum, power, softness, strikeTargets, type Castle, type Faction, type Graph, type Hist } from "../lib/castles";
 import { accountName, castleName, pct, sector, tiers } from "../lib/castle-view";
 import { Crest, Diamond } from "./CastleBits";
 import "../styles/castle-board.css";
@@ -70,7 +70,7 @@ export default function CastleBriefing({ cs, g, clock, art, me, hist, pick, onSh
           <h3>Castles taken, last 48 h</h3>
           <div class="bmom" role="img" aria-label="Captures per four hours, by faction">
             <div class="y"><span>{momMax}</span><span>{Math.round(momMax / 2)}</span><span>0</span></div>
-            {mom.map((b, i) => (
+            {mom.map((b) => (
               <div class="col" title={FACTIONS.map((f) => `${f} ${b[f]}`).join(", ")}>
                 {FACTIONS.map((f) => b[f] ? <u style={`height:${(b[f] / momMax) * 100}%;background:${COL[f]}`} /> : null)}
               </div>

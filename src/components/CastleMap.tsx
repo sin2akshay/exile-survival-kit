@@ -3,7 +3,7 @@ import CastleBoard from "./CastleBoard";
 import CastleHero from "./CastleHero";
 import CastleBriefing from "./CastleBriefing";
 import { nameOf as nm } from "../lib/castle-names";
-import { COL, owned, FACTIONS, ago, countCastles, blocks, chokepoints, exposed, garrison, graph, holder, holders, hoursSince, momentum, power, softness, strikeTargets, type Castle, type Faction, type Hist } from "../lib/castles";
+import { COL, owned, FACTIONS, ago, countCastles, graph, holder, hoursSince, power, softness, strikeTargets, type Castle, type Faction, type Hist } from "../lib/castles";
 
 // Where the Castle snapshot workflow publishes (see .github/workflows/castles.yml). The sample is the fallback until it has run.
 const DATA = "https://raw.githubusercontent.com/sin2akshay/exile-survival-kit/castle-data";
@@ -79,13 +79,9 @@ function CastleView({ base, art, guide }: Props) {
   const [sel, setSel] = useState<number | null>(null);
   const [tip, setTip] = useState<{ i: number; x: number; y: number } | null>(null);
   const [q, setQ] = useState("");
-  const [sortBy, setSortBy] = useState<"name" | "owner" | "power" | "cmdr" | "held">("power");
-  const [asc, setAsc] = useState(false);
-  const [lf, setLf] = useState<Faction | null>(null);
   const [mode, setMode] = useState<"map" | "scene">("map");
   const [layoutFile, setScene] = useState<{ pos: Map<number, number[]>; style: Map<number, string> } | null>(null);
   const [cuts, setCuts] = useState<Cuts | null>(null);
-  const [win, setWin] = useState<24 | 168>(24);
   // The legend inside the map. In the 3D view: open on a first desktop visit, then as the visitor left it.
   // On the Game map it starts closed every time, so it covers no castles on the whole-map opening.
   const [sceneKey, setSceneKey] = useState(false);
@@ -256,16 +252,20 @@ function CastleView({ base, art, guide }: Props) {
   const up = (e: PointerEvent) => { const d = drag.current; if (!d) return; d.pts.delete(e.pointerId); if (!d.pts.size) setTimeout(() => { if (drag.current && !drag.current.pts.size) drag.current = null; }, 0); };
   const click = (i: number) => { if (!drag.current || drag.current.moved <= 6) setSel(i); };
 
+  const stamp = now ? Date.parse(now.meta.fetched ?? now.meta.last_update) : 0;
+  const clock = stamp || Date.now();
+  const updMin = Math.round((Date.now() - stamp) / 60000);
+  const showOnMap = (i: number) => { setSel(i); document.querySelector(".cm-map")?.scrollIntoView({ behavior: "smooth", block: "center" }); };
+  // The sections under the map keep their last drawing unless what they show changes, so dragging the map stays smooth.
+  const board = useMemo(() => <CastleBoard cs={cs} g={g} clock={clock} art={art} me={me} sel={sel} onShow={showOnMap} />, [now, me, sel]);
+  const hero = useMemo(() => <CastleHero cs={cs} clock={clock} art={art} guide={guide} hist={hist} live={live} updMin={updMin} fac={fac} setFac={setFac} me={me} pick={pick} />, [now, hist, live, updMin, fac, me]);
+  const briefing = useMemo(() => <CastleBriefing cs={cs} g={g} clock={clock} art={art} me={me} hist={hist} pick={pick} onShow={showOnMap} guide={guide} />, [now, hist, me]);
+
   if (!now) return failed
     ? <p class="cm-load" role="alert">{ssf ? "The SSF castle data didn't load." : "The castle data didn't load."} <button onClick={() => setTries(tries + 1)}>Try again</button>{ssf && <> <a href="?">Show trade</a></>}</p>
     : <p class="cm-load">Loading castles…</p>;
-  const showOnMap = (i: number) => { setSel(i); document.querySelector(".cm-map")?.scrollIntoView({ behavior: "smooth", block: "center" }); };
-  const clock = Date.parse(now.meta.fetched ?? now.meta.last_update) || Date.now();
-  const counts = Object.fromEntries(FACTIONS.map((f) => [f, cs.filter((c) => c.faction === f && owned(c)).length])) as Record<Faction, number>;
-  const hold = holders(cs);
   const hostile = (c: Castle) => g.nb(c).filter((n) => n.faction !== c.faction).length;
   const attacked = cs.filter((c) => c.flags?.UnderAttack);
-  const updMin = Math.round((Date.now() - Date.parse(now.meta.fetched ?? now.meta.last_update)) / 60000);
   const freshCaps = cs.filter((c) => hoursSince(c.captured, clock) < 24);
   // "Under attack" and "Fresh captures" also pick castles out: bring them into view, dim the rest, and say so when there are none.
   const picked = [...(ov.attack ? attacked : []), ...(ov.fresh ? freshCaps : [])];
@@ -294,27 +294,6 @@ function CastleView({ base, art, guide }: Props) {
     const t = targets.slice(0, 8).find((x) => x.c.index === c.index);
     return t ? `Strike target for ${me}: ${Math.round(c.relative_strength * 100)}% strength, next to ${t.links} ${me} castle${t.links > 1 ? "s" : ""}` : "";
   };
-  const mine = me ? exposed(g, cs, me) : [];
-  const fallbackTargets = cs.filter((c) => owned(c) && hostile(c) > 0).sort((a, b) => softness(b) - softness(a)).slice(0, 6).map((c) => ({ c, links: hostile(c) }));
-  const strike = (me ? targets : fallbackTargets).slice(0, 6);
-  const choke = chokepoints(g, cs).slice(0, 5);
-  const gar = garrison(cs, clock), mom = momentum(cs, clock);
-  const momMax = Math.max(1, ...mom.map((b) => b.Maraketh + b.Ezomyte + b.Karui));
-  const grabbed = Object.fromEntries(FACTIONS.map((f) => [f, cs.filter((c) => c.faction === f && hoursSince(c.captured, clock) < 24).length])) as Record<Faction, number>;
-  const garMax = Math.max(1, ...gar.map((x) => x.cmdr));
-  const evs = (hist?.events ?? []).filter((e) => e.k === "capture" && e.from && e.to && hoursSince(e.t, clock) < win);
-  const tracked = hist?.since ? hoursSince(hist.since, clock) : 0;
-  const war = Object.fromEntries(FACTIONS.map((f) => [f, { took: evs.filter((e) => e.to === f).length, lost: evs.filter((e) => e.from === f).length }])) as Record<Faction, { took: number; lost: number }>;
-  const haveWar = evs.length > 0;
-  const lead = haveWar ? [...FACTIONS].sort((a, b) => war[b].took - war[b].lost - (war[a].took - war[a].lost))[0] : null;
-  const grabbedAll = FACTIONS.reduce((s, f) => s + grabbed[f], 0);
-  const topGrab = [...FACTIONS].sort((a, b) => grabbed[b] - grabbed[a])[0];
-  const rarity = (f: Faction) => counts[f];
-  const rows = cs.filter((c) => (!lf || c.faction === lf) && (!q || `${title(c.index)} ${c.account} ${c.index}`.toLowerCase().includes(q.toLowerCase())))
-    .sort((a, b) => {
-      const v = (c: Castle) => sortBy === "name" ? title(c.index).toLowerCase() : sortBy === "owner" ? c.account.toLowerCase() : sortBy === "power" ? power(c) : sortBy === "cmdr" ? c.commanders : -hoursSince(c.captured, clock);
-      const x = v(a), y = v(b); return (x < y ? -1 : x > y ? 1 : b.commanders - a.commanders) * (asc ? 1 : -1);
-    });
   const needle = q.trim().toLowerCase();
   const powers = cs.map(power), pLo = Math.min(...powers), pHi = Math.max(...powers, pLo + 1);
   const heat = (c: Castle) => (power(c) - pLo) / (pHi - pLo); // 0 weakest castle on the map, 1 strongest
@@ -328,15 +307,7 @@ function CastleView({ base, art, guide }: Props) {
     setView({ k, x: W / 2 - k * (x0 + x1) / 2, y: H / 2 - k * (y0 + y1) / 2 });
     if (hit.size === 1) setSel([...hit][0]);
   };
-  const sortTo = (k: typeof sortBy) => { if (k === sortBy) setAsc(!asc); else { setSortBy(k); setAsc(k === "name" || k === "owner"); } };
-  const named = cs.filter((c) => nm(c.index)).length;
   const selC = sel !== null ? g.by.get(sel) : undefined;
-  const events = (hist?.events ?? []).filter((e) => e.k === "capture").slice(0, 10);
-  const series = (hist?.series ?? []).slice(-72);
-  const spark = (f: Faction) => { const vs = series.map((s) => s[f] ?? 0), lo = Math.min(...vs), hi = Math.max(...vs, lo + 1); return vs.map((v, i) => `${(i / (vs.length - 1)) * 100},${22 - ((v - lo) / (hi - lo)) * 20}`).join(" "); };
-  const topShare = hold.slice(0, 5).reduce((s, h) => s + h.list.length, 0);
-  const singles = hold.filter((h) => h.list.length === 1).length;
-  const oldest = [...cs].sort((a, b) => Date.parse(a.captured) - Date.parse(b.captured))[0];
 
   return (
     <div class="cm">
@@ -510,9 +481,9 @@ function CastleView({ base, art, guide }: Props) {
         </div>
       </section>
 
-      <CastleBoard cs={cs} g={g} clock={clock} art={art} me={me} sel={sel} onShow={showOnMap} />
-      <CastleHero cs={cs} clock={clock} art={art} guide={guide} hist={hist} live={live} updMin={updMin} fac={fac} setFac={setFac} me={me} pick={pick} />
-      <CastleBriefing cs={cs} g={g} clock={clock} art={art} me={me} hist={hist} pick={pick} onShow={showOnMap} guide={guide} />
+      {board}
+      {hero}
+      {briefing}
     </div>
   );
 }

@@ -6,6 +6,7 @@ import "../styles/frames.css";
 import { BASE, url } from "../lib/site";
 ---
 <Base title="Castles" nav="castles" description="Live castle map for the Conquerors of Wraeclast league: who holds what, the weakest castles, frontlines and recent captures." search={false}>
+  <link slot="head" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet" />
   <CastleMap client:load base={BASE} art={url("/img/castles")} guide={url("/farming/castle-farming/")} />
   <section class="cm-how gframe sm" id="castle-power">
     <h2>How castle power works</h2>
