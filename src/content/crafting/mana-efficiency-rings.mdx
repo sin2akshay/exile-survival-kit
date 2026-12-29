@@ -18,6 +18,7 @@ profit:
     - { slug: annul, qty: 8, fallback: 0.42 }
     - { slug: chaos, qty: 40, fallback: 0.056 }
     - { slug: omen-of-catalysing-exaltation, qty: 8, fallback: 0.11 }
+    - { slug: omen-of-dextral-exaltation, qty: 8, fallback: 0.039 }
     - { slug: skittering-catalyst, qty: 140, fallback: 0.053 }
     - { slug: neural-catalyst, qty: 175, fallback: 0.036 }
     - { slug: greater-exalted-orb, qty: 1, fallback: 0.018 }
@@ -28,7 +29,7 @@ profit:
     - { slug: omen-of-abyssal-echoes, qty: 1, fallback: 2.42 }
   sell: [50, 110]
   per: "finished ring"
-  note: "The orb counts are an estimate, not a measured average: four fracture tries (1 in 4 each), eight suffix slams at about 35 catalysts each and one last Neural fill. Bad luck can double them. 4 Divines is set aside for ring bases. Sale figures are asking prices for rings with 19% or more efficiency, mana and cast speed, not completed sales."
+  note: "The orb counts are an estimate, not a measured average: four fracture tries (1 in 4 each), eight suffix slams at about 35 catalysts each and one last Neural fill. Bad luck can double them, more so if an Annul takes a Mana line. 4 Divines is set aside for ring bases. Sale figures are asking prices for rings with 19% or more efficiency, mana and cast speed, not completed sales."
   seen: 2026-12-29
 sources:
   - { title: "Video: Hiveblood mapping and mana cost efficiency rings (YouTube)", url: "https://youtu.be/EwC4gIzq0-E", note: "29 Dec 2026" }
@@ -70,19 +71,30 @@ Use <Currency slug="annul" /> until only the fractured line is left. Turn on <Cu
  { t: "+170 to maximum Mana", k: "prefix", range: "(165–179)" },
 ]} />
 </Step>
+<Step title="Slam cast speed first" icon="skittering-catalyst">
+Raise the quality with <Currency slug="skittering-catalyst" /> (a Breach Ring goes to 40%). Turn on <Currency slug="omen-of-dextral-exaltation" /> and <Currency slug="omen-of-catalysing-exaltation" />, then use a <Currency slug="perfect-exalted-orb" price fallbackDivine={2.6} />. A <Currency slug="greater-exalted-orb" /> is the cheap option. The dextral omen keeps a miss on the suffix side, where the essence can remove it.
+<Branch when="All resistances or rarity lands instead">keep it. The essence below would remove it, so treat it like the cast speed hit there.</Branch>
+<ItemCard rarity="rare" base="Breach Ring" ilvl={79} mods={[
+ { t: "26% increased Mana Cost Efficiency of Spells", k: "fractured", range: "(23–26)" },
+ { t: "+170 to maximum Mana", k: "prefix", range: "(165–179)" },
+ { t: "18% increased Cast Speed", k: "suffix", range: "(17–18)" },
+]} note="a hit" />
+</Step>
 <Step title="Essence for % maximum Mana" icon="perfect-essence-of-the-mind">
-Add any suffix with an <Currency slug="exalted" />. Turn on <Currency slug="omen-of-dextral-crystallisation" /> and use a <Currency slug="perfect-essence-of-the-mind" />. It removes that suffix and adds % maximum Mana, so all three prefixes are done.
+If the slam missed, turn on <Currency slug="omen-of-dextral-crystallisation" /> and use a <Currency slug="perfect-essence-of-the-mind" />. It removes the missed suffix for certain and adds % maximum Mana. The catalysing omen does nothing for an essence.
+<Branch when="A suffix you want already landed">do not use this omen now, it would remove that suffix. Either finish without % maximum Mana, or add a junk prefix with <Currency slug="omen-of-sinistral-exaltation" /> and use the essence with <Currency slug="omen-of-sinistral-crystallisation" />. That is 1 in 2 to replace the junk and 1 in 2 to lose your maximum Mana.</Branch>
 <ItemCard rarity="rare" base="Breach Ring" ilvl={79} mods={[
  { t: "26% increased Mana Cost Efficiency of Spells", k: "fractured", range: "(23–26)" },
  { t: "+170 to maximum Mana", k: "prefix", range: "(165–179)" },
  { t: "5% increased maximum Mana", k: "prefix", range: "(4–6)" },
 ]} note="prefixes full" />
 </Step>
-<Step title="Slam cast speed" icon="skittering-catalyst">
-Raise the quality with <Currency slug="skittering-catalyst" /> (a Breach Ring goes to 40%). Turn on <Currency slug="omen-of-catalysing-exaltation" /> and use a <Currency slug="perfect-exalted-orb" price fallbackDivine={2.6} />. A <Currency slug="greater-exalted-orb" /> is the cheap option.
+<Step title="Slam cast speed again" icon="skittering-catalyst">
+Skip this if cast speed is already on. Otherwise fill the quality again and repeat the same slam with both omens.
 <Branch when="All resistances or rarity lands">keep it and go on. Never annul a suffix you want on the finished ring.</Branch>
-<Branch when="A useless suffix lands"><Currency slug="annul" /> it. If Mana is removed before you have cast speed, go back to the Chaos step.</Branch>
-<Branch when="Cast speed is on but maximum Mana is gone">keep the suffix and skip Chaos. If % maximum Mana is also missing, turn on <Currency slug="omen-of-sinistral-crystallisation" /> and use the essence, with a junk prefix on the ring for it to replace. Leave a prefix open, raise <Currency slug="neural-catalyst" /> quality, turn on <Currency slug="omen-of-catalysing-exaltation" /> and use a <Currency slug="perfect-exalted-orb" />. It can land maximum Mana or Mana Regeneration: about 1 in 4 for one of them, 1 in 7 for top three maximum Mana. For a first Mana roll on an empty ring, Chaos is much cheaper.</Branch>
+<Branch when="A useless suffix lands"><Currency slug="annul" /> it, knowing the risk: with two Mana lines and one junk suffix it is 2 in 3 to take a Mana line instead. The essence cannot clear a second miss, because % maximum Mana is already on.</Branch>
+<Branch when="Maximum Mana is gone but cast speed is on">keep the suffix and skip Chaos. Leave a prefix open, raise <Currency slug="neural-catalyst" /> quality, turn on <Currency slug="omen-of-catalysing-exaltation" /> and use a <Currency slug="perfect-exalted-orb" />. It can land maximum Mana or Mana Regeneration: about 1 in 4 for one of them, 1 in 7 for top three maximum Mana.</Branch>
+<Branch when="Maximum Mana is gone before you have cast speed">go back to the Chaos step.</Branch>
 <ItemCard rarity="rare" base="Breach Ring" ilvl={79} quality={40} mods={[
  { t: "26% increased Mana Cost Efficiency of Spells", k: "fractured", range: "(23–26)" },
  { t: "+170 to maximum Mana", k: "prefix", range: "(165–179)" },
@@ -91,7 +103,7 @@ Raise the quality with <Currency slug="skittering-catalyst" /> (a Breach Ring go
 ]} />
 </Step>
 <Step title="Slam Mana Regeneration" icon="neural-catalyst">
-Do the same with <Currency slug="neural-catalyst" />.
+Do the same with <Currency slug="neural-catalyst" />. The same Annul risk applies to a miss.
 <Branch when="You want resistances instead">use <Currency slug="xophs-catalyst" /> or <Currency slug="eshs-catalyst" />. Avoid the cold catalyst with a perfect orb: it pushes a high cold resistance roll ahead of all resistances.</Branch>
 <ItemCard rarity="rare" base="Breach Ring" ilvl={79} quality={40} mods={[
  { t: "26% increased Mana Cost Efficiency of Spells", k: "fractured", range: "(23–26)" },
@@ -102,7 +114,7 @@ Do the same with <Currency slug="neural-catalyst" />.
 ]} note="one suffix open" />
 </Step>
 <Step title="Desecrate the last suffix" icon="preserved-collarbone">
-Use a <Currency slug="preserved-collarbone" /> and reveal at the Well of Souls. Turn on an <Currency slug="omen-of-abyssal-echoes" price fallbackDivine={2.42} /> first, so you can reroll the three choices once. Take all resistances or rarity first, then Intelligence or any resistance.
+Use a <Currency slug="preserved-collarbone" /> and reveal at the Well of Souls. If a prefix is still open, turn on <Currency slug="omen-of-dextral-necromancy" /> so it takes a suffix. Turn on an <Currency slug="omen-of-abyssal-echoes" price fallbackDivine={2.42} /> first, so you can reroll the three choices once. Take all resistances or rarity first, then Intelligence or any resistance.
 <ItemCard rarity="rare" base="Breach Ring" ilvl={79} quality={40} mods={[
  { t: "26% increased Mana Cost Efficiency of Spells", k: "fractured", range: "(23–26)" },
  { t: "+170 to maximum Mana", k: "prefix", range: "(165–179)" },
@@ -118,10 +130,11 @@ Fill the ring back to its full quality (about 35 catalysts from empty) with <Cur
 </CraftFlow>
 
 ## Before you start
-- Cast speed is slammed first because it is harder to hit than Mana Regeneration.
+- Cast speed goes before Mana Regeneration because it is harder to hit. Its odds are unknown: the game data gives no weight for it.
+- Trying cast speed before the essence gives one attempt whose miss is removed safely, with an essence you were going to use anyway.
 - On 29 December, finished rings with efficiency, mana and cast speed were mostly asked at 50 to 110 Divines.
 - The best rolls list higher. On 28 December two rings with 35% or more efficiency, high Mana, cast speed, Mana Regeneration and a single resistance (all with quality) were asked at 155 and 390 Divines.
 
 ## References
-- Sorting, fracture, Chaos, essence, catalyst and desecration steps: [Video: mana cost efficiency rings](https://youtu.be/EwC4gIzq0-E?t=586), [13:30](https://youtu.be/EwC4gIzq0-E?t=810), [17:24](https://youtu.be/EwC4gIzq0-E?t=1044), [28:58](https://youtu.be/EwC4gIzq0-E?t=1738).
+- Sorting, fracture, Chaos, essence, catalyst and desecration steps (the slam before the essence is a change to the order shown): [Video: mana cost efficiency rings](https://youtu.be/EwC4gIzq0-E?t=586), [13:30](https://youtu.be/EwC4gIzq0-E?t=810), [17:24](https://youtu.be/EwC4gIzq0-E?t=1044), [28:58](https://youtu.be/EwC4gIzq0-E?t=1738).
 - Asking prices: trade listings sampled on 29 December 2026.

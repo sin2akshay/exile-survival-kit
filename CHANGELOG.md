@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.71.2 (2026-12-29)
+- Mana ring guide: cast speed is now slammed before the essence, so the first miss is removed safely; added the Annul risk on later misses.
+
 ## 0.71.1 (2026-12-29)
 - Mana ring guide: one Greater Exalt with Omen of Sinistral Exaltation before the Chaos spam, and why the catalysing version does not pay on that roll.
 - Mana ring guide: added the Neural catalysing slam for a ring that has cast speed but lost maximum Mana, with estimated odds.
