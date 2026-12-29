@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.75.1 (2026-12-29)
+- Buy links for the starting base on the jewel, mana ring, Strength boots, melee gloves and minion body armour guides.
+
 ## 0.75.0 (2026-12-29)
 - New crafting guide: % Strength jewels, with a profit figure. New Jewel tile on the crafting page.
 
