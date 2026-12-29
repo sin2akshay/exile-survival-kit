@@ -1,0 +1,1786 @@
+{
+ "seen": "2026-12-29",
+ "bosses": [
+  {
+   "id": "arbiter-of-ash",
+   "title": "The Arbiter of Ash",
+   "mechanic": "Citadels",
+   "face": "morior-invictus",
+   "entry": [
+    {
+     "ancient-crisis-fragment": 1,
+     "faded-crisis-fragment": 1,
+     "weathered-crisis-fragment": 1
+    }
+   ],
+   "drops": [
+    {
+     "slug": "morior-invictus",
+     "p": 0.41,
+     "kind": "pool"
+    },
+    {
+     "slug": "solus-ipse",
+     "p": 0.23,
+     "kind": "pool"
+    },
+    {
+     "slug": "prism-of-belief",
+     "p": 0.19,
+     "kind": "pool"
+    },
+    {
+     "slug": "ab-aeterno",
+     "p": 0.08,
+     "kind": "pool"
+    },
+    {
+     "slug": "sacred-flame",
+     "p": 0.095,
+     "kind": "pool"
+    },
+    {
+     "slug": "sine-aequo",
+     "p": 0.06,
+     "kind": "pool"
+    },
+    {
+     "slug": "arbiters-ignition",
+     "p": 0.04,
+     "kind": "extra"
+    },
+    {
+     "slug": "the-arbiters-reliquary-key",
+     "p": 0.005,
+     "kind": "extra"
+    }
+   ],
+   "basis": "community",
+   "note": "One unique every kill. The estimates add up to a little over 100%, so they are scaled to 100%.",
+   "sources": [
+    {
+     "title": "Drop estimates",
+     "url": "https://conquestcapped.com/guides/path-of-exile-2/arbiter-of-ash/"
+    }
+   ]
+  },
+  {
+   "id": "arbiter-of-divinity",
+   "title": "The Arbiter of Divinity",
+   "mechanic": "Origin Tower",
+   "face": "the-ordained",
+   "entry": [
+    {
+     "origin-core": 1
+    },
+    {
+     "origin-spark": 1,
+     "origin-cradle": 1
+    }
+   ],
+   "drops": [
+    {
+     "slug": "decree-of-loyalty",
+     "p": 0.3,
+     "kind": "pool"
+    },
+    {
+     "slug": "decree-of-acuity",
+     "p": 0.264,
+     "kind": "pool"
+    },
+    {
+     "slug": "decree-of-flight",
+     "p": 0.17300000000000001,
+     "kind": "pool"
+    },
+    {
+     "slug": "opportunity",
+     "p": 0.17300000000000001,
+     "kind": "pool"
+    },
+    {
+     "slug": "the-ordained",
+     "p": 0.06,
+     "kind": "pool"
+    },
+    {
+     "slug": "immaculate-adherence",
+     "p": 0.03,
+     "kind": "pool"
+    },
+    {
+     "slug": "seraphs-heart",
+     "p": 0.012,
+     "kind": "extra"
+    },
+    {
+     "slug": "her-declaration",
+     "p": 0.012,
+     "kind": "extra"
+    },
+    {
+     "slug": "arbiters-reach",
+     "p": 0.03,
+     "kind": "extra"
+    },
+    {
+     "slug": "prototype-seventeen",
+     "p": 0.03,
+     "kind": "extra"
+    }
+   ],
+   "basis": "old",
+   "note": "Chances were logged on an earlier game version (1,000 kills), so the pool may differ now.",
+   "sources": [
+    {
+     "title": "Drop log",
+     "url": "https://www.poe2wiki.net/wiki/Arbiter_of_Divinity"
+    }
+   ]
+  },
+  {
+   "id": "xesht",
+   "title": "Xesht, We That Are One",
+   "mechanic": "Breach",
+   "face": "skin-of-the-loyal",
+   "entry": [
+    {
+     "breachlord-sac": 1
+    }
+   ],
+   "drops": [
+    {
+     "slug": "beyond-reach",
+     "p": 0.21,
+     "kind": "pool"
+    },
+    {
+     "slug": "xophs-blood",
+     "p": 0.18,
+     "kind": "pool"
+    },
+    {
+     "slug": "the-pandemonius",
+     "p": 0.16,
+     "kind": "pool"
+    },
+    {
+     "slug": "choir-of-the-storm",
+     "p": 0.15,
+     "kind": "pool"
+    },
+    {
+     "slug": "controlled-metamorphosis",
+     "p": 0.12,
+     "kind": "pool"
+    },
+    {
+     "slug": "hand-of-wisdom-and-action",
+     "p": 0.11,
+     "kind": "pool"
+    },
+    {
+     "slug": "skin-of-the-loyal",
+     "p": 0.06,
+     "kind": "pool"
+    },
+    {
+     "slug": "xeshts-reliquary-key",
+     "p": 0.01,
+     "kind": "pool"
+    },
+    {
+     "slug": "uul-netols-embrace",
+     "p": 0.03,
+     "kind": "extra"
+    },
+    {
+     "slug": "tuls-stillness",
+     "p": 0.03,
+     "kind": "extra"
+    },
+    {
+     "slug": "xophs-pyre",
+     "p": 0.02,
+     "kind": "extra"
+    },
+    {
+     "slug": "eshs-radiance",
+     "p": 0.02,
+     "kind": "extra"
+    }
+   ],
+   "basis": "community",
+   "note": "Nearly all the value is in the lineage supports, mostly Uul-Netol's Embrace.",
+   "sources": [
+    {
+     "title": "Drop estimates",
+     "url": "https://conquestcapped.com/guides/path-of-exile-2/xesht/"
+    }
+   ]
+  },
+  {
+   "id": "king-in-the-mists",
+   "title": "The King in the Mists",
+   "mechanic": "Ritual",
+   "face": "head-of-the-king",
+   "entry": [
+    {
+     "an-audience-with-the-king": 1
+    }
+   ],
+   "drops": [
+    {
+     "slug": "head-of-the-king",
+     "p": 1.0,
+     "kind": "always"
+    },
+    {
+     "slug": "ingenuity",
+     "p": 0.23,
+     "kind": "extra"
+    },
+    {
+     "slug": "from-nothing",
+     "p": 0.11,
+     "kind": "extra"
+    },
+    {
+     "slug": "the-burden-of-shadows",
+     "p": 0.08,
+     "kind": "extra"
+    },
+    {
+     "slug": "pragmatism",
+     "p": 0.06,
+     "kind": "extra"
+    },
+    {
+     "slug": "ritualistic-reliquary-key",
+     "p": 0.005,
+     "kind": "extra"
+    },
+    {
+     "slug": "omen-of-sinistral-erasure",
+     "p": null,
+     "kind": "extra"
+    },
+    {
+     "slug": "omen-of-dextral-erasure",
+     "p": null,
+     "kind": "extra"
+    },
+    {
+     "slug": "omen-of-sinistral-annulment",
+     "p": null,
+     "kind": "extra"
+    },
+    {
+     "slug": "omen-of-dextral-annulment",
+     "p": null,
+     "kind": "extra"
+    },
+    {
+     "slug": "omen-of-chance",
+     "p": null,
+     "kind": "extra"
+    },
+    {
+     "slug": "omen-of-whittling",
+     "p": null,
+     "kind": "extra"
+    }
+   ],
+   "basis": "old",
+   "note": "Unique chances were logged on an earlier game version. A kill also drops at least one Ritual omen; none are counted because current omen chances are unknown.",
+   "sources": [
+    {
+     "title": "Drop log",
+     "url": "https://www.poe2wiki.net/wiki/The_King_in_the_Mists"
+    }
+   ]
+  },
+  {
+   "id": "the-bodach",
+   "title": "The Bodach",
+   "mechanic": "Rite of the Nameless",
+   "face": "vestige-of-darkness",
+   "entry": [
+    {
+     "call-of-the-shadows": 5
+    }
+   ],
+   "drops": [
+    {
+     "slug": "vestige-of-darkness",
+     "p": 0.56,
+     "kind": "pool"
+    },
+    {
+     "slug": "forgotten-warden",
+     "p": 0.26,
+     "kind": "pool"
+    },
+    {
+     "slug": "sylvans-effigy",
+     "p": 0.1,
+     "kind": "pool"
+    },
+    {
+     "slug": "liminal-coil",
+     "p": 0.05,
+     "kind": "pool"
+    },
+    {
+     "slug": "periphery",
+     "p": 0.05,
+     "kind": "pool"
+    },
+    {
+     "slug": "carved-mischief",
+     "p": 0.06,
+     "kind": "extra"
+    },
+    {
+     "slug": "carved-majesty",
+     "p": 0.02,
+     "kind": "extra"
+    },
+    {
+     "slug": "carved-tenacity",
+     "p": 0.01,
+     "kind": "extra"
+    },
+    {
+     "slug": "carved-cunning",
+     "p": 0.005,
+     "kind": "extra"
+    },
+    {
+     "slug": "cathas-brilliance",
+     "p": 0.05,
+     "kind": "extra"
+    },
+    {
+     "slug": "morrigans-insight",
+     "p": 0.05,
+     "kind": "extra"
+    }
+   ],
+   "basis": "community",
+   "note": "Estimates come from a small sample.",
+   "sources": [
+    {
+     "title": "Drop estimates",
+     "url": "https://conquestcapped.com/guides/path-of-exile-2/the-bodach/"
+    }
+   ]
+  },
+  {
+   "id": "simulacrum",
+   "title": "Simulacrum (Kosis and Omniphobia)",
+   "mechanic": "Delirium",
+   "face": "voices",
+   "entry": [
+    {
+     "simulacrum": 1
+    },
+    {
+     "simulacrum-splinter": 300
+    }
+   ],
+   "drops": [
+    {
+     "slug": "ravens-reflection",
+     "p": 1.0,
+     "kind": "always"
+    },
+    {
+     "slug": "assailum",
+     "p": 0.42,
+     "kind": "pool"
+    },
+    {
+     "slug": "perfidy",
+     "p": 0.33,
+     "kind": "pool"
+    },
+    {
+     "slug": "collapsing-horizon",
+     "p": 0.1,
+     "kind": "pool"
+    },
+    {
+     "slug": "melting-maelstrom",
+     "p": 0.04,
+     "kind": "pool"
+    },
+    {
+     "slug": "megalomaniac",
+     "p": 0.03,
+     "kind": "pool"
+    },
+    {
+     "slug": "strugglescream",
+     "p": 0.02,
+     "kind": "pool"
+    },
+    {
+     "slug": "voices",
+     "p": 0.01,
+     "kind": "pool"
+    },
+    {
+     "slug": "tangmazus-reliquary-key",
+     "p": 0.005,
+     "kind": "extra"
+    }
+   ],
+   "basis": "community",
+   "note": "Liquid Emotions from every wave are not counted, so the real return is higher. Sometimes two Raven's Reflections drop; one is counted.",
+   "sources": [
+    {
+     "title": "Drop estimates",
+     "url": "https://conquestcapped.com/guides/path-of-exile-2/delirium-rewards/"
+    }
+   ]
+  },
+  {
+   "id": "tangmazu",
+   "title": "Tangmazu, the Raven Trickster",
+   "mechanic": "Delirium",
+   "face": "raven-touched-shard",
+   "entry": [
+    {
+     "ravens-reflection": 1
+    }
+   ],
+   "drops": [
+    {
+     "slug": "veilpiercer",
+     "p": 0.35,
+     "kind": "pool"
+    },
+    {
+     "slug": "sadists-mercy",
+     "p": 0.3,
+     "kind": "pool"
+    },
+    {
+     "slug": "the-auspex",
+     "p": 0.17,
+     "kind": "pool"
+    },
+    {
+     "slug": "horrors-flight",
+     "p": 0.1,
+     "kind": "pool"
+    },
+    {
+     "slug": "the-ravens-flock",
+     "p": 0.05,
+     "kind": "pool"
+    },
+    {
+     "slug": "split-personality",
+     "p": 0.03,
+     "kind": "pool"
+    },
+    {
+     "slug": "tricksters-shard",
+     "p": 0.04,
+     "kind": "extra"
+    },
+    {
+     "slug": "tangmazus-thurible",
+     "p": 0.035,
+     "kind": "extra"
+    },
+    {
+     "slug": "raven-touched-shard",
+     "p": 0.025,
+     "kind": "extra"
+    }
+   ],
+   "basis": "community",
+   "note": "Almost everything rides on the Raven-Touched Shard.",
+   "sources": [
+    {
+     "title": "Drop estimates",
+     "url": "https://conquestcapped.com/guides/path-of-exile-2/delirium-rewards/"
+    }
+   ]
+  },
+  {
+   "id": "trialmaster",
+   "title": "The Trialmaster",
+   "mechanic": "Trial of Chaos",
+   "face": "glimpse-of-chaos",
+   "entry": [
+    {
+     "cowardly-fate": 1,
+     "deadly-fate": 1,
+     "victorious-fate": 1
+    }
+   ],
+   "drops": [
+    {
+     "slug": "glimpse-of-chaos",
+     "p": 0.45,
+     "kind": "pool"
+    },
+    {
+     "slug": "zerphis-genesis",
+     "p": 0.36,
+     "kind": "pool"
+    },
+    {
+     "slug": "mahuxotls-machination",
+     "p": 0.15,
+     "kind": "pool"
+    },
+    {
+     "slug": "hateforge",
+     "p": 0.02,
+     "kind": "pool"
+    },
+    {
+     "slug": "the-adorned",
+     "p": 0.02,
+     "kind": "pool"
+    },
+    {
+     "slug": "the-trialmasters-reliquary-key",
+     "p": null,
+     "kind": "extra"
+    },
+    {
+     "slug": "ixchels-torment",
+     "p": null,
+     "kind": "extra"
+    }
+   ],
+   "basis": "community",
+   "note": "The Reliquary Key chance is unknown and not counted.",
+   "sources": [
+    {
+     "title": "Drop estimates",
+     "url": "https://conquestcapped.com/guides/path-of-exile-2/trial-bosses/"
+    }
+   ]
+  },
+  {
+   "id": "kulemak",
+   "title": "Vessel of Kulemak",
+   "mechanic": "Abyss",
+   "face": "the-masters-reach",
+   "entry": [
+    {
+     "kulemaks-invitation": 1
+    }
+   ],
+   "drops": [
+    {
+     "slug": "grip-of-kulemak",
+     "p": 1.0,
+     "kind": "always"
+    },
+    {
+     "slug": "ancient-jawbone",
+     "p": 0.33299999999999996,
+     "kind": "pool"
+    },
+    {
+     "slug": "ancient-rib",
+     "p": 0.33299999999999996,
+     "kind": "pool"
+    },
+    {
+     "slug": "ancient-collarbone",
+     "p": 0.33299999999999996,
+     "kind": "pool"
+    },
+    {
+     "slug": "darkness-enthroned",
+     "p": 0.56,
+     "kind": "extra"
+    },
+    {
+     "slug": "the-unborn-lich",
+     "p": 0.38,
+     "kind": "extra"
+    },
+    {
+     "slug": "undying-hate",
+     "p": 0.04,
+     "kind": "extra"
+    },
+    {
+     "slug": "the-masters-reach",
+     "p": 0.02,
+     "kind": "extra"
+    },
+    {
+     "slug": "tecrods-revenge",
+     "p": 0.07,
+     "kind": "extra"
+    }
+   ],
+   "basis": "community",
+   "note": "Figures are for the full-power fight, which is the only one that drops Undying Hate and The Master's Reach.",
+   "sources": [
+    {
+     "title": "Drop estimates",
+     "url": "https://conquestcapped.com/guides/path-of-exile-2/vessel-of-kulemak/"
+    }
+   ]
+  },
+  {
+   "id": "olroth",
+   "title": "Olroth, Origin of the Fall",
+   "mechanic": "Expedition",
+   "face": "svalinn",
+   "entry": [
+    {
+     "expedition-logbook": 1,
+     "olroths-saga": 1
+    }
+   ],
+   "drops": [
+    {
+     "slug": "shattered-triskelion",
+     "p": 1.0,
+     "kind": "always"
+    },
+    {
+     "slug": "olrovasara",
+     "p": 0.42,
+     "kind": "pool"
+    },
+    {
+     "slug": "keeper-of-the-arc",
+     "p": 0.32,
+     "kind": "pool"
+    },
+    {
+     "slug": "heroic-tragedy",
+     "p": 0.12,
+     "kind": "pool"
+    },
+    {
+     "slug": "svalinn",
+     "p": 0.11,
+     "kind": "pool"
+    },
+    {
+     "slug": "olroths-resolve",
+     "p": 0.005,
+     "kind": "pool"
+    },
+    {
+     "slug": "olroths-reliquary-key",
+     "p": 0.015,
+     "kind": "pool"
+    },
+    {
+     "slug": "uhtreds-omen",
+     "p": 0.03,
+     "kind": "extra"
+    },
+    {
+     "slug": "uhtreds-augury",
+     "p": 0.005,
+     "kind": "extra"
+    },
+    {
+     "slug": "uhtreds-exodus",
+     "p": null,
+     "kind": "extra"
+    }
+   ],
+   "basis": "community",
+   "note": "Uhtred's Exodus has no chance figure and is not counted, though it is called the most common Uhtred support.",
+   "sources": [
+    {
+     "title": "Drop estimates",
+     "url": "https://conquestcapped.com/guides/path-of-exile-2/the-aberration/"
+    }
+   ]
+  },
+  {
+   "id": "the-aberration",
+   "title": "The Aberration",
+   "mechanic": "Expedition",
+   "face": "twisted-empyrean",
+   "entry": [
+    {
+     "the-triskelion-reforged": 1
+    }
+   ],
+   "drops": [
+    {
+     "slug": "venerable-starlit-ore",
+     "p": 0.37,
+     "kind": "pool"
+    },
+    {
+     "slug": "warding-starlit-ore",
+     "p": 0.37,
+     "kind": "pool"
+    },
+    {
+     "slug": "veridical-starlit-ore",
+     "p": 0.15,
+     "kind": "pool"
+    },
+    {
+     "slug": "revered-starlit-ore",
+     "p": 0.08,
+     "kind": "pool"
+    },
+    {
+     "slug": "twisted-empyrean",
+     "p": 0.03,
+     "kind": "pool"
+    },
+    {
+     "slug": "olroths-conviction",
+     "p": 0.05,
+     "kind": "extra"
+    },
+    {
+     "slug": "olroths-hubris",
+     "p": 0.05,
+     "kind": "extra"
+    },
+    {
+     "slug": "emergent-protection",
+     "p": 0.035,
+     "kind": "extra"
+    },
+    {
+     "slug": "emergent-instinct",
+     "p": 0.03,
+     "kind": "extra"
+    },
+    {
+     "slug": "emergent-possibility",
+     "p": 0.02,
+     "kind": "extra"
+    },
+    {
+     "slug": "emergent-vigour",
+     "p": 0.005,
+     "kind": "extra"
+    }
+   ],
+   "basis": "community",
+   "note": "",
+   "sources": [
+    {
+     "title": "Drop estimates",
+     "url": "https://conquestcapped.com/guides/path-of-exile-2/the-aberration/"
+    }
+   ]
+  },
+  {
+   "id": "sevira",
+   "title": "Sevira, Sovereign of Silas",
+   "mechanic": "Castles",
+   "face": "pale-sovereigns-demand",
+   "entry": [
+    {
+     "seviras-first-signet": 1,
+     "seviras-second-signet": 1,
+     "seviras-third-signet": 1
+    }
+   ],
+   "drops": [
+    {
+     "slug": "bloodvial-of-sevira",
+     "p": 1.0,
+     "kind": "always"
+    },
+    {
+     "slug": "belmunds-bandolier",
+     "p": 0.27,
+     "kind": "pool"
+    },
+    {
+     "slug": "reins-of-the-lord",
+     "p": 0.24,
+     "kind": "pool"
+    },
+    {
+     "slug": "sable-edge",
+     "p": 0.13,
+     "kind": "pool"
+    },
+    {
+     "slug": "belmunds-bane",
+     "p": 0.1,
+     "kind": "pool"
+    },
+    {
+     "slug": "penance",
+     "p": 0.1,
+     "kind": "pool"
+    },
+    {
+     "slug": "cradle-of-blood",
+     "p": 0.09,
+     "kind": "pool"
+    },
+    {
+     "slug": "pale-sovereigns-demand",
+     "p": 0.08,
+     "kind": "pool"
+    },
+    {
+     "slug": "silas-hunger",
+     "p": 0.025,
+     "kind": "extra"
+    },
+    {
+     "slug": "seviras-devotion",
+     "p": 0.065,
+     "kind": "extra"
+    },
+    {
+     "slug": "greatwolfs-bane",
+     "p": 0.06,
+     "kind": "extra"
+    },
+    {
+     "slug": "seviras-malice",
+     "p": 0.045,
+     "kind": "extra"
+    }
+   ],
+   "basis": "log",
+   "note": "Chances are from 112 logged kills.",
+   "sources": [
+    {
+     "title": "Drop log",
+     "url": "https://timesaver.gg/blog/poe2-sevira-drops-signets"
+    }
+   ],
+   "guide": "farming/castle-farming/#farming-sevira"
+  },
+  {
+   "id": "zarokh",
+   "title": "Zarokh, the Temporal",
+   "mechanic": "Trial of the Sekhemas",
+   "face": "the-last-flame",
+   "entry": [
+    {}
+   ],
+   "drops": [
+    {
+     "slug": "the-burden-of-leadership",
+     "p": 0.35,
+     "kind": "pool"
+    },
+    {
+     "slug": "the-peacemakers-draught",
+     "p": 0.35,
+     "kind": "pool"
+    },
+    {
+     "slug": "the-desperate-alliance",
+     "p": 0.2,
+     "kind": "pool"
+    },
+    {
+     "slug": "the-changing-seasons",
+     "p": 0.09,
+     "kind": "pool"
+    },
+    {
+     "slug": "the-last-flame",
+     "p": null,
+     "kind": "pool"
+    }
+   ],
+   "basis": "community",
+   "note": "He drops a relic, priced here as sold. The entry is a 4-trial Djinn Barya, which has no market price: type what yours cost. The Last Flame is well under 1% and not counted.",
+   "sources": [
+    {
+     "title": "Drop estimates",
+     "url": "https://conquestcapped.com/guides/path-of-exile-2/zarokh/"
+    }
+   ],
+   "ownCost": true
+  }
+ ],
+ "items": {
+  "ancient-crisis-fragment": {
+   "name": "Ancient Crisis Fragment",
+   "kind": "c",
+   "key": "ancient-crisis-fragment",
+   "fallback": 3.41
+  },
+  "faded-crisis-fragment": {
+   "name": "Faded Crisis Fragment",
+   "kind": "c",
+   "key": "faded-crisis-fragment",
+   "fallback": 3.34
+  },
+  "weathered-crisis-fragment": {
+   "name": "Weathered Crisis Fragment",
+   "kind": "c",
+   "key": "weathered-crisis-fragment",
+   "fallback": 3.33
+  },
+  "morior-invictus": {
+   "name": "Morior Invictus",
+   "kind": "u",
+   "key": "morior-invictus-grand-regalia",
+   "fallback": 4.72
+  },
+  "solus-ipse": {
+   "name": "Solus Ipse",
+   "kind": "u",
+   "key": "solus-ipse-grand-visage",
+   "fallback": 0.0082
+  },
+  "prism-of-belief": {
+   "name": "Prism of Belief",
+   "kind": "u",
+   "key": "prism-of-belief-diamond",
+   "fallback": 0.0027
+  },
+  "ab-aeterno": {
+   "name": "Ab Aeterno",
+   "kind": "u",
+   "key": "ab-aeterno-grand-cuisses",
+   "fallback": 0.0274
+  },
+  "sacred-flame": {
+   "name": "Sacred Flame",
+   "kind": "u",
+   "key": "sacred-flame-shrine-sceptre",
+   "fallback": 0.4545
+  },
+  "sine-aequo": {
+   "name": "Sine Aequo",
+   "kind": "u",
+   "key": "sine-aequo-grand-manchettes",
+   "fallback": 1.05
+  },
+  "arbiters-ignition": {
+   "name": "Arbiter's Ignition",
+   "kind": "c",
+   "key": "arbiters-ignition",
+   "fallback": 0.5604
+  },
+  "the-arbiters-reliquary-key": {
+   "name": "The Arbiter's Reliquary Key",
+   "kind": "c",
+   "key": "the-arbiters-reliquary-key",
+   "fallback": 14.63
+  },
+  "origin-core": {
+   "name": "Origin Core",
+   "kind": "c",
+   "key": "origin-core",
+   "fallback": 2.65
+  },
+  "origin-spark": {
+   "name": "Origin Spark",
+   "kind": "c",
+   "key": "origin-spark",
+   "fallback": 1.72
+  },
+  "origin-cradle": {
+   "name": "Origin Cradle",
+   "kind": "c",
+   "key": "origin-cradle",
+   "fallback": 0.5642
+  },
+  "decree-of-loyalty": {
+   "name": "Decree of Loyalty",
+   "kind": "u",
+   "key": "decree-of-loyalty-ancient-mail",
+   "fallback": 0.0025
+  },
+  "decree-of-acuity": {
+   "name": "Decree of Acuity",
+   "kind": "u",
+   "key": "decree-of-acuity-ancient-visor",
+   "fallback": 0.0504
+  },
+  "decree-of-flight": {
+   "name": "Decree of Flight",
+   "kind": "u",
+   "key": "decree-of-flight-ancient-leggings",
+   "fallback": 0.0274
+  },
+  "opportunity": {
+   "name": "Opportunity",
+   "kind": "u",
+   "key": "opportunity-ultimate-life-flask",
+   "fallback": 0.028
+  },
+  "the-ordained": {
+   "name": "The Ordained",
+   "kind": "u",
+   "key": "the-ordained-grand-spear",
+   "fallback": 0.0199
+  },
+  "immaculate-adherence": {
+   "name": "Immaculate Adherence",
+   "kind": "u",
+   "key": "immaculate-adherence-solar-amulet",
+   "fallback": 0.0223
+  },
+  "seraphs-heart": {
+   "name": "Seraph's Heart",
+   "kind": "c",
+   "key": "seraphs-heart",
+   "fallback": 16.96
+  },
+  "her-declaration": {
+   "name": "Her Declaration",
+   "kind": "c",
+   "key": "her-declaration",
+   "fallback": 137.8
+  },
+  "arbiters-reach": {
+   "name": "Arbiter's Reach",
+   "kind": "c",
+   "key": "arbiters-reach",
+   "fallback": 0.2864
+  },
+  "prototype-seventeen": {
+   "name": "Prototype Seventeen",
+   "kind": "c",
+   "key": "prototype-seventeen",
+   "fallback": 0.2739
+  },
+  "breachlord-sac": {
+   "name": "Breachlord Sac",
+   "kind": "c",
+   "key": "breachlord-sac",
+   "fallback": 7.35
+  },
+  "beyond-reach": {
+   "name": "Beyond Reach",
+   "kind": "u",
+   "key": "beyond-reach-visceral-quiver",
+   "fallback": 0.0025
+  },
+  "xophs-blood": {
+   "name": "Xoph's Blood",
+   "kind": "u",
+   "key": "xophs-blood-amber-amulet",
+   "fallback": 0.1514
+  },
+  "the-pandemonius": {
+   "name": "The Pandemonius",
+   "kind": "u",
+   "key": "the-pandemonius-lapis-amulet",
+   "fallback": 0.0198
+  },
+  "choir-of-the-storm": {
+   "name": "Choir of the Storm",
+   "kind": "u",
+   "key": "choir-of-the-storm-jade-amulet",
+   "fallback": 0.0085
+  },
+  "controlled-metamorphosis": {
+   "name": "Controlled Metamorphosis",
+   "kind": "u",
+   "key": "controlled-metamorphosis-diamond",
+   "fallback": 1.21
+  },
+  "hand-of-wisdom-and-action": {
+   "name": "Hand of Wisdom and Action",
+   "kind": "u",
+   "key": "hand-of-wisdom-and-action-spiral-wraps",
+   "fallback": 0.106
+  },
+  "skin-of-the-loyal": {
+   "name": "Skin of the Loyal",
+   "kind": "u",
+   "key": "skin-of-the-loyal-garment",
+   "fallback": 0.053
+  },
+  "xeshts-reliquary-key": {
+   "name": "Xesht's Reliquary Key",
+   "kind": "c",
+   "key": "xeshts-reliquary-key",
+   "fallback": 13.36
+  },
+  "uul-netols-embrace": {
+   "name": "Uul-Netol's Embrace",
+   "kind": "c",
+   "key": "uul-netols-embrace",
+   "fallback": 228.1
+  },
+  "tuls-stillness": {
+   "name": "Tul's Stillness",
+   "kind": "c",
+   "key": "tuls-stillness",
+   "fallback": 43.44
+  },
+  "xophs-pyre": {
+   "name": "Xoph's Pyre",
+   "kind": "c",
+   "key": "xophs-pyre",
+   "fallback": 26.97
+  },
+  "eshs-radiance": {
+   "name": "Esh's Radiance",
+   "kind": "c",
+   "key": "eshs-radiance",
+   "fallback": 11.51
+  },
+  "an-audience-with-the-king": {
+   "name": "An Audience with the King",
+   "kind": "c",
+   "key": "an-audience-with-the-king",
+   "fallback": 0.4056
+  },
+  "head-of-the-king": {
+   "name": "Head of the King",
+   "kind": "c",
+   "key": "head-of-the-king",
+   "fallback": 3.49
+  },
+  "ingenuity": {
+   "name": "Ingenuity",
+   "kind": "u",
+   "key": "ingenuity-utility-belt",
+   "fallback": 0.0028
+  },
+  "from-nothing": {
+   "name": "From Nothing",
+   "kind": "u",
+   "key": "from-nothing-diamond",
+   "fallback": 0.053
+  },
+  "the-burden-of-shadows": {
+   "name": "The Burden of Shadows",
+   "kind": "u",
+   "key": "the-burden-of-shadows-chiming-staff",
+   "fallback": 0.0026
+  },
+  "pragmatism": {
+   "name": "Pragmatism",
+   "kind": "u",
+   "key": "pragmatism-maji-platemail",
+   "fallback": 1.43
+  },
+  "ritualistic-reliquary-key": {
+   "name": "Ritualistic Reliquary Key",
+   "kind": "c",
+   "key": "ritualistic-reliquary-key",
+   "fallback": 1.05
+  },
+  "omen-of-sinistral-erasure": {
+   "name": "Omen of Sinistral Erasure",
+   "kind": "c",
+   "key": "omen-of-sinistral-erasure",
+   "fallback": 6.93
+  },
+  "omen-of-dextral-erasure": {
+   "name": "Omen of Dextral Erasure",
+   "kind": "c",
+   "key": "omen-of-dextral-erasure",
+   "fallback": 6.23
+  },
+  "omen-of-sinistral-annulment": {
+   "name": "Omen of Sinistral Annulment",
+   "kind": "c",
+   "key": "omen-of-sinistral-annulment",
+   "fallback": 7.86
+  },
+  "omen-of-dextral-annulment": {
+   "name": "Omen of Dextral Annulment",
+   "kind": "c",
+   "key": "omen-of-dextral-annulment",
+   "fallback": 6.85
+  },
+  "omen-of-chance": {
+   "name": "Omen of Chance",
+   "kind": "c",
+   "key": "omen-of-chance",
+   "fallback": 9.8
+  },
+  "omen-of-whittling": {
+   "name": "Omen of Whittling",
+   "kind": "c",
+   "key": "omen-of-whittling",
+   "fallback": 5.98
+  },
+  "call-of-the-shadows": {
+   "name": "Call of the Shadows",
+   "kind": "c",
+   "key": "call-of-the-shadows",
+   "fallback": 0.0313
+  },
+  "vestige-of-darkness": {
+   "name": "Vestige of Darkness",
+   "kind": "u",
+   "key": "vestige-of-darkness-tenebrous-crown",
+   "fallback": 0.0027
+  },
+  "forgotten-warden": {
+   "name": "Forgotten Warden",
+   "kind": "u",
+   "key": "forgotten-warden-primal-markings",
+   "fallback": 0.0082
+  },
+  "sylvans-effigy": {
+   "name": "Sylvan's Effigy",
+   "kind": "u",
+   "key": "sylvans-effigy-stoic-sceptre",
+   "fallback": 0.0283
+  },
+  "liminal-coil": {
+   "name": "Liminal Coil",
+   "kind": "u",
+   "key": "liminal-coil-twisted-wand",
+   "fallback": 0.0511
+  },
+  "periphery": {
+   "name": "Periphery",
+   "kind": "u",
+   "key": "periphery-heartwood-shortbow",
+   "fallback": 0.1934
+  },
+  "carved-mischief": {
+   "name": "Carved Mischief",
+   "kind": "c",
+   "key": "carved-mischief",
+   "fallback": 0.2484
+  },
+  "carved-majesty": {
+   "name": "Carved Majesty",
+   "kind": "c",
+   "key": "carved-majesty",
+   "fallback": 21.47
+  },
+  "carved-tenacity": {
+   "name": "Carved Tenacity",
+   "kind": "c",
+   "key": "carved-tenacity",
+   "fallback": 2.12
+  },
+  "carved-cunning": {
+   "name": "Carved Cunning",
+   "kind": "c",
+   "key": "carved-cunning",
+   "fallback": 1.02
+  },
+  "cathas-brilliance": {
+   "name": "Cathas Brilliance"
+  },
+  "morrigans-insight": {
+   "name": "Morrigans Insight"
+  },
+  "simulacrum": {
+   "name": "Simulacrum",
+   "kind": "c",
+   "key": "simulacrum",
+   "fallback": 9.85
+  },
+  "simulacrum-splinter": {
+   "name": "Simulacrum Splinter",
+   "kind": "c",
+   "key": "simulacrum-splinter",
+   "fallback": 0.0316
+  },
+  "ravens-reflection": {
+   "name": "Raven's Reflection",
+   "kind": "c",
+   "key": "ravens-reflection",
+   "fallback": 3.86
+  },
+  "assailum": {
+   "name": "Assailum",
+   "kind": "u",
+   "key": "assailum-closed-helm",
+   "fallback": 0.011
+  },
+  "perfidy": {
+   "name": "Perfidy",
+   "kind": "u",
+   "key": "perfidy-knight-armour",
+   "fallback": 0.0216
+  },
+  "collapsing-horizon": {
+   "name": "Collapsing Horizon",
+   "kind": "u",
+   "key": "collapsing-horizon-aeonic-quarterstaff",
+   "fallback": 0.0511
+  },
+  "melting-maelstrom": {
+   "name": "Melting Maelstrom",
+   "kind": "u",
+   "key": "melting-maelstrom-ultimate-mana-flask",
+   "fallback": 0.1002
+  },
+  "megalomaniac": {
+   "name": "Megalomaniac",
+   "kind": "u",
+   "key": "megalomaniac-diamond",
+   "fallback": 1
+  },
+  "strugglescream": {
+   "name": "Strugglescream",
+   "kind": "u",
+   "key": "strugglescream-stellar-amulet",
+   "fallback": 0.0283
+  },
+  "voices": {
+   "name": "Voices",
+   "kind": "u",
+   "key": "voices-sapphire",
+   "fallback": 707.4
+  },
+  "tangmazus-reliquary-key": {
+   "name": "Tangmazu's Reliquary Key",
+   "kind": "c",
+   "key": "tangmazus-reliquary-key",
+   "fallback": 113
+  },
+  "veilpiercer": {
+   "name": "Veilpiercer",
+   "kind": "u",
+   "key": "veilpiercer-amethyst-ring",
+   "fallback": 0.0056
+  },
+  "sadists-mercy": {
+   "name": "Sadist's Mercy",
+   "kind": "u",
+   "key": "sadists-mercy-flanged-mace",
+   "fallback": 0.0144
+  },
+  "the-auspex": {
+   "name": "The Auspex",
+   "kind": "u",
+   "key": "the-auspex-exquisite-vest",
+   "fallback": 0.0055
+  },
+  "horrors-flight": {
+   "name": "Horror's Flight",
+   "kind": "u",
+   "key": "horrors-flight-engraved-bracers",
+   "fallback": 0.106
+  },
+  "the-ravens-flock": {
+   "name": "The Raven's Flock",
+   "kind": "u",
+   "key": "the-ravens-flock-perching-staff",
+   "fallback": 0.0511
+  },
+  "split-personality": {
+   "name": "Split Personality"
+  },
+  "tricksters-shard": {
+   "name": "Trickster's Shard",
+   "kind": "c",
+   "key": "tricksters-shard",
+   "fallback": 0.248
+  },
+  "tangmazus-thurible": {
+   "name": "Tangmazu's Thurible",
+   "kind": "c",
+   "key": "tangmazus-thurible",
+   "fallback": 0.0306
+  },
+  "raven-touched-shard": {
+   "name": "Raven-Touched Shard",
+   "kind": "c",
+   "key": "raven-touched-shard",
+   "fallback": 189.3
+  },
+  "cowardly-fate": {
+   "name": "Cowardly Fate",
+   "kind": "c",
+   "key": "cowardly-fate",
+   "fallback": 0.2628
+  },
+  "deadly-fate": {
+   "name": "Deadly Fate",
+   "kind": "c",
+   "key": "deadly-fate",
+   "fallback": 0.326
+  },
+  "victorious-fate": {
+   "name": "Victorious Fate",
+   "kind": "c",
+   "key": "victorious-fate",
+   "fallback": 0.3193
+  },
+  "glimpse-of-chaos": {
+   "name": "Glimpse of Chaos",
+   "kind": "u",
+   "key": "glimpse-of-chaos-tribal-mask",
+   "fallback": 0.0027
+  },
+  "zerphis-genesis": {
+   "name": "Zerphi's Genesis",
+   "kind": "u",
+   "key": "zerphis-genesis-heavy-belt",
+   "fallback": 0.0025
+  },
+  "mahuxotls-machination": {
+   "name": "Mahuxotl's Machination",
+   "kind": "u",
+   "key": "mahuxotls-machination-omen-crest-shield",
+   "fallback": 0.0027
+  },
+  "hateforge": {
+   "name": "Hateforge",
+   "kind": "u",
+   "key": "hateforge-moulded-mitts",
+   "fallback": 2
+  },
+  "the-adorned": {
+   "name": "The Adorned",
+   "kind": "u",
+   "key": "the-adorned-diamond",
+   "fallback": 1
+  },
+  "the-trialmasters-reliquary-key": {
+   "name": "The Trialmaster's Reliquary Key",
+   "kind": "c",
+   "key": "the-trialmasters-reliquary-key",
+   "fallback": 14.66
+  },
+  "ixchels-torment": {
+   "name": "Ixchel's Torment",
+   "kind": "c",
+   "key": "ixchels-torment",
+   "fallback": 0.2188
+  },
+  "kulemaks-invitation": {
+   "name": "Kulemak's Invitation",
+   "kind": "c",
+   "key": "kulemaks-invitation",
+   "fallback": 3.28
+  },
+  "grip-of-kulemak": {
+   "name": "Grip of Kulemak",
+   "kind": "u",
+   "key": "grip-of-kulemak-abyssal-signet",
+   "fallback": 0.0505
+  },
+  "ancient-jawbone": {
+   "name": "Ancient Jawbone",
+   "kind": "c",
+   "key": "ancient-jawbone",
+   "fallback": 6.96
+  },
+  "ancient-rib": {
+   "name": "Ancient Rib",
+   "kind": "c",
+   "key": "ancient-rib",
+   "fallback": 2.19
+  },
+  "ancient-collarbone": {
+   "name": "Ancient Collarbone",
+   "kind": "c",
+   "key": "ancient-collarbone",
+   "fallback": 2.34
+  },
+  "darkness-enthroned": {
+   "name": "Darkness Enthroned",
+   "kind": "u",
+   "key": "darkness-enthroned-fine-belt",
+   "fallback": 0.0028
+  },
+  "the-unborn-lich": {
+   "name": "The Unborn Lich",
+   "kind": "u",
+   "key": "the-unborn-lich-ravenous-staff",
+   "fallback": 0.0144
+  },
+  "undying-hate": {
+   "name": "Undying Hate",
+   "kind": "u",
+   "key": "undying-hate-timeless-jewel",
+   "fallback": 1.59
+  },
+  "the-masters-reach": {
+   "name": "The Master's Reach",
+   "kind": "u",
+   "key": "the-masters-reach-tethering-bands",
+   "fallback": 40
+  },
+  "tecrods-revenge": {
+   "name": "Tecrod's Revenge",
+   "kind": "c",
+   "key": "tecrods-revenge",
+   "fallback": 0.1932
+  },
+  "expedition-logbook": {
+   "name": "Expedition Logbook",
+   "kind": "c",
+   "key": "expedition-logbook",
+   "fallback": 0.0468
+  },
+  "olroths-saga": {
+   "name": "Olroth's Saga",
+   "kind": "c",
+   "key": "olroths-saga",
+   "fallback": 0.806
+  },
+  "shattered-triskelion": {
+   "name": "Shattered Triskelion",
+   "kind": "c",
+   "key": "shattered-triskelion",
+   "fallback": 0.1634
+  },
+  "olrovasara": {
+   "name": "Olrovasara",
+   "kind": "u",
+   "key": "olrovasara-torment-club",
+   "fallback": 0.0029
+  },
+  "keeper-of-the-arc": {
+   "name": "Keeper of the Arc",
+   "kind": "u",
+   "key": "keeper-of-the-arc-spiritbone-crown",
+   "fallback": 0.008
+  },
+  "heroic-tragedy": {
+   "name": "Heroic Tragedy",
+   "kind": "u",
+   "key": "heroic-tragedy-timeless-jewel",
+   "fallback": 0.5299
+  },
+  "svalinn": {
+   "name": "Svalinn",
+   "kind": "u",
+   "key": "svalinn-crucible-tower-shield",
+   "fallback": 2.21
+  },
+  "olroths-resolve": {
+   "name": "Olroth's Resolve",
+   "kind": "u",
+   "key": "olroths-resolve-ultimate-life-flask",
+   "fallback": 0.1002
+  },
+  "olroths-reliquary-key": {
+   "name": "Olroth's Reliquary Key",
+   "kind": "c",
+   "key": "olroths-reliquary-key",
+   "fallback": 2.26
+  },
+  "uhtreds-omen": {
+   "name": "Uhtred's Omen",
+   "kind": "c",
+   "key": "uhtreds-omen",
+   "fallback": 13.71
+  },
+  "uhtreds-augury": {
+   "name": "Uhtred's Augury",
+   "kind": "c",
+   "key": "uhtreds-augury",
+   "fallback": 24.74
+  },
+  "uhtreds-exodus": {
+   "name": "Uhtred's Exodus",
+   "kind": "c",
+   "key": "uhtreds-exodus",
+   "fallback": 84.9
+  },
+  "the-triskelion-reforged": {
+   "name": "The Triskelion Reforged",
+   "kind": "c",
+   "key": "the-triskelion-reforged",
+   "fallback": 0.2383
+  },
+  "venerable-starlit-ore": {
+   "name": "Venerable Starlit Ore",
+   "kind": "c",
+   "key": "venerable-starlit-ore",
+   "fallback": 0.0171
+  },
+  "warding-starlit-ore": {
+   "name": "Warding Starlit Ore",
+   "kind": "c",
+   "key": "warding-starlit-ore",
+   "fallback": 0.137
+  },
+  "veridical-starlit-ore": {
+   "name": "Veridical Starlit Ore",
+   "kind": "c",
+   "key": "veridical-starlit-ore",
+   "fallback": 0.033
+  },
+  "revered-starlit-ore": {
+   "name": "Revered Starlit Ore",
+   "kind": "c",
+   "key": "revered-starlit-ore",
+   "fallback": 0.1046
+  },
+  "twisted-empyrean": {
+   "name": "Twisted Empyrean",
+   "kind": "u",
+   "key": "twisted-empyrean-aberrant-sledge",
+   "fallback": 8
+  },
+  "olroths-conviction": {
+   "name": "Olroth's Conviction",
+   "kind": "c",
+   "key": "olroths-conviction",
+   "fallback": 0.0361
+  },
+  "olroths-hubris": {
+   "name": "Olroth's Hubris",
+   "kind": "c",
+   "key": "olroths-hubris",
+   "fallback": 0.0673
+  },
+  "emergent-protection": {
+   "name": "Emergent Protection",
+   "kind": "c",
+   "key": "emergent-protection",
+   "fallback": 11.54
+  },
+  "emergent-instinct": {
+   "name": "Emergent Instinct",
+   "kind": "c",
+   "key": "emergent-instinct",
+   "fallback": 0.0253
+  },
+  "emergent-possibility": {
+   "name": "Emergent Possibility",
+   "kind": "c",
+   "key": "emergent-possibility",
+   "fallback": 6.3
+  },
+  "emergent-vigour": {
+   "name": "Emergent Vigour",
+   "kind": "c",
+   "key": "emergent-vigour",
+   "fallback": 14.56
+  },
+  "seviras-first-signet": {
+   "name": "Sevira's First Signet",
+   "kind": "c",
+   "key": "seviras-first-signet",
+   "fallback": 1.67
+  },
+  "seviras-second-signet": {
+   "name": "Sevira's Second Signet",
+   "kind": "c",
+   "key": "seviras-second-signet",
+   "fallback": 3.88
+  },
+  "seviras-third-signet": {
+   "name": "Sevira's Third Signet",
+   "kind": "c",
+   "key": "seviras-third-signet",
+   "fallback": 3.42
+  },
+  "bloodvial-of-sevira": {
+   "name": "Bloodvial of Sevira",
+   "kind": "c",
+   "key": "bloodvial-of-sevira",
+   "fallback": 0.253
+  },
+  "belmunds-bandolier": {
+   "name": "Belmund's Bandolier",
+   "kind": "u",
+   "key": "belmunds-bandolier-loaded-belt",
+   "fallback": 0.0085
+  },
+  "reins-of-the-lord": {
+   "name": "Reins of the Lord",
+   "kind": "u",
+   "key": "reins-of-the-lord-scarlet-pendant",
+   "fallback": 0.0056
+  },
+  "sable-edge": {
+   "name": "Sable Edge",
+   "kind": "u",
+   "key": "sable-edge-covetous-blade",
+   "fallback": 0.2554
+  },
+  "belmunds-bane": {
+   "name": "Belmund's Bane",
+   "kind": "u",
+   "key": "belmunds-bane-winged-dagger",
+   "fallback": 3.47
+  },
+  "penance": {
+   "name": "Penance",
+   "kind": "u",
+   "key": "penance-conscripted-instrument",
+   "fallback": 0.0286
+  },
+  "cradle-of-blood": {
+   "name": "Cradle of Blood",
+   "kind": "u",
+   "key": "cradle-of-blood-anemic-flask",
+   "fallback": 1.7
+  },
+  "pale-sovereigns-demand": {
+   "name": "Pale Sovereign's Demand",
+   "kind": "u",
+   "key": "pale-sovereigns-demand-diamond",
+   "fallback": 32.32
+  },
+  "silas-hunger": {
+   "name": "Silas' Hunger",
+   "kind": "c",
+   "key": "silas-hunger",
+   "fallback": 192.6
+  },
+  "seviras-devotion": {
+   "name": "Sevira's Devotion",
+   "kind": "c",
+   "key": "seviras-devotion",
+   "fallback": 1.11
+  },
+  "greatwolfs-bane": {
+   "name": "Greatwolf's Bane",
+   "kind": "c",
+   "key": "greatwolfs-bane",
+   "fallback": 0.6669
+  },
+  "seviras-malice": {
+   "name": "Sevira's Malice",
+   "kind": "c",
+   "key": "seviras-malice",
+   "fallback": 0.0278
+  },
+  "the-burden-of-leadership": {
+   "name": "The Burden of Leadership",
+   "kind": "u",
+   "key": "the-burden-of-leadership-tapestry-relic",
+   "fallback": 0.0027
+  },
+  "the-peacemakers-draught": {
+   "name": "The Peacemaker's Draught",
+   "kind": "u",
+   "key": "the-peacemakers-draught-amphora-relic",
+   "fallback": 0.0027
+  },
+  "the-desperate-alliance": {
+   "name": "The Desperate Alliance",
+   "kind": "u",
+   "key": "the-desperate-alliance-vase-relic",
+   "fallback": 3.07
+  },
+  "the-changing-seasons": {
+   "name": "The Changing Seasons",
+   "kind": "u",
+   "key": "the-changing-seasons-seal-relic",
+   "fallback": 0.0082
+  },
+  "the-last-flame": {
+   "name": "The Last Flame",
+   "kind": "u",
+   "key": "the-last-flame-incense-relic",
+   "fallback": 3473
+  }
+ }
+}

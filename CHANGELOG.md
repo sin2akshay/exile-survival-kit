@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.78.0 (2026-12-29)
+- New Bosses page: every boss you pay to enter, with key cost, drop value at live prices, profit per kill, how runs of 1 to 100 kills usually end and how often they lose. Chances can be edited.
+
 ## 0.77.0 (2026-12-29)
 - Hover over any currency icon or name (orbs, omens, essences, bones, catalysts, liquid emotions, runes, soul cores, uniques) to see its in-game tooltip. On a phone, tap it.
 

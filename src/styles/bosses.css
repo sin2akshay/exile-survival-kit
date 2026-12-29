@@ -1,0 +1,30 @@
+.bosses .filters{margin-top:1rem}
+.boss-head,.boss-row{display:grid;grid-template-columns:minmax(14rem,2.2fr) repeat(5,minmax(6rem,1fr)) minmax(9rem,1.1fr);gap:.6rem;align-items:center}
+.boss-head{padding:0 .8rem .3rem;color:var(--mute);font-size:.8rem}
+.boss{border:1px solid var(--line);background:var(--panel);margin-bottom:.4rem;scroll-margin-top:5rem}
+.boss.open{border-color:var(--gold)}
+.boss-row{width:100%;padding:.55rem .8rem;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.boss-row:hover{background:var(--panel2)}
+.boss .who{display:flex;align-items:center;gap:.6rem;min-width:0}.boss .who>img{width:2.4rem;height:2.4rem;object-fit:contain}
+.boss .who b{display:block;font-weight:600;line-height:1.25}.boss .who small{color:var(--mute)}
+.boss .up{color:var(--up)}.boss .dn{color:var(--dn)}
+.boss-more{padding:.4rem .8rem .8rem;border-top:1px solid var(--line)}
+.boss-more h3{margin:.4rem 0}
+.boss-more .part{display:inline-flex;align-items:center;gap:.35rem;margin:0 1.2rem .3rem 0}.boss-more em{font-style:normal;color:var(--amber)}
+.boss-more .cur img{width:1.8rem;height:1.8rem;object-fit:contain;vertical-align:middle}
+.boss-more label{display:block;color:var(--mute);font-size:.85rem}
+.boss-more input{width:5.5rem;margin-left:.4rem;background:var(--bg);border:1px solid var(--line);color:var(--txt);padding:.2rem .4rem;font:inherit}
+.boss-more .thin{font-style:normal;color:var(--mute);font-size:.75rem;border:1px solid var(--line);border-radius:99px;padding:0 .4rem;margin-left:.4rem;white-space:nowrap}
+.boss-more .run{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
+.boss-more .run div{border:1px solid var(--line);padding:.3rem .7rem}.boss-more .run dt{color:var(--mute);font-size:.78rem}.boss-more .run dd{margin:0;font-weight:600}
+.boss-more table td,.boss-more table th{padding:.3rem .5rem;text-align:left}
+.basis{display:inline-block;border:1px solid currentColor;border-radius:99px;padding:0 .5rem;margin-right:.3rem;font-weight:600}
+.basis.log{color:var(--up)}.basis.community{color:var(--amber)}.basis.old{color:var(--dn)}
+.boss-more .meta a{margin-right:.6rem;text-decoration:underline}
+@media(max-width:860px){
+  .boss-head{display:none}
+  .boss-row{grid-template-columns:1fr 1fr}
+  .boss-row .who{grid-column:1/-1}
+  .boss-row [data-l]::before{content:attr(data-l) ": ";color:var(--mute);font-size:.82rem}
+  .boss-more table th,.boss-more table td{padding:.3rem .25rem;font-size:.85rem}
+}

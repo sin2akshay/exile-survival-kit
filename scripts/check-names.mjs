@@ -30,6 +30,8 @@ for (const dir of ["farming", "crafting"]) {
           if (!/^[A-Z]/.test(part[0]) || !/^[A-Z]/.test(part.at(-1)) || part.some((w) => !/^[A-Za-z]/.test(w))) continue;
           const key = flat(part.join(""));
           if (/^(A|An|The)$/.test(part[0]) || key.length < 12 || real.has(key) || real.has(key.replace(/s$/, ""))) continue;
+          // "the Audience with the King": the real name is "An Audience with the King"
+          if (real.has("an" + key)) continue;
           const hit = names.find((x) => x.includes(" ") && Math.abs(flat(x).length - key.length) <= 2 && distance(flat(x), key) <= (key.length >= 16 ? 2 : 1));
           if (hit && !seen.has(hit)) { seen.add(hit); console.error(`${dir}/${f}:${n + 1}: "${part.join(" ")}" should be "${hit}"`); bad++; }
         }
