@@ -36,7 +36,7 @@ export default function BoardTable({ rows }: { rows: Row[] }) {
       <p class={`asof ${note.stale ? "stale" : ""}`} aria-live="polite">{note.text} Live value is the average price of a strategy's three priciest regular drops, not profit per hour.</p>
       <div class="legend"><span><i></i>Chase item, rare</span><span><i class="m"></i>Reported, not confirmed for 1.0</span></div>
       <table>
-        <thead><tr><th>Strategy</th><th class="valhead">Live value, tier</th><th>What it can drop</th><th class="hide">Cost, speed and risk</th><th class="hide">Needs</th></tr></thead>
+        <thead><tr><th>Strategy</th><th class="valhead">Tier, live value</th><th>What it can drop</th><th class="hide">Cost, speed and risk</th><th class="hide">Needs</th></tr></thead>
         <tbody>
           {shown.map(({ r, v }) => (
             <tr class="row" key={r.href}>
@@ -44,7 +44,7 @@ export default function BoardTable({ rows }: { rows: Row[] }) {
                 <div class={`tile sm ${r.tier}`}>{r.icon ? <img src={r.icon} alt="" /> : <span class="ph">?</span>}</div>
                 <div><Money text={r.title} />{r.incomplete && <span class="wip">Not finished</span>}<small><Money text={r.blurb} /></small></div></a>
                 {r.methods && r.methods.length > 0 && <div class="mlinks">{r.methods.map((m) => <a href={m.href}><Money text={m.title} /></a>)}</div>}</td>
-              <td class="valcell"><b class="val"><Money text={v !== null ? formatPrice(v, p!, unit) : "–"} /></b><span class={`tier ${r.tier}`}>{r.tier}</span></td>
+              <td class="valcell"><span class={`tier ${r.tier}`}>{r.tier}</span><b class="val"><Money text={v !== null ? formatPrice(v, p!, unit) : "–"} /></b></td>
               <td>{r.drops.length ? (
                 <div class="drops">{r.drops.slice(0, 6).map((d) => <div class={`dr ${d.flag ?? ""}`} title={d.label}><img src={d.src} alt={d.label} /></div>)}
                   {r.drops.length > 6 && <div class="dr more">+{r.drops.length - 6}</div>}</div>

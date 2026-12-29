@@ -256,9 +256,9 @@ dialog#spal::backdrop{background:#000a;backdrop-filter:blur(3px)}
 .sp-in input::-webkit-search-cancel-button{display:none}
 .asof{color:var(--mute);font-size:.85rem;margin:.2rem 0 .4rem}.asof.stale{color:#e8b25a}
 .filters .sortlbl{margin-left:.8rem}
-.valcell{white-space:nowrap;text-align:center}th.valhead{white-space:nowrap;text-align:center}.valcell .val{display:flex;align-items:center;justify-content:center;gap:.3rem;font:700 1.25rem "Barlow Condensed";color:var(--amber);margin-bottom:.3rem}
+.valcell,th.valhead{white-space:nowrap}.valcell .tier,.valcell .val{vertical-align:middle}.valcell .val{display:inline-flex;align-items:center;gap:.3rem;margin-left:.7rem;font:700 1.25rem "Barlow Condensed";color:var(--amber)}
 .cardval{color:var(--mute);font-size:.85rem}.cardval b{font:700 1.15rem "Barlow Condensed";color:var(--amber);margin-right:.2rem}
-@media(max-width:700px){tr.row td.valcell{text-align:right}.valcell .val{margin-bottom:.35rem;justify-content:flex-end}}
+@media(max-width:700px){tr.row td.valcell{display:flex;flex-direction:column-reverse;justify-content:flex-end;align-items:flex-end;gap:.35rem}.valcell .val{margin-left:0}}
 .profit{margin:1rem 0}.profit-scroll{overflow-x:auto}.profit table{width:100%;border-collapse:collapse;min-width:34rem}
 .profit td small{display:block;color:var(--mute);font-size:.8rem;margin-top:.2rem;max-width:30rem}.profit td+td{white-space:nowrap}
 .verdict{display:inline-block;border:1px solid currentColor;border-radius:99px;padding:.1rem .6rem;font:600 .85rem "Barlow Condensed"}

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.78.2 (2026-12-29)
+- Home board: tier badge, live value and orb now sit side by side on one line, so the rows read straight across.
+
 ## 0.78.1 (2026-12-29)
 - Home board: the live value and its orb now sit on one level line, with the tier badge centred under them.
 - Currency icons across the site sit level with the text beside them instead of slightly above it.
