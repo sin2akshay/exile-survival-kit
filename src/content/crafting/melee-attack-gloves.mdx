@@ -1,0 +1,80 @@
+---
+title: "+2 melee attack gloves"
+summary: "Fracture +2 melee skills on evasion and Energy Shield gloves, then stack three flat damage lines and both critical suffixes."
+group: item
+slot: gloves-boots
+budget: endgame
+difficulty: advanced
+itemTypes: [Gloves]
+icon: essence-of-hysteria
+validFor: "1.0"
+checked: 2026-12-29
+confidence: draft
+profit:
+  fixed: 10
+  inputs:
+    - { slug: fracturing-orb, qty: 4, fallback: 4.33 }
+    - { slug: perfect-exalted-orb, qty: 8, fallback: 2.62 }
+    - { slug: omen-of-whittling, qty: 2, fallback: 5.98 }
+    - { slug: omen-of-abyssal-echoes, qty: 2, fallback: 2.47 }
+    - { slug: preserved-rib, qty: 2, fallback: 0.017 }
+    - { slug: essence-of-hysteria, qty: 1, fallback: 0.77 }
+    - { slug: omen-of-dextral-crystallisation, qty: 1, fallback: 0.39 }
+  sell: [260, 600]
+  per: "finished pair with all six lines"
+  untested: true
+  note: "The cost is an estimate for average luck: four fracture tries, and the video missed about ten in a row. Only two pairs with three damage lines and both critical lines were listed, at 260 and 600. Without the critical lines, three damage lines ask from 65 with a middle of about 290."
+  seen: 2026-12-29
+sources:
+  - { title: "Video: minion body armour, strength boots and melee gloves (YouTube)", url: "https://youtu.be/w15sQ8yRsRQ" }
+  - { title: "poe2db: Essence of Hysteria", url: "https://poe2db.tw/us/Essence_of_Hysteria" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+import ItemCard from "../../components/ItemCard.astro";
+
+**Target:** **+2 to all Melee Skills**, flat cold, fire and physical damage, **critical hit chance** and **critical damage bonus**.
+
+<Callout kind="warn" title="The fracture can run cold">
+Each try is 1 in 4. Keep enough money for eight or more.
+</Callout>
+
+**Base:** **Vaal Wraps**, item level 80 or higher.
+
+<CraftFlow>
+<Step title="Get +2 melee on a four-mod Rare" icon="perfect-orb-of-transmutation">
+Buy or roll gloves with **+2 to Level of all Melee Skills** and bring them to four modifiers.
+</Step>
+<Step title="Fracture the +2" icon="fracturing-orb">
+Use a <Currency slug="fracturing-orb" />: **1 in 4**.
+<Branch when="It locks a top damage roll or top critical chance instead">keep going if you like that base, since it is one of your target lines.</Branch>
+</Step>
+<Step title="Fill the prefixes with damage" icon="perfect-exalted-orb">
+Use <Currency slug="omen-of-sinistral-exaltation" /> with <Currency slug="perfect-exalted-orb" /> for **cold**, **fire** and **physical** damage to attacks. Remove misses with <Currency slug="omen-of-sinistral-annulment" /> and <Currency slug="annul" />.
+<Branch when="The weakest line is the lowest level on the item">use <Currency slug="omen-of-whittling" /> with a <Currency slug="chaos" />.</Branch>
+</Step>
+<Step title="Get critical hit chance" icon="omen-of-dextral-exaltation">
+Add suffixes with <Currency slug="omen-of-dextral-exaltation" /> until **critical hit chance** shows. A <Currency slug="preserved-rib" /> reveal with <Currency slug="omen-of-abyssal-echoes" /> is the other way to reach a missing line.
+</Step>
+<Step title="Add critical damage" icon="essence-of-hysteria">
+Switch on <Currency slug="omen-of-dextral-crystallisation" /> and use <Currency slug="essence-of-hysteria" /> for **25 to 29% increased Critical Damage Bonus**. It removes one suffix you have not fractured, so do this while the critical chance is not the only other suffix, or accept a 50/50.
+<ItemCard rarity="rare" base="Vaal Wraps" ilvl={80} mods={[
+ { t: "Adds 22 to 35 Cold damage to Attacks", k: "prefix", range: "(21–24) / (32–37)" },
+ { t: "Adds 29 to 39 Fire damage to Attacks", k: "prefix", range: "(25–29) / (37–45)" },
+ { t: "Adds 9 to 14 Physical Damage to Attacks", k: "prefix", range: "(6–10) / (12–17)" },
+ { t: "+2 to Level of all Melee Skills", k: "fractured", range: "(2)" },
+ { t: "34% increased Critical Hit Chance", k: "suffix", range: "(30–34)" },
+ { t: "29% increased Critical Damage Bonus", k: "suffix", range: "(25–29)" },
+]} note="finished" />
+</Step>
+<Step title="Quality, sockets and price" icon="vaal">
+Add quality and sockets and price it. A <Currency slug="vaal" /> for an extra socket can ruin a pair this good, so sell it instead unless the socket is worth the risk to you.
+</Step>
+</CraftFlow>
+
+## References
+- Video, [40:00](https://youtu.be/w15sQ8yRsRQ?t=2400) to [51:00](https://youtu.be/w15sQ8yRsRQ?t=3060), read from the captions and the screen. The order of the last prefix steps is the least clear part.
+- Asking prices: instant listings on the official trade site, 29 December 2026.

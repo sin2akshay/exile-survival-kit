@@ -1,0 +1,85 @@
+---
+title: "Strength armour boots"
+summary: "35% movement speed, life and armour boots, with Essence of Horror for 60% stronger socketed runes and a desecrated Strength roll. One of the cheaper crafts with a high asking price."
+group: item
+slot: gloves-boots
+budget: endgame
+difficulty: intermediate
+itemTypes: [Boots]
+icon: essence-of-horror
+validFor: "1.0"
+checked: 2026-12-29
+confidence: draft
+profit:
+  fixed: 15
+  inputs:
+    - { slug: perfect-exalted-orb, qty: 3, fallback: 2.62 }
+    - { slug: omen-of-whittling, qty: 1, fallback: 5.98 }
+    - { slug: essence-of-horror, qty: 1, fallback: 1.4 }
+    - { slug: omen-of-dextral-crystallisation, qty: 1, fallback: 0.39 }
+    - { slug: preserved-rib, qty: 1, fallback: 0.017 }
+    - { slug: omen-of-abyssal-echoes, qty: 1, fallback: 2.47 }
+  sell: [80, 175]
+  per: "finished pair"
+  note: "The video spent about 40 Divines on a pair. Asking prices for 35% movement speed armour boots with this essence, 140+ life and 25+ Strength run from 80, with a middle of about 175. Listed, not sold."
+  seen: 2026-12-29
+sources:
+  - { title: "Video: minion body armour, strength boots and melee gloves (YouTube)", url: "https://youtu.be/w15sQ8yRsRQ" }
+  - { title: "poe2db: Essence of Horror", url: "https://poe2db.tw/us/Essence_of_Horror" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+import ItemCard from "../../components/ItemCard.astro";
+
+**Target:** **35% movement speed**, top life, percent armour, Strength and **60% increased effect of socketed Augment items**, for Strength-stacking builds.
+
+**Base:** armour boots (here **Bulwark Greaves**), item level 82. A base with a useful fractured suffix, such as Immune to Chill, saves a slot.
+
+<CraftFlow>
+<Step title="Chaos for movement speed" icon="chaos">
+Make the boots Rare and use <Currency slug="chaos" /> until **35% increased Movement Speed** shows.
+<ItemCard rarity="rare" base="Bulwark Greaves" ilvl={82} mods={[
+ { t: "35% increased Movement Speed", k: "prefix", range: "(35)" },
+ { t: "Immune to Chill", k: "fractured" },
+]} note="the starting pair" />
+</Step>
+<Step title="Add life and armour" icon="perfect-exalted-orb">
+Use <Currency slug="perfect-exalted-orb" /> until you have **high life**.
+<Branch when="A weak modifier is the lowest level on the item">use <Currency slug="omen-of-whittling" /> with a <Currency slug="greater-chaos-orb" /> to swap it, then exalt for percent armour.</Branch>
+<ItemCard rarity="rare" base="Bulwark Greaves" ilvl={82} mods={[
+ { t: "35% increased Movement Speed", k: "prefix", range: "(35)" },
+ { t: "+158 to maximum Life", k: "prefix", range: "(140–159)" },
+ { t: "76% increased Armour", k: "prefix", range: "(68–79)" },
+ { t: "Immune to Chill", k: "fractured" },
+]} note="three prefixes done" />
+</Step>
+<Step title="Essence of Horror on the weak suffix" icon="essence-of-horror">
+Switch on <Currency slug="omen-of-dextral-crystallisation" /> so only a suffix can be removed, then use <Currency slug="essence-of-horror" />.
+</Step>
+<Step title="Desecrate for Strength" icon="preserved-rib">
+Use a <Currency slug="preserved-rib" /> for the open suffix and reveal with <Currency slug="omen-of-abyssal-echoes" />. Take Strength, the higher the better.
+<ItemCard rarity="rare" base="Bulwark Greaves" ilvl={82} mods={[
+ { t: "35% increased Movement Speed", k: "prefix", range: "(35)" },
+ { t: "+158 to maximum Life", k: "prefix", range: "(140–159)" },
+ { t: "76% increased Armour", k: "prefix", range: "(68–79)" },
+ { t: "Immune to Chill", k: "fractured" },
+ { t: "+32 to Strength", k: "desecrated", range: "(31–33)" },
+ { t: "60% increased effect of Socketed Augment Items", k: "suffix" },
+]} note="finished" />
+<Branch when="No Strength shows">take a resistance and sell for less, or remove it with <Currency slug="omen-of-light" /> and try again.</Branch>
+</Step>
+<Step title="Quality, runes and price" icon="iron-rune">
+Add quality, then socket your best rune. The essence makes it 60% stronger.
+</Step>
+</CraftFlow>
+
+## Odds to expect
+Top-tier Strength from one reveal with a reroll is about 1 in 18, so most pairs finish with a lower roll or a different suffix. Price those from what is listed, not from the best case.
+
+## References
+- Video, [25:00](https://youtu.be/w15sQ8yRsRQ?t=1500) to [27:00](https://youtu.be/w15sQ8yRsRQ?t=1620), read from the captions and the screen. The fractured Immune to Chill is read from the screen.
+- Strength odds: a model of poe2db weights, not tested in game.
+- Asking prices: instant listings on the official trade site, 29 December 2026.

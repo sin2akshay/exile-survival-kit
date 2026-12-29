@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.73.0 (2026-12-29)
+- New crafting guides: minion Spirit body armour (Corvus Mantle with Medved's Tending), Strength armour boots (Essence of Horror) and +2 melee attack gloves, each with a profit figure.
+
 ## 0.72.0 (2026-12-29)
 - Mana ring guide: new step order. Chaos for cast speed first, then a catalysing Mana slam whose miss the essence turns into % maximum Mana; no plain Annul once good lines are on. Profit inputs redone.
 

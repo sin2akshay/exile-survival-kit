@@ -1,0 +1,91 @@
+---
+title: "Minion Spirit body armour"
+summary: "A Corvus Mantle with a Soul rune: fracture top Spirit, add percent Spirit and hybrid Spirit, then desecrate for reservation efficiency. Expensive, with a very high asking price."
+group: item
+slot: body-armour
+budget: endgame
+difficulty: advanced
+itemTypes: [Body armour]
+icon: medveds-tending
+validFor: "1.0"
+checked: 2026-12-29
+confidence: draft
+profit:
+  fixed: 60
+  inputs:
+    - { slug: perfect-orb-of-transmutation, qty: 220, fallback: 0.041 }
+    - { slug: fracturing-orb, qty: 4, fallback: 4.33 }
+    - { slug: perfect-exalted-orb, qty: 10, fallback: 2.62 }
+    - { slug: omen-of-light, qty: 4, fallback: 18 }
+    - { slug: omen-of-abyssal-echoes, qty: 4, fallback: 2.47 }
+  sell: [230, 800]
+  per: "finished body armour"
+  untested: true
+  note: "The cost is an estimate for average luck: four bases, about 220 Transmutations for top Spirit, four fracture tries and four reservation retries. The Medved's Tending rune is not included. The low price is what Energy Shield chests with top Spirit and reservation efficiency ask without percent Spirit; the high one is the asking price of the finished chest in the video."
+  seen: 2026-12-29
+sources:
+  - { title: "Video: minion body armour, strength boots and melee gloves (YouTube)", url: "https://youtu.be/w15sQ8yRsRQ" }
+  - { title: "poe2db: Medved's Tending", url: "https://poe2db.tw/us/Medved's_Tending" }
+  - { title: "poe2db: Corvus Mantle", url: "https://poe2db.tw/us/Corvus_Mantle" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+import ItemCard from "../../components/ItemCard.astro";
+
+**Target:** a body armour for Spirit-hungry minion builds: **+57 to 61 Spirit**, **percent increased Spirit**, a second Spirit line, two good suffixes and **Spirit Reservation Efficiency**.
+
+<Callout kind="warn" title="Only with a large bank">
+Plan on **150 to 300 Divines**. The fracture is a 1 in 4 chance and a miss usually loses the base and the Spirit roll.
+</Callout>
+
+**Base:** a **Corvus Mantle**, item level 82. It gives +1 to 2 to the limit of temporary minions.
+
+<CraftFlow>
+<Step title="Socket the Soul rune first" icon="medveds-tending">
+Socket <Currency slug="medveds-tending" /> into an empty Augment Socket. It lets **Soul** modifiers roll: percent Spirit and armour or Energy Shield with Spirit among them. It can't be removed or replaced, so check the base before you socket it.
+</Step>
+<Step title="Roll top Spirit" icon="perfect-orb-of-transmutation">
+Use <Currency slug="perfect-orb-of-transmutation" /> on white bases until one shows **+57 to 61 to Spirit**. Each orb is about a 1 in 220 chance, so buy orbs and bases in bulk.
+<ItemCard rarity="magic" base="Corvus Mantle" ilvl={82} implicit={["Temporary Minion Skills have +2 to Limit of Minions summoned"]} mods={[
+ { t: "+61 to Spirit", k: "prefix", range: "(57–61)" },
+]} note="the roll to wait for" />
+</Step>
+<Step title="Get to four modifiers" icon="omen-of-dextral-exaltation">
+<Currency slug="regal" /> it, then use <Currency slug="omen-of-dextral-exaltation" /> with <Currency slug="omen-of-greater-exaltation" /> and a <Currency slug="greater-exalted-orb" /> so two suffixes go on at once.
+</Step>
+<Step title="Fracture the Spirit" icon="fracturing-orb">
+Use a <Currency slug="fracturing-orb" />. With four modifiers it is **1 in 4** to lock the Spirit.
+<Branch when="It locks something else">sell the base if the roll still has value, and start the next one.</Branch>
+</Step>
+<Step title="Add the two Soul prefixes" icon="perfect-exalted-orb">
+Use <Currency slug="omen-of-sinistral-exaltation" /> with <Currency slug="perfect-exalted-orb" /> to add prefixes. You want **percent increased Spirit** and the **armour and Energy Shield with Spirit** line.
+<Branch when="A bad modifier is the lowest level on the item">use <Currency slug="omen-of-whittling" /> with a <Currency slug="chaos" /> to replace only that one.</Branch>
+<Branch when="A bad prefix is not the lowest">remove a prefix with <Currency slug="omen-of-sinistral-annulment" /> and <Currency slug="annul" /> while the good ones are few, then exalt again.</Branch>
+<ItemCard rarity="rare" base="Corvus Mantle" ilvl={82} implicit={["Temporary Minion Skills have +2 to Limit of Minions summoned"]} mods={[
+ { t: "+61 to Spirit", k: "fractured", range: "(57–61)" },
+ { t: "11% increased Spirit", k: "prefix", range: "(1–15)" },
+ { t: "26% increased Armour and Energy Shield, +13 to Spirit", k: "prefix", range: "(6–52) / (1–24)" },
+ { t: "+28 to Intelligence", k: "suffix", range: "(28–30)" },
+ { t: "+42% to Fire Resistance", k: "suffix", range: "(41–45)" },
+]} note="all three Spirit prefixes" />
+</Step>
+<Step title="Desecrate for reservation efficiency" icon="omen-of-abyssal-echoes">
+Use a <Currency slug="preserved-rib" /> for the last suffix, switch on <Currency slug="omen-of-abyssal-echoes" /> and reveal. You want **increased Spirit Reservation Efficiency of Skills**.
+<Branch when="Neither reveal has it">remove the desecrated modifier with <Currency slug="omen-of-light" /> and <Currency slug="annul" />, then desecrate again.</Branch>
+</Step>
+<Step title="Finish the values" icon="divine">
+Use <Currency slug="divine" /> until the Spirit lines are high. <Currency slug="omen-of-the-blessed" /> with a Divine rerolls only the implicit, for +2 temporary minions.
+<Branch when="The chest already sells for your price">sell it. Corrupting or sanctifying it can lower the Spirit you paid for.</Branch>
+</Step>
+</CraftFlow>
+
+## Why it pays
+Three Spirit prefixes on one chest is rare. Armour and evasion chests with top Spirit and reservation efficiency alone ask anywhere from about 5 Divines to several hundred, depending on the rest.
+
+## References
+- Base, rune, fracture, prefixes, desecration and finished item: Video, [27:00](https://youtu.be/w15sQ8yRsRQ?t=1620) to [35:30](https://youtu.be/w15sQ8yRsRQ?t=2130), read from the captions and the screen.
+- Transmutation odds: a model of poe2db weights, not tested in game. Reservation odds are unknown.
+- Asking prices: instant listings on the official trade site, 29 December 2026.

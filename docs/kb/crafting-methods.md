@@ -4,7 +4,7 @@ description: The techniques behind the videos, what each needs, and where else t
 ---
 # Crafting methods
 
-Techniques, separated from the item each video showed them on. Use this to design crafts for items nobody has filmed. Costs are market helper prices on 2026-12-25 (Divine). Hit odds are our model from poe2db mod weights, not tested in game. A method is not a profit: check the sale price first (+2 melee gloves asked 3 to 5 Div on the day +2 Projectile gloves asked 60 to 65).
+Techniques, separated from the item each video showed them on. Use this to design crafts for items nobody has filmed. Costs are market helper prices on 2026-12-25 (Divine). Hit odds are our model from poe2db mod weights, not tested in game. A method is not a profit: check the sale price first (bare +2 melee gloves asked 3 to 5 Div on the day +2 Projectile gloves asked 60 to 65).
 
 ## Rules every method obeys
 - One desecrated mod per item (Omen of Putrefaction is the exception). One crafted (Essence or Alloy) mod per item.
@@ -81,6 +81,16 @@ Fracturing Orb (1 in 4 with four mods) or forge marks lock the costly roll, then
 - **Sceptre numbers (2026-12-27):** 38 tries, one Abyssal Echoes each except one: Spirit 25 (plain 12, with Mana 13). Our model from poe2db weights says 60% for Spirit, observed 66%; plain Spirit 45%+ model 36%, observed 32%. Good sign that reveals follow the normal weights.
 - **Preserved bone (model, untested):** Spirit 27%+ about as often, 45%+ only 13%, and saves about 6 Div a try.
 - **Elsewhere:** any weapon or quiver slot with one wanted family on the open side.
+
+## 11. Unlock a mod pool, then fracture and fill
+- **Does:** a Warping rune (Medved's Tending on body armour) adds Soul prefixes, so one chest can carry three Spirit lines: fractured flat Spirit, percent Spirit, armour or ES with Spirit.
+- **Source:** video w15sQ8yRsRQ (guide minion-spirit-body-armour).
+- **Elsewhere (untried, no sale prices):** the same pool has percent Life, percent Mana and hybrid Mana lines for ES or evasion chests; Katla's Gloom and Kolr's Hunt do the same job on gloves, Uhtred's Sidereus on boots.
+
+## 12. Essence of Horror for rune-effect items
+- **Does:** 60% increased effect of socketed Augment items, a suffix, gloves or boots (poe2db). Dextral Crystallisation protects the prefixes.
+- **Asks 29 Dec:** 383 listings of 35% boots with it, middle about 150. Strength armour boots: 80 to 175.
+- **Elsewhere (not priced):** evasion or ES boots with Life and attributes; gloves with strong attribute or resistance runes.
 
 ## Candidates from applying these (2026-12-25, no sale prices yet)
 | Craft | Method | Estimated cost per hit | Video for this target |
