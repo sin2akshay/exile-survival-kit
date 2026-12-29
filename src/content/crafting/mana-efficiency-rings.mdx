@@ -78,7 +78,8 @@ Add any suffix with an <Currency slug="exalted" />. Turn on <Currency slug="omen
 <Step title="Slam cast speed" icon="skittering-catalyst">
 Raise the quality with <Currency slug="skittering-catalyst" /> (a Breach Ring goes to 40%). Turn on <Currency slug="omen-of-catalysing-exaltation" /> and use a <Currency slug="perfect-exalted-orb" price fallbackDivine={2.6} />. A <Currency slug="greater-exalted-orb" /> is the cheap option.
 <Branch when="All resistances or rarity lands">keep it and go on. Never annul a suffix you want on the finished ring.</Branch>
-<Branch when="A useless suffix lands"><Currency slug="annul" /> it. If Mana is removed, go back to the Chaos step.</Branch>
+<Branch when="A useless suffix lands"><Currency slug="annul" /> it. If Mana is removed before you have cast speed, go back to the Chaos step.</Branch>
+<Branch when="Cast speed is on but maximum Mana is gone">keep the suffix and skip Chaos. If % maximum Mana is also missing, turn on <Currency slug="omen-of-sinistral-crystallisation" /> and use the essence, with a junk prefix on the ring for it to replace. Leave a prefix open, raise <Currency slug="neural-catalyst" /> quality, turn on <Currency slug="omen-of-catalysing-exaltation" /> and use a <Currency slug="perfect-exalted-orb" />. It can land maximum Mana or Mana Regeneration: about 1 in 4 for one of them, 1 in 7 for top three maximum Mana. For a first Mana roll on an empty ring, Chaos is much cheaper.</Branch>
 <ItemCard rarity="rare" base="Breach Ring" ilvl={79} quality={40} mods={[
  { t: "26% increased Mana Cost Efficiency of Spells", k: "fractured", range: "(23–26)" },
  { t: "+170 to maximum Mana", k: "prefix", range: "(165–179)" },

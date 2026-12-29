@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.70.2 (2026-12-29)
+- Mana ring guide: added the Neural catalysing slam for a ring that has cast speed but lost maximum Mana, with estimated odds.
+
 ## 0.70.1 (2026-12-29)
 - Mana ring guide, checked against the video on screen: added the Omen of Abyssal Echoes on the desecration, a finish on Neural Catalyst quality, and asking prices for the best rolls.
 
