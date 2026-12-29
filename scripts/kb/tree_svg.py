@@ -21,9 +21,12 @@ SHORT = {
 }
 def effect(n):
     st = cl(n["stats"][0]) if n["stats"] else ""
-    if n.get("choices"):
+    if n.get("choices") and "cannot be" in n["choices"][0]:
         opts = [re.sub(r"Birthed Items cannot be (\w+) Amulets", r"\1", c) for c in n["choices"]]
         return "Choose one amulet type that cannot be Birthed: " + ", ".join(opts)
+    if n.get("choices"):
+        mine = [c for c in n["choices"] if "Mnemonic" in c]
+        if mine: return cl(re.sub(r"<[^>]+>", "", mine[0]))
     return SHORT[n["name"]](st) if n["name"] in SHORT else st
 ids = P[key]; lit = set(ids)
 xs = [T[i]["x"] for i in ids]; ys = [T[i]["y"] for i in ids]

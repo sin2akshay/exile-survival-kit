@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.70.0 (2026-12-29)
+- New crafting guide: mana cost efficiency rings from Hiveblood, with profit figures from asking prices.
+- Breach guide: third method, Hiveblood rings for mana builds, with the Genesis Tree ring picks.
+
 ## 0.69.0 (2026-12-28)
 - Finish a bought great sword: profit figure redone from trade listings and current material prices, with a table of what finished swords ask. It now reads as a profit only on good rolls.
 

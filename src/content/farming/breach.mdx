@@ -18,7 +18,9 @@ drops:
 methods:
   - { id: hiveblood-speed-farm, title: "Hiveblood speed farm", blurb: "Any 6-mod city map, 3 or 4 Breach tablets, Jado. Farms Hiveblood for the Genesis Tree.", investment: low, speed: slow, risk: low, profit: "About 6,000 Hiveblood per map", drops: [breachlord-sac, flesh-catalyst] }
   - { id: womb-gift-printing, title: "Genesis Tree womb gift printing", blurb: "Spend Hiveblood on gifts to print belts, rings and amulets.", investment: medium, speed: slow, risk: medium, profit: "8,000 to 10,000 Hiveblood per city map", drops: [essence-of-the-breach, flesh-catalyst] }
+  - { id: mana-ring-printing, title: "Hiveblood rings for mana builds", blurb: "Farm Hiveblood with four tablets, print Signet Wombgifts, keep the mana cost efficiency rings.", investment: low, speed: medium, risk: low, profit: "About 1,500 to 2,000 Hiveblood per Hiveblood encounter", drops: [signet-wombgift] }
 sources:
+  - { title: "Video: Hiveblood mapping and mana cost efficiency rings (YouTube)", url: "https://youtu.be/EwC4gIzq0-E", note: "29 Dec 2026" }
   - { title: "Community strategy sheet: PoE2 1.0 league strategies (published Google Sheet, Dec 2026)", url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml#gid=490903713", note: "the PoE2 1.0 tab" }
   - { title: "Video: Genesis Tree gift printing (YouTube, 17 Dec 2026)", url: "https://youtu.be/vey9jK_x7FQ", note: "Hive blood farming and gift printing; includes data from the previous league" }
   - { title: "Video: Hive blood and minion rings (YouTube, 19 Dec 2026)", url: "https://youtu.be/wRlVmm532y0", note: "gift item levels and blood costs" }
@@ -28,6 +30,7 @@ sources:
   - { title: "Musabots: PoE2 currency farming at 1.0 launch", url: "https://musabots.com/blog/poe2-currency-farming", note: "currency-seller blog; income claims are player reports" }
 ---
 import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
 import Method from "../../components/Method.astro";
 import MethodPicker from "../../components/MethodPicker.astro";
 import MasterGrid from "../../components/MasterGrid.astro";
@@ -93,7 +96,23 @@ Absent amulets are about 10x rarer than last league, roughly 500,000 to 800,000 
 
 </Method>
 
+<Method id="mana-ring-printing" title="Hiveblood rings for mana builds" investment="low" speed="medium" risk="low">
+
+- **Maps:** city maps with the city tablet bonus (one extra tablet, 25% less tablet effect).
+- **Tablets:** four Breach tablets with % Hiveblood. Their other modifiers do not matter.
+- **Run:** clear fast and do every Breach hand. On travel maps, skip most of them.
+- **Gifts:** buy level 79 <Currency slug="signet-wombgift" />s in bulk (about 1 Chaos each). Each takes about 1,000 Hiveblood to open, and about 12 maps fills your Hiveblood.
+- **Genesis Tree, ring branch:** take the path to Mnemonic Rings, then the caster path to two guaranteed caster modifiers, taking lucky rolls and minimum level 35 on the way. Opening gifts earns the points.
+
+<TreeDiagram src="/img/trees/genesis-mana-rings.svg" alt="Genesis Tree ring branch with the picked nodes numbered"></TreeDiagram>
+
+- **Open:** at the tree, use the stash button, move the gifts in, and Ctrl-click the consume button on each.
+- **Then:** sort, sell or craft the rings with [the mana cost efficiency ring guide](../../crafting/mana-efficiency-rings/).
+
+</Method>
+
 ## References
+- Hiveblood rings for mana builds: [Video](https://youtu.be/EwC4gIzq0-E?t=48): [2:24](https://youtu.be/EwC4gIzq0-E?t=144), [4:31](https://youtu.be/EwC4gIzq0-E?t=271), [8:30](https://youtu.be/EwC4gIzq0-E?t=510).
 - Community strategy sheet, PoE2 1.0 tab, row "Breach hiveblood 0 setup speed farming": [published sheet](https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml#gid=490903713). The Atlas branch screenshots show unnamed nodes, so only the branch names are listed. The Jado grid positions are read from a screenshot.
 - Video: [Genesis Tree gift printing](https://youtu.be/vey9jK_x7FQ): [3:41](https://youtu.be/vey9jK_x7FQ?t=221), [2:41](https://youtu.be/vey9jK_x7FQ?t=161), [8:56](https://youtu.be/vey9jK_x7FQ?t=536), [10:36](https://youtu.be/vey9jK_x7FQ?t=636), [15:45](https://youtu.be/vey9jK_x7FQ?t=945), [13:02](https://youtu.be/vey9jK_x7FQ?t=782).
 - Video: [Hive blood and minion rings](https://youtu.be/wRlVmm532y0): [1:08](https://youtu.be/wRlVmm532y0?t=68), [2:15](https://youtu.be/wRlVmm532y0?t=135).

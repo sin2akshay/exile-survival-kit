@@ -1,0 +1,118 @@
+---
+title: "Mana cost efficiency rings from Hiveblood"
+summary: "Print rings on the Genesis Tree, keep the ones with high spell mana cost efficiency, then sell them or fracture and finish them."
+group: item
+slot: jewellery
+budget: budget
+difficulty: intermediate
+itemTypes: [Ring]
+icon: signet-wombgift
+validFor: "1.0"
+checked: 2026-12-29
+confidence: draft
+profit:
+  fixed: 4
+  inputs:
+    - { slug: fracturing-orb, qty: 4, fallback: 4.33 }
+    - { slug: perfect-exalted-orb, qty: 8, fallback: 2.6 }
+    - { slug: annul, qty: 8, fallback: 0.42 }
+    - { slug: chaos, qty: 40, fallback: 0.056 }
+    - { slug: omen-of-catalysing-exaltation, qty: 8, fallback: 0.11 }
+    - { slug: skittering-catalyst, qty: 8, fallback: 0.053 }
+    - { slug: neural-catalyst, qty: 8, fallback: 0.036 }
+    - { slug: perfect-essence-of-the-mind, qty: 2, fallback: 0.035 }
+    - { slug: omen-of-dextral-crystallisation, qty: 2, fallback: 0.39 }
+    - { slug: preserved-collarbone, qty: 1, fallback: 0.11 }
+  sell: [50, 110]
+  per: "finished ring"
+  note: "The orb counts are an estimate, not a measured average: four fracture tries (1 in 4 each) and eight suffix slams. Bad luck can double them. 4 Divines is set aside for ring bases. Sale figures are asking prices for rings with 19% or more efficiency, mana and cast speed, not completed sales."
+  seen: 2026-12-29
+sources:
+  - { title: "Video: Hiveblood mapping and mana cost efficiency rings (YouTube)", url: "https://youtu.be/EwC4gIzq0-E", note: "29 Dec 2026" }
+  - { title: "poe2db: Rings modifiers", url: "https://poe2db.tw/us/Rings" }
+  - { title: "poe2db: The Genesis Tree", url: "https://poe2db.tw/the-genesis-tree/" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+import ItemCard from "../../components/ItemCard.astro";
+
+**Target:** spell mana cost efficiency, maximum Mana and % maximum Mana as prefixes; cast speed, Mana Regeneration and a resistance or rarity as suffixes.
+
+**Base:** a Breach Ring or Mnemonic Ring printed on the Genesis Tree. Farm the Hiveblood and print them with [the Breach mana ring method](../../farming/breach/#mana-ring-printing).
+
+## Sort the drops
+- Keep any ring with **+1 to Level of all Spell Skills**. It is very rare.
+- Keep Breach and Mnemonic Rings with high mana cost efficiency (the top tier is 23 to 26%), or with high maximum Mana or spell damage.
+- On other bases, mana cost efficiency is worth much less.
+
+<Callout>A good unfinished ring can be sold as it is. On 29 December, rings with 23% or more efficiency had a middle asking price of about 30 Divines, but a quarter were listed at 5 Divines or less. Price yours before spending on it.</Callout>
+
+## Craft
+<CraftFlow>
+<Step title="Fracture the efficiency" icon="fracturing-orb">
+Start with a four modifier ring that has high efficiency. A <Currency slug="fracturing-orb" price fallbackDivine={4.33} /> has 1 chance in 4 to lock it.
+<Branch when="Another modifier fractures">sell the ring and try the next one.</Branch>
+<ItemCard rarity="rare" base="Breach Ring" ilvl={79} mods={[
+ { t: "26% increased Mana Cost Efficiency of Spells", k: "fractured", range: "(23–26)" },
+]} note="locked for the rest of the craft" />
+</Step>
+<Step title="Chaos for maximum Mana" icon="chaos">
+Use <Currency slug="annul" /> until the fractured line and one other are left, then <Currency slug="chaos" /> until that other line is high maximum Mana.
+<ItemCard rarity="rare" base="Breach Ring" ilvl={79} mods={[
+ { t: "26% increased Mana Cost Efficiency of Spells", k: "fractured", range: "(23–26)" },
+ { t: "+170 to maximum Mana", k: "prefix", range: "(165–179)" },
+]} />
+</Step>
+<Step title="Essence for % maximum Mana" icon="perfect-essence-of-the-mind">
+Add any suffix with an <Currency slug="exalted" />. Turn on <Currency slug="omen-of-dextral-crystallisation" /> and use a <Currency slug="perfect-essence-of-the-mind" />. It removes that suffix and adds % maximum Mana, so all three prefixes are done.
+<ItemCard rarity="rare" base="Breach Ring" ilvl={79} mods={[
+ { t: "26% increased Mana Cost Efficiency of Spells", k: "fractured", range: "(23–26)" },
+ { t: "+170 to maximum Mana", k: "prefix", range: "(165–179)" },
+ { t: "5% increased maximum Mana", k: "prefix", range: "(4–6)" },
+]} note="prefixes full" />
+</Step>
+<Step title="Slam cast speed" icon="skittering-catalyst">
+Raise the quality with <Currency slug="skittering-catalyst" /> (a Breach Ring goes to 40%). Turn on <Currency slug="omen-of-catalysing-exaltation" /> and use a <Currency slug="perfect-exalted-orb" price fallbackDivine={2.6} />. A <Currency slug="greater-exalted-orb" /> is the cheap option.
+<Branch when="All resistances or rarity lands">keep it and go on. Never annul a suffix you want on the finished ring.</Branch>
+<Branch when="A useless suffix lands"><Currency slug="annul" /> it. If Mana is removed, go back to the Chaos step.</Branch>
+<ItemCard rarity="rare" base="Breach Ring" ilvl={79} quality={40} mods={[
+ { t: "26% increased Mana Cost Efficiency of Spells", k: "fractured", range: "(23–26)" },
+ { t: "+170 to maximum Mana", k: "prefix", range: "(165–179)" },
+ { t: "5% increased maximum Mana", k: "prefix", range: "(4–6)" },
+ { t: "18% increased Cast Speed", k: "suffix", range: "(17–18)" },
+]} />
+</Step>
+<Step title="Slam Mana Regeneration" icon="neural-catalyst">
+Do the same with <Currency slug="neural-catalyst" />.
+<Branch when="You want resistances instead">use <Currency slug="xophs-catalyst" /> or <Currency slug="eshs-catalyst" />. Avoid the cold catalyst with a perfect orb: it pushes a high cold resistance roll ahead of all resistances.</Branch>
+<ItemCard rarity="rare" base="Breach Ring" ilvl={79} quality={40} mods={[
+ { t: "26% increased Mana Cost Efficiency of Spells", k: "fractured", range: "(23–26)" },
+ { t: "+170 to maximum Mana", k: "prefix", range: "(165–179)" },
+ { t: "5% increased maximum Mana", k: "prefix", range: "(4–6)" },
+ { t: "18% increased Cast Speed", k: "suffix", range: "(17–18)" },
+ { t: "55% increased Mana Regeneration Rate", k: "suffix", range: "(50–59)" },
+]} note="one suffix open" />
+</Step>
+<Step title="Desecrate the last suffix" icon="preserved-collarbone">
+Use a <Currency slug="preserved-collarbone" /> and reveal at the Well of Souls. Take all resistances or rarity first, then Intelligence or any resistance.
+<ItemCard rarity="rare" base="Breach Ring" ilvl={79} quality={40} mods={[
+ { t: "26% increased Mana Cost Efficiency of Spells", k: "fractured", range: "(23–26)" },
+ { t: "+170 to maximum Mana", k: "prefix", range: "(165–179)" },
+ { t: "5% increased maximum Mana", k: "prefix", range: "(4–6)" },
+ { t: "18% increased Cast Speed", k: "suffix", range: "(17–18)" },
+ { t: "55% increased Mana Regeneration Rate", k: "suffix", range: "(50–59)" },
+ { t: "+15% to all Elemental Resistances", k: "desecrated", range: "(15–16)" },
+]} note="finished" />
+</Step>
+</CraftFlow>
+
+## Before you start
+- Cast speed is slammed first because it is harder to hit than Mana Regeneration.
+- On 29 December, finished rings with efficiency, mana and cast speed were mostly asked at 50 to 110 Divines.
+
+## References
+- Sorting, fracture, Chaos, essence, catalyst and desecration steps: [Video: mana cost efficiency rings](https://youtu.be/EwC4gIzq0-E?t=586), [13:30](https://youtu.be/EwC4gIzq0-E?t=810), [17:24](https://youtu.be/EwC4gIzq0-E?t=1044), [28:58](https://youtu.be/EwC4gIzq0-E?t=1738).
+- Asking prices: trade listings sampled on 29 December 2026.
