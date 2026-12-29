@@ -1,0 +1,71 @@
+---
+title: "Percent Strength jewels"
+summary: "Desecrate % Strength onto a cheap jewel, then raise it with Potent Liquid Ferocity and sell it to Strength builds."
+group: item
+slot: jewellery
+budget: budget
+difficulty: intermediate
+itemTypes: [Jewel]
+icon: potent-liquid-ferocity
+validFor: "1.0"
+checked: 2026-12-29
+confidence: draft
+profit:
+  fixed: 1
+  inputs:
+    - { slug: preserved-cranium, qty: 6, fallback: 0.32 }
+    - { slug: potent-liquid-ferocity, qty: 2, fallback: 3.69 }
+    - { slug: divine, qty: 4, fallback: 1 }
+  sell: [55, 130]
+  per: "finished jewel"
+  untested: true
+  note: "Counts are estimates. The 1 in 3 for Strength is unchecked, and only nine jewels with Strength and increased suffix effect turned up in a sample of about 2,900 listed jewels, so demand is unknown. 1 Divine is set aside for base jewels. Sale figures are asking prices for 2% and 3% results, not completed sales."
+  seen: 2026-12-29
+sources:
+  - { title: "Mobalytics: Squire aurabot build, jewel steps", url: "https://mobalytics.gg/poe-2/builds/allie-s-squire-aurabot-guide" }
+  - { title: "poe2db: Sapphire modifiers", url: "https://poe2db.tw/us/Sapphire" }
+  - { title: "poe2db: Liquid Emotions", url: "https://poe2db.tw/us/Liquid_Emotions" }
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+import ItemCard from "../../components/ItemCard.astro";
+
+**Target:** % increased Strength with a large increase to suffix effect, on a jewel.
+
+**Base:** a rare Ruby, Emerald or Sapphire with two prefixes, one suffix and an open suffix. Minion attack and cast speed is a cheap suffix to start from.
+
+<Callout>Make one or two first. Few finished jewels were listed, so we don't know how fast they sell.</Callout>
+
+## Craft
+<CraftFlow>
+<Step title="Desecrate for Strength" icon="preserved-cranium">
+Use a <Currency slug="preserved-cranium" price fallbackDivine={0.32} /> and reveal at the Well of Souls. With both prefixes full, the new modifier has to be a suffix. You want % increased Strength, reported as about 1 in 3 (not checked). Buy several bases and reveal them all.
+<Branch when="Strength isn't offered">leave that jewel and use the next one.</Branch>
+<ItemCard rarity="rare" base="Sapphire" ilvl={80} mods={[
+ { t: "17% increased Presence Area of Effect", k: "prefix" },
+ { t: "Minions have 4% increased Attack and Cast Speed", k: "suffix" },
+ { t: "2% increased Strength", k: "desecrated", range: "(1–2)" },
+]} note="second prefix not shown" />
+</Step>
+<Step title="Add suffix effect" icon="potent-liquid-ferocity">
+Use a <Currency slug="potent-liquid-ferocity" price fallbackDivine={3.69} />. It removes a random modifier and adds a crafted one. If a prefix goes, you get **40 to 60% increased effect of suffixes**: that is the hit, about 1 in 2.
+<Branch when="A suffix goes">you get increased effect of prefixes instead. Treat the jewel as failed and check what it sells for.</Branch>
+</Step>
+<Step title="Divine the rolls" icon="divine">
+Use <Currency slug="divine" /> until Strength is 2% and the suffix effect is 50% or more, which shows as 3% Strength. From the ranges that is about 1 in 4. Stop earlier if the jewel is already worth more than another try.
+</Step>
+</CraftFlow>
+
+## What they list for
+Asking prices on 29 December for jewels with Strength and increased suffix effect:
+
+| Shown Strength | Asked |
+|---|---|
+| 1% | 30 Divines |
+| 2% | 55 Divines |
+| 3% | 90 to 133 Divines |
+
+Price yours against these before using more <Currency slug="divine" />.

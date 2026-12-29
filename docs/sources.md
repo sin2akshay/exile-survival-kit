@@ -59,3 +59,6 @@ https://www.poebuilds.cc/poe2/crafting links 69 YouTube crafting guides for 1.0,
 
 ## Minion body armour, Strength boots, melee gloves (2026-12-29)
 - XTheFarmerX, Zero To Mirror ep 6, https://youtu.be/w15sQ8yRsRQ (.srt from the project owner; item tooltips read from the screen). Guides: minion-spirit-body-armour, strength-armour-boots, melee-attack-gloves. Its mana ring section is handled with the mana ring guide.
+
+## Percent Strength jewels (2026-12-29)
+- Mobalytics Squire aurabot build, Endgame Part 2, https://mobalytics.gg/poe-2/builds/allie-s-squire-aurabot-guide: method and the 1 in 3 reveal figure (unchecked). Modifier facts from poe2db (Sapphire, Liquid Emotions); asking prices from a listing sample the same day. Guide: strength-jewels.

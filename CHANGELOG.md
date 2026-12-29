@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.75.0 (2026-12-29)
+- New crafting guide: % Strength jewels, with a profit figure. New Jewel tile on the crafting page.
+
 ## 0.74.0 (2026-12-29)
 - New crafting guide: Strength and Life Sinew Belt with Purity, with a corruption route, a Chaos Resistance route and a profit figure.
 
