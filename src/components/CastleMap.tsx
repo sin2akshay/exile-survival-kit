@@ -86,9 +86,11 @@ function CastleView({ base, art, guide }: Props) {
   const [layoutFile, setScene] = useState<{ pos: Map<number, number[]>; style: Map<number, string> } | null>(null);
   const [cuts, setCuts] = useState<Cuts | null>(null);
   const [win, setWin] = useState<24 | 168>(24);
-  const [key, setKey] = useState(false);   // the legend inside the map: open on a first desktop visit, then as the visitor left it
-  useEffect(() => { const s = localStorage.getItem("cm-key"); setKey(s ? s === "1" : window.innerWidth >= 700); }, []);
-  const flipKey = () => { localStorage.setItem("cm-key", key ? "0" : "1"); setKey(!key); };
+  // The legend inside the map. In the 3D view: open on a first desktop visit, then as the visitor left it.
+  // On the Game map it starts closed every time, so it covers no castles on the whole-map opening.
+  const [sceneKey, setSceneKey] = useState(false);
+  const [mapKey, setMapKey] = useState(false);
+  useEffect(() => { const s = localStorage.getItem("cm-key"); setSceneKey(s ? s === "1" : window.innerWidth >= 700); }, []);
   const [view, setView] = useState({ k: 1, x: 0, y: 0 });
   const [pxu, setPxu] = useState(7);
   const [narrow, setNarrow] = useState(false);
@@ -131,6 +133,8 @@ function CastleView({ base, art, guide }: Props) {
   useEffect(() => { fetch(`${art}/scene/cut/cuts.json`).then((r) => { if (!r.ok) throw 0; return r.json(); }).then(setCuts).catch(() => {}); }, []);
   const pick = (f: Faction | null) => { setMe(f); try { f ? localStorage.setItem("ck-castle-faction", f) : localStorage.removeItem("ck-castle-faction"); } catch {} };
 
+  const key = mode === "map" ? mapKey : sceneKey;
+  const flipKey = () => { if (mode === "map") setMapKey(!key); else { localStorage.setItem("cm-key", key ? "0" : "1"); setSceneKey(!key); } };
   const cs = now?.data ?? [];
   countCastles(cs);
   const g = useMemo(() => graph(cs), [now]);
@@ -232,7 +236,7 @@ function CastleView({ base, art, guide }: Props) {
   const showAll = () => { const k = vbw.current / W; setView({ k, x: (W - W * k) / 2, y: (H - H * k) / 2 }); };
   // The Game map always opens on the whole map; going back to the 3D view returns to its own opening zoom.
   useEffect(() => {
-    if (mode === "map") showAll();
+    if (mode === "map") { setMapKey(false); showAll(); }
     else if (opened.current) homeView();
   }, [mode, narrow]);
   useEffect(() => {

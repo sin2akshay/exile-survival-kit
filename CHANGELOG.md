@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.78.4 (2026-12-29)
+- Castles: the legend starts closed on the Game map so the whole map is visible.
+
 ## 0.78.3 (2026-12-29)
 - Castles: the Game map now always opens fully zoomed out. The 3D view still opens on the busiest front.
 
