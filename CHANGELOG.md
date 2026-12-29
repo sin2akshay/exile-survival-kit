@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.78.1 (2026-12-29)
+- Home board: the live value and its orb now sit on one level line, with the tier badge centred under them.
+- Currency icons across the site sit level with the text beside them instead of slightly above it.
+
 ## 0.78.0 (2026-12-29)
 - New Bosses page: every boss you pay to enter, with key cost, drop value at live prices, profit per kill, how runs of 1 to 100 kills usually end and how often they lose. Chances can be edited.
 

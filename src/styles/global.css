@@ -256,9 +256,9 @@ dialog#spal::backdrop{background:#000a;backdrop-filter:blur(3px)}
 .sp-in input::-webkit-search-cancel-button{display:none}
 .asof{color:var(--mute);font-size:.85rem;margin:.2rem 0 .4rem}.asof.stale{color:#e8b25a}
 .filters .sortlbl{margin-left:.8rem}
-.valcell{white-space:nowrap}.valcell .val{display:block;font:700 1.25rem "Barlow Condensed";color:var(--amber);margin-bottom:.3rem}
+.valcell{white-space:nowrap;text-align:center}th.valhead{white-space:nowrap;text-align:center}.valcell .val{display:flex;align-items:center;justify-content:center;gap:.3rem;font:700 1.25rem "Barlow Condensed";color:var(--amber);margin-bottom:.3rem}
 .cardval{color:var(--mute);font-size:.85rem}.cardval b{font:700 1.15rem "Barlow Condensed";color:var(--amber);margin-right:.2rem}
-@media(max-width:700px){tr.row td.valcell{text-align:right}.valcell .val{margin-bottom:.35rem}}
+@media(max-width:700px){tr.row td.valcell{text-align:right}.valcell .val{margin-bottom:.35rem;justify-content:flex-end}}
 .profit{margin:1rem 0}.profit-scroll{overflow-x:auto}.profit table{width:100%;border-collapse:collapse;min-width:34rem}
 .profit td small{display:block;color:var(--mute);font-size:.8rem;margin-top:.2rem;max-width:30rem}.profit td+td{white-space:nowrap}
 .verdict{display:inline-block;border:1px solid currentColor;border-radius:99px;padding:.1rem .6rem;font:600 .85rem "Barlow Condensed"}
@@ -273,7 +273,7 @@ dialog#spal::backdrop{background:#000a;backdrop-filter:blur(3px)}
 .profit details{margin-top:.7rem}.profit summary{cursor:pointer;color:var(--gold);padding:.4rem 0}
 .profit.compact td{padding-top:.35rem;padding-bottom:.35rem}.profit.compact td small{display:none}
 @media(max-width:700px){.ptop{grid-template-columns:1fr}}
-.orb{display:inline-block;white-space:nowrap;line-height:0;vertical-align:-.22em}.orb img{display:inline-block;width:1.4em;height:1.4em;object-fit:contain;position:static;margin:0;padding:0;filter:none}
+.orb{display:inline-block;white-space:nowrap;line-height:0;vertical-align:-.34em}.orb img{display:inline-block;width:1.4em;height:1.4em;object-fit:contain;position:static;margin:0;padding:0;filter:none}
 .orb .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .feat .orb img,.tile .orb img{width:1.4em;height:1.4em}
 .sp-res a span.orb{display:inline-block;line-height:0;margin:0}.sp-res a span.orb .sr{display:block;margin:0}

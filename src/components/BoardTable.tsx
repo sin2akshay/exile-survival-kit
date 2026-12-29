@@ -36,7 +36,7 @@ export default function BoardTable({ rows }: { rows: Row[] }) {
       <p class={`asof ${note.stale ? "stale" : ""}`} aria-live="polite">{note.text} Live value is the average price of a strategy's three priciest regular drops, not profit per hour.</p>
       <div class="legend"><span><i></i>Chase item, rare</span><span><i class="m"></i>Reported, not confirmed for 1.0</span></div>
       <table>
-        <thead><tr><th>Strategy</th><th>Live value, tier</th><th>What it can drop</th><th class="hide">Cost, speed and risk</th><th class="hide">Needs</th></tr></thead>
+        <thead><tr><th>Strategy</th><th class="valhead">Live value, tier</th><th>What it can drop</th><th class="hide">Cost, speed and risk</th><th class="hide">Needs</th></tr></thead>
         <tbody>
           {shown.map(({ r, v }) => (
             <tr class="row" key={r.href}>
