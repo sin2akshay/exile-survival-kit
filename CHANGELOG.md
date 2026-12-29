@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.70.1 (2026-12-29)
+- Mana ring guide, checked against the video on screen: added the Omen of Abyssal Echoes on the desecration, a finish on Neural Catalyst quality, and asking prices for the best rolls.
+
 ## 0.70.0 (2026-12-29)
 - New crafting guide: mana cost efficiency rings from Hiveblood, with profit figures from asking prices.
 - Breach guide: third method, Hiveblood rings for mana builds, with the Genesis Tree ring picks.
