@@ -44,13 +44,15 @@ import ItemCard from "../../components/ItemCard.astro";
 
 <CraftFlow>
 <Step title="Desecrate for Strength" icon="preserved-cranium">
-Use a <Currency slug="preserved-cranium" price fallbackDivine={0.32} /> and reveal at the Well of Souls. With both prefixes full, the new modifier has to be a suffix. You want % increased Strength, reported as about 1 in 3 (not checked). Buy several bases and reveal them all.
+Use a <Currency slug="preserved-cranium" price fallbackDivine={0.32} /> and reveal at the Well of Souls. With both prefixes full, the new modifier has to be a suffix, so no omen is needed. You want % increased Strength, reported as about 1 in 3 (not checked). Buy several bases and reveal them all.
+<Branch when="A prefix is open">turn on <Currency slug="omen-of-dextral-necromancy" /> first, so the bone only adds a suffix. Potent Liquid Ferocity in step 2 then has only one prefix to hit, so expect worse than 1 in 2 (not tested).</Branch>
 <Branch when="Strength isn't offered">leave that jewel and use the next one.</Branch>
 <ItemCard rarity="rare" base="Sapphire" ilvl={80} mods={[
  { t: "17% increased Presence Area of Effect", k: "prefix" },
+ { t: "Minions deal 10% increased Damage", k: "prefix" },
  { t: "Minions have 4% increased Attack and Cast Speed", k: "suffix" },
  { t: "2% increased Strength", k: "desecrated", range: "(1–2)" },
-]} note="second prefix not shown" />
+]} note="both prefixes full" />
 </Step>
 <Step title="Add suffix effect" icon="potent-liquid-ferocity">
 Use a <Currency slug="potent-liquid-ferocity" price fallbackDivine={3.69} />. It removes a random modifier and adds a crafted one. If a prefix goes, you get **40 to 60% increased effect of suffixes**: that is the hit, about 1 in 2.

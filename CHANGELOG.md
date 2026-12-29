@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.76.1 (2026-12-29)
+- Jewel guide: the example card shows both prefixes; added when to use Omen of Dextral Necromancy.
+
 ## 0.76.0 (2026-12-29)
 - Finished-item price-check links on the jewel, mana ring, Strength boots, melee gloves, minion body armour and Sinew Belt guides.
 - Jewel guide: price table corrected (other modifiers set the price, not the Strength number), sale range now 10 to 90 Divines, cheaper starting route noted.
