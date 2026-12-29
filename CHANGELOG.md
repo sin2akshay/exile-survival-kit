@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.78.3 (2026-12-29)
+- Castles: the Game map now always opens fully zoomed out. The 3D view still opens on the busiest front.
+
 ## 0.78.2 (2026-12-29)
 - Home board: tier badge, live value and orb now sit side by side on one line, so the rows read straight across.
 

@@ -230,6 +230,11 @@ function CastleView({ base, art, guide }: Props) {
     setView((v) => clampView({ k: v.k, x: W / 2 - v.k * mx, y: H / 2 - v.k * my }));
   };
   const showAll = () => { const k = vbw.current / W; setView({ k, x: (W - W * k) / 2, y: (H - H * k) / 2 }); };
+  // The Game map always opens on the whole map; going back to the 3D view returns to its own opening zoom.
+  useEffect(() => {
+    if (mode === "map") showAll();
+    else if (opened.current) homeView();
+  }, [mode, narrow]);
   useEffect(() => {
     const el = svgRef.current; if (!el) return;
     const on = (e: WheelEvent) => { e.preventDefault(); hoverOff(); const [x, y] = toSvg(e); zoomAt(x, y, e.deltaY < 0 ? 1.18 : 1 / 1.18); };
