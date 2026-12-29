@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.71.0 (2026-12-29)
+- Castle farming guide: new Farming Sevira section with signet cost, drop chances and icons, the average return against selling the signets, the diamond identify gamble and fight notes.
+
 ## 0.70.0 (2026-12-29)
 - New crafting guide: mana cost efficiency rings from Hiveblood, with profit figures from asking prices.
 - Breach guide: third method, Hiveblood rings for mana builds, with the Genesis Tree ring picks.

@@ -16,6 +16,7 @@ Read this first when writing or fixing a guide, so facts don't have to be fetche
 | `castle-api.md` | GGG's castle endpoint: fields, limits, the snapshot job, and the poe2db art paths used on the Castles page | GGG API and poe2db, 2026-12-22 |
 | `factions.md` | Faction buildings, troops, max costs, switching factions, what is unconfirmed | poe2db, poe2wiki, PoExile, 2026-12-23 |
 | `patch-1.0.1.md` | What patch 1.0.1 changed that touches the guides, and what was checked and left alone | poe2db and vaal.tools patch notes, 2026-12-24 |
+| `sevira.md` | Sevira boss: entry cost, drop chances, whether she pays | poe2db, a drop log, a video, 2026-12-29 |
 | `creator-notes/` | Notes from creator video transcripts (farming, atlas, crafting, investing) with video and timestamp | Research thread, 2026-12-21. The 95 videos without transcripts are not covered |
 
 Not available from our environment: Maxroll, Reddit, YouTube pages, spreadsheets, and `www.pathofexile.com` (only the base-icon GitHub Action reaches it). poe2db is readable but some pages fail to load.
