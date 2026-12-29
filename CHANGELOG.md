@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.72.0 (2026-12-29)
+- Mana ring guide: new step order. Chaos for cast speed first, then a catalysing Mana slam whose miss the essence turns into % maximum Mana; no plain Annul once good lines are on. Profit inputs redone.
+
 ## 0.71.2 (2026-12-29)
 - Mana ring guide: cast speed is now slammed before the essence, so the first miss is removed safely; added the Annul risk on later misses.
 
