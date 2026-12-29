@@ -75,5 +75,9 @@ const unitIcons = { exalted: currencyIcon("exalted"), chaos: currencyIcon("chaos
   </nav>
   <main><div class="wrap" data-pagefind-body={search ? "" : undefined}><slot /></div></main>
   <footer class="site"><div class="wrap">Written for {ACTIVE_GAME.name} patch {ACTIVE_LEAGUE.patch} ({ACTIVE_LEAGUE.name}). Fan-made, not affiliated with Grinding Gear Games. Path of Exile is a trademark of Grinding Gear Games. Its art is used under their fan content policy, with some images from <a href="https://poe2db.tw"><u>poe2db</u></a>. Prices are from poe.ninja.</div></footer>
+  <script>
+    import { itemTips } from "../lib/item-tip";
+    itemTips();
+  </script>
 </body>
 </html>

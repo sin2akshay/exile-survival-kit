@@ -94,8 +94,6 @@
 @media(max-width:640px){.fx-cost td .mk{margin-right:.15rem}.fx-cost td .mk img{width:14px;height:14px}.fx-cost .num{font-size:1rem}.fx-cost td{white-space:nowrap}.fx-cost td:first-child{white-space:normal}}
 .fx-b .cost .mk img{width:14px;height:14px}
 /* game-style names; frames are in frames.css */
-/* A font by Jos Buivenga (exljbris) -> www.exljbris.com. Used unmodified under its free font licence; Alegreya SC covers any letter it lacks. */
-@font-face{font-family:"Fontin SmallCaps";src:url("/fonts/Fontin-SmallCaps.ttf") format("truetype");font-display:swap}
 .fx-u h4,.fx-b h4{font-family:"Fontin SmallCaps","Alegreya SC",Georgia,serif;font-weight:400;font-variant:normal;letter-spacing:.02em}
 .fx-u h4{font-size:1.12rem;white-space:nowrap;min-width:0;color:#e6dfd2;background:linear-gradient(90deg,#0b0606,#3d1412 50%,#0b0606);border-top:1px solid #4d3a34;border-bottom:1px solid #000;padding:.2rem .1rem}
 .fx-b h4{font-size:1rem}

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.77.0 (2026-12-29)
+- Hover over any currency icon or name (orbs, omens, essences, bones, catalysts, liquid emotions, runes, soul cores, uniques) to see its in-game tooltip. On a phone, tap it.
+
 ## 0.76.1 (2026-12-29)
 - Jewel guide: the example card shows both prefixes; added when to use Omen of Dextral Necromancy.
 

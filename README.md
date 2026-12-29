@@ -15,6 +15,9 @@ A crafting guide with published cost and sale figures declares `profit:` in its 
 ## Orb icons
 Write amounts as plain text ("40 Divines", "8 ex", "2 Chaos"). `src/middleware.ts` swaps the unit for the orb icon when pages are built (`src/lib/money.ts`). Text rendered by a Preact island must go through `<Money text={...} />`, since islands are skipped.
 
+## Item tooltips
+Hovering a currency icon, or the name beside it, shows the item's in-game tooltip (a tap on phones; a tap on a link still follows the link). One script covers every icon (`src/lib/item-tip.ts`), so a new page needs nothing. The text is in `src/data/item-tips.json`; after a patch or after adding icons run `python3 -I scripts/kb/build_tips.py` (poe2db item popups, plus the "Right click" line from RePoE).
+
 ## Reforge calculator
 `<ReforgeCalc client:load pool="basic" />` prices a 3-into-1 reforge from live data. Pools and their odds are in `src/data/reforge.ts`; the maths is `src/lib/reforge.ts`. `<DestabCalc client:visible />` shows the live break-even rate for Core Destabilisers.
 

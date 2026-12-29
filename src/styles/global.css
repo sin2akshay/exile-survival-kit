@@ -278,3 +278,20 @@ dialog#spal::backdrop{background:#000a;backdrop-filter:blur(3px)}
 .feat .orb img,.tile .orb img{width:1.4em;height:1.4em}
 .sp-res a span.orb{display:inline-block;line-height:0;margin:0}.sp-res a span.orb .sr{display:block;margin:0}
 .cur-list{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
+
+/* A font by Jos Buivenga (exljbris) -> www.exljbris.com. Used unmodified under its free font licence; Alegreya SC covers any letter it lacks. */
+@font-face{font-family:"Fontin SmallCaps";src:url("/fonts/Fontin-SmallCaps.ttf") format("truetype");font-display:swap}
+/* in-game style tooltip for currency icons (src/lib/item-tip.ts) */
+.itip{--rc:#aa9e81;position:fixed;inset:auto;margin:0;padding:0;z-index:998;overflow:hidden;width:max-content;max-width:min(360px,calc(100vw - 16px));background:#0a0a0c;border:1px solid #5a4a2c;box-shadow:0 0 0 1px #000,inset 0 0 0 2px #000,0 8px 28px #000c;font:500 .95rem/1.4 Barlow,sans-serif;color:#dbd8ce;text-align:center;pointer-events:none}
+.itip.r-unique{--rc:#d9772f}.itip.r-gem{--rc:#35b9ad}
+.itip-head{padding:.4rem 1.2rem;font:400 1.15rem "Fontin SmallCaps",Georgia,serif;letter-spacing:.03em;color:var(--rc);background:linear-gradient(#241d11,#100d08);border-bottom:1px solid #5a4a2c}
+.itip-base{font-size:.95rem}
+.itip-body{padding:.35rem .9rem .55rem}
+.itip-block{white-space:pre-line}
+.itip-block+.itip-block{margin-top:.35rem;padding-top:.35rem;border-top:1px solid;border-image:linear-gradient(90deg,transparent,#7d6638,transparent) 1}
+.itip-p{color:#8f897c}
+.itip-m,.itip-d{color:#8787fe}
+.itip-u{color:#8f897c;font-style:italic}
+.itip-f{color:#af5f1c;font-style:italic}
+.itip-k{text-decoration:underline;text-underline-offset:2px}
+@media(max-width:560px){.itip{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-width:none;max-height:70vh;overflow:auto;pointer-events:auto}}
