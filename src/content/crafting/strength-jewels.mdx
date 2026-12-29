@@ -16,10 +16,10 @@ profit:
     - { slug: preserved-cranium, qty: 6, fallback: 0.32 }
     - { slug: potent-liquid-ferocity, qty: 2, fallback: 3.69 }
     - { slug: divine, qty: 4, fallback: 1 }
-  sell: [55, 130]
+  sell: [10, 90]
   per: "finished jewel"
   untested: true
-  note: "Counts are estimates. The 1 in 3 for Strength is unchecked, and only nine jewels with Strength and increased suffix effect turned up in a sample of about 2,900 listed jewels, so demand is unknown. 1 Divine is set aside for base jewels. Sale figures are asking prices for 2% and 3% results, not completed sales."
+  note: "Counts are estimates and the 1 in 3 for Strength is unchecked. The high figure needs good minion modifiers left on the jewel; with junk ones expect the low figure. 1 Divine is set aside for base jewels. Sale figures are asking prices from 13 listings, not completed sales."
   seen: 2026-12-29
 sources:
   - { title: "Mobalytics: Squire aurabot build, jewel steps", url: "https://mobalytics.gg/poe-2/builds/allie-s-squire-aurabot-guide" }
@@ -35,11 +35,13 @@ import ItemCard from "../../components/ItemCard.astro";
 
 **Target:** % increased Strength with a large increase to suffix effect, on a jewel.
 
-**Base:** a rare Ruby, Emerald or Sapphire with two prefixes, one suffix and an open suffix. Minion attack and cast speed is a cheap suffix to start from ([trade search for these Sapphires](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WO0QqDMAxF_yXPMhybbPM39jhEujayQGdLGkGR_vsyZaAPe0vOzQl3hiRGhgT1DCEKhR5qSGgHNk-PkAuQKaKyu4nxRYxQLIYKj_mXmd4p7sgL8hqQU4xj9GRJDl-hPZW3Y3W5VuUZcpObzf36p93sm5ENk0y7eoq0WdZub0r2j2cD8xAF3U7tjE-Lm_MHFlFPKvoAAAA); pick one with two prefixes and an open suffix).
+**Base:** a rare Ruby, Emerald or Sapphire with two prefixes, one suffix and an open suffix. Minion attack and cast speed is a cheap suffix to start from ([trade search for these Sapphires](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WO0QqDMAxF_yXPMhybbPM39jhEujayQGdLGkGR_vsyZaAPe0vOzQl3hiRGhgT1DCEKhR5qSGgHNk-PkAuQKaKyu4nxRYxQLIYKj_mXmd4p7sgL8hqQU4xj9GRJDl-hPZW3Y3W5VuUZcpObzf36p93sm5ENk0y7eoq0WdZub0r2j2cD8xAF3U7tjE-Lm_MHFlFPKvoAAAA); pick one with two prefixes and an open suffix; minion damage as a prefix is worth keeping).
 
 <Callout>Make one or two first. Few finished jewels were listed, so we don't know how fast they sell.</Callout>
 
 ## Craft
+**Check prices:** [finished jewels with % Strength and suffix effect](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1WO0QqDMAxF_yXPMrDWlfkrQ6SzcXQUK21EpPTfF-cYXZ6SnNx7kyCSpjVCl8AvZP0MHUQc16AfDiFXH874noD2BZnq2UAFk3WE4QTW8Nogy4ImNJdDMqhGXmvZqBubfE8YTz8upGqFqFWrIPe5LxzPpKGYi3bkhKcP-9_DL9zQQT7qDcsP4vnRAAAA).
+
 <CraftFlow>
 <Step title="Desecrate for Strength" icon="preserved-cranium">
 Use a <Currency slug="preserved-cranium" price fallbackDivine={0.32} /> and reveal at the Well of Souls. With both prefixes full, the new modifier has to be a suffix. You want % increased Strength, reported as about 1 in 3 (not checked). Buy several bases and reveal them all.
@@ -60,12 +62,16 @@ Use <Currency slug="divine" /> until Strength is 2% and the suffix effect is 50%
 </CraftFlow>
 
 ## What they list for
-Asking prices on 29 December for jewels with Strength and increased suffix effect:
+13 listings with Strength and increased suffix effect, from a sample on 29 December. **The other modifiers set the price**, more than the Strength number.
 
-| Shown Strength | Asked |
-|---|---|
-| 1% | 30 Divines |
-| 2% | 55 Divines |
-| 3% | 90 to 133 Divines |
+| Other modifiers | Strength shown | Asked |
+|---|---|---|
+| Junk, and corrupted (2 jewels) | 1% and 3% | 10 Divines |
+| Herald damage and cooldown | 1% | 30 Divines |
+| Minion damage with minion critical damage or attack speed (3 jewels) | 3% | 50, 70 and 90 Divines |
+| Presence area and minion critical damage | 1% | 90 Divines |
+| A fractured minion modifier (3 jewels) | 3% | 105 to 138 Divines |
+| Best minion rolls (3 jewels) | 3% | 350 to 1088 Divines |
 
-Price yours against these before using more <Currency slug="divine" />.
+- **1% can become 3%** with <Currency slug="divine" />, unless the jewel is corrupted. Don't pay much extra for a high number.
+- **Cheaper start:** jewels with 2% Strength and no suffix effect were listed from 1 to 3 Divines. Buying one skips the bone.
