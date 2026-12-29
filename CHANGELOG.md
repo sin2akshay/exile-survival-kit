@@ -1,7 +1,12 @@
 # Changelog
 
-## 0.70.2 (2026-12-29)
+## 0.71.1 (2026-12-29)
+- Mana ring guide: one Greater Exalt with Omen of Sinistral Exaltation before the Chaos spam, and why the catalysing version does not pay on that roll.
 - Mana ring guide: added the Neural catalysing slam for a ring that has cast speed but lost maximum Mana, with estimated odds.
+- Mana ring guide: catalyst counts in the profit figure corrected to about 35 per 40% fill (it assumed one per slam).
+
+## 0.71.0 (2026-12-29)
+- Castle farming guide: new Farming Sevira section with signet cost, drop chances and icons, the average return against selling the signets, the diamond identify gamble and fight notes.
 
 ## 0.70.1 (2026-12-29)
 - Mana ring guide, checked against the video on screen: added the Omen of Abyssal Echoes on the desecration, a finish on Neural Catalyst quality, and asking prices for the best rolls.

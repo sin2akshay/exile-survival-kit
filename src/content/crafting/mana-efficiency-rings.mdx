@@ -18,15 +18,17 @@ profit:
     - { slug: annul, qty: 8, fallback: 0.42 }
     - { slug: chaos, qty: 40, fallback: 0.056 }
     - { slug: omen-of-catalysing-exaltation, qty: 8, fallback: 0.11 }
-    - { slug: skittering-catalyst, qty: 8, fallback: 0.053 }
-    - { slug: neural-catalyst, qty: 8, fallback: 0.036 }
+    - { slug: skittering-catalyst, qty: 140, fallback: 0.053 }
+    - { slug: neural-catalyst, qty: 175, fallback: 0.036 }
+    - { slug: greater-exalted-orb, qty: 1, fallback: 0.018 }
+    - { slug: omen-of-sinistral-exaltation, qty: 1, fallback: 0.081 }
     - { slug: perfect-essence-of-the-mind, qty: 2, fallback: 0.035 }
     - { slug: omen-of-dextral-crystallisation, qty: 2, fallback: 0.39 }
     - { slug: preserved-collarbone, qty: 1, fallback: 0.11 }
     - { slug: omen-of-abyssal-echoes, qty: 1, fallback: 2.42 }
   sell: [50, 110]
   per: "finished ring"
-  note: "The orb counts are an estimate, not a measured average: four fracture tries (1 in 4 each) and eight suffix slams. Bad luck can double them. 4 Divines is set aside for ring bases. Sale figures are asking prices for rings with 19% or more efficiency, mana and cast speed, not completed sales."
+  note: "The orb counts are an estimate, not a measured average: four fracture tries (1 in 4 each), eight suffix slams at about 35 catalysts each and one last Neural fill. Bad luck can double them. 4 Divines is set aside for ring bases. Sale figures are asking prices for rings with 19% or more efficiency, mana and cast speed, not completed sales."
   seen: 2026-12-29
 sources:
   - { title: "Video: Hiveblood mapping and mana cost efficiency rings (YouTube)", url: "https://youtu.be/EwC4gIzq0-E", note: "29 Dec 2026" }
@@ -61,7 +63,8 @@ Start with a four modifier ring that has high efficiency. A <Currency slug="frac
 ]} note="locked for the rest of the craft" />
 </Step>
 <Step title="Chaos for maximum Mana" icon="chaos">
-Use <Currency slug="annul" /> until the fractured line and one other are left, then <Currency slug="chaos" /> until that other line is high maximum Mana.
+Use <Currency slug="annul" /> until only the fractured line is left. Turn on <Currency slug="omen-of-sinistral-exaltation" /> and use one <Currency slug="greater-exalted-orb" />: about 1 in 11 to land top three maximum Mana for about 0.1 Divines. If it misses, use <Currency slug="chaos" /> until that other line is high maximum Mana.
+<Branch when="Tempted to add Neural quality and Omen of Catalysing Exaltation">skip it at these prices. It lifts the chance to about 1 in 5, but filling 40% takes about 35 catalysts, so the try costs about 1.5 Divines to save about 0.6 Divines of Chaos on average.</Branch>
 <ItemCard rarity="rare" base="Breach Ring" ilvl={79} mods={[
  { t: "26% increased Mana Cost Efficiency of Spells", k: "fractured", range: "(23–26)" },
  { t: "+170 to maximum Mana", k: "prefix", range: "(165–179)" },
@@ -110,7 +113,7 @@ Use a <Currency slug="preserved-collarbone" /> and reveal at the Well of Souls. 
 ]} />
 </Step>
 <Step title="End on Neural quality" icon="neural-catalyst">
-Fill the ring back to its full quality with <Currency slug="neural-catalyst" /> before you sell it. A Resistance or cast speed catalyst does not raise the mana lines. At 40% quality, 25% efficiency shows as 35%, +170 Mana as +238, 66% Mana Regeneration as 93% and 6% maximum Mana as 8%.
+Fill the ring back to its full quality (about 35 catalysts from empty) with <Currency slug="neural-catalyst" /> before you sell it. A Resistance or cast speed catalyst does not raise the mana lines. At 40% quality, 25% efficiency shows as 35%, +170 Mana as +238, 66% Mana Regeneration as 93% and 6% maximum Mana as 8%.
 </Step>
 </CraftFlow>
 
