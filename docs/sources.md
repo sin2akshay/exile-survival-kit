@@ -67,3 +67,6 @@ https://www.poebuilds.cc/poe2/crafting links 69 YouTube crafting guides for 1.0,
 - Mobalytics Squire aurabot build, sceptre section (steps). Facts from poe2db (Shrine Sceptre, Sceptres weights, Perfect Essence of Command); asking prices from the trade site, 29 December. Guide: purity-sceptre.
 - High-end version (31 December): a written guide shared by the project owner; no author named on the site. Omen effects from poe2db.
 - Purity sceptre high-end version: a craft recording transcript (.txt from the project owner, 31 December). No author named on the site.
+
+## Grand Spectrum jewels (2026-12-31)
+- Video la6m9SHhaz4 (transcript from the project owner; Mattjestic channel): flipping and Vaal method. Enchants from poe2db (Grand Spectrum), outcomes from poe2wiki (Corrupted); asking prices from the trade site, 31 December (partial: rate limited, plain corrupted copies not priced). Guide: grand-spectrum-vaal.

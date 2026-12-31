@@ -1,0 +1,88 @@
+---
+title: "Grand Spectrum jewel Vaal flips"
+summary: "Buy a Grand Spectrum Ruby for no more than a corrupted one sells for, Vaal it, resell the misses and keep the rare enchant. A gamble that needs a large bankroll."
+group: general
+difficulty: intermediate
+itemTypes: [Jewel]
+icon: vaal
+validFor: "1.0"
+checked: 2026-12-31
+confidence: draft
+profit:
+  fixed: 36
+  inputs:
+    - { slug: vaal, qty: 11, fallback: 0.0153 }
+  sell: [56, 168]
+  per: "paying enchant (11 tries on average)"
+  untested: true
+  note: "Assumes the ten misses resell for the 36 Divines paid. That price has not been checked, and gold fees are not counted."
+  seen: 2026-12-31
+sources:
+  - { title: "Video: flipping and corrupting unique jewels (YouTube)", url: "https://youtu.be/la6m9SHhaz4" }
+  - { title: "poe2wiki: Corrupted, unique jewel outcomes", url: "https://www.poe2wiki.net/wiki/Corrupted" }
+  - { title: "poe2db: Grand Spectrum", url: "https://poe2db.tw/us/Grand_Spectrum" }
+materials:
+  base: "Uncorrupted Grand Spectrum Ruby"
+  use: [vaal]
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+
+<Callout kind="warn" title="Check one price first">
+Everything here depends on what a **corrupted Ruby with no enchant** sells for. We have not checked it. [Open that search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1WNuw2AMBBDV0GumSAL0MMAKAmHFIl8dLkrIsTuBCpw5efi-UQVK1phTuQiIScYVPLK1h2Ea0Sykfo2sU3bsBTywhoxQlp59lld67SHQ4hfTQzVrx_-VJ-ZtQhtv7su7E9PbkV4ihGOAAAA) and read the cheapest listing that has no extra line. Start only if it is close to what an uncorrupted one costs.
+</Callout>
+
+## The method
+<CraftFlow>
+<Step title="Price the two sides" icon="divine">
+Compare [uncorrupted Rubies](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1WNuw2EQBBDW0GOqYAGLj8KOA3LIK20P80nQOh6ZyECR_YL_A6okbliOlCbxVowQTm40JIY_xGFMnf2ESrrMDcOJp4xwvZ28a8ve19bTMZy3-So4ffYjxqqiDfj9aXbKGlXXTkB2afRBo8AAAA) with [corrupted Rubies](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1WNuw2AMBBDV0GumSAL0MMAKAmHFIl8dLkrIsTuBCpw5efi-UQVK1phTuQiIScYVPLK1h2Ea0Sykfo2sU3bsBTywhoxQlp59lld67SHQ4hfTQzVrx_-VJ-ZtQhtv7su7E9PbkV4ihGOAAAA). On 31 December uncorrupted ones started at 36 Divines, with 149 listed.
+</Step>
+<Step title="Buy and Vaal" icon="vaal">
+Buy at or below the plain corrupted price, then use a <Currency slug="vaal" />. Try a few, not a stack: one paying result takes about 11 tries on average.
+<Branch when="Corrupted Blood, or a fire, cold or lightning resistance" result="good" label="Sell">These are the results that pay.</Branch>
+<Branch when="Any other enchant" result="stop" label="Resell">Small gain at best.</Branch>
+<Branch when="No enchant" result="stop" label="Resell">List at the plain corrupted price to get your money back.</Branch>
+</Step>
+</CraftFlow>
+
+## Odds
+On a unique jewel a Vaal Orb adds an enchant about 1 time in 4 (the outcomes appear to be equally likely; this is community testing). The jewel has 11 enchants of equal weight, so **each one is about 1 in 44**. A Ruby's 2% life cannot change from the other outcomes, because it rounds back to 2%.
+
+## What Rubies asked
+Cheapest instant buyout listings on 31 December, in Divines. These are asking prices, not sales.
+
+| Corrupted Ruby with | Cheapest | Next few | Listed |
+|---|---|---|---|
+| [Corrupted Blood cannot be inflicted](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1VOTQvCMAz9K5JzEYQpdX_Aux5FRtdFLKwfpOlhlP13s4FQk0vey8t7qZDZcMnQV4iJXQzQQ0ZbyIwzwqogGI_C3ciE6fBIaJmKBwW8pI2_l3ER9HYzI-023mU7NLgZbSQqiXH6ixNDSZJS-zOifNafvYS27rJwcgwY7McEPm764XQ56-6qO61hfUl_AUzhQKvUAAAA) | 168 | 174 to 250 | 6 |
+| [Cold resistance](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1VOuwrDMAz8laLZlGACpfmB7u1YSnAclRriB7I8BJN_rxIouNKiO53uVCGz4ZJhqBATuxhggIy2kJkWhE1BMB6Fu5EJ8-mR0DIVDwp4TTt_L9Mq6O0WRjpsvMt2bHAz2khUEuP8FyeGkiSljmdE-aw_ewlt3WXh5Bgw2I8JfN71Y6911-nLVfewvaS_yVaoEtQAAAA) | 60 | 76 to 90 | 22 |
+| [Lightning resistance](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1VOuwrDMAz8laI5FEJKDPmB7u1YSnAclRriB7I8BJN_jxIouNKiO53uVCCx5pxgKBAi2-BhgIQmk54WhK0Brx0Kdyft58szomHKDhrgNR78I0-roI9dGOm0cTaZscLVaAJRjozzX5wYSpJUcz4jylf52Uto7S4LK8eA3ny15-uhH9tetZ3qu5uC7S29A1zVGjDUAAAA) | 64 | 65 to 75 | 17 |
+| [Fire resistance](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1VOuwrDMAz8laI5dHASAvmB7u1YSnAclRriB7I8BJN_rxIouNKiO53uVCCx5pxgLBAi2-BhhIQmk55XhL0Brx0KdyPtl8sjomHKDhrgLR78Pc-boLddGem0cTaZqcLVaAJRjozLX5wYSpJUcz4jymf52Uto7S4LK8eA3ny05-uhn9p2UL3qVDfA_pL-AqbvE7TUAAAA) | 56 | 64 to 95 | 7 |
+| Chaos resistance | 43 | 43 to 45 | 10 |
+| Strength, Dexterity | 37 to 40 | 40 to 50 | about 20 each |
+| Maim, Hinder or Blind immunity | 40 | 40 to 69 | 4 or 5 each |
+| Intelligence | 35 | 35 to 37 | 25 |
+
+## Does it pay?
+At the cheapest asking prices, the enchants add about **5 Divines per try** if every miss resells for 36. Over half of that comes from Corrupted Blood, which you hit 1 time in 44, so a short run can easily lose.
+
+| If a plain corrupted Ruby sells for | Average per try |
+|---|---|
+| 36 | about +5 |
+| 33 | about +3 |
+| 29 | about break-even |
+
+The gold fee was 16,069 for each Ruby bought.
+
+## The other jewels
+- **Sapphire:** uncorrupted from 22 Divines on 31 December ([search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1WNuw2EQAxEW0ETUwENUAAFIN9ixEr7sWxvgND1fgsRN9HMC-ZdMCdvhulCFY-1YIJxaEqfxPiOKJS5s1mpbMMiHFxbxgg_5eYLiRxRuZM9Jmd9rnK0sL72q4aq2sR5-1PulKzr7vwA3s8FlZMAAAA), [corrupted](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1WNuw2AMAxEV0FXMwELMAADIBOMiJSP5TgFQuxOoIKr7l7x7kQxslownMhiPicMKOyq0hIYV49EkRsbldLaTcLOtEb0sEMePpHI7pUb2Xww1lcVfXHzZ3-qy6pVjNffZZO2tyc3yOIdzJIAAAA)). Strength, Dexterity, Intelligence and fire resistance asked only 21 to 30. Cold, lightning and Corrupted Blood were not priced. Unlike Ruby, its resistance value can also roll up or down.
+- **Emerald:** flat at 8 Divines ([search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1WNuw3DMAxEVwmu9gTujQyQAQxaogEB-oGkCkPI7pFTyVfdveJehxpZU6wdpVooGSuUXRM6IuO7IFPiwd5C2b8-lZ1JS1hgV735llgo-gHOEI3l_5SCun3aU3VFpFVj_zCeFHXY7vwATVpZbJIAAAA)). Its corrupted prices were not checked.
+
+## Flipping without corrupting
+The same source also buys uncorrupted copies 1 to 3 Divines under the usual price and relists them. Count the listings below your price first, and sell at cost if they pile up. On 31 December the cheapest listings were level (Ruby 36, Sapphire 22 to 23), so there was little to make.
+
+## References
+- Video: [flipping and corrupting unique jewels](https://youtu.be/la6m9SHhaz4): flipping [6:01](https://youtu.be/la6m9SHhaz4?t=361), corrupting [10:55](https://youtu.be/la6m9SHhaz4?t=655), hit rate [12:29](https://youtu.be/la6m9SHhaz4?t=749), not making a loss [16:19](https://youtu.be/la6m9SHhaz4?t=979).
+- [poe2wiki: Corrupted](https://www.poe2wiki.net/wiki/Corrupted) for the outcomes, and [poe2db: Grand Spectrum](https://poe2db.tw/us/Grand_Spectrum) for the enchant list.
