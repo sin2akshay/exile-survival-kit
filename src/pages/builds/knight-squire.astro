@@ -16,7 +16,7 @@ import { url } from "../../lib/site";
 
 const trade = (q: object) =>
   `https://www.pathofexile.com/trade2/search/poe2/${encodeURIComponent(ACTIVE_LEAGUE.name)}/${gzipSync(JSON.stringify({ status: { option: "securable" }, ...q })).toString("base64url")}`;
-// Searches built here (not the guide's own short links) that have not been run against the trade site.
+// Searches built here by item type (not by unique name), which were never run against the trade site.
 const byName = new Set<string>();
 const ours = (link: string) => link.startsWith("https://www.pathofexile.com") && !byName.has(link);
 const uniq = (name: string, type?: string) => { const link = trade({ name, ...(type ? { type } : {}) }); byName.add(link); return link; };
@@ -62,6 +62,42 @@ const finished: Record<number, { asks: string; link: string }> = {
   15: tested("Chronal Sceptre", "3984865854:56 1250712710:35 315791320:15 3057012405:35", `${allyFlat} 1798257884:105`, 1, 2),
   18: tested("Sapphire", "1854213750:24 3091578504:4 1589917703:11", "", 1, 0, 20),
 };
+
+// "Buy this base" searches, each run against the trade site. Keyed by the craft's place in page order.
+type Want = { rarity?: "magic" | "rare"; type?: string; category?: string; any?: string; n?: number; ilvl?: number; sockets?: number; maxSockets?: number; unfrac?: boolean; noEsEv?: "es" | "both" };
+const filter = (f: string) => { const [id, min] = f.split(":"); return { id: /^\d/.test(id) ? `explicit.stat_${id}` : `pseudo.pseudo_number_of_${id}`, ...(min ? { value: { min: Number(min) } } : {}) }; };
+const base = (all: string, w: Want) => trade({
+  ...(w.type ? { type: w.type } : {}),
+  stats: [{ type: "and", filters: all ? all.split(" ").map(filter) : [] }, ...(w.any ? [{ type: "count", value: { min: w.n ?? 1 }, filters: w.any.split(" ").map(filter) }] : [])],
+  filters: {
+    misc_filters: { filters: { corrupted: { option: "false" }, ...(w.unfrac ? { fractured_item: { option: "false" } } : {}) } },
+    type_filters: { filters: { ...(w.category ? { category: { option: w.category } } : {}), ...(w.rarity ? { rarity: { option: w.rarity } } : {}), ...(w.ilvl ? { ilvl: { min: w.ilvl } } : {}) } },
+    equipment_filters: { filters: { ...(w.sockets ? { rune_sockets: { min: w.sockets, ...(w.maxSockets ? { max: w.maxSockets } : {}) } } : {}), ...(w.noEsEv ? { es: { max: 0 } } : {}), ...(w.noEsEv === "both" ? { ev: { max: 0 } } : {}) } },
+  },
+});
+const flat = "849987426:25.5 2347036682:20.5 2854751904:24.5";
+const bases: Record<number, string> = {
+  1: base("3362812763:32", { type: "Titan Mitts", rarity: "magic" }),
+  2: base("3299347043:100 4080418644:28 3917489142:11 empty_prefix_mods:1", { type: "Prismatic Ring" }),
+  3: base("1589917703:10 1854213750:20", { type: "Sapphire", rarity: "rare" }),
+  4: base("1250712710:30 empty_suffix_mods:1", { type: "Chronal Sceptre", rarity: "rare", any: flat }),
+  5: base("3299347043:160 3362812763:38 empty_suffix_mods:1", { type: "Fortress Tower Shield", any: "1062208444:92 3484657501:222" }),
+  6: base("9187492:2", { type: "Massive Mitts", any: "1573130764:26.5 4067062424:20.5 1754445556:24.5 3032590688:12.5", sockets: 1, maxSockets: 1 }),
+  7: base("491450213:37 1854213750:26", { type: "Amethyst Ring", unfrac: true }),
+  8: base("3917489142:16 affix_mods:4", { type: "Gold Amulet", ilvl: 82, unfrac: true }),
+  9: base("affix_mods:4", { type: "Sinister Quarterstaff", sockets: 3, unfrac: true }),
+  10: base("491450213:37 1854213750:31", { type: "Amethyst Ring", unfrac: true }),
+  11: base("affix_mods:4", { type: "Clasped Sceptre", any: "1250712710:35 3057012405:35", unfrac: true }),
+  12: base("1379411836:23 empty_suffix_mods:2", { category: "accessory.amulet" }),
+  13: base("affix_mods:4", { category: "armour.gloves", ilvl: 82, sockets: 2, noEsEv: "es", unfrac: true }),
+  14: base("1589917703:10 3091578504:3", { type: "Sapphire" }),
+  15: base("3984865854:56 affix_mods:4", { type: "Chronal Sceptre", ilvl: 82, sockets: 2, unfrac: true }),
+  16: base("3362812763:38 affix_mods:4", { category: "armour.gloves", ilvl: 82, sockets: 2, noEsEv: "both", unfrac: true }),
+  17: base("", { type: "Noble Sabatons", rarity: "rare", ilvl: 82, sockets: 2, unfrac: true }),
+  18: base("1854213750:24 affix_mods:4", { type: "Sapphire", unfrac: true }),
+  19: base("1379411836:21", { category: "accessory.amulet", rarity: "magic", any: "3299347043:100 3917489142:16 983749596:7 3981240776:40" }),
+};
+const tawhoan = base("3299347043:160 1062208444:92 3362812763:38", { type: "Tawhoan Tower Shield", rarity: "rare" });
 
 interface Item { budget?: boolean; name: string; who: "You" | "Squire"; price: string; gain: string; link?: string; craft?: { t: string; use: string[] }; crafts?: { t: string; titles: string[]; steps: string[]; find: string; base: string; need: string; done: string }[]; alt?: { t: string; href: string } }
 interface Step { title: string; cost: string; why: string; items: Item[]; then?: string[] }
@@ -346,6 +382,12 @@ const loadouts: Loadout[] = [
 const card = (id: string) => cards.find((c) => c.id === id)!;
 // Crafts in page order, to match each with its tested search.
 const craftNo = cards.flatMap((c) => c.crafts ?? []);
+// A card links only a search that was tested (its craft's base), the guide's own short link, or a search by unique name.
+const linkFor = (c: (typeof cards)[number]) => {
+  if (c.crafts) return bases[craftNo.indexOf(c.crafts[0]) + 1];
+  if (c.name === "Tawhoan Tower Shield") return tawhoan;
+  return c.link && !ours(c.link) ? c.link : undefined;
+};
 const uniques = new Set(["Irongrasp", "Crown of Eyes", "Duality", "The Hallowed Monarch", "Astramentis", "Greentusk", "For Utopia", "The Fallen Formation", "Kalandra's Touch", "Pale Sovereign's Demand", "Rite of Passage", "Mageblood", "Voices", "Lavianga's Spirits", "The Black Cat", "From Nothing", "Megalomaniac"]);
 const rarity = (n: string) => uniques.has(n) ? "uq" : /Charm$/.test(n) ? "mg" : "ra";
 const treeJewels = new Set(["Sapphire", "Voices", "Megalomaniac", "Pale Sovereign's Demand", "From Nothing"]);
@@ -597,7 +639,7 @@ const hasTip = new Set(itemTips.map((t) => t.key));
             <p><RichText text={c.gain} /></p>
             {used[key(c)] && <p class="use">Used by <b>{used[key(c)][0]}</b> of level 90+ Squire Knights, <b>{used[key(c)][1]}</b> at level 98+.</p>}
             {rivals[key(c)] && <div class="rival"><p>Also common as {rivals[key(c)].slot}, across all Squire builds:</p>{rivals[key(c)].list.map(([n, pc]) => <a class="chipit" href={uniq(n)}><img src={icon(n)} alt="" /><span>{n}<small>{pc}</small></span></a>)}<p class="meta">{rivals[key(c)].note}</p></div>}
-            {c.link && <p><a class="btn" href={c.link}>{c.link.startsWith("http") ? "Trade search" : "Full guide"}</a>{ours(c.link) && " Not tested yet."}</p>}
+            {linkFor(c) && <p><a class="btn" href={linkFor(c)}>{linkFor(c)!.startsWith("http") ? "Trade search" : "Full guide"}</a></p>}
             {c.alt && <p class="meta"><a href={c.alt.href}><u>{c.alt.t}</u></a></p>}
             {c.name === "Astramentis" && <p><a class="jump" href="#crafting" data-showcraft={budgetAmulet().id}>Not using it? Craft a rare Gold Amulet instead ↓</a></p>}
             {craftFor(c.id) ? <p><a class="jump" href="#crafting" data-showcraft={craftFor(c.id)}>Crafting steps below ↓</a></p> : rarity(c.name) === "ra" && <p class="meta">The guides give no crafting steps for this item.{guideFor(c.name) && <Fragment> Closest: <a href={guideFor(c.name)![0]}><u>{guideFor(c.name)![1]}</u></a></Fragment>}</p>}
@@ -629,7 +671,7 @@ const hasTip = new Set(itemTips.map((t) => t.key));
           <div>
             <h3>{k.t}</h3>
             <dl class="bases">
-              <div><dt>Buy this base</dt><dd><RichText text={k.base} /> <a href={k.find}>Search for the base</a>{ours(k.find) && " (not tested yet)"}</dd></div>
+              <div><dt>Buy this base</dt><dd><RichText text={k.base} /> <a href={bases[craftNo.indexOf(k) + 1]}>Search for the base</a></dd></div>
               <div><dt>Mods you are after</dt><dd>{k.need} {finished[craftNo.indexOf(k) + 1] ? <Fragment><a href={finished[craftNo.indexOf(k) + 1].link}>Compare finished ones at top rolls</a><small> Asks for {finished[craftNo.indexOf(k) + 1].asks}.</small></Fragment> : null}</dd></div>
             </dl>
             <CraftSteps steps={k.steps} titles={k.titles} fallback={icon(c.name)} />

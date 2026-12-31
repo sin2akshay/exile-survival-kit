@@ -9,6 +9,7 @@
 - Knight Squire page now follows the first guide's gear: Tawhoan Tower Shield in the Starter setup (Fortress Tower Shield from the ring upgrade on) and Noble Sabatons as the Mirror tier boots.
 - Knight Squire page: the craft searches for finished items are hidden while they are fixed, and other untested rare searches are marked.
 - Knight Squire page: 12 crafts have tested finished-item searches again, with minimum rolls, and each says what it asks for. The other crafts have no finished-item search.
+- Knight Squire page: every base search is replaced by one tested against the trade site; untested searches are removed.
 
 ## 0.99.0 (2026-12-31)
 - Knight Squire page: every craft says which base to buy and which mods to end with, with trade links for both. Fixed the quarterstaff essence (Perfect Essence of Battle) and the Sapphire base link.
