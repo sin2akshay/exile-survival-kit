@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.82.0 (2026-12-31)
+- Crafting guides: the sidebar now lists the materials the craft uses (base item, orbs, omens, essences and bones) with their icons and live prices, in place of the list of sources. Sources stay under References at the end of each guide.
+
 ## 0.81.1 (2026-12-31)
 - Guide boxes: bold text inside a note or warning no longer breaks onto its own line.
 

@@ -12,6 +12,9 @@ Astro 7 (static) + MDX content + Preact islands + Pagefind. Prices load in the b
 ## Boss profit page
 `/bosses/` (`src/components/BossBoard.tsx`, maths in `src/lib/bosses.ts`) prices every keyed boss: the cheapest way in, the average of chance times price over its drops, and a simulation of runs of 1 to 100 kills. Entry items, drops and chances are in `src/data/bosses.json`; currency and unique prices load live, with the figures of the `seen` date as fallback. Sources and gaps: `docs/kb/bosses.md`.
 
+## Craft materials
+A crafting guide lists what it uses in `materials:` frontmatter: `base` (the item you start from), `use` (currency slugs the main route needs, in order) and `maybe` (alternatives, fixes and optional finishers). The sidebar shows them with icons and live prices, and the build fails on a slug with no icon. A guide without its own `## References` heading gets its `sources` listed at the end.
+
 ## Craft profit figures
 A crafting guide with published cost and sale figures declares `profit:` in its frontmatter (`fixed` Divines, `inputs` currencies repriced live, `sell` low and high, `per`, `note`, `seen`, and `untested: true` when a step has only been seen in a video). `src/lib/profit.ts` gives the verdict: "Profit" only when the lowest sale clears the cost by 20%. `/crafting/` shows the three best returns as cards, with every craft in a collapsed, sortable table without notes; the guide page shows the figures with the note.
 

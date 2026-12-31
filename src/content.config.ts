@@ -36,6 +36,13 @@ const profit = z.object({
   seen: z.coerce.date(), // date of the reported prices
 });
 
+// What a craft uses up, shown as icons in the guide's sidebar.
+const materials = z.object({
+  base: z.string().optional(), // the item you start from
+  use: z.array(z.string()).default([]), // currency slugs the main route needs, in the order used
+  maybe: z.array(z.string()).default([]), // alternatives, fixes for a bad step and optional finishers
+});
+
 // Something a strategy can drop. Shown as an icon on cards and the board, and
 // as a row in the guide's drop panel (with a live price when `priced` is true).
 const drop = z.object({
@@ -87,6 +94,7 @@ export const collections = {
       budget: z.enum(["budget", "endgame"]).optional(),
       icon: z.string().optional(),
       profit: profit.optional(),
+      materials: materials.optional(),
     }),
   }),
 };

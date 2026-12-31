@@ -9,7 +9,7 @@ export default function PriceChip({ slug, qty = 1, fallbackDivine, exPerDivFallb
   const [live, setLive] = useState<Prices | null>(null);
   const unit = useUnit();
   useEffect(() => { loadPrices().then(setLive); }, []);
-  const v = live?.divine[slug];
+  const v = slug === "divine" ? 1 : live?.divine[slug];
   if (live && v !== undefined) {
     const ago = Math.max(0, Math.round((Date.now() / 1000 - live.fetchedAt) / 60));
     return <span class="chip price" title={`Live from poe.ninja via market helper, ${ago} min old`}><Money text={formatPrice(v * qty, live, unit)} /></span>;
