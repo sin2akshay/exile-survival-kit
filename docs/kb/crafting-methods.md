@@ -130,5 +130,5 @@ Outcomes (poe2db): destroy, double, another core of the same tier, or one of fou
 - Method: cheap Rare with two good mods and a bad suffix, vial the bad one, reforge, sell hits; hits can take Essence of Insanity, Vaal Orb, Orb of Sacrifice.
 - Belt pool (poe2db/RePoE): 3 Purities, left and right ring bonus, Mage's Legacy (1 of 14 flasks), Blood Nova, +1 charm slot.
 - Asks 31 Dec: base (Life 100+, Str 25+, res 36+) 1-2 Ex; Purity 10 Ex-1 Chaos; cheapest Legacy of 5 main flasks all Sapphire ~1 Div. Other outcomes not priced.
-- Untested idea, same method on rings: Bloodvial of Rithva (cheap) has a 5-mod ring pool incl. (5-10)% Reservation Efficiency of Skills, wanted by aura builds. Not priced; check ring prices before spending.
+- Same method on rings: guide crafting/reservation-efficiency-rings (untested). Asks 31 Dec: mod alone 1-7 Chaos (2,025 listed); with Life 80+ and Str 25+ 5-10 Div uncorrupted (44 listed).
 - Not confirmed: whether an Orb of Sacrifice can remove a fractured mod.

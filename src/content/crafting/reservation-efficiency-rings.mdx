@@ -1,0 +1,74 @@
+---
+title: "Reservation Efficiency rings"
+summary: "A cheap ring with Life and Strength, a Bloodvial, and a 1 in 5 chance of the Reservation Efficiency mod aura builds want."
+group: item
+slot: jewellery
+budget: budget
+difficulty: beginner
+itemTypes: [Ring]
+icon: bloodvial-of-rithva
+validFor: "1.0"
+checked: 2026-12-31
+confidence: draft
+profit:
+  inputs:
+    - { slug: bloodvial-of-rithva, qty: 5, fallback: 0.043 }
+  sell: [5, 10]
+  per: "good hit (about 5 rings)"
+  untested: true
+  note: "Nobody we know of has run this. 5 to 10 Divines is what uncorrupted rings with the mod, 80+ Life and 25+ Strength asked. Asking prices, not sales. Ring bases cost almost nothing."
+  seen: 2026-12-31
+sources:
+  - { title: "poe2db: Ring modifiers", url: "https://poe2db.tw/us/Rings" }
+  - { title: "poe2db: Bloodvial of Rithva", url: "https://poe2db.tw/us/Bloodvial_of_Rithva" }
+materials:
+  base: "Rare ring, item level 65+, not corrupted"
+  use: [bloodvial-of-rithva]
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+import ItemCard from "../../components/ItemCard.astro";
+
+**Target:** a ring with **Life**, **Strength** and **(5 to 10)% increased Reservation Efficiency of Skills**.
+
+**Base:** a Rare ring with Life 80+, Strength 25+ and **another suffix you can lose** ([trade search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VP22rDMAz9Fz2HkjVel_ZXRgmaoxSBc0GWy0rwv09JYSSs85N9rj4zREVNES4zjJPyOMAFIvkk-BUIcrHyRn_OoI-JjMWhhQI6DkryJLg1mL6nwJ71sBia6ng-V-6jdJVp7xgSLQ09W3xd5ly8NLmyLt1bfXLuj-n4nvM1Xze9z_80m_fm6lHpNspjNwu9pxgNPQgPt2WboLDuRQatszncw2_7ydoN6zn6_wpHkTQptbuwDkNc0zpBr0mobVipf6VZzg-FO_g7jQEAAA): asked 1 Orb of Transmutation upward). Item level **65 or higher**, not corrupted, nothing fractured.
+
+**Check prices:** [finished rings with Life and Strength](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VQ2wqDMAz9lzyLeKla_ZUh0tUoBafSxjGR_vvi3IMylqfkXMJJNnCkaHFQbTDNZKYRKnCoF6vuA4IPPjzTtw1onZFZNbYQQGcGQnsQpmW4s0rTYrENd0eTZLKIizzLJS_5SvA1D0YbOhRpUpapKCKR8rqnGhbcQzwMJ5CR_2MSkYxELHMhfkxJ5n3t61O0I3Jzmk-tVoT9ZNfL5UprdI7R0Jqx38-3yhq6ihjiz-z1Bhd_sJU-AQAA), and [any ring with the mod](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1WOzQqEMAyE3yVnEXbBH3yVRSTbRilIK2l6EOm7b7peak7JfJlhLoiCkiJMF4RDXPAwQSSTGL87QW7-XPHnAjkPUoreQgOr24X4Bs6qvDIaSUy2LY7l3Y3Da-i7foQ857ky3EFLdVerQaEt8Pnog8ZQjKq27PxWSjGyk-eTStq3zA_PABxc1AAAAA).
+
+<Callout kind="warn" title="Untested: try a few first">
+This is the belt method applied to rings. Only **44** finished rings with Life and Strength were listed, and asking prices are not sales. Buy a handful of bases, not a stack.
+</Callout>
+
+<CraftFlow>
+<Step title="Apply the vial" icon="bloodvial-of-rithva">
+Use a <Currency slug="bloodvial-of-rithva" /> and pick the **junk suffix**, not Strength.
+<ItemCard rarity="rare" base="Amethyst Ring" ilvl={65} mods={[
+ { t: "+85 to maximum Life", k: "prefix" },
+ { t: "+27 to Strength", k: "suffix" },
+ { t: "A mod you don't want", k: "suffix" },
+]} note="before the vial" />
+</Step>
+<Step title="Reforge" icon="bloodvial-of-rithva">
+Reforge at Varric's Reforging Bench. The mark turns into one of **5 fractured mods**.
+<Branch when="Reservation Efficiency (about 1 in 5)">list it.</Branch>
+<Branch when="Anything else">it is worth little. Wind skill level and the Storm mods were not priced.</Branch>
+<ItemCard rarity="rare" base="Amethyst Ring" ilvl={65} mods={[
+ { t: "+85 to maximum Life", k: "prefix" },
+ { t: "+27 to Strength", k: "suffix" },
+ { t: "8% increased Reservation Efficiency of Skills", k: "fractured", range: "(5–10)" },
+]} note="a hit" />
+</Step>
+</CraftFlow>
+
+## What it sells for
+| Ring on 31 December | Listed | Asked |
+|---|---|---|
+| Any Rare with the mod | 2,025 | 1 to 7 Chaos Orbs |
+| With Life 80+ and Strength 25+ | 44 | 5 to 10 Divines |
+
+The money is in the **Life and Strength** already on the base. One corrupted ring asked 16 Chaos Orbs.
+
+The odds assume all 5 mods are equally likely.
