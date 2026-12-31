@@ -101,7 +101,7 @@ const steps: Step[] = [
       "{Omen of Sinistral Necromancy} + {Omen of the Liege} + {Preserved Collarbone} to get minion damage as a prefix.",
       "If you miss, or lose your Life roll, start over.",
     ] }] },
-    { name: "Sapphire", who: "Squire", price: "To check", gain: "Jewel with the exposure modifier. On a budget, a Ruby with minion area and an Emerald with companion damage.", link: T("ykud32fj"), alt: { t: "Ruby search", href: T("5cdjemyz") }, crafts: [{ t: "Get the exposure modifier", find: T("442xx9pp"), steps: ["{Potent Liquid Melancholy} on the Sapphire. The search here is for the Emerald."] }] },
+    { name: "Sapphire", who: "You", price: "To check", gain: "A jewel for your passive tree, with the exposure modifier. On a budget, a Ruby with minion area and an Emerald with companion damage.", link: T("ykud32fj"), alt: { t: "Ruby search", href: T("5cdjemyz") }, crafts: [{ t: "Get the exposure modifier", find: T("442xx9pp"), steps: ["{Potent Liquid Melancholy} on the Sapphire. The search here is for the Emerald."] }] },
   ] },
   { title: "Banner armour and sceptre", cost: "About 30 Divines", why: "The budget setup already includes these. The body armour is by far the biggest early buy, and much of your damage and resistance comes from it.", items: [
     { name: "The Fallen Formation", who: "You", price: "29 Divines", gain: "Enduring Legacy (try for level 19) keeps War, Defiance and Dread Banner up: damage, attack speed, movement, armour and maximum resistance.", link: uniq("The Fallen Formation") },
@@ -163,7 +163,7 @@ const steps: Step[] = [
       "{Perfect Exalted Orb} for another. If it misses: {Omen of Whittling} + {Omen of Sinistral Erasure} + {Perfect Chaos Orb}.",
       "{Ancient Rib} + {Omen of Abyssal Echoes} + {Omen of Light} for the last flat roll.",
     ] }] },
-    { name: "Sapphire", who: "Squire", price: "To check", gain: "Jewels with minion damage and attack speed.", link: url("/crafting/strength-jewels/"), crafts: [{ t: "Craft them", steps: [
+    { name: "Sapphire", who: "You", price: "To check", gain: "Jewels for your passive tree: minion damage and attack speed.", link: url("/crafting/strength-jewels/"), crafts: [{ t: "Craft them", steps: [
       "Buy a jewel with minion damage and minion attack speed.",
       "{Omen of Sinistral Necromancy} + {Preserved Cranium}, then {Potent Liquid Ferocity} to gamble more suffix effect.",
       "If it hits, reveal with {Omen of Abyssal Echoes}.",
@@ -191,7 +191,7 @@ const steps: Step[] = [
       "{Ancient Rib} + {Omen of Light} + {Omen of Abyssal Echoes} for the third.",
       "Rarity: {Greater Exalted Orb}, rerolled with {Omen of Dextral Erasure} + {Greater Chaos Orb}. The last one is free: resistance, Strength or armour to elemental.",
     ] }] },
-    { name: "Sapphire", who: "Squire", price: "To check", gain: "Fractured minion critical damage with attack speed. Don't chase the aura roll: about 1 in 20.", link: url("/crafting/strength-jewels/"), crafts: [{ t: "Craft them", steps: [
+    { name: "Sapphire", who: "You", price: "To check", gain: "Your passive tree jewels: fractured minion critical damage with attack speed. Don't chase the aura roll: about 1 in 20.", link: url("/crafting/strength-jewels/"), crafts: [{ t: "Craft them", steps: [
       "Fracture 24% minion critical damage. {Orb of Annulment} to 2 modifiers, {Chaos Orb} until minion attack speed.",
       "{Exalted Orb}, then {Potent Liquid Ferocity} (50/50 to raise the suffixes).",
       "{Preserved Cranium} + {Omen of Abyssal Echoes}: any minion damage. A miss is usually cheaper to undo with {Orb of Annulment} than {Omen of Light}.",
@@ -259,7 +259,6 @@ const extra: Item[] = [
   { name: "Vaal Greaves", who: "Squire", price: "To check", gain: "Rare boots for the later stages: life, movement speed and Strength." },
   { name: "Lavianga's Spirits", who: "You", price: "1.3 Divines", gain: "Unique flask in the crafted rares setup." },
   { name: "The Black Cat", who: "You", price: "7 ex", gain: "Unique charm in the last setup.", link: uniq("The Black Cat") },
-  { name: "Sapphire", who: "You", price: "To check", gain: "Your jewels: take the stats your setup is missing." },
   { name: "From Nothing", who: "You", price: "18 ex", gain: "Unique jewel added with the crafted rares.", link: uniq("From Nothing") },
   { name: "Megalomaniac", who: "You", price: "0.7 Divines", gain: "Unique jewel in the last setup.", link: uniq("Megalomaniac") },
 ];
@@ -281,23 +280,23 @@ interface Loadout { tab: string; note: string; you: Slot[]; squire: Slot[]; jewe
 const bear = ["Bear Idol"], gr = ["Greater Robust Rune", "Greater Robust Rune"];
 const earlySquire: Slot[] = [["weapon", ref(0, "Duality", "Squire")], ["helmet", ref(0, "Crown of Eyes", "Squire"), bear], ["body", ref(0, "Irongrasp", "Squire"), gr], ["gloves", ref(0, "Massive Mitts", "Squire"), ["Boar Idol"]], ["boots", ref(0, "Tasalian Greaves", "Squire")]];
 const loadouts: Loadout[] = [
-  { tab: "Starter", note: "The budget setup.", jewels: [], squire: earlySquire, you: [
+  { tab: "Starter", note: "The budget setup.", jewels: [ref(1, "Sapphire")], squire: earlySquire, you: [
     ["weapon", ref(1, "Greentusk")], ["weapon2", ref(1, "Greentusk")], ["set2a", ref(2, "Chronal Sceptre")], ["set2b", ref(1, "Fortress Tower Shield")],
     ["helmet", ref(1, "The Hallowed Monarch")], ["body", ref(2, "The Fallen Formation")], ["belt", ref(1, "Fine Belt")], ["amulet", ref(1, "Astramentis")],
     ["ringl", ref(1, "Prismatic Ring")], ["ringr", ref(1, "Prismatic Ring")], ["gloves", ref(1, "Titan Mitts")], ["boots", ref(1, "Tasalian Greaves")],
     ["charm1", ref(1, "For Utopia")], ["charm2", x("Thawing Charm")]] },
-  { tab: "Ring upgrade", note: "New gloves and the ring pair.", jewels: [x("Sapphire")], squire: earlySquire.map((s): Slot => s[0] === "gloves" ? ["gloves", ref(3, "Massive Mitts", "Squire"), ["Boar Idol", "Ulaman's Gaze"]] : s), you: [
+  { tab: "Ring upgrade", note: "New gloves and the ring pair.", jewels: [ref(1, "Sapphire")], squire: earlySquire.map((s): Slot => s[0] === "gloves" ? ["gloves", ref(3, "Massive Mitts", "Squire"), ["Boar Idol", "Ulaman's Gaze"]] : s), you: [
     ["weapon", ref(1, "Greentusk")], ["weapon2", ref(1, "Greentusk")], ["set2a", ref(2, "Chronal Sceptre")], ["set2b", ref(1, "Fortress Tower Shield")],
     ["helmet", ref(1, "The Hallowed Monarch")], ["body", ref(2, "The Fallen Formation")], ["belt", ref(1, "Fine Belt")], ["amulet", ref(1, "Astramentis")],
     ["ringl", ref(3, "Amethyst Ring")], ["ringr", ref(3, "Kalandra's Touch")], ["gloves", x("Ornate Mitts")], ["boots", ref(1, "Tasalian Greaves")],
     ["charm1", ref(1, "For Utopia")], ["charm2", x("Thawing Charm")]] },
-  { tab: "Crafted rares", note: "Crafted rares and Mageblood.", jewels: [ref(4, "Sapphire", "Squire"), x("Sapphire"), x("From Nothing")], squire: [
+  { tab: "Crafted rares", note: "Crafted rares and Mageblood.", jewels: [ref(4, "Sapphire"), x("From Nothing")], squire: [
     ["weapon", ref(4, "Sinister Quarterstaff", "Squire")], ["helmet", ref(0, "Crown of Eyes", "Squire"), bear], ["body", ref(0, "Irongrasp", "Squire"), gr], ["gloves", ref(4, "Massive Mitts", "Squire")], ["boots", x("Vaal Greaves", "Squire")]], you: [
     ["weapon", ref(1, "Greentusk")], ["weapon2", ref(1, "Greentusk")], ["set2a", ref(4, "Clasped Sceptre")], ["set2b", ref(1, "Fortress Tower Shield")],
     ["helmet", ref(1, "The Hallowed Monarch")], ["body", ref(2, "The Fallen Formation")], ["belt", ref(5, "Mageblood")], ["amulet", ref(4, "Gold Amulet")],
     ["ringl", ref(4, "Amethyst Ring")], ["ringr", ref(3, "Kalandra's Touch")], ["gloves", x("Ornate Mitts")], ["boots", ref(1, "Tasalian Greaves")],
     ["charm1", ref(1, "For Utopia")], ["charm2", x("Thawing Charm")], ["charm3", ref(5, "Rite of Passage")], ["flask1", x("Lavianga's Spirits")]] },
-  { tab: "Mirror tier", note: "The best version of every slot.", jewels: [ref(5, "Sapphire", "Squire"), ref(5, "Voices"), x("Megalomaniac"), ref(5, "Pale Sovereign's Demand")], squire: [
+  { tab: "Mirror tier", note: "The best version of every slot.", jewels: [ref(5, "Sapphire"), ref(5, "Voices"), x("Megalomaniac"), ref(5, "Pale Sovereign's Demand")], squire: [
     ["weapon", ref(4, "Sinister Quarterstaff", "Squire")], ["helmet", ref(5, "Crown of Eyes", "Squire"), ["Bear Idol", "Bear Idol", "Bear Idol"]], ["body", ref(0, "Irongrasp", "Squire"), gr], ["gloves", ref(4, "Massive Mitts", "Squire")], ["boots", x("Vaal Greaves", "Squire")]], you: [
     ["weapon", ref(1, "Greentusk")], ["weapon2", ref(1, "Greentusk")], ["set2a", ref(5, "Chronal Sceptre")], ["set2b", ref(1, "Fortress Tower Shield")],
     ["helmet", ref(1, "The Hallowed Monarch")], ["body", ref(2, "The Fallen Formation")], ["belt", ref(5, "Mageblood")], ["amulet", ref(4, "Gold Amulet")],
@@ -307,6 +306,7 @@ const loadouts: Loadout[] = [
 const card = (id: string) => cards.find((c) => c.id === id)!;
 const uniques = new Set(["Irongrasp", "Crown of Eyes", "Duality", "The Hallowed Monarch", "Astramentis", "Greentusk", "For Utopia", "The Fallen Formation", "Kalandra's Touch", "Pale Sovereign's Demand", "Rite of Passage", "Mageblood", "Voices", "Lavianga's Spirits", "The Black Cat", "From Nothing", "Megalomaniac"]);
 const rarity = (n: string) => uniques.has(n) ? "uq" : /Charm$/.test(n) ? "mg" : "ra";
+const treeJewels = new Set(["Sapphire", "Voices", "Megalomaniac", "Pale Sovereign's Demand", "From Nothing"]);
 const key = (c: Item) => `${c.who}:${c.name}`;
 ---
 <Base title="Knight Squire build" description="Whirling Assault Squire Knight: what to buy first and what to upgrade next." search={false}>
@@ -336,6 +336,7 @@ const key = (c: Item) => `${c.who}:${c.name}`;
             {(["you", "squire"] as const).map((who) => (
               <div class="inv" data-doll={who} hidden={who !== "you"}>
                 <div class="doll">
+                  {who === "squire" && !l.squire.some(([a]) => a === "offhand") && <div class="slot none" style="grid-area:offhand" title="Off-hand: empty in this setup"></div>}
                   {l[who].map(([area, id, runes]) => { const c = card(id); return (
                     <button class={`slot ${rarity(c.name)}`} style={`grid-area:${area}`} data-card={id} title={c.name} aria-label={c.name}>
                       <img src={icon(c.name)} alt="" />
@@ -345,8 +346,8 @@ const key = (c: Item) => `${c.who}:${c.name}`;
                       {rivals[key(c)] && <span class="dot" title="Top players differ here">!</span>}
                     </button>); })}
                 </div>
-                {who === "you" && l.jewels.length > 0 && <div class="jewels"><small>Jewels</small>{l.jewels.map((id) => { const c = card(id); return <button class={`slot ${rarity(c.name)}`} data-card={id} title={c.name} aria-label={c.name}><img src={icon(c.name)} alt="" /></button>; })}</div>}
               </div>))}
+            {l.jewels.length > 0 && <div class="jewels"><small>Your passive tree jewels</small>{l.jewels.map((id) => { const c = card(id); return <button class={`slot ${rarity(c.name)}`} data-card={id} title={c.name} aria-label={c.name}><img src={icon(c.name)} alt="" /></button>; })}</div>}
           </div>))}
         <p class="meta legend2"><span class="pc">66%</span> of level 90+ Squire Knights use it <span class="dot">!</span> top players often pick something else</p>
       </section>
@@ -362,7 +363,7 @@ const key = (c: Item) => `${c.who}:${c.name}`;
                 <input type="checkbox" data-own={`${c.id}:${c.name}`} aria-label={`I have ${c.name}`} />
                 <button data-card={c.id}>
                   <img src={icon(c.name)} alt="" loading="lazy" />
-                  <span class={`nm ${rarity(c.name)}`}>{c.name}{c.who === "Squire" && <em>Squire</em>}</span>
+                  <span class={`nm ${rarity(c.name)}`}>{c.name}{c.who === "Squire" && <em>Squire</em>}{treeJewels.has(c.name) && <em>Tree jewel</em>}</span>
                   <span class="pr">{c.price}</span>
                 </button>
               </li>))}</ul>
@@ -418,7 +419,7 @@ const key = (c: Item) => `${c.who}:${c.name}`;
       <p class="empty">Pick an item to see its price, what it gives you and how to get it.</p>
       {cards.map((c) => (
         <article class={`tip ${rarity(c.name)}`} data-detail={c.id} hidden>
-          <header><button class="x" aria-label="Close">✕</button><h3>{c.name}</h3><small>{c.who === "Squire" ? "Squire wears this" : "You wear this"}</small></header>
+          <header><button class="x" aria-label="Close">✕</button><h3>{c.name}</h3><small>{treeJewels.has(c.name) ? "Goes in your passive tree" : c.who === "Squire" ? "Squire wears this" : "You wear this"}</small></header>
           <div class="body">
             <img class="big" src={icon(c.name)} alt="" loading="lazy" />
             <p class="price">{c.price}</p>
@@ -526,13 +527,15 @@ const key = (c: Item) => `${c.who}:${c.name}`;
       ".      gloves gloves belt  belt   boots  boots   ."
       "set2a  set2a  flask1 charm1 charm2 charm3 set2b   set2b"
       "set2a  set2a  .      charm4 .      .      set2b   set2b"; }
-  [data-doll="squire"] .doll { grid-template-areas:
-      "weapon weapon .     helmet helmet .     ."
-      "weapon weapon .     helmet helmet .     ."
-      "weapon weapon .     body   body   .     ."
-      "weapon weapon .     body   body   .     ."
-      ". gloves gloves body body boots boots"
-      ". gloves gloves . . boots boots"; grid-template-columns: repeat(7, var(--u)); }
+  [data-doll="squire"] .doll { grid-template-columns: repeat(6, var(--u)); grid-template-areas:
+      "weapon weapon helmet helmet offhand offhand"
+      "weapon weapon helmet helmet offhand offhand"
+      "weapon weapon body   body   offhand offhand"
+      "weapon weapon body   body   offhand offhand"
+      "gloves gloves body   body   boots   boots"
+      "gloves gloves body   body   boots   boots"; }
+  .slot.none { border-color: #2a2418; }
+  .slot.none:hover { border-color: #2a2418; box-shadow: inset 0 0 16px #000; }
   .slot { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; padding: 3px; background: linear-gradient(#17140f, #0b0a08); border: 1px solid #4a3d26; box-shadow: inset 0 0 16px #000; }
   .slot:hover, .slot.on { border-color: #f0d592; box-shadow: inset 0 0 18px #c9a35a55; }
   .slot.uq { border-color: #8a4514; } .slot.uq:hover, .slot.uq.on { border-color: #f06916; }
@@ -544,7 +547,7 @@ const key = (c: Item) => `${c.who}:${c.name}`;
   .set { position: absolute; top: 2px; left: 4px; font: 600 .8rem serif; color: #c9a35a; }
   .dot { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #c9a35a; color: #000; font: 700 .85rem serif; }
   .slot .dot { position: absolute; top: 2px; right: 2px; }
-  .jewels { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 10px; margin-top: 6px; }
+  .jewels { max-width: 480px; margin-inline: auto; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 10px; margin-top: 6px; }
   .jewels small { color: #8c8475; margin-right: .3rem; }
   .jewels .slot { width: 52px; height: 52px; }
   .legend2 { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; margin-top: .6rem; }
