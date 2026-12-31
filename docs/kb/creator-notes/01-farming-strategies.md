@@ -31,7 +31,7 @@ Claims 1000+ divines; hard content, lots of rare gear sales (1-5 div each) [dhq3
 
 ## 4. Ritual farming (ronarray mj7NNNy13Y8)
 - Do the Ritual quest at Karui Shores (36/36 points). Use Head of the King (~32c; or fight boss with Audience) to apply "Right of the Nameless" to up to 6 maps, in city biome maps; it resurrects previously killed bosses [mj7N 00:35-02:28].
-- Tablets: Freedom of Faith is mandatory (2 uses). Cheap: 1 tablet with ritual favors + omens chance (~10c), 1 with cheaper reroll/more tribute. Mid: omens+tribute plus omens+reduced reroll cost. Expensive (4 tablets via precursor citadel change): ritual altars that allow extra reroll, 7-17 div each, risky [mj7N 02:28-08:05].
+- Tablets: Freedom of Faith is mandatory (5 uses, so two of them; rechecked against the full transcript 31 Dec). Cheap: 1 tablet with ritual favors + omens chance (~10c), 1 with cheaper reroll/more tribute. Mid: omens+tribute plus omens+reduced reroll cost. Expensive (4 tablets via precursor citadel change): ritual altars that allow extra reroll, 7-17 div each, risky [mj7N 02:28-08:05].
 - Master: Jado with Partial Translations (0-40% increased effect of tablet mods) [mj7N 08:05]. Atlas: Tainted (belts, Headhunter/Mageblood chance), revived-monsters node with reduced tribute penalty [mj7N 08:39-09:12].
 - In map: kill boss first, reroll often, defer only valuable items (Omens of Whittling, Sinistral/Dextral Erasure and Annulment (captions say "Alasia"/"Annulment"), Crystallization), buy when cheap [mj7N 09:48-11:07].
 

@@ -7,19 +7,21 @@ speed: medium
 risk: medium
 build: Fast boss killing
 validFor: "1.0"
-checked: 2026-12-27
+checked: 2026-12-31
 confidence: consensus
 icon: omen-of-chance
 drops:
   - { slug: headhunter, group: Chase uniques, flag: chase, priced: false, note: "a belt; most likely from Tainted Rituals with Spreading Darkness" }
   - { slug: mageblood, group: Chase uniques, flag: chase, priced: false, note: "a rare offer from the Rite of the Nameless" }
-  - { slug: omen-of-chance, group: Omens, fallbackDivine: 9 }
-  - { slug: omen-of-sinistral-erasure, group: Omens, fallbackDivine: 6 }
-  - { slug: omen-of-dextral-erasure, group: Omens, fallbackDivine: 5 }
+  - { slug: omen-of-chance, group: Omens, fallbackDivine: 9.5 }
+  - { slug: omen-of-sinistral-erasure, group: Omens, fallbackDivine: 8 }
+  - { slug: omen-of-dextral-erasure, group: Omens, fallbackDivine: 8 }
+  - { slug: omen-of-sinistral-annulment, group: Omens, fallbackDivine: 9.5 }
+  - { slug: omen-of-dextral-annulment, group: Omens, fallbackDivine: 8.5 }
   - { slug: omen-of-sanctification, group: Omens, priced: true }
-  - { slug: omen-of-whittling, group: Omens, fallbackDivine: 4.5 }
-  - { slug: head-of-the-king, group: Boss, fallbackDivine: 2.5 }
-  - { slug: fracturing-orb, group: Boss, fallbackDivine: 2.7, note: "a chance from Summoning Circle bosses with the right Atlas node" }
+  - { slug: omen-of-whittling, group: Omens, fallbackDivine: 7 }
+  - { slug: head-of-the-king, group: Boss, fallbackDivine: 4 }
+  - { slug: fracturing-orb, group: Boss, fallbackDivine: 3.5, note: "a chance from Summoning Circle bosses with the right Atlas node" }
   - { slug: pragmatism, group: King uniques, priced: false, note: "also Ingenuity, From Nothing and The Burden of Shadows" }
 sources:
   - { title: "poe2.re: tablet regex builder", url: "https://poe2.re/tablet", note: "stash search strings by tablet type, modifier and minimum roll" }
@@ -33,17 +35,18 @@ sources:
 ---
 import Callout from "../../components/Callout.astro";
 import RegexList from "../../components/RegexList.astro";
+import Currency from "../../components/Currency.astro";
 
 ## What it is
 
-Ritual pays out omens and sometimes unique items. Omens are bought with Tribute. The investment is medium: tablets and a Head of the King. It costs a few Divines to start, and cheaper setups exist.
+Ritual pays out omens and sometimes unique items. Omens are bought with Tribute. The investment is medium: tablets and a Head of the King. It costs a few <Currency slug="divine" name="" /> to start, and cheaper setups exist.
 
 ## What to expect
 
 - **It is random.** Expect dry streaks. Plan for variance, not an hourly average.
 - **Pack size helps.** More monsters and respawns mean more Tribute. It is the main map stat that matters here.
 - **Item rarity is optional.** The main loot is the Favours window, which rarity does not change. Rarity only helps with normal drops.
-- **One omen covers the setup.** Expect at least one in about six maps and several in ten, mostly worth about 4 to 5 Divine each at the time.
+- **One omen covers the setup.** Expect at least one in about six maps and several in ten, and the good ones sold for about 7 to 10 <Currency slug="divine" name="" /> each on 31 December.
 
 ## Chase items
 
@@ -58,7 +61,15 @@ Ritual pays out omens and sometimes unique items. Omens are bought with Tribute.
 
 ## Prices
 
-Live prices appear on the right. The fallback figures (27 Dec) are about 9 Divine for an Omen of Chance, 5 to 6 for the Erasure omens and 4.5 for Whittling.
+Live prices appear on the right. Omens and the Head of the King rose between 27 and 31 December:
+
+| Item | 27 December | 31 December |
+| --- | --- | --- |
+| <Currency slug="omen-of-sinistral-erasure" /> | 6 <Currency slug="divine" name="" /> | 8 <Currency slug="divine" name="" /> |
+| <Currency slug="omen-of-dextral-erasure" /> | 5 <Currency slug="divine" name="" /> | 8 <Currency slug="divine" name="" /> |
+| <Currency slug="omen-of-whittling" /> | 4.5 <Currency slug="divine" name="" /> | 7 <Currency slug="divine" name="" /> |
+| <Currency slug="omen-of-chance" /> | 9 <Currency slug="divine" name="" /> | 9.5 <Currency slug="divine" name="" /> |
+| <Currency slug="head-of-the-king" /> | 2.5 <Currency slug="divine" name="" /> | 4 <Currency slug="divine" name="" /> |
 
 ## Full drop list
 
@@ -66,31 +77,55 @@ The poe2db Ritual page lists the King's uniques: Pragmatism (body armour), The B
 
 
 ## Setup
-- **Unlock:** finish the Ritual quest at Karui Shores. Use a Head of the King (about 32 Chaos at the time), or fight the boss with Audience, to apply the Rite of the Nameless to up to six maps, in city biome maps. It resurrects bosses you already killed.
-- **Tablets:** a tablet called Freedom of Faith is mandatory, with two uses. It lets you reroll Favours twice as many times. See the two budgets below.
-- **Master and atlas:** Jado with Partial Translations (0 to 40% increased effect of tablet modifiers). Take the Tainted node (belts, a chance at Headhunter and Mageblood). The other choices are under Atlas below.
+- **Unlock:** finish the Ritual quest at Karui Shores. A Head of the King, or the boss fought with Audience, starts the Rite of the Nameless. See Head of the King below.
+- **Tablets:** Freedom of Faith is mandatory. It lets you reroll Favours twice as many times. See the setups below.
 
 ### Tablets
 
-- **Cheap**: one tablet for ritual Favours and omen chance (about 10 Chaos) and one for cheaper rerolls or more Tribute.
-- **Mid budget**, three tablets:
-  1. **Freedom of Faith.**
-  2. A tablet with **reroll Favours 3 additional times** (the top roll). Nothing else is needed; cheaper rerolls, cheaper deferring or more omen chance are bonuses.
-  3. A tablet with **increased omen chance** (aim for 50 to 55% or more) and **rerolling costs reduced Tribute** (26% or more).
-- **In a city map:** use a second reroll tablet with the reduced reroll cost one.
-- **Expensive**: four tablets at 7 to 17 Divine each, for extra rerolls. It is risky.
+Every setup uses **Freedom of Faith**. It has only 5 uses, so buy two to cover a six-map chain. Buy the others with 10 uses.
 
-Stash searches for the second and third tablets. Copy each one with its quotation marks. Build other combinations at [poe2.re/tablet](https://poe2.re/tablet), and see [Tablet crafting for profit](../../crafting/tablet-crafting-for-profit/) to roll your own.
+**Cheap** (three tablets):
+
+1. Freedom of Faith.
+2. **Increased omen chance.** About 10 <Currency slug="chaos" name="" />, or 10 to 20 <Currency slug="chaos" name="" /> with a useful second modifier.
+3. Any two of **rerolling costs reduced Tribute**, **deferring costs reduced Tribute** and **increased Tribute from sacrificed monsters**. About 2 to 15 <Currency slug="chaos" name="" />, usually 6 to 7.
+
+**Mid budget** (three tablets):
+
+1. Freedom of Faith.
+2. **Omen chance** with **increased Tribute**.
+3. **Omen chance** with **rerolling costs reduced Tribute**.
+
+**Expensive, three tablets:**
+
+1. Freedom of Faith.
+2. **Reroll Favours 3 additional times.** The roll is 1 to 3, so buy a low one and use <Currency slug="divine" name="" /> on it if that is cheaper. The cheapest was about 7 <Currency slug="divine" name="" />, and up to 17 <Currency slug="divine" name="" /> with omen chance.
+3. **Omen chance** 50% or more with **rerolling costs reduced Tribute** 26% or more.
+
+**Expensive, four tablets** (the biggest rewards, and the biggest risk of a loss):
+
+- Change your Precursor Citadel history to the choice that allows an additional Tablet, and run city maps.
+- Use Freedom of Faith, one extra-reroll tablet (ideally with increased Tribute), and two tablets with omen chance and increased Tribute.
+- To go further, use three extra-reroll tablets with reduced reroll cost, at least one or two of them with omen chance too.
+
+Tablet prices are from 20 December and have not been rechecked. Omens have risen since, so check before you buy.
+
+**Trade searches:** [Freedom of Faith](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_zWLTQqAIBBGryLf2hN4gA4Q7aLFVBMJpqHjIsS7p0Hb91OQhCQnmIJwiw0eBom3HGl1jKohz82NjVYyOTV1LNDf1q65_AH5veHDOuHYxVIXDU9Xd0Nk3sOlwqEGsnKivlyKv854AAAA), [omen chance](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_zWO3QrCMAxGX0VyPcbmD8w9hngnUro1k0DXljYRZfTd7ZySi8BJTvItkFizJOgX8IHJO-gh4ShRDxYhV8DvgIVdiEXb3XXFDNVXK9Zt-S9oZwqeyDLGbUCm4JBQjK-3ppzMA0blJyUJk4o4a3LkHsV8aiu4xpipZGibnKvfCXwFSyNxvf5Ux3177k6Htmsg30t9AFHPfefCAAAA), [cheaper rerolls and more Tribute](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WOzw6CMAyHX8X0jAQWGcpjGG_GLAOKaTLGsj8GQ_buDtGDB9NDk6_92t8CzksfHDQLTMbTpKEBh12wslUIMQP_NJjYmXyQandZsYfsrSXrunwXpO4THkh5tNuA-oSNw9BP-daEDmOLVkyDCA6dsDhK0qTvyXxIFXCNMVLKUBYxZp8TOBtFHfl8_SkYO7KiYvWB_0hyhmbP_lpldaoZ57yGeEv1AsqOgZz3AAAA), [omen chance and Tribute](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WOzQrCMBCEX0X2XEpT7e9jiDeRkLZbWUiTkB9RSt7d1OpR9rDw7czOrOC88MFBv4I2nrSCHhyOwYpBIsQM_MtgYmfyQcjDZcMeso8tua7rTyDUlPBM0qPdDzQlbByGSef74iosA1quZx4cOm5xEaRI3ZPzIWTArcZCqQMrYsy-L_BpJI3k8y2Tn0rWtdWRtQX8UbCqa8q6rhuItzRvKNXZbuMAAAA), [omen chance and cheaper rerolls](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WO3Q6CMAxGX8X0GglMQOQxjHfGLAOqaTI2sh-DIXt3h-iFMaYXTU572m8G64TzFpoZ9OhIK2jAYueNaCVCSMA9RozsSM4LuTkt2EHy0qJ1nj8LQvURX0k6NOuA-ohHi77X6dq48kOLhusr9xYtNzgIUqRu0bwL6XGJMVDMkGchJO8TOI2SOnLp8pMXLD_U5S6vsx-p_CsxVrOsZPui-pLEBM2WVSFcYj0Bnnmo9wsBAAA), [3 extra rerolls](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2WO3QrCMAxGX0VyPcZ-hOEeQ7wTKd2WSaBrS5uKMvruZk6vJBeBk5zkWyGy5hShX8F5Jmehh4hjCnowCLkAfnkUdiZO2hwuG2YoPppY1_W3oO0keCbDGPYBTYJ9xDS5cm_KpmXAoNysUsSoAi6aLNm7mA9tEm4xFpIMdZVz8T2BT29oJC63n6puqq7tTsfmz2lzvkm9AQbyXuzTAAAA).
+
+**Stash searches** for tablets you already own. Copy each one with its quotation marks. Build others at [poe2.re/tablet](https://poe2.re/tablet), and see [Tablet crafting for profit](../../crafting/tablet-crafting-for-profit/) to roll your own.
 <RegexList items={[
- { label: "Rerolls 3 additional times", text: '"(tual)" "allo.*3\\("' },
+ { label: "Omen chance", text: '"(tual)" "l fa"' },
+ { label: "Cheaper rerolls and more Tribute", text: '"(tual)" "iced" "^rer"' },
+ { label: "Omen chance and Tribute", text: '"(tual)" "l fa" "iced"' },
  { label: "Omen chance 50%+ and reroll cost 26%+", text: '"(tual)" "^rer.*(2[6-9]|[3-9]\\d|\\d\\d\\d)\\(" "l fa.*([5-6]\\d|70)\\("' },
+ { label: "Rerolls 3 additional times", text: '"(tual)" "allo.*3\\("' },
 ]} />
 
 ### Waystones
 
 - Run **tier 15 with six modifiers**, reported as needed to use three tablets, and **20% pack size or more**.
-- Roll them in bulk: Orb of Alchemy, then Exalted Orbs.
-- Vendor tier 14s. Sell tier 16s: they can sell for 1 Divine, but check each one's rolls.
+- Roll them in bulk: <Currency slug="alch" />, then <Currency slug="exalted" />.
+- Vendor tier 14s. Sell tier 16s: they can sell for 1 <Currency slug="divine" name="" />, but check each one's rolls.
 - Keep tier 15s without the pack size for another strategy, such as Expedition.
 
 ### Head of the King
@@ -98,11 +133,12 @@ Stash searches for the second and third tablets. Copy each one with its quotatio
 It is not mandatory, but strongly recommended: its guaranteed rewards usually repay it.
 
 - Carry the Head in your inventory, go to the ritual area and attach it. You then pick up to six maps in a chain, and they give extra rerolls and Tribute.
-- Each step shows its reward: a guaranteed Divine Orb or omen, 20% more Favours, 25% more Tribute, and sometimes Headhunter or Mageblood.
+- Each step shows its reward: a guaranteed <Currency slug="divine" /> or omen, 20% more Favours, 25% more Tribute, and sometimes Headhunter or Mageblood.
 - **Try several paths before committing.** The rewards follow the path you take, not the map, so different starting picks show different totals. Open ground around you shows more options.
 - Some chains end at a locked map that you cannot finish until you unlock it.
 - Run your Ritual maps on the maps in the chain.
-- City maps are optional. Cities are reported to be weaker on the atlas in 1.0, so a normal atlas is fine.
+- The Rite brings back bosses you killed in earlier maps of the chain, so later Rituals are harder. Make sure your build can take it.
+- City maps: one source says they give better rewards, another that cities are weaker on the atlas in 1.0 and a normal atlas is fine. Only the four-tablet setup needs them.
 
 ## In the map
 
@@ -113,22 +149,22 @@ It is not mandatory, but strongly recommended: its guaranteed rewards usually re
 
 ## What to buy and defer
 
-Reroll often. Take every good omen (Whittling, Sinistral and Dextral Erasure, Annulment, Crystallisation). Only defer items worth 0.5 Divine or more, with these limits:
+Reroll often. Take every valuable omen: <Currency slug="omen-of-whittling" />, both Erasures and both Annulments. Crystallisation omens were worth very little on 31 December. Only defer items worth at least 0.5 <Currency slug="divine" name="" />, with these limits:
 
-| Favour cost | Worth taking if |
+| Favour cost | Worth deferring if |
 | --- | --- |
-| Under 8k | worth 0.5 to 1 Divine or more |
-| Over 10k | worth 2 Divine or more |
-| 20k or more | worth 5 to 10 Divine or more |
+| Under 10k | worth 0.5 <Currency slug="divine" name="" /> or more |
+| 10k to 20k | worth 2 <Currency slug="divine" name="" /> or more |
+| Over 20k | worth 5 to 10 <Currency slug="divine" name="" /> or more |
 
 - A deferred item stays away for at least one map, sometimes several, and gets cheaper each time you defer it.
 - A **red outline** means the item will be gone next time unless you defer it.
 
 ## Atlas
 
-- **Jado:** Partial Translations is the only node that matters for Ritual. Long Days (20% more chance of random extra content) is worth taking because it can add Summoning Circles.
-- **Ritual tree:** Tainted, then "altar skills deal 50% increased damage, 10% more Favours". This is the best choice if your character survives it. Otherwise take the revived-monsters node with the smaller Tribute penalty.
-- **Base tree:** Summoning Circles (extra monster packs), magic and overall pack size, and more rare monsters. In random content choices pick the Summoning Circle. One Summoning Circle node gives its bosses a chance to drop Fracturing Orbs.
+- **Master:** Jado. Partial Translations (0 to 40% increased effect of tablet modifiers) is the only node that matters for Ritual. Long Days (20% more chance of random extra content) is worth taking because it can add Summoning Circles.
+- **Ritual tree:** Tainted. For the next choice sources differ. A strong build can take "altar skills deal 50% increased damage, 10% more Favours", or tougher revived monsters for a smaller Tribute penalty. A weaker build should take the plain smaller Tribute penalty.
+- **Base tree:** Summoning Circles (extra monster packs), magic and overall pack size, and more rare monsters. In random content choices pick the Summoning Circle. One Summoning Circle node gives its bosses a chance to drop a <Currency slug="fracturing-orb" />.
 
 ## References
 - Video: [Ritual farming by budget](https://youtu.be/mj7NNNy13Y8): [0:35](https://youtu.be/mj7NNNy13Y8?t=35), [2:28](https://youtu.be/mj7NNNy13Y8?t=148), [8:05](https://youtu.be/mj7NNNy13Y8?t=485), [8:39](https://youtu.be/mj7NNNy13Y8?t=519), [9:48](https://youtu.be/mj7NNNy13Y8?t=588).

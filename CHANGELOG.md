@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.78.6 (2026-12-31)
+- Ritual guide: tablets rewritten as cheap, mid, expensive three-tablet and four-tablet setups, with trade and stash searches. Freedom of Faith has 5 uses, so two are needed.
+- Ritual guide: refreshed omen and Head of the King prices, added the Annulment omens to the drop list, and replaced written currency names with orb icons.
+- Ritual guide: fixed the defer limits, removed advice that contradicted itself (city maps) and dropped Crystallisation omens from the ones to take.
+
 ## 0.78.5 (2026-12-29)
 - Faster pages: item art and currency icons are less than half their old size.
 - Castles: dragging the map is smoother, mostly noticeable on phones.
