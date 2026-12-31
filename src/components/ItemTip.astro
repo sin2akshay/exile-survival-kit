@@ -1,0 +1,38 @@
+---
+// In-game style item tooltip: what the item in a guide setup actually has on it.
+export interface Mod { t: string; k?: string; tier?: number; range?: string; crafted?: boolean }
+interface Props { name: string; base?: string; rarity: string; ilvl?: number; quality?: number; implicit?: string[]; sockets?: string[]; mods: Mod[]; note: string }
+const { name, base, rarity, ilvl, quality, implicit = [], sockets = [], mods, note } = Astro.props;
+const tag = (m: Mod) => [m.crafted ? "crafted" : m.k === "fractured" || m.k === "desecrated" ? m.k : "", m.tier ? `${m.k === "suffix" ? "S" : "P"}${m.tier}` : ""].filter(Boolean).join(" ");
+// A fractured or desecrated mod is still a prefix or a suffix, but the guide does not say which.
+const tier = (m: Mod) => (m.k === "prefix" || m.k === "suffix" ? tag(m) : [m.crafted ? "crafted" : m.k, m.tier ? `T${m.tier}` : ""].filter(Boolean).join(" "));
+---
+<div class={`gtip ${rarity}`}>
+  <div class="hd"><b>{name}</b>{base && base !== name && <span>{base}</span>}</div>
+  {(ilvl || quality) ? <p class="prop">{ilvl ? <Fragment>Item level <b>{ilvl}</b></Fragment> : null}{ilvl && quality ? " · " : ""}{quality ? <Fragment>Quality <b>+{quality}%</b></Fragment> : null}</p> : null}
+  {sockets.length > 0 && <div class="sk">{sockets.map((s) => <p>{s.replace(/(^|\. )[A-Za-z ,]+: /g, "$1")}</p>)}</div>}
+  {implicit.length > 0 && <div class="im">{implicit.map((s) => <p>{s}</p>)}</div>}
+  <div class="ex">{mods.map((m) => <p class={m.crafted ? "crafted" : m.k}>{m.t}{(m.range || tier(m)) && <small>{[tier(m), m.range].filter(Boolean).join(" · ")}</small>}</p>)}</div>
+  <p class="src">{note}</p>
+</div>
+
+<style>
+  .gtip { background: #07070aee; border: 1px solid #7d6638; color: #dbd8ce; text-align: center; font-size: .9rem; line-height: 1.35; }
+  .gtip.uq { border-color: #8a4514; }
+  .hd { padding: .35rem .8rem; background: linear-gradient(#2a2012, #120e09); border-bottom: 1px solid #7d6638; font-variant: small-caps; letter-spacing: .03em; }
+  .uq .hd { background: linear-gradient(#3a1e0c, #150c06); border-color: #8a4514; }
+  .hd b, .hd span { display: block; color: #fee055; font-size: 1.1rem; }
+  .uq .hd b, .uq .hd span { color: #f08a48; }
+  .mg .hd b { color: #97adfc; }
+  p { margin: 0; }
+  .prop { padding: .3rem .8rem 0; color: #7f7f7f; }
+  .prop b { color: #dbd8ce; font-weight: 400; }
+  .sk, .im, .ex { padding: .3rem .8rem; border-bottom: 1px solid #3a2e21; }
+  .sk { color: #b8daf1; }
+  .im, .ex p { color: #8f8ff5; }
+  .ex p.crafted { color: #b8daf1; }
+  .ex p.fractured { color: #b9a46c; }
+  .ex p.desecrated { color: #6fd39a; }
+  .ex small { display: block; color: #8c8475; font-size: .72rem; }
+  .src { padding: .25rem .8rem; color: #8c8475; font-size: .72rem; }
+</style>

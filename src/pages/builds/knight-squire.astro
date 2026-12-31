@@ -3,6 +3,8 @@
 import { gzipSync } from "node:zlib";
 import Base from "../../layouts/Base.astro";
 import runeData from "../../data/squire-runes.json";
+import tips from "../../data/squire-items.json";
+import ItemTip, { type Mod } from "../../components/ItemTip.astro";
 import { approaches, squireSetups, approachSockets, squireSockets } from "../../data/squire-approaches";
 import BuildSteps from "../../components/BuildSteps.astro";
 import GemTable from "../../components/GemTable.astro";
@@ -374,6 +376,36 @@ const effect = (slug: string, slot: string, who: string, item: string) => {
   }
   return (lines.length ? lines : r.mods).join(". ");
 };
+
+// Tooltips: rare items show the mods on that setup's own guide item, uniques their roll ranges.
+const stageIds = ["1082846b", "89f175bb", "39cd8a9d", "f37b87c8"];
+type Rare = { base: string; ilvl: number; quality: number; mods: Mod[] };
+const rares = tips.items as Record<string, Rare>;
+const setups = tips.setups as Record<string, string[]>;
+const uniqueTips = tips.uniques as Record<string, { base: string; implicit: string[]; mods: Mod[] }>;
+const baseImplicit = tips.bases as Record<string, string[]>;
+interface Tip { key: string; name: string; rarity: string; ilvl?: number; quality?: number; implicit?: string[]; sockets?: string[]; mods: Mod[]; note: string }
+const tipFor = (l: Loadout, i: number, who: "you" | "squire", slot: string, id: string): Tip | null => {
+  const name = card(id).name, key = `${i}-${who}-${slot}`;
+  const sockets = split(l.sockets?.[who]?.[slot]).map((r) => effect(r, slot, who, name));
+  const u = uniqueTips[name];
+  if (u) return { key, name, rarity: "uq", implicit: u.implicit, sockets, mods: u.mods, note: name === "The Master's Reach" ? "Item database: a real one also rolls extra enchantments." : "Roll ranges from the item database." };
+  const list = setups[i < 4 ? stageIds[i] : l.tree!.variant.slice(0, 8)] ?? [];
+  // In the first guide, ids starting with q are the Squire's own gear.
+  const found = list.filter((x) => (rares[x].base === name || rares[x].base === `Runeforged ${name}`) && (i >= 4 || x.startsWith("q") === (who === "squire")));
+  const hit = rares[found[slot === "ringr" && found.length > 1 ? 1 : 0]];
+  if (!hit) {
+    // Two slots where the first guide itself wears a different base from the one listed here.
+    const other = rares[({ "0-you-set2b": "sh0", "3-you-boots": "boot3" } as Record<string, string>)[key]];
+    return other ? { key, name: other.base, rarity: "ra", ilvl: other.ilvl, quality: other.quality, implicit: baseImplicit[other.base], sockets, mods: other.mods, note: "The guide wears this base here." } : null;
+  }
+  return { key, name, rarity: rarity(name), ilvl: hit.ilvl, quality: hit.quality, implicit: baseImplicit[name], sockets, mods: hit.mods, note: "Mods on the guide's own item." };
+};
+const itemTips: Tip[] = loadouts.flatMap((l, i) => [
+  ...(["you", "squire"] as const).flatMap((who) => l[who].map(([slot, id]) => tipFor(l, i, who, slot, id))),
+  ...l.jewels.map((id, n) => tipFor(l, i, "you", `j${n}`, id)),
+]).filter((t): t is Tip => !!t);
+const hasTip = new Set(itemTips.map((t) => t.key));
 ---
 <Base title="Knight Squire build" description="Whirling Assault Squire Knight: what to buy first and what to upgrade next." search={false}>
   <meta name="robots" content="noindex" slot="head" />
@@ -408,7 +440,7 @@ const effect = (slug: string, slot: string, who: string, item: string) => {
                   {who === "squire" && !l.squire.some(([a]) => a === "offhand") && <div class="slot none" style="grid-area:offhand" title="Off-hand: empty in this setup"></div>}
                   {who === "you" && <div class="sets" style="grid-area:sets"><button data-set="1" aria-pressed="true">I</button><button data-set="2" aria-pressed="false">II</button></div>}
                   {l[who].map(([slot, id]) => { const c = card(id); const area = slot === "set2a" ? "weapon" : slot === "set2b" ? "weapon2" : slot; const socks = split(l.sockets?.[who]?.[slot]); return (
-                    <button data-craftref={craftFor(id)} class={`slot ${rarity(c.name)} ${slot.startsWith("set2") ? "s2" : slot === "weapon" || slot === "weapon2" ? "s1" : ""}`} style={`grid-area:${area}`} data-card={id} data-socks={socketed.test(slot) ? `${i}-${who}-${slot}` : undefined} title={c.name} aria-label={c.name}>
+                    <button data-craftref={craftFor(id)} class={`slot ${rarity(c.name)} ${slot.startsWith("set2") ? "s2" : slot === "weapon" || slot === "weapon2" ? "s1" : ""}`} style={`grid-area:${area}`} data-card={id} data-socks={socketed.test(slot) ? `${i}-${who}-${slot}` : undefined} data-tip={hasTip.has(`${i}-${who}-${slot}`) ? `${i}-${who}-${slot}` : undefined} title={hasTip.has(`${i}-${who}-${slot}`) ? undefined : c.name} aria-label={c.name}>
                       <img src={icon(c.name)} alt="" />
                       {socks.length > 0 && <span class={socks.length === 1 ? "runes one" : "runes"}>{socks.map((r, n) => <img src={runeIcon(r)} alt={runes[r].name} title={runes[r].name} style={socks.length > 1 ? socketAt(n) : undefined} />)}</span>}
                       {used[key(c)] && <span class="pc">{used[key(c)][0]}</span>}
@@ -417,7 +449,7 @@ const effect = (slug: string, slot: string, who: string, item: string) => {
                     </button>); })}
                 </div>
               </div>))}
-            {l.jewels.length > 0 && <div class="jewels"><small>Your passive tree jewels</small>{l.jewels.map((id) => { const c = card(id); return <button data-craftref={craftFor(id)} class={`slot ${rarity(c.name)}`} data-card={id} title={c.name} aria-label={c.name}><img src={icon(c.name)} alt="" />{craftFor(id) && <span class="ham" title="Has crafting steps"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 6h14v3c-3 .3-5 1.6-5.5 3.5H15V15l3 2v2H8v-2l3-2v-2.5C7.5 12 3.5 10.5 2 7.5h6z"/></svg></span>}</button>; })}</div>}
+            {l.jewels.length > 0 && <div class="jewels"><small>Your passive tree jewels</small>{l.jewels.map((id, n) => { const c = card(id); return <button data-craftref={craftFor(id)} class={`slot ${rarity(c.name)}`} data-card={id} data-tip={hasTip.has(`${i}-you-j${n}`) ? `${i}-you-j${n}` : undefined} title={hasTip.has(`${i}-you-j${n}`) ? undefined : c.name} aria-label={c.name}><img src={icon(c.name)} alt="" />{craftFor(id) && <span class="ham" title="Has crafting steps"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 6h14v3c-3 .3-5 1.6-5.5 3.5H15V15l3 2v2H8v-2l3-2v-2.5C7.5 12 3.5 10.5 2 7.5h6z"/></svg></span>}</button>; })}</div>}
             {l.tree && (
               <div class="tree">
                 <p><a class="btn" href={guide(i < 4 ? "ruetoo-whirling-assault-squire-knight" : "mattjestic-squire-knight-build", l.tree.variant)}>Open this passive tree</a></p>
@@ -516,6 +548,7 @@ const effect = (slug: string, slot: string, who: string, item: string) => {
     </div>
 
     <aside class="detail" aria-live="polite">
+      <div class="tipslot"></div>
       <p class="empty">Pick an item to see its price, what it gives you and how to get it.</p>
       {cards.map((c) => (
         <article class={`tip ${rarity(c.name)}`} data-detail={c.id} hidden>
@@ -578,6 +611,8 @@ const effect = (slug: string, slot: string, who: string, item: string) => {
       <li><a href="https://poe.ninja/poe2/builds">poe.ninja</a> builds and unique prices, 31 December 2026</li>
     </ul>
   </div>
+  <div class="float" hidden></div>
+  {itemTips.map(({ key, ...t }) => <template data-itip={key}><ItemTip {...t} /></template>)}
 </Base>
 
 <script>
@@ -585,13 +620,33 @@ const effect = (slug: string, slot: string, who: string, item: string) => {
   const press = (group: HTMLElement[], on: HTMLElement, attr = "aria-pressed") => group.forEach((b) => b.setAttribute(attr, String(b === on)));
   const detail = document.querySelector<HTMLElement>(".detail")!;
   const open = (id: string | null, socks?: string) => {
+    if (!id) document.querySelector(".tipslot")?.replaceChildren();
     all("[data-socklist]").forEach((d) => (d.hidden = d.dataset.socklist !== socks));
     all("[data-detail]").forEach((d) => (d.hidden = d.dataset.detail !== id));
     all("[data-card]").forEach((b) => b.classList.toggle("on", b.dataset.card === id));
     detail.classList.toggle("open", !!id);
     detail.scrollTop = 0;
   };
-  all("[data-card]").forEach((b) => b.addEventListener("click", () => { open(b.dataset.card!, b.dataset.socks); const c = b.dataset.craftref ?? (b.closest(".buy") ? document.querySelector<HTMLElement>(`[data-detail="${b.dataset.card}"] [data-showcraft]`)?.dataset.showcraft : undefined); if (c) craft(c); }));
+  // The item's own tooltip: floats on hover, and sits on top of the item card after a tap.
+  const float = document.querySelector<HTMLElement>(".float")!;
+  const tipOf = (key?: string) => (key ? document.querySelector<HTMLTemplateElement>(`template[data-itip="${key}"]`)?.content.firstElementChild?.cloneNode(true) : null) as Node | null;
+  const slot = document.querySelector<HTMLElement>(".tipslot")!;
+  const hide = () => { float.hidden = true; };
+  all("[data-tip]").forEach((b) => {
+    b.addEventListener("pointerenter", (e) => {
+      const node = e.pointerType === "mouse" && tipOf(b.dataset.tip);
+      if (!node) return;
+      float.replaceChildren(node);
+      float.hidden = false;
+      const r = b.getBoundingClientRect(), w = float.offsetWidth, h = float.offsetHeight;
+      const left = r.right + 10 + w <= innerWidth ? r.right + 10 : Math.max(8, r.left - w - 10);
+      float.style.left = `${left}px`;
+      float.style.top = `${Math.max(8, Math.min(r.top, innerHeight - h - 8))}px`;
+    });
+    b.addEventListener("pointerleave", hide);
+  });
+  addEventListener("scroll", hide, { passive: true });
+  all("[data-card]").forEach((b) => b.addEventListener("click", () => { hide(); slot.replaceChildren(); const node = tipOf(b.dataset.tip); if (node) slot.append(node); document.querySelector(`[data-detail="${b.dataset.card}"] header`)?.after(slot); open(b.dataset.card!, b.dataset.socks); const c = b.dataset.craftref ?? (b.closest(".buy") ? document.querySelector<HTMLElement>(`[data-detail="${b.dataset.card}"] [data-showcraft]`)?.dataset.showcraft : undefined); if (c) craft(c); }));
   const craft = (id?: string) => {
     all("[data-craft]").forEach((d) => (d.hidden = d.dataset.craft !== id));
     all(".picks button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.showcraft === id)));
@@ -756,6 +811,10 @@ const effect = (slug: string, slot: string, who: string, item: string) => {
   .buy .pr { margin-left: auto; text-align: right; white-space: nowrap; font-size: .95rem; }
   .nm.uq { color: #f08a48; } .nm.ra { color: #fee055; } .nm.mg { color: #97adfc; }
 
+  .tipslot:empty { display: none; }
+  .tip :global(.gtip) { border-width: 0 0 1px; }
+  .tip :global(.gtip .hd) { display: none; }
+  .float { position: fixed; z-index: 50; width: 340px; pointer-events: none; box-shadow: 0 8px 30px #000c; }
   .detail { position: sticky; top: 4.5rem; max-height: calc(100vh - 5.5rem); overflow-y: auto; }
   .empty { border: 1px dashed #5a4a2c; color: #8c8475; padding: 1.2rem; text-align: center; }
   .detail.open .empty { display: none; }
