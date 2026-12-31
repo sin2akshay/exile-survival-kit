@@ -373,7 +373,7 @@ const total = (l: Loadout) => Math.round(shopping(l).reduce((t, [s, n]) => t + r
   </div>
 
   <div class="tabs" role="tablist">
-    {[["gear", "Gear"], ["order", "Buy order"], ["skills", "Skills"], ["other", "Other setups"]].map(([id, t], i) => <button role="tab" data-tab={id} aria-selected={i === 0 ? "true" : "false"}>{t}</button>)}
+    {[["gear", "Gear"], ["order", "Buy order"], ["skills", "Skills and tips"], ["other", "Other setups"]].map(([id, t], i) => <button role="tab" data-tab={id} aria-selected={i === 0 ? "true" : "false"}>{t}</button>)}
   </div>
 
   <div class="layout">
@@ -447,7 +447,16 @@ const total = (l: Loadout) => Math.round(shopping(l).reduce((t, [s, n]) => t + r
           <h2>How to play it</h2>
           <ul>
             <li><b>One button:</b> cast Holyflame Link on the Squire at the start of each map, then just run. Banners, curses and auras work by themselves. Nothing to press on bosses.</li>
-            <li><b>Optional, for more boss damage:</b> Engage with the two Greentusks (the Squire does about 105% more to a parried target), then Freezing Mark to get back to the sceptre and shield. It is not needed for charges. Without it you can skip the Greentusks.</li>
+            <li><b>Optional, for more boss damage:</b> Engage with the two Greentusks (the Squire does about 105% more to a parried target), then Freezing Mark to get back to the sceptre and shield. Any skill on the other weapon set, or the X key, also swaps you back. It is not needed for charges. Without it you can skip the Greentusks.</li>
+          </ul>
+          <h2>Good to know</h2>
+          <ul>
+            <li>Buy your rare gear except the rings first. Then pick rings that fill the resistances you are still missing.</li>
+            <li>The Hallowed Monarch's rolls differ a lot, so compare copies. Add quality to it with <b>Adaptive Catalyst</b> up to 20%.</li>
+            <li>Keep a Dousing and a Thawing charm: ignite and freeze are the usual killers. Third charm: Golden for rarity or Silver against slows.</li>
+            <li>Put <b>Glassblower's Bauble</b> on your life flask for quality.</li>
+            <li>From level 91 the Squire can use a level 21 Whirling Assault (it needs to be level 90).</li>
+            <li>The Master's Reach gives the Squire Soul Eater: it grows, attacks faster and Whirling Assault covers more of the screen.</li>
           </ul>
         </div>
       </section>

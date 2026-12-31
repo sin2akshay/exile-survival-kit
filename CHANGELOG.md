@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.96.1 (2026-12-31)
+- Knight Squire page: buying, charm, quality and gem level tips from the aurabot guide.
+
 ## 0.96.0 (2026-12-31)
 - Knight Squire page: crafting steps moved under the gear panel, laid out as titled steps with icons and what to do on a miss.
 
