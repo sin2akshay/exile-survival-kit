@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.84.1 (2026-12-31)
+- Purity sceptre guide: added the Chronal Sceptre (Transience) as an alternative base.
+
 ## 0.84.0 (2026-12-31)
 - Purity sceptre guide: added the high-end version with three flat damage rolls, with its own base and finished searches.
 
