@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.79.5 (2026-12-31)
+- Tablet ranking, 4 mods: added a confirmed Expedition tablet sale at 74 Divines.
+
 ## 0.79.4 (2026-12-31)
 - Tablet ranking: re-ranked on the cheapest trade listings in every currency. The earlier figures were far too high.
 
