@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.97.2 (2026-12-31)
+- Knight Squire page: the budget amulet craft is its own rare Gold Amulet, shown as the alternative to Astramentis, and currency icons in step text line up with the words.
+
 ## 0.97.1 (2026-12-31)
 - Knight Squire page: craftable items carry a small anvil mark, on both gear panels and the tree jewels. The "What to socket" list is gone; socket details stay in the item panel.
 

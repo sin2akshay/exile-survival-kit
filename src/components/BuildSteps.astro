@@ -48,6 +48,7 @@ const { steps, prefix } = Astro.props;
   .items ol > li { display: list-item; background: none; border: 0; padding: 2px 0; line-height: 2; }
   .items ol > li::before { content: none; }
   .items :global(.orb) { white-space: nowrap; font-weight: 600; color: #e8d9b0; }
-  .items :global(.oi) { width: 28px; height: 28px; object-fit: contain; vertical-align: middle; margin: 0 1px; }
+  .items :global(.oi) { width: 28px; height: 28px; object-fit: contain; margin: 0; }
+  .items :global(.cur) { display: inline-flex; align-items: center; gap: 3px; vertical-align: middle; white-space: nowrap; font-weight: 600; color: #e8d9b0; }
   h3 small { font-weight: 400; opacity: .75; margin-left: 8px; }
 </style>
