@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.79.3 (2026-12-31)
+- Tablet ranking: marked the prices as too high (the sample missed cheaper listings) and removed the bulk-buy cost estimate until they are rechecked.
+
 ## 0.79.2 (2026-12-31)
 - Trade searches and other links to outside sites open in a new tab, on every page.
 
