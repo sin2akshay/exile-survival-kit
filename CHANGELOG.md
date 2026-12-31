@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.84.0 (2026-12-31)
+- Purity sceptre guide: added the high-end version with three flat damage rolls, with its own base and finished searches.
+
 ## 0.83.0 (2026-12-31)
 - New guide: Purity sceptre for an aura build, with trade searches for the base and for finished sceptres.
 

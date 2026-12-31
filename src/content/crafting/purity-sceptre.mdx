@@ -18,7 +18,7 @@ sources:
 materials:
   base: "Rare Shrine Sceptre with ally attack speed, minion life and one open suffix"
   use: [omen-of-sinistral-crystallisation, perfect-essence-of-command, preserved-jawbone, omen-of-abyssal-echoes, arcanists-etcher]
-  maybe: [perfect-flux, exalted]
+  maybe: [perfect-flux, exalted, omen-of-dextral-annulment, annul, omen-of-dextral-crystallisation, ancient-jawbone, perfect-exalted-orb, omen-of-whittling, greater-chaos-orb, omen-of-light, divine]
 ---
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
@@ -87,9 +87,50 @@ A <Currency slug="perfect-flux" /> raises the granted skill to **level 20**. It 
 </Step>
 </CraftFlow>
 
+## High-end version: three flat damage rolls
+
+A far more expensive craft for when the simple one is no longer enough. **Target:** three ally **flat damage** prefixes, **Aura Skill Magnitudes**, and two good suffixes such as **Strength** with ally **attack speed** or **critical hit chance**. Presence area is a fair suffix too.
+
+<Callout kind="warn" title="Budget for many retries">
+Bases cost about **50 Divines** each, and finding good ones can take a few days. One retry with <Currency slug="omen-of-light" /> can cost more than 20 Divines. These figures come from one written guide and are not tested.
+</Callout>
+
+**Base:** a rare Shrine Sceptre with **three top-tier flat damage rolls** (or one second-tier and two top-tier), aiming for a high combined total ([trade search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_32S22rDMAyGX2X4upQ0cQ7ua_RylOI6CjN4iZHl0RL67lW6DZLg1Fc-fPo_gzSKQJpiEMdRDJ7s0IujCGAi6qsD8dgJunvgu9MX2h4-TgY8IYjdq47LPsd_wgyxJ3740S7ClPdtOazgiM46AvyFbcso3LyzxtJ-CrkcylqWKqukYt8f0QJ_AjVBu810qA1FfIcsRY1UqqllXm17EshKkyCWlryQdVZUVZNva1LMypNCVqKmlHV5UJl8I0owa9EMOT_Os3ZNLQzmMjvPtmZAjJ5Fi9HptAs8NtN6Ah-wEZJbAgAA)). Skip corrupted ones and ones whose sockets are already used. The search matches any tier, so check the rolls yourself.
+
+<ItemCard rarity="rare" base="Shrine Sceptre" ilvl={81} mods={[
+ { t: "Allies in your Presence deal 16 to 26 added Attack Physical Damage", k: "prefix", range: "(12–19) to (22–32)" },
+ { t: "Allies in your Presence deal 27 to 42 added Attack Fire Damage", k: "prefix", range: "(25–29) to (39–45)" },
+ { t: "Allies in your Presence deal 3 to 66 added Attack Lightning Damage", k: "prefix", range: "(1–4) to (60–71)" },
+]} note="the three prefixes to keep; suffixes are redone" />
+
+<CraftFlow>
+<Step title="Clear the bad suffixes" icon="omen-of-dextral-annulment">
+Use <Currency slug="omen-of-dextral-annulment" /> with an <Currency slug="annul" /> until **one** suffix is left. The omen keeps your flat damage safe. If one suffix is already good, keep that one and let the next step use an empty slot.
+</Step>
+<Step title="Add the aura modifier" icon="omen-of-dextral-crystallisation">
+Use <Currency slug="omen-of-dextral-crystallisation" />, then <Currency slug="perfect-essence-of-command" />. It removes a suffix and adds the aura magnitudes, which guarantees a fourth wanted modifier. With one good suffix kept, the essence could remove it, so only do this when the single remaining suffix is one you can lose.
+</Step>
+<Step title="Desecrate a suffix" icon="ancient-jawbone">
+Use an <Currency slug="ancient-jawbone" />. The prefixes are full, so it adds a suffix. Reveal with <Currency slug="omen-of-abyssal-echoes" /> and take attack speed, critical hit chance or damage, Strength, or Presence area.
+</Step>
+<Step title="Fill the last suffix" icon="perfect-exalted-orb">
+Use a <Currency slug="perfect-exalted-orb" />.
+</Step>
+<Step title="Reroll a bad last roll" icon="omen-of-whittling">
+Use <Currency slug="omen-of-whittling" /> with a <Currency slug="greater-chaos-orb" />. It replaces the **lowest level** modifier, so check which one that is before each click.
+<Branch when="The bad modifier is no longer the lowest level">Whittling can't reach it. Use <Currency slug="omen-of-dextral-annulment" /> with an <Currency slug="annul" /> and accept it may take a good suffix, then refill. This is usually much cheaper than removing the desecrated modifier with <Currency slug="omen-of-light" />.</Branch>
+</Step>
+<Step title="Finish" icon="divine">
+Optionally use <Currency slug="divine" /> orbs for higher flat damage, <Currency slug="perfect-flux" /> for Purity level 20 and 20% quality. Vaaling for a socket or sanctifying can raise the value a lot or ruin the sceptre.
+</Step>
+</CraftFlow>
+
+[Finished Shrine Sceptres with three flat damage rolls and the aura modifier](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_4WS22rEIBCGX6V4vSxJNAf3NfZyCYs1EyrYRDyULmHfvWMPkIhJvVLn8_8GxoU4L3xw5LKQ2Xg1T-RCHMhgxasG8jwR_zCAd9c3qyZ4uUow3gI5fb_DZ7flj5BzmDwWPoQOEPPeFYZRjBiV9mB_YDUgCp9GK6n8OYbcy7plNS8axtH3SwyATVjhYdhnRiukD_YI2Yo6xnnXsqrZ92SQRJMhtpaKsragTdNV-5ock3hySCLqatbWJS_YgSjDpKIV0kfocJ7l__OkOAle0qrYVWaItPEMguUxV--f_aqn2KeT99V5tZWztcFgyOa_j0I7_OtxfQFJYFSCEAMAAA).
+
 ## Check prices
 [Finished Shrine Sceptres with the aura modifier and ally damage](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_6WR2wrCMAyGX0V6LeI2ZYfX2KWMUbsMC3UraSrK8N1NPUCV6Y29apsvfz7IJBxJ8k5Ukxgt6XEQlXCgPMq9AXFdCrpY4L_6gHqARa3AEoJY3vu4bTe9CDX6gbhwksZDyDtqDks4oteGAB-w7hiFszVaaVqFkDZLtnmZZOmaxz2BHqUij9B9JTpgS5T0A-FyP1dvAvGvdJKXRbrNi2Lz1XoO-dSeY968Y6C5NpFXcHWqjd7RVY2I3nLK22J7aRwvNZwbvQ8jRPkBAAA). Check the granted Purity and its level on each one.
 
 ## References
 - Sceptre and base asking prices: official trade site, 29 December 2026, instant buyout listings. Asking prices are not sales.
+- High-end version: a written guide shared by the project owner; omen effects checked on [poe2db](https://poe2db.tw/us/Omen). Not tested in game.
 - Reveal chances are estimated from [poe2db](https://poe2db.tw/us/Sceptres) modifier weights and are not tested in game.

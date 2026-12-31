@@ -65,3 +65,4 @@ https://www.poebuilds.cc/poe2/crafting links 69 YouTube crafting guides for 1.0,
 
 ## Purity sceptre (2026-12-31)
 - Mobalytics Squire aurabot build, sceptre section (steps). Facts from poe2db (Shrine Sceptre, Sceptres weights, Perfect Essence of Command); asking prices from the trade site, 29 December. Guide: purity-sceptre.
+- High-end version (31 December): a written guide shared by the project owner; no author named on the site. Omen effects from poe2db.
