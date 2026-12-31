@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.93.0 (2026-12-31)
+- Knight Squire page: every craft step says what to do and why, with item names beside the icons; one-button play style explained, Greentusk marked optional.
+
 ## 0.92.1 (2026-12-31)
 - Knight Squire page: the Squire panel matches the game (six slots); Sapphire and other jewels are shown as your passive tree jewels, outside both gear panels.
 
