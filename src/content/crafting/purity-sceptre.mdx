@@ -1,0 +1,95 @@
+---
+title: "Purity sceptre for an aura build"
+summary: "Make your own Shrine Sceptre with stronger auras and ally damage, using one essence and one desecration. For your own character: finished ones sell for very little."
+group: item
+slot: weapon
+budget: endgame
+difficulty: intermediate
+itemTypes: [Sceptre]
+icon: omen-of-sinistral-crystallisation
+validFor: "1.0"
+checked: 2026-12-31
+confidence: draft
+sources:
+  - { title: "Aurabot build guide, sceptre section (Mobalytics)", url: "https://mobalytics.gg/poe-2/builds/allie-s-squire-aurabot-guide" }
+  - { title: "poe2db: Shrine Sceptre", url: "https://poe2db.tw/us/Shrine_Sceptre", note: "checked: the three Purity versions" }
+  - { title: "poe2db: sceptre modifiers", url: "https://poe2db.tw/us/Sceptres", note: "checked: prefix weights" }
+  - { title: "poe2db: Perfect Essence of Command", url: "https://poe2db.tw/us/Perfect_Essence_of_Command" }
+materials:
+  base: "Rare Shrine Sceptre with ally attack speed, minion life and one open suffix"
+  use: [omen-of-sinistral-crystallisation, perfect-essence-of-command, preserved-jawbone, omen-of-abyssal-echoes, arcanists-etcher]
+  maybe: [perfect-flux, exalted]
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+import ItemCard from "../../components/ItemCard.astro";
+
+**Target:** a **Shrine Sceptre** with **Purity**, stronger **Aura Skills**, ally **attack speed**, **minion life** and ally **damage** or **Spirit**.
+
+<Callout kind="warn" title="Make it to use, not to sell">
+Finished sceptres are listed very cheaply. On 29 December, ones with the aura modifier and 90% or more ally damage started at about 14 Chaos, while this craft costs about 3 Divines with the reroll omen. [Check the finished ones](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_6WR2wrCMAyGX0V6LeI2ZYfX2KWMUbsMC3UraSrK8N1NPUCV6Y29apsvfz7IJBxJ8k5Ukxgt6XEQlXCgPMq9AXFdCrpY4L_6gHqARa3AEoJY3vu4bTe9CDX6gbhwksZDyDtqDks4oteGAB-w7hiFszVaaVqFkDZLtnmZZOmaxz2BHqUij9B9JTpgS5T0A-FyP1dvAvGvdJKXRbrNi2Lz1XoO-dSeY968Y6C5NpFXcHWqjd7RVY2I3nLK22J7aRwvNZwbvQ8jRPkBAAA) first and buy if one fits.
+</Callout>
+
+## What you need
+| Item | For |
+|---|---|
+| Rare **Shrine Sceptre** with ally attack speed, minion life, an open suffix and at least one prefix you don't want ([trade search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_6WR3QrCMAyFX0V6LeL8m_M1vJQhtcswULeSpqKMvruZP7DJ5o13bfKdkxPSKM-ag1e7RtWOsa7UTnkwgfTJgopTxXcHUtufCSuY7A04JlDTp05kh-ZDmDpULI2rtgFavwuKWSIWJVoGesFYCAo3Z9Egz1qTY5Jl22ydLNOVzHsTJWnDgaAYRwqQnKT5FyP9chDIW-Tf4Gk636SLzSIZzT1AfMceQHqpO_085p1Mr_zHzr_zJE3I995VpSQHjbLWBb0Z0ZmaKDgZ3pOW2vqnNsYHRp-zoTECAAA)) | base |
+| <Currency slug="omen-of-sinistral-crystallisation" /> and <Currency slug="perfect-essence-of-command" /> | stronger auras |
+| <Currency slug="preserved-jawbone" /> | the last prefix |
+| <Currency slug="omen-of-abyssal-echoes" /> (optional) | one reroll, most of the cost |
+| <Currency slug="arcanists-etcher" /> | quality |
+| <Currency slug="perfect-flux" /> (later) | Purity level 20 |
+
+Without the reroll omen the craft is under 1 Divine before the flux.
+
+**Pick the Purity first.** The base comes with Fire, Ice or Lightning. Take a different one from the Purity on your belt, and check the granted skill on each listing: the search shows all three.
+
+## Steps
+
+<CraftFlow>
+<Step title="Buy the base" icon="regal">
+Buy a **rare** Shrine Sceptre, not corrupted, with both ally suffixes and **one suffix still empty**. It needs at least one prefix for the essence to remove. On 29 December these were listed for about 1 Regal or less.
+<ItemCard rarity="rare" base="Shrine Sceptre" ilvl={80} mods={[
+ { t: "Allies in your Presence have 15% increased Attack Speed", k: "suffix", range: "(14–16)" },
+ { t: "Minions have 42% increased maximum Life", k: "suffix", range: "(41–45)" },
+ { t: "+32 to maximum Mana", k: "prefix" },
+]} note="one unwanted prefix, one empty suffix" />
+</Step>
+<Step title="Add the aura modifier" icon="omen-of-sinistral-crystallisation">
+Use the <Currency slug="omen-of-sinistral-crystallisation" />, then the <Currency slug="perfect-essence-of-command" />. The essence removes a modifier and adds **Aura Skills have 15 to 20% increased Magnitudes**, which is a suffix. The omen makes it remove a prefix, so your two suffixes are safe.
+<ItemCard rarity="rare" base="Shrine Sceptre" ilvl={80} mods={[
+ { t: "Aura Skills have 18% increased Magnitudes", k: "suffix", range: "(15–20)" },
+ { t: "Allies in your Presence have 15% increased Attack Speed", k: "suffix", range: "(14–16)" },
+ { t: "Minions have 42% increased maximum Life", k: "suffix", range: "(41–45)" },
+]} note="all three suffixes done" />
+</Step>
+<Step title="Desecrate a prefix" icon="preserved-jawbone">
+Use the <Currency slug="preserved-jawbone" />. The suffixes are full, so it can only add a prefix. Reveal it at the Well of Souls and take ally **damage** or **Spirit**.
+
+With <Currency slug="omen-of-abyssal-echoes" /> switched on you can reroll the three choices once. Roughly, one set of three shows ally damage or plain Spirit **about half the time**, and with the reroll about **three times in four**. High rolls are rare.
+<ItemCard rarity="rare" base="Shrine Sceptre" ilvl={80} mods={[
+ { t: "Allies in your Presence deal 68% increased Damage", k: "desecrated", range: "(65–74)" },
+ { t: "Aura Skills have 18% increased Magnitudes", k: "suffix", range: "(15–20)" },
+ { t: "Allies in your Presence have 15% increased Attack Speed", k: "suffix", range: "(14–16)" },
+ { t: "Minions have 42% increased maximum Life", k: "suffix", range: "(41–45)" },
+]} />
+<Branch when="You reveal Spirit">it can let you support the Purity with Cool Headed, Warm Blooded or Herbalism II.</Branch>
+<Branch when="Neither damage nor Spirit shows">added fire, cold or lightning damage for allies also works.</Branch>
+</Step>
+<Step title="Add quality" icon="arcanists-etcher">
+Use <Currency slug="arcanists-etcher" /> up to **20%** quality, which the build guide says raises the Purity's resistance. You can fill the two empty prefixes with <Currency slug="exalted" /> as a bonus.
+</Step>
+<Step title="Later: level the Purity" icon="perfect-flux">
+A <Currency slug="perfect-flux" /> raises the granted skill to **level 20**. It costs dozens of Divines, so leave it until the rest of your gear is done.
+</Step>
+</CraftFlow>
+
+## Check prices
+[Finished Shrine Sceptres with the aura modifier and ally damage](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_6WR2wrCMAyGX0V6LeI2ZYfX2KWMUbsMC3UraSrK8N1NPUCV6Y29apsvfz7IJBxJ8k5Ukxgt6XEQlXCgPMq9AXFdCrpY4L_6gHqARa3AEoJY3vu4bTe9CDX6gbhwksZDyDtqDks4oteGAB-w7hiFszVaaVqFkDZLtnmZZOmaxz2BHqUij9B9JTpgS5T0A-FyP1dvAvGvdJKXRbrNi2Lz1XoO-dSeY968Y6C5NpFXcHWqjd7RVY2I3nLK22J7aRwvNZwbvQ8jRPkBAAA). Check the granted Purity and its level on each one.
+
+## References
+- Sceptre and base asking prices: official trade site, 29 December 2026, instant buyout listings. Asking prices are not sales.
+- Reveal chances are estimated from [poe2db](https://poe2db.tw/us/Sceptres) modifier weights and are not tested in game.

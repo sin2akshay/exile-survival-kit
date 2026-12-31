@@ -62,3 +62,6 @@ https://www.poebuilds.cc/poe2/crafting links 69 YouTube crafting guides for 1.0,
 
 ## Percent Strength jewels (2026-12-29)
 - Mobalytics Squire aurabot build, Endgame Part 2, https://mobalytics.gg/poe-2/builds/allie-s-squire-aurabot-guide: method and the 1 in 3 reveal figure (unchecked). Modifier facts from poe2db (Sapphire, Liquid Emotions); asking prices from a listing sample the same day. Guide: strength-jewels.
+
+## Purity sceptre (2026-12-31)
+- Mobalytics Squire aurabot build, sceptre section (steps). Facts from poe2db (Shrine Sceptre, Sceptres weights, Perfect Essence of Command); asking prices from the trade site, 29 December. Guide: purity-sceptre.

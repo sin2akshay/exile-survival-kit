@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.83.0 (2026-12-31)
+- New guide: Purity sceptre for an aura build, with trade searches for the base and for finished sceptres.
+
 ## 0.82.0 (2026-12-31)
 - Crafting guides: the sidebar now lists the materials the craft uses (base item, orbs, omens, essences and bones) with their icons and live prices, in place of the list of sources. Sources stay under References at the end of each guide.
 
