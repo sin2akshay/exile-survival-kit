@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.79.2 (2026-12-31)
+- Trade searches and other links to outside sites open in a new tab, on every page.
+
 ## 0.79.1 (2026-12-31)
 - Tablet ranking: one table with buttons for 1, 2, 3 and 4 modifiers.
 

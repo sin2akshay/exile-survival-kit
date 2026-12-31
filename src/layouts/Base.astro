@@ -80,6 +80,14 @@ const unitIcons = { exalted: currencyIcon("exalted"), chaos: currencyIcon("chaos
   <script>
     import { itemTips } from "../lib/item-tip";
     itemTips();
+    // Links to other sites (trade searches, videos, poe2db) open in a new tab.
+    // Set at click time, so links that islands draw later are covered too.
+    const newTab = (e: Event) => {
+      const a = (e.target as Element).closest?.("a[href]") as HTMLAnchorElement | null;
+      if (a && /^https?:$/.test(a.protocol) && a.host !== location.host) { a.target = "_blank"; a.rel = "noopener"; }
+    };
+    addEventListener("click", newTab, true);
+    addEventListener("auxclick", newTab, true);
   </script>
 </body>
 </html>
