@@ -6,6 +6,7 @@ import runeData from "../../data/squire-runes.json";
 import { approaches, squireSetups, approachSockets, squireSockets } from "../../data/squire-approaches";
 import BuildSteps from "../../components/BuildSteps.astro";
 import GemTable from "../../components/GemTable.astro";
+import CraftSteps from "../../components/CraftSteps.astro";
 import RichText from "../../components/RichText.astro";
 import { itemIcon as icon } from "../../lib/buildText";
 import { ACTIVE_LEAGUE } from "../../data/games";
@@ -19,7 +20,7 @@ const open = { misc_filters: { filters: { corrupted: { option: "false" } } } };
 const cat = (category: string) => ({ type_filters: { filters: { category: { option: category } } }, ...open });
 const STR = "4080418644", LIFE = "3299347043", RES = "2901986750", MOVE = "2250533757", ATTR = "1379411836", MELEE = "9187492", ALLY_AS = "1998951374", ALLY_DMG = "1798257884";
 
-interface Item { name: string; who: "You" | "Squire"; price: string; gain: string; link?: string; craft?: { t: string; use: string[] }; crafts?: { t: string; steps: string[]; find?: string }[]; alt?: { t: string; href: string } }
+interface Item { name: string; who: "You" | "Squire"; price: string; gain: string; link?: string; craft?: { t: string; use: string[] }; crafts?: { t: string; titles: string[]; steps: string[]; find?: string }[]; alt?: { t: string; href: string } }
 interface Step { title: string; cost: string; why: string; items: Item[]; then?: string[] }
 
 const aurabot: Step[] = [
@@ -80,7 +81,7 @@ const steps: Step[] = [
   ] },
   { title: "Starter uniques and rares", cost: "About 3.7 Divines + rares", why: "Buy the unique pieces, then buy or craft the cheap rares one at a time.", items: [
     { name: "The Hallowed Monarch", who: "You", price: "1.2 Divines", gain: "Flame Link: the Squire takes less damage and gets fire damage from 2% of your Life. Try for a level 19 link.", link: uniq("The Hallowed Monarch") },
-    { name: "Astramentis", who: "You", price: "1.2 Divines", gain: "A large block of all attributes, so also Strength.", link: uniq("Astramentis"), crafts: [{ t: "No money for it? Craft a budget amulet", find: T("n9hfe4wp"), steps: [
+    { name: "Astramentis", who: "You", price: "1.2 Divines", gain: "A large block of all attributes, so also Strength.", link: uniq("Astramentis"), crafts: [{ t: "No money for it? Craft a budget amulet", find: T("n9hfe4wp"), titles: ["Make the base rare", "Add % Strength", "Add a suffix", "Add Life", "No money for the anoint"], steps: [
       "Use {Greater Regal Orb} on a base from the search to make it rare with one more modifier.",
       "If the Regal added a prefix, activate {Omen of Sinistral Crystallisation} and use {Perfect Essence of the Infinite} to swap that prefix for increased Strength. If it added a suffix, use {Omen of Dextral Crystallisation} instead. You need to win 1 in 2, then 1 in 3 to get Strength.",
       "Activate {Omen of Dextral Necromancy} and {Omen of the Liege}, then use {Preserved Collarbone} to add a hidden suffix. Reveal it and take aura magnitude first, then fire and chaos resistance, then Strength.",
@@ -89,8 +90,8 @@ const steps: Step[] = [
     ] }] },
     { name: "Greentusk", who: "You", price: "0.15 Divines each", gain: "Optional. Only for Engage on bosses, where the Squire then does about 105% more damage. Skip them for the one-button style.", link: uniq("Greentusk") },
     { name: "For Utopia", who: "You", price: "1 Divine", gain: "The unique charm the guide runs from the start.", link: uniq("For Utopia") },
-    { name: "Fortress Tower Shield", who: "You", price: "To check", gain: "Armour and Life. Then, in order: armour applying to elemental damage, Strength, physical damage reduction, maximum resistance.", link: T("ay2azpd5"), crafts: [{ t: "Add the last stat yourself", steps: ["Activate {Omen of Dextral Necromancy} and use {Preserved Rib} to add a hidden suffix. Hope it doesn't remove your elemental armour roll."] }] },
-    { name: "Titan Mitts", who: "You", price: "To check", gain: "Armour, Life, armour applying to elemental damage. Then rarity, Strength, resistance.", link: T("4u8npm4k"), crafts: [{ t: "Craft them", find: T("bxebnkcc"), steps: [
+    { name: "Fortress Tower Shield", who: "You", price: "To check", gain: "Armour and Life. Then, in order: armour applying to elemental damage, Strength, physical damage reduction, maximum resistance.", link: T("ay2azpd5"), crafts: [{ t: "Add the last stat yourself", titles: ["Add the last stat"], steps: ["Activate {Omen of Dextral Necromancy} and use {Preserved Rib} to add a hidden suffix. Hope it doesn't remove your elemental armour roll."] }] },
+    { name: "Titan Mitts", who: "You", price: "To check", gain: "Armour, Life, armour applying to elemental damage. Then rarity, Strength, resistance.", link: T("4u8npm4k"), crafts: [{ t: "Craft them", find: T("bxebnkcc"), titles: ["Make it rare", "Fill to 5 modifiers", "Add the last modifier", "Reroll a bad one"], steps: [
       "Use {Greater Essence of the Body} on a base from the search to make it rare with a guaranteed Life roll.",
       "Use {Greater Exalted Orb} to add modifiers until it has 5.",
       "Use {Preserved Rib} to add the last, hidden modifier. As a prefix take armour, or armour with Life. As a suffix take rarity, resistance or Strength.",
@@ -98,20 +99,20 @@ const steps: Step[] = [
     ] }] },
     { name: "Tasalian Greaves", who: "You", price: "To check", gain: "Life, armour, 30% movement speed, armour applying to elemental. Chill immunity, rarity and Strength are good extras. {Incurable Hide} rerolls bad modifiers.", link: T("bdfyst8a") },
     { name: "Fine Belt", who: "You", price: "To check", gain: "Life, armour and resistances.", link: T("ymcuu8k3") },
-    { name: "Prismatic Ring", who: "You", price: "To check", gain: "Two of them: Life, Strength, rarity.", link: T("4ex2nwwf"), crafts: [{ t: "Add minion damage", steps: [
+    { name: "Prismatic Ring", who: "You", price: "To check", gain: "Two of them: Life, Strength, rarity.", link: T("4ex2nwwf"), crafts: [{ t: "Add minion damage", titles: ["Get the base", "Add minion damage", "If it goes wrong"], steps: [
       "Buy the rare ring, or start from your own magic ring with Strength and use a rarity essence.",
       "Activate {Omen of Sinistral Necromancy} and {Omen of the Liege}, then use {Preserved Collarbone} to get minion damage as a prefix.",
       "If you miss, or lose your Life roll, start over.",
     ] }] },
-    { name: "Sapphire", who: "You", price: "To check", gain: "A jewel for your passive tree, with the exposure modifier. On a budget, a Ruby with minion area and an Emerald with companion damage.", link: T("ykud32fj"), alt: { t: "Ruby search", href: T("5cdjemyz") }, crafts: [{ t: "Get the exposure modifier", find: T("442xx9pp"), steps: ["Use {Potent Liquid Melancholy} on the Sapphire to add the exposure modifier. The search here is for the Emerald."] }] },
+    { name: "Sapphire", who: "You", price: "To check", gain: "A jewel for your passive tree, with the exposure modifier. On a budget, a Ruby with minion area and an Emerald with companion damage.", link: T("ykud32fj"), alt: { t: "Ruby search", href: T("5cdjemyz") }, crafts: [{ t: "Get the exposure modifier", find: T("442xx9pp"), titles: ["Add exposure"], steps: ["Use {Potent Liquid Melancholy} on the Sapphire to add the exposure modifier. The search here is for the Emerald."] }] },
   ] },
   { title: "Banner armour and sceptre", cost: "About 30 Divines", why: "The budget setup already includes these. The body armour is by far the biggest early buy, and much of your damage and resistance comes from it.", items: [
     { name: "The Fallen Formation", who: "You", price: "29 Divines", gain: "Enduring Legacy (try for level 19) keeps War, Defiance and Dread Banner up: damage, attack speed, movement, armour and maximum resistance.", link: uniq("The Fallen Formation") },
-    { name: "Chronal Sceptre", who: "You", price: "To check", gain: "On your second weapon set: flat cold, fire or lightning for allies and critical chance.", link: T("4w9xwa9d"), crafts: [{ t: "Craft it", steps: ["Buy a base from the search. Use {Greater Exalted Orb} until all suffixes are filled.", "Use {Perfect Essence of Command} to replace one modifier with aura magnitude."] }] },
+    { name: "Chronal Sceptre", who: "You", price: "To check", gain: "On your second weapon set: flat cold, fire or lightning for allies and critical chance.", link: T("4w9xwa9d"), crafts: [{ t: "Craft it", titles: ["Fill the suffixes", "Add aura magnitude"], steps: ["Buy a base from the search. Use {Greater Exalted Orb} until all suffixes are filled.", "Use {Perfect Essence of Command} to replace one modifier with aura magnitude."] }] },
   ] },
   { title: "Ring pair and gloves", cost: "About 70 Divines + crafts", why: "Gloves first for their sockets, then the ring. The guide says not to go cheap on the ring, critical chance above all.", items: [
-    { name: "Massive Mitts", who: "Squire", price: "To check", gain: "Two sockets: Boar Idol (no rage support needed) and Ulaman's Gaze (much more single target).", link: T("yjzyptrf"), crafts: [{ t: "Add the second socket", steps: ["On uncorrupted gloves, try {Mystic Alloy} for its modifier first, then use {Vaal Orb} to try for the second socket."] }] },
-    { name: "Amethyst Ring", who: "You", price: "To check", gain: "Minion critical chance and damage. The trade site shows every roll as tier 1 and many rings have catalysts, so check the numbers on poe2db: 54 critical chance with 40% quality is really a tier 3.", link: T("33uzn7p7"), alt: { t: "Exact tiers on poe2db", href: "https://poe2db.tw/us/Rings#ModifiersCalc" }, crafts: [{ t: "Craft it", steps: [
+    { name: "Massive Mitts", who: "Squire", price: "To check", gain: "Two sockets: Boar Idol (no rage support needed) and Ulaman's Gaze (much more single target).", link: T("yjzyptrf"), crafts: [{ t: "Add the second socket", titles: ["Add the second socket"], steps: ["On uncorrupted gloves, try {Mystic Alloy} for its modifier first, then use {Vaal Orb} to try for the second socket."] }] },
+    { name: "Amethyst Ring", who: "You", price: "To check", gain: "Minion critical chance and damage. The trade site shows every roll as tier 1 and many rings have catalysts, so check the numbers on poe2db: 54 critical chance with 40% quality is really a tier 3.", link: T("33uzn7p7"), alt: { t: "Exact tiers on poe2db", href: "https://poe2db.tw/us/Rings#ModifiersCalc" }, crafts: [{ t: "Craft it", titles: ["Pick the base", "Add quality", "Clear the prefixes", "Add Life", "Add minion damage"], steps: [
       "Start from a good base that isn't fractured.",
       "Activate {Omen of Sinistral Crystallisation} and use {Essence of the Breach}, which replaces a prefix and raises the ring's quality.",
       "Activate {Omen of Sinistral Annulment} and use {Orb of Annulment} to clear the other prefixes.",
@@ -119,7 +120,7 @@ const steps: Step[] = [
       "Activate {Omen of the Liege} and use {Preserved Collarbone} to add minion damage.",
     ] }] },
     { name: "Kalandra's Touch", who: "You", price: "67 Divines", gain: "Mirrors that ring, so your best ring counts twice.", link: uniq("Kalandra's Touch") },
-    { name: "Gold Amulet", who: "You", price: "To check", gain: "Craft it early, for rarity. Item level 82, magic or 4 modifiers, with top rarity as a PREFIX.", link: trade({ type: "Gold Amulet", stats: mins([[ATTR]]), filters: open }), crafts: [{ t: "Craft it", steps: [
+    { name: "Gold Amulet", who: "You", price: "To check", gain: "Craft it early, for rarity. Item level 82, magic or 4 modifiers, with top rarity as a PREFIX.", link: trade({ type: "Gold Amulet", stats: mins([[ATTR]]), filters: open }), crafts: [{ t: "Craft it", titles: ["Lock rarity", "Strip to 2 modifiers", "Roll all attributes", "Add a prefix", "Add % Strength", "Add the hidden suffix", "Add Life"], steps: [
       "Use {Fracturing Orb} to lock rarity in place. Try until rarity is the fractured one.",
       "Use {Orb of Annulment} to remove modifiers until 2 are left.",
       "Use {Chaos Orb} to reroll until you hit a top all-attributes roll.",
@@ -130,7 +131,7 @@ const steps: Step[] = [
     ] }] },
   ] },
   { title: "Crafted rares", cost: "Price still to be checked", why: "Multi step crafts. Do them one at a time, as currency allows.", items: [
-    { name: "Sinister Quarterstaff", who: "Squire", price: "To check", gain: "Three sockets, critical rolls and three flat damage rolls. The Squire's main damage jump.", link: trade({ type: "Sinister Quarterstaff", stats: mins([[MELEE, 4]]), filters: open }), crafts: [{ t: "Craft it", steps: [
+    { name: "Sinister Quarterstaff", who: "Squire", price: "To check", gain: "Three sockets, critical rolls and three flat damage rolls. The Squire's main damage jump.", link: trade({ type: "Sinister Quarterstaff", stats: mins([[MELEE, 4]]), filters: open }), crafts: [{ t: "Craft it", titles: ["Lock a critical roll", "Get the other critical roll", "Finish the suffixes", "First flat damage", "Second flat damage", "Third damage roll"], steps: [
       "Start with a three socket base. Use {Chaos Orb} until top critical damage or critical chance, then use {Fracturing Orb} to try to lock it.",
       "Use {Chaos Orb} to reroll until you also have the other critical roll.",
       "Activate {Omen of Sinistral Exaltation} and use {Exalted Orb} to add a prefix. Then activate {Omen of Sinistral Crystallisation} and use {Greater Essence of Battle} to finish the suffixes.",
@@ -138,26 +139,26 @@ const steps: Step[] = [
       "Use {Perfect Exalted Orb} for a second flat roll. If it misses, activate {Omen of Whittling} and {Omen of Sinistral Erasure} and use {Perfect Chaos Orb} to reroll the weakest prefix.",
       "Use {Ancient Jawbone} for a third flat roll or elemental damage with attacks, with {Omen of Abyssal Echoes} to reroll the choices. To retry, remove it with {Omen of Light} and {Orb of Annulment}.",
     ] }] },
-    { name: "Amethyst Ring", who: "You", price: "To check", gain: "Better version of the earlier ring. Tier 1 is 45 to 52 critical chance and 31 to 35 critical damage.", link: T("33uzn7p7"), crafts: [{ t: "Craft it", steps: [
+    { name: "Amethyst Ring", who: "You", price: "To check", gain: "Better version of the earlier ring. Tier 1 is 45 to 52 critical chance and 31 to 35 critical damage.", link: T("33uzn7p7"), crafts: [{ t: "Craft it", titles: ["Pick the base", "Add quality", "Clear the prefixes", "Add Life", "Add minion damage"], steps: [
       "Start with a base that has minion critical chance and damage, ideally with a useful suffix. {Omen of Whittling} with {Chaos Orb} helps replace a weak suffix.",
       "Activate {Omen of Sinistral Crystallisation} and use {Essence of the Breach} to swap a prefix for 20% quality.",
       "Activate {Omen of Sinistral Annulment} and use {Orb of Annulment} to clear the prefixes.",
       "Use {Flesh Catalyst} to 20 quality, activate {Omen of Catalysing Exaltation} and use {Perfect Exalted Orb} to favour adding Life. Repeat until you hit Life.",
       "Activate {Omen of the Liege} and use {Preserved Collarbone} to add minion damage, with {Omen of Abyssal Echoes} to reroll the choices.",
     ] }] },
-    { name: "Clasped Sceptre", who: "You", price: "To check", gain: "Allies' critical chance and damage, aura magnitude.", link: trade({ type: "Clasped Sceptre", stats: mins([[ALLY_DMG]]), filters: open }), crafts: [{ t: "Craft it", steps: [
+    { name: "Clasped Sceptre", who: "You", price: "To check", gain: "Allies' critical chance and damage, aura magnitude.", link: trade({ type: "Clasped Sceptre", stats: mins([[ALLY_DMG]]), filters: open }), crafts: [{ t: "Craft it", titles: ["Get both critical rolls", "Add a prefix", "Add aura magnitude", "Finish the prefixes"], steps: [
       "Use {Fracturing Orb} to lock a top ally critical chance or critical damage roll, then Use {Chaos Orb} to reroll until you also have the other one.",
       "Activate {Omen of Sinistral Exaltation} and use {Exalted Orb} to add a prefix.",
       "Activate {Omen of Sinistral Crystallisation} and use {Perfect Essence of Command} to add aura magnitude. That finishes the suffixes.",
       "Activate {Omen of Greater Exaltation} and use {Perfect Exalted Orb} to add two prefixes at once, then use {Ancient Jawbone} for the last one.",
     ] }] },
-    { name: "Gold Amulet", who: "You", price: "To check", gain: "A cheaper route to a strong amulet.", link: trade({ type: "Gold Amulet", stats: mins([[ATTR]]), filters: open }), crafts: [{ t: "Craft it", steps: [
+    { name: "Gold Amulet", who: "You", price: "To check", gain: "A cheaper route to a strong amulet.", link: trade({ type: "Gold Amulet", stats: mins([[ATTR]]), filters: open }), crafts: [{ t: "Craft it", titles: ["Pick the base", "Add % Strength", "Add aura effect", "Add Life"], steps: [
       "Any base with top all attributes and 2 open suffixes.",
       "Activate {Omen of Sinistral Crystallisation} and use {Perfect Essence of the Infinite} to swap a prefix for % Strength.",
       "Activate {Omen of Dextral Necromancy} and {Omen of the Liege}, then use {Preserved Collarbone} to add aura effect.",
       "Use {Flesh Catalyst}, activate {Omen of Catalysing Exaltation} and use {Exalted Orb} to favour adding Life. Keep whatever else you get.",
     ] }] },
-    { name: "Massive Mitts", who: "Squire", price: "To check", gain: "Flat damage and +2 melee skills or critical chance.", link: T("yjzyptrf"), crafts: [{ t: "Craft them", steps: [
+    { name: "Massive Mitts", who: "Squire", price: "To check", gain: "Flat damage and +2 melee skills or critical chance.", link: T("yjzyptrf"), crafts: [{ t: "Craft them", titles: ["Lock the first roll", "Get the other roll", "Add the prefix and alloy", "First flat damage", "Second flat damage", "Third flat damage"], steps: [
       "Start with item level 82, 2 sockets, any base without Energy Shield. Use {Chaos Orb} until top critical chance or +2 melee, then lock it with {Fracturing Orb}.",
       "Use {Chaos Orb} to reroll until you also have the other one.",
       "Activate {Omen of Sinistral Exaltation} and use {Exalted Orb} to add a prefix. Then activate {Omen of Sinistral Crystallisation} and use {Mystic Alloy} to add its modifier in place of a prefix.",
@@ -165,21 +166,21 @@ const steps: Step[] = [
       "Use {Perfect Exalted Orb} to add another. If it misses, activate {Omen of Whittling} and {Omen of Sinistral Erasure} and use {Perfect Chaos Orb} to reroll it.",
       "Use {Ancient Rib} to add the last flat roll, with {Omen of Abyssal Echoes} to reroll the choices and {Omen of Light} to remove it and retry.",
     ] }] },
-    { name: "Sapphire", who: "You", price: "To check", gain: "Jewels for your passive tree: minion damage and attack speed.", link: url("/crafting/strength-jewels/"), crafts: [{ t: "Craft them", steps: [
+    { name: "Sapphire", who: "You", price: "To check", gain: "Jewels for your passive tree: minion damage and attack speed.", link: url("/crafting/strength-jewels/"), crafts: [{ t: "Craft them", titles: ["Buy the jewel", "Gamble suffix effect", "Reveal it"], steps: [
       "Buy a jewel with minion damage and minion attack speed.",
       "Activate {Omen of Sinistral Necromancy} and use {Preserved Cranium} to add a hidden prefix, then use {Potent Liquid Ferocity} to gamble for more suffix effect.",
       "If it hits, activate {Omen of Abyssal Echoes} and reveal the hidden modifier.",
     ] }] },
   ] },
   { title: "Mirror tier", cost: "Hundreds of Divines", why: "The end of the road. Only when everything else is done. Move the anoint to Growing Swarm, Right Hand of Darkness or Gigantic Following for more area.", items: [
-    { name: "Chronal Sceptre", who: "You", price: "To check", gain: "Two sockets, item level 82. Aura magnitude, allies' critical chance and damage, flat or minion damage. Spirit only if you fight castle sieges.", link: trade({ type: "Chronal Sceptre", stats: mins([[ALLY_AS]]), filters: open }), crafts: [{ t: "Craft it", steps: [
+    { name: "Chronal Sceptre", who: "You", price: "To check", gain: "Two sockets, item level 82. Aura magnitude, allies' critical chance and damage, flat or minion damage. Spirit only if you fight castle sieges.", link: trade({ type: "Chronal Sceptre", stats: mins([[ALLY_AS]]), filters: open }), crafts: [{ t: "Craft it", titles: ["Lock Spirit, roll critical chance", "Add aura magnitude", "Add the hidden suffix", "Add damage", "Reveal the suffix"], steps: [
       "Use {Fracturing Orb} to lock a tier 2 Spirit roll. Use {Orb of Annulment} down to 2 modifiers, then {Chaos Orb} until you get allies' critical chance.",
       "Activate {Omen of Sinistral Exaltation} and use {Exalted Orb} to add a prefix. Then activate {Omen of Sinistral Crystallisation} and use {Perfect Essence of Command} to add aura magnitude.",
       "Activate {Omen of Dextral Necromancy} and use {Ancient Jawbone} to add a hidden suffix. Reveal it later.",
       "Activate {Omen of Sinistral Exaltation} and use {Perfect Exalted Orb} to add lightning, cold or fire damage, or minion damage (best, much rarer). Fix a weak third prefix with {Omen of Whittling} and {Perfect Chaos Orb}, or with {Omen of Sinistral Annulment} and {Orb of Annulment} if you hit +4 minions.",
       "Activate {Omen of Abyssal Echoes} and reveal the hidden suffix: take critical damage, else attack speed.",
     ] }] },
-    { name: "Vaal Mitts", who: "You", price: "To check", gain: "Two sockets, item level 82, with 60% socket effect. Socket Emergent Protection and Rune of Renown for regeneration and glory.", link: trade({ type: "Vaal Mitts", stats: mins([[LIFE]]), filters: open }), crafts: [{ t: "Craft them", steps: [
+    { name: "Vaal Mitts", who: "You", price: "To check", gain: "Two sockets, item level 82, with 60% socket effect. Socket Emergent Protection and Rune of Renown for regeneration and glory.", link: trade({ type: "Vaal Mitts", stats: mins([[LIFE]]), filters: open }), crafts: [{ t: "Craft them", titles: ["Lock armour to elemental", "Add a second prefix", "Add the third prefix", "Add a resistance", "Add the socket effect", "Socket it"], steps: [
       "Use {Fracturing Orb} to lock a top armour applying to elemental roll. Use {Orb of Annulment} down to 2 modifiers, then {Chaos Orb} until top Life or armour.",
       "Activate {Omen of Sinistral Exaltation} and use {Perfect Exalted Orb} to add a second prefix. Use {Orb of Annulment} if it misses.",
       "Activate {Omen of Sinistral Necromancy} and use {Ancient Rib} to add the third prefix. Use {Omen of Abyssal Echoes} to reroll the choices and {Omen of Light} to remove it until it hits.",
@@ -187,13 +188,13 @@ const steps: Step[] = [
       "Use {Essence of Horror} to add the socket effect. It is a 50/50 which modifier it removes.",
       "Put {Emergent Protection} and {Rune of Renown} in the sockets for regeneration and glory.",
     ] }] },
-    { name: "Tasalian Greaves", who: "You", price: "To check", gain: "Sprint speed is the aim. Two sockets, item level 82.", link: T("bdfyst8a"), crafts: [{ t: "Craft them", steps: [
+    { name: "Tasalian Greaves", who: "You", price: "To check", gain: "Sprint speed is the aim. Two sockets, item level 82.", link: T("bdfyst8a"), crafts: [{ t: "Craft them", titles: ["Lock two good rolls", "Roll speed or Life", "Add the third", "Add rarity"], steps: [
       "Use {Bloodvial of Eldra} to try to lock chill immunity. Or use {Incurable Hide} on a prefix first and hope to lock two modifiers (Life and movement speed).",
       "Use {Chaos Orb} until top movement speed, sprint speed or Life, then {Exalted Orb} to add a second and {Orb of Annulment} to undo a miss.",
       "Use {Ancient Rib} to add the third, with {Omen of Abyssal Echoes} to reroll the choices and {Omen of Light} to remove it and retry.",
       "Use {Greater Exalted Orb} to add rarity, rerolling a suffix with {Omen of Dextral Erasure} and {Greater Chaos Orb} until you get it. The last modifier is free: resistance, Strength or armour to elemental.",
     ] }] },
-    { name: "Sapphire", who: "You", price: "To check", gain: "Your passive tree jewels: fractured minion critical damage with attack speed. Don't chase the aura roll: about 1 in 20.", link: url("/crafting/strength-jewels/"), crafts: [{ t: "Craft them", steps: [
+    { name: "Sapphire", who: "You", price: "To check", gain: "Your passive tree jewels: fractured minion critical damage with attack speed. Don't chase the aura roll: about 1 in 20.", link: url("/crafting/strength-jewels/"), crafts: [{ t: "Craft them", titles: ["Lock critical damage", "Raise the suffixes", "Add minion damage", "Add quality"], steps: [
       "Use {Fracturing Orb} to lock 24% minion critical damage. Use {Orb of Annulment} down to 2 modifiers, then {Chaos Orb} until minion attack speed.",
       "Use {Exalted Orb} to add a modifier, then {Potent Liquid Ferocity} (50/50 to raise the suffixes).",
       "Use {Preserved Cranium} to add a hidden modifier, with {Omen of Abyssal Echoes} to reroll the choices: take any minion damage. A miss is usually cheaper to undo with {Orb of Annulment} than {Omen of Light}.",
@@ -489,12 +490,7 @@ const total = (l: Loadout) => Math.round(shopping(l).reduce((t, [s, n]) => t + r
             {rivals[key(c)] && <div class="rival"><p>Also common as {rivals[key(c)].slot}, across all Squire builds:</p>{rivals[key(c)].list.map(([n, pc]) => <a class="chipit" href={uniq(n)}><img src={icon(n)} alt="" /><span>{n}<small>{pc}</small></span></a>)}<p class="meta">{rivals[key(c)].note}</p></div>}
             {c.link && <p><a class="btn" href={c.link}>{c.link.startsWith("http") ? "Trade search" : "Full guide"}</a></p>}
             {c.alt && <p class="meta"><a href={c.alt.href}><u>{c.alt.t}</u></a></p>}
-            {c.crafts?.map((k) => (
-              <details>
-                <summary>{k.t}</summary>
-                {k.find && <p><a href={k.find}><u>Search for the base</u></a></p>}
-                <ol>{k.steps.map((st) => <li><RichText text={st} /></li>)}</ol>
-              </details>))}
+            {c.crafts && <p><a class="jump" href="#crafting">Crafting steps below ↓</a></p>}
           </div>
         </article>))}
       {loadouts.flatMap((l, i) => (["you", "squire"] as const).flatMap((who) => l[who].filter(([slot]) => socketed.test(slot)).map(([slot, id]) => { const socks = split(l.sockets?.[who]?.[slot]); const before = i > 0 && i < 4 ? loadouts[i - 1].sockets?.[who]?.[slot] : undefined; return (
@@ -505,6 +501,18 @@ const total = (l: Loadout) => Math.round(shopping(l).reduce((t, [s, n]) => t + r
           {before && before !== l.sockets?.[who]?.[slot] && <p class="meta">Cheaper stand-in from {loadouts[i - 1].tab}: {split(before).map((r) => runes[r].name).join(", ")}.</p>}
         </div>); })))}
     </aside>
+  </div>
+
+  <div id="crafting" class="crafting">
+    {cards.filter((c) => c.crafts).map((c) => (
+      <section data-craft={c.id} hidden>
+        <h2><img src={icon(c.name)} alt="" loading="lazy" /> Craft: {c.name}{c.who === "Squire" && <em> for the Squire</em>}</h2>
+        {c.crafts!.map((k) => (
+          <div>
+            <h3>{k.t}{k.find && <a href={k.find}>Search for the base</a>}</h3>
+            <CraftSteps steps={k.steps} titles={k.titles} fallback={icon(c.name)} />
+          </div>))}
+      </section>))}
   </div>
 
   <div class="prose">
@@ -525,6 +533,7 @@ const total = (l: Loadout) => Math.round(shopping(l).reduce((t, [s, n]) => t + r
   const press = (group: HTMLElement[], on: HTMLElement, attr = "aria-pressed") => group.forEach((b) => b.setAttribute(attr, String(b === on)));
   const detail = document.querySelector<HTMLElement>(".detail")!;
   const open = (id: string | null, socks?: string) => {
+    all("[data-craft]").forEach((d) => (d.hidden = d.dataset.craft !== id));
     all("[data-socklist]").forEach((d) => (d.hidden = d.dataset.socklist !== socks));
     all("[data-detail]").forEach((d) => (d.hidden = d.dataset.detail !== id));
     all("[data-card]").forEach((b) => b.classList.toggle("on", b.dataset.card === id));
@@ -533,7 +542,10 @@ const total = (l: Loadout) => Math.round(shopping(l).reduce((t, [s, n]) => t + r
   };
   all("[data-card]").forEach((b) => b.addEventListener("click", () => open(b.dataset.card!, b.dataset.socks)));
   all("[data-set]").forEach((b) => b.addEventListener("click", () => { all(".doll").forEach((d) => d.classList.toggle("two", b.dataset.set === "2")); all("[data-set]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.set === b.dataset.set))); open(null); }));
-  all(".tip .x").forEach((b) => b.addEventListener("click", () => open(null)));
+  // Closing the card keeps the crafting steps on screen; on a phone the jump link closes the card to show them.
+  const close = () => { detail.classList.remove("open"); all("[data-detail]").forEach((d) => (d.hidden = true)); all("[data-socklist]").forEach((d) => (d.hidden = true)); };
+  all(".tip .x").forEach((b) => b.addEventListener("click", close));
+  all(".jump").forEach((b) => b.addEventListener("click", () => matchMedia("(max-width: 900px)").matches && close()));
   document.addEventListener("keydown", (e) => e.key === "Escape" && open(null));
 
   const tabs = all("[data-tab]");
@@ -628,6 +640,14 @@ const total = (l: Loadout) => Math.round(shopping(l).reduce((t, [s, n]) => t + r
   .socks { border: 1px solid #7d6638; background: #0c0b09; padding: .6rem .9rem; margin-top: .5rem; }
   .socks h4 { margin: 0; color: #f0d592; font-variant: small-caps; }
   @media (max-width: 900px) { .detail .socks { margin: 0; border-width: 1px 0 0; } }
+  .crafting section { margin-top: 1.5rem; border-top: 1px solid #5a4a2c; }
+  .crafting h2 { display: flex; align-items: center; gap: .6rem; margin: .8rem 0 0; }
+  .crafting h2 img { width: 34px; height: 44px; object-fit: contain; }
+  .crafting h2 em { font: 400 .95rem Barlow; color: #8c8475; }
+  .crafting h3 { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; margin-top: .8rem; }
+  .crafting h3 a { font: 400 .95rem Barlow; text-decoration: underline; color: #c9a35a; }
+  .crafting > section > div { max-width: 780px; }
+  .jump { color: #c9a35a; text-decoration: underline; }
   .slot.none { border-color: #2a2418; }
   .slot.none:hover { border-color: #2a2418; box-shadow: inset 0 0 16px #000; }
   .slot { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; padding: 3px; background: linear-gradient(#17140f, #0b0a08); border: 1px solid #4a3d26; box-shadow: inset 0 0 16px #000; }
@@ -681,7 +701,6 @@ const total = (l: Loadout) => Math.round(shopping(l).reduce((t, [s, n]) => t + r
   .body details { text-align: left; margin-top: .7rem; border-top: 1px solid #3a2e21; }
   .body ol { padding-left: 1.3rem; margin: .3rem 0; }
   .body li { line-height: 2; padding: 2px 0; }
-  .detail :global(.orb) { white-space: nowrap; font-weight: 600; color: #e8d9b0; }
   .detail :global(.oi) { width: 26px; height: 26px; object-fit: contain; vertical-align: middle; margin: 0 1px; }
 
   .gems { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.96.0 (2026-12-31)
+- Knight Squire page: crafting steps moved under the gear panel, laid out as titled steps with icons and what to do on a miss.
+
 ## 0.95.0 (2026-12-31)
 - Knight Squire page: sockets drawn on every item that has them, a socket list beside each item, a "What to socket" list per setup, and weapon sets I and II share the weapon slots as in game.
 

@@ -1,0 +1,33 @@
+---
+// Compact version of the crafting guides' step layout, for the build page: title, icon, what to do, and the fix for a miss.
+import RichText from "./RichText.astro";
+import { parts } from "../lib/buildText";
+interface Props { steps: string[]; titles: string[]; fallback: string }
+const { steps, titles, fallback } = Astro.props;
+const miss = /(?<=\.) (?=(?:If it misses|If you miss|If you get|If one|If it added a suffix|Fix |To retry|Repeat |A miss))/;
+const icons = (text: string) => parts(text).filter((q) => "src" in q).slice(0, 2);
+---
+<ol class="csteps">
+  {steps.map((st, i) => { const [main, ...rest] = st.split(miss); const art = icons(main); return (
+    <li>
+      <div class="art">{art.length ? art.map((q) => <img src={q.src} alt="" loading="lazy" />) : <img src={fallback} alt="" loading="lazy" />}</div>
+      <div>
+        <h4><span>{i + 1}</span>{titles[i]}</h4>
+        <p><RichText text={main} /></p>
+        {rest.length > 0 && <p class="miss"><RichText text={rest.join(" ")} /></p>}
+      </div>
+    </li>); })}
+</ol>
+
+<style>
+  .csteps { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: 6px; }
+  .csteps li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; border: 1px solid rgba(201,163,90,.28); background: #100e0b; padding: 8px 12px; }
+  .art { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+  .art img { width: 38px; height: 38px; object-fit: contain; }
+  h4 { display: flex; gap: 8px; align-items: baseline; font: 600 1.05rem "Barlow Condensed"; color: #f0d592; }
+  h4 span { font-size: .85rem; border: 1px solid #7d6638; padding: 0 6px; color: #c9a35a; }
+  p { margin: 2px 0 0; font-size: .93rem; line-height: 1.9; }
+  .miss { border-left: 2px solid #a8632a; padding-left: 8px; margin-top: 4px; color: #cdbfa4; }
+  p :global(.oi) { width: 22px; height: 22px; object-fit: contain; vertical-align: middle; margin: 0 2px; }
+  p :global(.orb) { white-space: nowrap; font-weight: 600; color: #e8d9b0; }
+</style>
