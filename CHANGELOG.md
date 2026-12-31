@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.84.2 (2026-12-31)
+- Purity sceptre guide, high-end version: weighted-sum base search, bases to avoid, desecrate before exalting, and cheaper retries.
+
 ## 0.84.1 (2026-12-31)
 - Purity sceptre guide: added the Chronal Sceptre (Transience) as an alternative base.
 

@@ -103,7 +103,9 @@ A far more expensive craft for when the simple one is no longer enough. **Target
 Bases cost about **50 Divines** each, and finding good ones can take a few days. One retry with <Currency slug="omen-of-light" /> can cost more than 20 Divines. These figures come from one written guide and are not tested.
 </Callout>
 
-**Base:** a rare Shrine Sceptre with **three top-tier flat damage rolls** (or one second-tier and two top-tier), aiming for a high combined total ([trade search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_32S22rDMAyGX2X4upQ0cQ7ua_RylOI6CjN4iZHl0RL67lW6DZLg1Fc-fPo_gzSKQJpiEMdRDJ7s0IujCGAi6qsD8dgJunvgu9MX2h4-TgY8IYjdq47LPsd_wgyxJ3740S7ClPdtOazgiM46AvyFbcso3LyzxtJ-CrkcylqWKqukYt8f0QJ_AjVBu810qA1FfIcsRY1UqqllXm17EshKkyCWlryQdVZUVZNva1LMypNCVqKmlHV5UJl8I0owa9EMOT_Os3ZNLQzmMjvPtmZAjJ5Fi9HptAs8NtN6Ah-wEZJbAgAA)). Skip corrupted ones and ones whose sockets are already used. The search matches any tier, so check the rolls yourself.
+**Base:** a rare sceptre with **three top-tier flat damage rolls** (or two top-tier and one high second-tier) adding up to **90 or more** on the trade site's weighted sum ([trade search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_5WS22rDMBBE_2WfQ_BFvsi_UkxQlU0qUC0hrZoGo3-vnASq0JjiN4k9M8wsO4MnQcHDMIOxpMwEA3iUwYl3jRB3t3kav81AV4tpKk2YCHbwJXTARfepkqhO6ElpQneH1TGh-G21kor2i8mhbDrW8KJlPPm-JHrGed-xql0Dqpp1Rd22fbVK9A3rmpIXDOK4MI_UF1Tnj7-xebEpdyZ_GA5l_LfMFlXWcJPst_Zr2RjHrOh9LYfsnz2lIDwbd326iQsKa6a9l2jJpcNIQdIGvVzzMM4FS3h8MjkJ7W_aGH8ATpaMpXkCAAA)). A Chronal Sceptre is a good choice, and Shrine works if you want the Purity. Expect about **10 to 50 Divines**.
+
+Skip a sceptre that is **corrupted**, **sanctified**, **fractured** on a bad modifier, **already desecrated**, or whose socket is filled with a bound rune. The search can't rule all of these out.
 
 <ItemCard rarity="rare" base="Shrine Sceptre" ilvl={81} mods={[
  { t: "Allies in your Presence deal 16 to 26 added Attack Physical Damage", k: "prefix", range: "(12–19) to (22–32)" },
@@ -113,23 +115,27 @@ Bases cost about **50 Divines** each, and finding good ones can take a few days.
 
 <CraftFlow>
 <Step title="Clear the bad suffixes" icon="omen-of-dextral-annulment">
-Use <Currency slug="omen-of-dextral-annulment" /> with an <Currency slug="annul" /> until **one** suffix is left. The omen keeps your flat damage safe. If one suffix is already good, keep that one and let the next step use an empty slot.
+Use <Currency slug="omen-of-dextral-annulment" /> with an <Currency slug="annul" /> until **one** suffix is left. Check the omen is active before **every** orb, or you can lose a flat damage roll. If the aura magnitude modifier is the one that survives, skip the next step.
 </Step>
 <Step title="Add the aura modifier" icon="omen-of-dextral-crystallisation">
-Use <Currency slug="omen-of-dextral-crystallisation" />, then <Currency slug="perfect-essence-of-command" />. It removes a suffix and adds the aura magnitudes, which guarantees a fourth wanted modifier. With one good suffix kept, the essence could remove it, so only do this when the single remaining suffix is one you can lose.
+Use <Currency slug="omen-of-dextral-crystallisation" />, then <Currency slug="perfect-essence-of-command" />. It replaces the one remaining suffix with the aura magnitudes.
 </Step>
 <Step title="Desecrate a suffix" icon="ancient-jawbone">
-Use an <Currency slug="ancient-jawbone" />. The prefixes are full, so it adds a suffix. Reveal with <Currency slug="omen-of-abyssal-echoes" /> and take attack speed, critical hit chance or damage, Strength, or Presence area.
+Use an <Currency slug="ancient-jawbone" />. The prefixes are full, so it adds a suffix. Reveal with <Currency slug="omen-of-abyssal-echoes" /> and take attack speed, critical hit chance or Strength. Presence area or critical damage will do.
+
+<Callout kind="warn" title="Desecrate before you Exalt">
+Using the Exalted Orb first fills the slot the jawbone needs, and undoing that is expensive.
+</Callout>
 </Step>
 <Step title="Fill the last suffix" icon="perfect-exalted-orb">
-Use a <Currency slug="perfect-exalted-orb" />.
+Use a <Currency slug="perfect-exalted-orb" />. You can stop here if the result is good enough.
 </Step>
-<Step title="Reroll a bad last roll" icon="omen-of-whittling">
-Use <Currency slug="omen-of-whittling" /> with a <Currency slug="greater-chaos-orb" />. It replaces the **lowest level** modifier, so check which one that is before each click.
-<Branch when="The bad modifier is no longer the lowest level">Whittling can't reach it. Use <Currency slug="omen-of-dextral-annulment" /> with an <Currency slug="annul" /> and accept it may take a good suffix, then refill. This is usually much cheaper than removing the desecrated modifier with <Currency slug="omen-of-light" />.</Branch>
+<Step title="Reroll a bad roll" icon="omen-of-whittling">
+Use <Currency slug="omen-of-whittling" /> with a <Currency slug="greater-chaos-orb" />. It replaces the **lowest level** modifier, so check which one that is before each click. A Perfect Chaos Orb gives better rolls but costs noticeably more.
+<Branch when="The bad modifier is no longer the lowest level">use <Currency slug="omen-of-dextral-annulment" /> with an <Currency slug="annul" />. It can take a good suffix, and then you repeat from the essence or desecration step. This costs far less than <Currency slug="omen-of-light" />.</Branch>
 </Step>
 <Step title="Finish" icon="divine">
-Optionally use <Currency slug="divine" /> orbs for higher flat damage, <Currency slug="perfect-flux" /> for Purity level 20 and 20% quality. Vaaling for a socket or sanctifying can raise the value a lot or ruin the sceptre.
+If your flat rolls are already high, don't <Currency slug="divine" /> them: you are more likely to lose value than gain it. A <Currency slug="perfect-flux" /> takes the skill to level 20, and 20% quality helps. A Vaal Orb for an extra socket, or sanctifying, can raise the value a lot or ruin the sceptre.
 </Step>
 </CraftFlow>
 
@@ -141,5 +147,5 @@ Optionally use <Currency slug="divine" /> orbs for higher flat damage, <Currency
 ## References
 - [poe2db: Chronal Sceptre](https://poe2db.tw/us/Chronal_Sceptre) and [Transience](https://poe2db.tw/us/Transience).
 - Sceptre and base asking prices: official trade site, 29 December 2026, instant buyout listings. Asking prices are not sales.
-- High-end version: a written guide shared by the project owner; omen effects checked on [poe2db](https://poe2db.tw/us/Omen). Not tested in game.
+- High-end version: a written guide and a craft recording transcript shared by the project owner; omen effects checked on [poe2db](https://poe2db.tw/us/Omen). Not tested in game.
 - Reveal chances are estimated from [poe2db](https://poe2db.tw/us/Sceptres) modifier weights and are not tested in game.
