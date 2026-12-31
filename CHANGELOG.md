@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.101.0 (2026-12-31)
+- Irradiated tablet farming: added the cheap version that sells tablets unrolled, with a 50-map result repriced at 31 December prices, and currency icons in place of names.
+
 ## 0.100.0 (2026-12-31)
 
 - Knight Squire page: in-game style item tooltips (hover, or tap on a phone) with each item's mods from that setup's own guide, roll ranges and tiers, socketed rune effects without bonded lines, and granted skills. Uniques show roll ranges from poe2db.

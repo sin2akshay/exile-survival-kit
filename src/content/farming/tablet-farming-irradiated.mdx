@@ -1,6 +1,6 @@
 ---
 title: Tablet farming with Irradiated Tablets
-summary: Run three Irradiated Tablets rolled for waystone drop chance and monster effectiveness, with Jado, on Mountain biome maps, then craft and sell the tablets that drop. Swingy, but a 100-map run made 2 to 3 Divines per map.
+summary: Run three Irradiated Tablets rolled for waystone drop chance and monster effectiveness, with Jado, on Mountain biome maps, then sell the tablets that drop, rolled or as they are. Swingy, but it pays well on a cheap setup.
 tier: A
 investment: low
 speed: medium
@@ -8,12 +8,13 @@ risk: medium
 build: Fast clearing
 icon: precursor-tablet
 validFor: "1.0"
-checked: 2026-12-22
+checked: 2026-12-31
 confidence: consensus
 drops:
-  - { slug: precursor-tablet, label: "Tablets", group: Tablets, priced: false, note: "Expedition, Ritual, Breach, Abyss and Temple tablets; sell them crafted" }
+  - { slug: precursor-tablet, label: "Tablets", group: Tablets, priced: false, note: "Expedition, Ritual, Breach, Abyss and Temple tablets; sell them crafted, or unrolled for less work" }
   - { slug: divine, group: Side drops, note: "raw Divines from the juiced maps" }
 sources:
+  - { title: "Video: Cheap tablet farm on the Ocean (YouTube)", url: "https://youtu.be/s-6ak60nWYs", note: "cheapest version, tablets sold unrolled, 50-map sample" }
   - { title: "poe2.re: tablet regex builder", url: "https://poe2.re/tablet", note: "stash search strings by tablet type, modifier and minimum roll" }
   - { title: "Maxroll: Tablet Farming Strategy", url: "https://maxroll.gg/poe2/currency/tablet-farming-strategy", note: "Atlas passives, Jado, rolls, biome, where tablets drop" }
   - { title: "Video: Farming and crafting every tablet (YouTube)", url: "https://youtu.be/QBpjmvO_3sw", note: "mid-budget setup, where each tablet drops, Atlas picks, 100-map sample" }
@@ -24,7 +25,7 @@ import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 
 <Callout kind="note" title="Swingy income">
-Tablet drops are random. One map can give 12 tablets and the next none. Judge the farm over 20 or more maps. A 100-map mid-budget run made 2 to 3 Divines of profit per map, and a low-budget run made 140 to 170 Divines a day. Most of it came from selling tablets.
+Tablet drops are random. One map can give 12 tablets and the next none. Judge the farm over 20 or more maps. A 100-map mid-budget run made 2 to 3 Divines of profit per map, a low-budget run made 140 to 170 Divines a day, and a 50-map cheap run comes to about 3.7 Divines per map at the prices of 31 December. Most of it came from selling tablets.
 </Callout>
 
 ## How it works
@@ -65,6 +66,39 @@ Tablets drop at different places for each mechanic:
 | Temple | The chest at the end of a Vaal Beacon, a stack of 3 to 6 from the beacon's unique monsters. |
 | Delirium | Delirium monsters during an encounter, or under Grand Mirror fog. Rare in practice, about 3 in 100 maps. Do not plan around them. |
 
+## Cheap version: sell the tablets unrolled
+The same farm with the cheapest inputs and no tablet crafting. Where it differs from the setup above:
+
+- **Master:** Doryani with Evolutionary Pressure (more monster effectiveness for each map modifier) and Improved Calibration (25% more effect of waystone prefixes or suffixes). The third point matters little. Jado is only worth it if your tablets have high rolls.
+- **Tablets:** three Irradiated with Quantity of Waystones and 14 to 15% Effectiveness, two or three modifiers. The run used 15 for 50 maps, at 3 Chaos each or 5 Chaos bought instantly.
+- **Waystones:** six modifiers with high waystone drop chance, about 1 Chaos each.
+- **Maps:** Ocean areas with Cultivate the Sea. The Expedition on them is close to guaranteed.
+- **Expedition:** do not cover the runes. Blow up as many runic monsters and chests as you can and leave. Stop for a rune only when it offers something like a <Currency slug="divine" name="" />.
+- **Ritual:** kill the monsters on the altars and leave the rituals unfinished.
+- **Bosses:** skip them unless you need the map for pathing.
+
+### What 50 maps made
+About 4 hours of play, on a character with 100% rarity on gear. The video counted 270 Divines of profit, at 13.5 Chaos to 1 Divine. On 31 December it was about 18 Chaos to 1 Divine, and tablets had their own new prices:
+
+| Part | In the video | On 31 December |
+|---|---|---|
+| Raw <Currency slug="chaos" name="" /> drops | 105 Divines | about 75 Divines |
+| Two <Currency slug="omen-of-light" name="" /> and other sales | 44 Divines | about 45 Divines |
+| Womb gifts | 2 Divines | 2 Divines |
+| 497 unrolled tablets | 126 Divines | about 65 Divines |
+| Cost of waystones and tablets | minus 7 Divines | minus 5 Divines |
+| **Profit** | **270 Divines** | **about 180 Divines** |
+| **Per hour** | 67 Divines | about 45 Divines |
+
+- Without the two <Currency slug="omen-of-light" name="" />, which were luck, it is about 135 Divines, or 34 Divines an hour.
+- Expedition tablets are most of the pile: 360 of the 497, about 7 per map.
+- Cheapest normal tablets on 31 December: Expedition and Breach 2 <Currency slug="chance" name="" />, Irradiated 3 <Currency slug="chance" name="" />, Ritual about 10 <Currency slug="chance" name="" />, Abyss about 100 <Currency slug="exalted" name="" />. Delirium, Temple and Overseer are counted at the video's figures.
+- These are cheapest asking prices, not sales, and 500 tablets take a long time to sell. Selling time is not in the hourly figure.
+
+<Callout kind="tip" title="Pricing tablets on the trade site">
+A very broad search can hide the cheapest listings. Set a maximum price, or add one more filter, before you decide what a tablet is worth.
+</Callout>
+
 ## Selling the tablets
 1. Keep every tablet in your stash. Do not craft after each map.
 2. After a session of 20 to 30 maps, craft the whole stack at once. See [Tablet crafting for profit](../../crafting/tablet-crafting-for-profit/) for the steps, the valuable modifiers and the stash searches. A full inventory or more is worth crafting at a time.
@@ -72,6 +106,11 @@ Tablets drop at different places for each mechanic:
 4. Crafted tablets sell for about double the uncrafted price. The exception is Delirium, which is better sold uncrafted.
 
 ## References
+- Video: [Cheap tablet farm on the Ocean](https://youtu.be/s-6ak60nWYs) (YouTube):
+  - Setup and Ocean route: [0:00](https://youtu.be/s-6ak60nWYs?t=0), [3:35](https://youtu.be/s-6ak60nWYs?t=215).
+  - Expedition handling: [5:19](https://youtu.be/s-6ak60nWYs?t=319).
+  - Trade search trap: [8:57](https://youtu.be/s-6ak60nWYs?t=537).
+  - Drops and results: [16:52](https://youtu.be/s-6ak60nWYs?t=1012), [22:44](https://youtu.be/s-6ak60nWYs?t=1364).
 - Video: [Farming and crafting every tablet](https://youtu.be/QBpjmvO_3sw) (YouTube, 18:02):
   - Diminishing returns and Irradiated tablets: [0:22](https://youtu.be/QBpjmvO_3sw?t=22).
   - Setup, rolls, results: [1:57](https://youtu.be/QBpjmvO_3sw?t=117), [3:06](https://youtu.be/QBpjmvO_3sw?t=186).
