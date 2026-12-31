@@ -1,0 +1,6 @@
+---
+import { parts } from "../lib/buildText";
+interface Props { text: string }
+const { text } = Astro.props;
+---
+{parts(text).map((q) => q.src ? <img class="oi" src={q.src} alt={q.text} title={q.text} /> : q.bold ? <b>{q.text}</b> : q.text)}

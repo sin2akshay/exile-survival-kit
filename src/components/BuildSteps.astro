@@ -1,22 +1,11 @@
 ---
 // Numbered upgrade steps of the temporary build page (src/pages/builds/).
 import Tile from "./Tile.astro";
-import { existsSync } from "node:fs";
-import names from "../data/currency-names.json";
-import { url, baseSlug, baseIconByName, currencyIcon, currencyName, hasIcon } from "../lib/site";
+import RichText from "./RichText.astro";
+import { itemIcon as icon } from "../lib/buildText";
+import { currencyName, hasIcon } from "../lib/site";
 interface Props { prefix: string; steps: { title: string; cost: string; why: string; then?: string[]; items: { name: string; who: string; price: string; gain: string; link?: string; alt?: { t: string; href: string }; craft?: { t: string; use: string[] }; crafts?: { t: string; steps: string[]; find?: string }[] }[] }[] }
 const { steps, prefix } = Astro.props;
-const icon = (n: string) => baseIconByName(n) ?? url(`/img/items/${baseSlug(n)}.webp`);
-const byName = new Map(Object.entries(names as Record<string, string>).map(([slug, name]) => [name.toLowerCase(), slug]));
-const short: Record<string, string> = { "orb of annulment": "annul", "chaos orb": "chaos", "exalted orb": "exalted", "vaal orb": "vaal" };
-// Turns {Name} in a step into its game icon (name on hover), or leaves the name when there is no art.
-const parts = (text: string) => text.split(/\{([^}]+)\}/).map((v, i) => {
-  if (i % 2 === 0) return { text: v };
-  const slug = short[v.toLowerCase()] ?? byName.get(v.toLowerCase());
-  if (slug && hasIcon(slug)) return { text: v, src: currencyIcon(slug) };
-  const own = v.toLowerCase().replace(/'/g, "").replace(/[^a-z0-9]+/g, "-");
-  return existsSync(`public/img/items/${own}.webp`) ? { text: v, src: url(`/img/items/${own}.webp`) } : { text: v, bold: true };
-});
 ---
 {steps.map((s, i) => (
   <section class="step">
@@ -27,13 +16,13 @@ const parts = (text: string) => text.split(/\{([^}]+)\}/).map((v, i) => {
         <img class="it" src={icon(x.name)} alt="" loading="lazy" />
         <div>
           <div class="hd"><a href={x.link}><b>{x.name}</b></a><span class={`who ${x.who === "Squire" ? "sq" : ""}`}>{x.who === "Squire" ? "Squire wears" : "You wear"}</span><span class="pr">{x.price}</span></div>
-          <p>{parts(x.gain).map((q) => q.src ? <img class="oi" src={q.src} alt={q.text} title={q.text} /> : q.bold ? <b>{q.text}</b> : q.text)}</p>
+          <p><RichText text={x.gain} /></p>
           {x.alt && <p class="alt"><a href={x.alt.href}>{x.alt.t}</a></p>}
           {x.crafts?.map((c) => (
             <details>
               <summary>{c.t}</summary>
               {c.find && <p><a href={c.find}>Guide's search for the base</a></p>}
-              <ol>{c.steps.map((st) => <li>{parts(st).map((q) => q.src ? <img class="oi" src={q.src} alt={q.text} title={q.text} /> : q.bold ? <b>{q.text}</b> : q.text)}</li>)}</ol>
+              <ol>{c.steps.map((st) => <li><RichText text={st} /></li>)}</ol>
             </details>))}
           {x.craft && <div class="craft"><span>{x.craft.t}</span>{x.craft.use.map((c) => hasIcon(c) ? <Tile slug={c} size="sm" /> : <b>{currencyName(c)}</b>)}</div>}
         </div>
@@ -58,6 +47,6 @@ const parts = (text: string) => text.split(/\{([^}]+)\}/).map((v, i) => {
   .items ol { list-style: decimal; display: block; margin: 6px 0 0; padding-left: 22px; }
   .items ol > li { display: list-item; background: none; border: 0; padding: 2px 0; line-height: 2; }
   .items ol > li::before { content: none; }
-  .oi { width: 28px; height: 28px; object-fit: contain; vertical-align: middle; margin: 0 1px; }
+  .items :global(.oi) { width: 28px; height: 28px; object-fit: contain; vertical-align: middle; margin: 0 1px; }
   h3 small { font-weight: 400; opacity: .75; margin-left: 8px; }
 </style>

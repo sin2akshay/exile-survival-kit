@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.92.0 (2026-12-31)
+- Knight Squire page: new layout with tabs (Gear, Buy order, Skills, Other setups), an in-game style gear panel for you and the Squire, item cards, a tick-off buy list, clearer setup names, and how often top players use each item (poe.ninja).
+
 ## 0.91.0 (2026-12-31)
 - Knight Squire page: for level 90 and up only; leveling, act and early map gear removed.
 

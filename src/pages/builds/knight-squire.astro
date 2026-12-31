@@ -4,8 +4,10 @@ import { gzipSync } from "node:zlib";
 import Base from "../../layouts/Base.astro";
 import BuildSteps from "../../components/BuildSteps.astro";
 import GemTable from "../../components/GemTable.astro";
+import RichText from "../../components/RichText.astro";
+import { itemIcon as icon } from "../../lib/buildText";
 import { ACTIVE_LEAGUE } from "../../data/games";
-import { url, baseSlug } from "../../lib/site";
+import { url } from "../../lib/site";
 
 const trade = (q: object) =>
   `https://www.pathofexile.com/trade2/search/poe2/${encodeURIComponent(ACTIVE_LEAGUE.name)}/${gzipSync(JSON.stringify({ status: { option: "securable" }, ...q })).toString("base64url")}`;
@@ -74,7 +76,7 @@ const steps: Step[] = [
     { name: "Massive Mitts", who: "Squire", price: "To check", gain: "+2 to melee skills and flat damage, with a Boar Idol.", link: T("mwmn5te3"), alt: { t: "A cheaper search if you are very short", href: T("4kj7u24y") } },
     { name: "Tasalian Greaves", who: "Squire", price: "To check", gain: "Life, movement speed and Strength, so it keeps up with you. Immunity to freeze is a bonus.", link: trade({ type: "Tasalian Greaves", stats: mins([[MOVE], [LIFE]]), filters: open }) },
   ] },
-  { title: "Stage 0: your budget pieces", cost: "About 3.7 Divines + rares", why: "Buy the unique pieces, then buy or craft the cheap rares one at a time.", items: [
+  { title: "Starter uniques and rares", cost: "About 3.7 Divines + rares", why: "Buy the unique pieces, then buy or craft the cheap rares one at a time.", items: [
     { name: "The Hallowed Monarch", who: "You", price: "1.2 Divines", gain: "Flame Link: the Squire takes less damage and gets fire damage from 2% of your Life. Try for a level 19 link.", link: uniq("The Hallowed Monarch") },
     { name: "Astramentis", who: "You", price: "1.2 Divines", gain: "A large block of all attributes, so also Strength.", link: uniq("Astramentis"), crafts: [{ t: "No money for it? Craft a budget amulet", find: T("n9hfe4wp"), steps: [
       "{Greater Regal Orb} on a base from the search.",
@@ -101,11 +103,11 @@ const steps: Step[] = [
     ] }] },
     { name: "Sapphire", who: "Squire", price: "To check", gain: "Jewel with the exposure modifier. On a budget, a Ruby with minion area and an Emerald with companion damage.", link: T("ykud32fj"), alt: { t: "Ruby search", href: T("5cdjemyz") }, crafts: [{ t: "Get the exposure modifier", find: T("442xx9pp"), steps: ["{Potent Liquid Melancholy} on the Sapphire. The search here is for the Emerald."] }] },
   ] },
-  { title: "Stage 0: banner armour and sceptre", cost: "About 30 Divines", why: "The guide's budget setup already includes these. The body armour is by far the biggest early buy, and much of your damage and resistance comes from it.", items: [
+  { title: "Banner armour and sceptre", cost: "About 30 Divines", why: "The budget setup already includes these. The body armour is by far the biggest early buy, and much of your damage and resistance comes from it.", items: [
     { name: "The Fallen Formation", who: "You", price: "29 Divines", gain: "Enduring Legacy (try for level 19) keeps War, Defiance and Dread Banner up: damage, attack speed, movement, armour and maximum resistance.", link: uniq("The Fallen Formation") },
     { name: "Chronal Sceptre", who: "You", price: "To check", gain: "On your second weapon set: flat cold, fire or lightning for allies and critical chance.", link: T("4w9xwa9d"), crafts: [{ t: "Craft it", steps: ["Buy a base from the search. {Greater Exalted Orb} until the suffixes are full.", "{Perfect Essence of Command}."] }] },
   ] },
-  { title: "Stage 1: defences and a damage jump", cost: "About 70 Divines + crafts", why: "Gloves first for their sockets, then the ring. The guide says not to go cheap on the ring, critical chance above all.", items: [
+  { title: "Ring pair and gloves", cost: "About 70 Divines + crafts", why: "Gloves first for their sockets, then the ring. The guide says not to go cheap on the ring, critical chance above all.", items: [
     { name: "Massive Mitts", who: "Squire", price: "To check", gain: "Two sockets: Boar Idol (no rage support needed) and Ulaman's Gaze (much more single target).", link: T("yjzyptrf"), crafts: [{ t: "Add the second socket", steps: ["On uncorrupted gloves try {Mystic Alloy}, then {Vaal Orb} for the second socket."] }] },
     { name: "Amethyst Ring", who: "You", price: "To check", gain: "Minion critical chance and damage. The trade site shows every roll as tier 1 and many rings have catalysts, so check the numbers on poe2db: 54 critical chance with 40% quality is really a tier 3.", link: T("33uzn7p7"), alt: { t: "Exact tiers on poe2db", href: "https://poe2db.tw/us/Rings#ModifiersCalc" }, crafts: [{ t: "Craft it", steps: [
       "Start from a good base that isn't fractured.",
@@ -125,7 +127,7 @@ const steps: Step[] = [
       "{Flesh Catalyst} to 20%, {Omen of Catalysing Exaltation} + {Perfect Exalted Orb} for top Life. {Omen of Sinistral Annulment} if it misses. The last modifier is random.",
     ] }] },
   ] },
-  { title: "Stage 2: craft the good rares", cost: "Price still to be checked", why: "Multi step crafts. Do them one at a time, as currency allows.", items: [
+  { title: "Crafted rares", cost: "Price still to be checked", why: "Multi step crafts. Do them one at a time, as currency allows.", items: [
     { name: "Sinister Quarterstaff", who: "Squire", price: "To check", gain: "Three sockets, critical rolls and three flat damage rolls. The Squire's main damage jump.", link: trade({ type: "Sinister Quarterstaff", stats: mins([[MELEE, 4]]), filters: open }), crafts: [{ t: "Craft it", steps: [
       "Three socket base. {Chaos Orb} until top critical damage or critical chance, then try to fracture it.",
       "{Chaos Orb} until you have the other one.",
@@ -134,7 +136,7 @@ const steps: Step[] = [
       "{Perfect Exalted Orb} for a second flat roll. {Omen of Whittling} + {Omen of Sinistral Erasure} + {Perfect Chaos Orb} to hit another.",
       "{Ancient Jawbone} + {Omen of Abyssal Echoes} (and {Omen of Light} to retry) for a third flat roll or elemental damage with attacks.",
     ] }] },
-    { name: "Amethyst Ring", who: "You", price: "To check", gain: "Better version of the Stage 1 ring. Tier 1 is 45 to 52 critical chance and 31 to 35 critical damage.", link: url("#step-4"), crafts: [{ t: "Craft it", steps: [
+    { name: "Amethyst Ring", who: "You", price: "To check", gain: "Better version of the earlier ring. Tier 1 is 45 to 52 critical chance and 31 to 35 critical damage.", link: T("33uzn7p7"), crafts: [{ t: "Craft it", steps: [
       "Base with minion critical chance and damage, ideally with a useful suffix. {Omen of Whittling} helps fix suffixes.",
       "{Omen of Sinistral Crystallisation} + {Essence of the Breach} for 20% quality.",
       "{Omen of Sinistral Annulment} to clear the prefixes.",
@@ -167,7 +169,7 @@ const steps: Step[] = [
       "If it hits, reveal with {Omen of Abyssal Echoes}.",
     ] }] },
   ] },
-  { title: "Stage 3: mirror tier", cost: "Hundreds of Divines", why: "The end of the road. Only when everything else is done. Move the anoint to Growing Swarm, Right Hand of Darkness or Gigantic Following for more area.", items: [
+  { title: "Mirror tier", cost: "Hundreds of Divines", why: "The end of the road. Only when everything else is done. Move the anoint to Growing Swarm, Right Hand of Darkness or Gigantic Following for more area.", items: [
     { name: "Chronal Sceptre", who: "You", price: "To check", gain: "Two sockets, item level 82. Aura magnitude, allies' critical chance and damage, flat or minion damage. Spirit only if you fight castle sieges.", link: trade({ type: "Chronal Sceptre", stats: mins([[ALLY_AS]]), filters: open }), crafts: [{ t: "Craft it", steps: [
       "Fracture tier 2 Spirit. {Orb of Annulment} to 2 modifiers, {Chaos Orb} until allies' critical chance.",
       "{Omen of Sinistral Exaltation} + {Exalted Orb}, then {Omen of Sinistral Crystallisation} + {Perfect Essence of Command} for aura magnitude.",
@@ -203,7 +205,6 @@ const steps: Step[] = [
   ] },
 ];
 
-const icon = (n: string) => url(`/img/items/${baseSlug(n)}.webp`);
 const gems: [string, string, string][] = [
   ["Squire: Summon Squire", "Whirling Assault, Tempest Bell, Feeding Frenzy II, Ancestral Call II, Magnified Area II", "Vorana's Siege and Elemental Armament II later"],
   ["Enduring Legacy", "Dread Banner, Defiance Banner, War Banner, Expanse", "From The Fallen Formation"],
@@ -235,77 +236,374 @@ const aurabotGems: [string, string, string][] = [
   ["Resonating Shield", "Blinding Potency, Pursuit III, Dark Torture, Close Combat II", ""],
   ["Magma Barrier", "Arbiter's Reach, Vitality I, Fire Mastery", ""],
 ];
+
+// What level 90+ and 98+ Squire Knights wear (poe.ninja, 31 December 2026: 22,883 and 1,921 characters).
+const used: Record<string, [string, string]> = {
+  "You:Astramentis": ["48%", "26%"], "You:Mageblood": ["32%", "76%"], "You:The Fallen Formation": ["66%", "72%"], "You:The Hallowed Monarch": ["89%", "97%"],
+  "You:Kalandra's Touch": ["28%", "60%"], "You:Greentusk": ["50%", "49%"], "You:For Utopia": ["38%", "51%"],
+  "Squire:Irongrasp": ["81%", "86%"], "Squire:Crown of Eyes": ["81%", "86%"], "Squire:Duality": ["10%", "3%"], "Squire:Sinister Quarterstaff": ["36%", "54%"],
+};
+const whose = (slot: string, list: [string, string][], note: string) => ({ slot, list, note });
+const rivals: Record<string, ReturnType<typeof whose>> = {
+  "You:Fortress Tower Shield": whose("shields", [["Svalinn", "31%"], ["Aegis Aurora", "15%"]], "Rare shields like this one are 26%, 31% at level 98+."),
+  "Squire:Massive Mitts": whose("Squire gloves", [["The Master's Reach", "38%"]], "Rare gloves like these are 43%. At level 98+ The Master's Reach leads with 47%."),
+  "Squire:Tasalian Greaves": whose("Squire boots", [["Trampletoe", "44%"]], "Rare boots like these are 37%, and 50% at level 98+."),
+  "Squire:Vaal Greaves": whose("Squire boots", [["Trampletoe", "44%"]], "Rare boots like these are 37%, and 50% at level 98+."),
+  "Squire:Duality": whose("Squire weapons", [["Pillar of the Caged God", "16%"], ["Brutus' Lead Sprinkler", "11%"]], "A rare quarterstaff is the most common, 36%."),
+};
+
+// Gear worn in the guide's setups that has no step of its own.
+const extra: Item[] = [
+  { name: "Thawing Charm", who: "You", price: "To check", gain: "Magic charm: protection from freeze." },
+  { name: "Ornate Mitts", who: "You", price: "To check", gain: "Rare gloves: the guide moves to this base for the ring upgrade and crafted setups." },
+  { name: "Vaal Greaves", who: "Squire", price: "To check", gain: "Rare boots for the later stages: life, movement speed and Strength." },
+  { name: "Lavianga's Spirits", who: "You", price: "1.3 Divines", gain: "Unique flask in the crafted rares setup." },
+  { name: "The Black Cat", who: "You", price: "7 ex", gain: "Unique charm in the last setup.", link: uniq("The Black Cat") },
+  { name: "Sapphire", who: "You", price: "To check", gain: "Your jewels: take the stats your setup is missing." },
+  { name: "From Nothing", who: "You", price: "18 ex", gain: "Unique jewel added with the crafted rares.", link: uniq("From Nothing") },
+  { name: "Megalomaniac", who: "You", price: "0.7 Divines", gain: "Unique jewel in the last setup.", link: uniq("Megalomaniac") },
+];
+
+// One card for every item: id "s<step>-<n>" or "x<n>".
+const cards = [
+  ...steps.flatMap((s, i) => s.items.map((x, j) => ({ ...x, id: `s${i}-${j}`, step: i }))),
+  ...extra.map((x, j) => ({ ...x, id: `x${j}`, step: -1 })),
+];
+const ref = (step: number, name: string, who: "You" | "Squire" = "You") => {
+  const c = cards.find((c) => c.step === step && c.name === name && c.who === who);
+  if (!c) throw new Error(`No card for ${name} in step ${step}`);
+  return c.id;
+};
+const x = (name: string, who: "You" | "Squire" = "You") => ref(-1, name, who);
+
+type Slot = [area: string, id: string, runes?: string[]];
+interface Loadout { tab: string; note: string; you: Slot[]; squire: Slot[]; jewels: string[] }
+const bear = ["Bear Idol"], gr = ["Greater Robust Rune", "Greater Robust Rune"];
+const earlySquire: Slot[] = [["weapon", ref(0, "Duality", "Squire")], ["helmet", ref(0, "Crown of Eyes", "Squire"), bear], ["body", ref(0, "Irongrasp", "Squire"), gr], ["gloves", ref(0, "Massive Mitts", "Squire"), ["Boar Idol"]], ["boots", ref(0, "Tasalian Greaves", "Squire")]];
+const loadouts: Loadout[] = [
+  { tab: "Starter", note: "The budget setup.", jewels: [], squire: earlySquire, you: [
+    ["weapon", ref(1, "Greentusk")], ["weapon2", ref(1, "Greentusk")], ["set2a", ref(2, "Chronal Sceptre")], ["set2b", ref(1, "Fortress Tower Shield")],
+    ["helmet", ref(1, "The Hallowed Monarch")], ["body", ref(2, "The Fallen Formation")], ["belt", ref(1, "Fine Belt")], ["amulet", ref(1, "Astramentis")],
+    ["ringl", ref(1, "Prismatic Ring")], ["ringr", ref(1, "Prismatic Ring")], ["gloves", ref(1, "Titan Mitts")], ["boots", ref(1, "Tasalian Greaves")],
+    ["charm1", ref(1, "For Utopia")], ["charm2", x("Thawing Charm")]] },
+  { tab: "Ring upgrade", note: "New gloves and the ring pair.", jewels: [x("Sapphire")], squire: earlySquire.map((s): Slot => s[0] === "gloves" ? ["gloves", ref(3, "Massive Mitts", "Squire"), ["Boar Idol", "Ulaman's Gaze"]] : s), you: [
+    ["weapon", ref(1, "Greentusk")], ["weapon2", ref(1, "Greentusk")], ["set2a", ref(2, "Chronal Sceptre")], ["set2b", ref(1, "Fortress Tower Shield")],
+    ["helmet", ref(1, "The Hallowed Monarch")], ["body", ref(2, "The Fallen Formation")], ["belt", ref(1, "Fine Belt")], ["amulet", ref(1, "Astramentis")],
+    ["ringl", ref(3, "Amethyst Ring")], ["ringr", ref(3, "Kalandra's Touch")], ["gloves", x("Ornate Mitts")], ["boots", ref(1, "Tasalian Greaves")],
+    ["charm1", ref(1, "For Utopia")], ["charm2", x("Thawing Charm")]] },
+  { tab: "Crafted rares", note: "Crafted rares and Mageblood.", jewels: [ref(4, "Sapphire", "Squire"), x("Sapphire"), x("From Nothing")], squire: [
+    ["weapon", ref(4, "Sinister Quarterstaff", "Squire")], ["helmet", ref(0, "Crown of Eyes", "Squire"), bear], ["body", ref(0, "Irongrasp", "Squire"), gr], ["gloves", ref(4, "Massive Mitts", "Squire")], ["boots", x("Vaal Greaves", "Squire")]], you: [
+    ["weapon", ref(1, "Greentusk")], ["weapon2", ref(1, "Greentusk")], ["set2a", ref(4, "Clasped Sceptre")], ["set2b", ref(1, "Fortress Tower Shield")],
+    ["helmet", ref(1, "The Hallowed Monarch")], ["body", ref(2, "The Fallen Formation")], ["belt", ref(5, "Mageblood")], ["amulet", ref(4, "Gold Amulet")],
+    ["ringl", ref(4, "Amethyst Ring")], ["ringr", ref(3, "Kalandra's Touch")], ["gloves", x("Ornate Mitts")], ["boots", ref(1, "Tasalian Greaves")],
+    ["charm1", ref(1, "For Utopia")], ["charm2", x("Thawing Charm")], ["charm3", ref(5, "Rite of Passage")], ["flask1", x("Lavianga's Spirits")]] },
+  { tab: "Mirror tier", note: "The best version of every slot.", jewels: [ref(5, "Sapphire", "Squire"), ref(5, "Voices"), x("Megalomaniac"), ref(5, "Pale Sovereign's Demand")], squire: [
+    ["weapon", ref(4, "Sinister Quarterstaff", "Squire")], ["helmet", ref(5, "Crown of Eyes", "Squire"), ["Bear Idol", "Bear Idol", "Bear Idol"]], ["body", ref(0, "Irongrasp", "Squire"), gr], ["gloves", ref(4, "Massive Mitts", "Squire")], ["boots", x("Vaal Greaves", "Squire")]], you: [
+    ["weapon", ref(1, "Greentusk")], ["weapon2", ref(1, "Greentusk")], ["set2a", ref(5, "Chronal Sceptre")], ["set2b", ref(1, "Fortress Tower Shield")],
+    ["helmet", ref(1, "The Hallowed Monarch")], ["body", ref(2, "The Fallen Formation")], ["belt", ref(5, "Mageblood")], ["amulet", ref(4, "Gold Amulet")],
+    ["ringl", ref(4, "Amethyst Ring")], ["ringr", ref(3, "Kalandra's Touch")], ["gloves", ref(5, "Vaal Mitts"), ["Emergent Protection", "Rune of Renown"]], ["boots", ref(5, "Tasalian Greaves")],
+    ["charm1", ref(1, "For Utopia")], ["charm2", x("Thawing Charm")], ["charm3", ref(5, "Rite of Passage")], ["charm4", x("The Black Cat")]] },
+];
+const card = (id: string) => cards.find((c) => c.id === id)!;
+const uniques = new Set(["Irongrasp", "Crown of Eyes", "Duality", "The Hallowed Monarch", "Astramentis", "Greentusk", "For Utopia", "The Fallen Formation", "Kalandra's Touch", "Pale Sovereign's Demand", "Rite of Passage", "Mageblood", "Voices", "Lavianga's Spirits", "The Black Cat", "From Nothing", "Megalomaniac"]);
+const rarity = (n: string) => uniques.has(n) ? "uq" : /Charm$/.test(n) ? "mg" : "ra";
+const key = (c: Item) => `${c.who}:${c.name}`;
 ---
 <Base title="Knight Squire build" description="Whirling Assault Squire Knight: what to buy first and what to upgrade next." search={false}>
   <meta name="robots" content="noindex" slot="head" />
   <h1>Knight Squire build</h1>
-  <p class="lead">Whirling Assault version. The <b>Squire</b> clears the screen; you run around, keep it linked and buff it with banners and curses. Upgrades below go from small to big.</p>
+  <p class="lead">Whirling Assault version. The <b>Squire</b> clears the screen; you run around, keep it linked and buff it with banners and curses.</p>
   <div class="strip">
     <div><small>For</small><b>Level 90 and up</b></div>
     <div><small>To start</small><b>About 34 Divines + rares</b></div>
     <div><small>Prices seen</small><b>31 December 2026</b></div>
   </div>
 
+  <div class="tabs" role="tablist">
+    {[["gear", "Gear"], ["order", "Buy order"], ["skills", "Skills"], ["other", "Other setups"]].map(([id, t], i) => <button role="tab" data-tab={id} aria-selected={i === 0 ? "true" : "false"}>{t}</button>)}
+  </div>
+
+  <div class="layout">
+    <div class="main">
+      <section data-panel="gear">
+        <div class="bar">
+          <div class="seg" aria-label="Setup">{loadouts.map((l, i) => <button data-stage={i} aria-pressed={i === 0 ? "true" : "false"}>{l.tab}</button>)}</div>
+          <div class="seg" aria-label="Character"><button data-who="you" aria-pressed="true">You</button><button data-who="squire" aria-pressed="false">Squire</button></div>
+        </div>
+        {loadouts.map((l, i) => (
+          <div class="load" data-load={i} hidden={i !== 0}>
+            <p class="meta">{l.note} Tap an item for its price, what it gives and how to craft it.</p>
+            {(["you", "squire"] as const).map((who) => (
+              <div class="inv" data-doll={who} hidden={who !== "you"}>
+                <div class="doll">
+                  {l[who].map(([area, id, runes]) => { const c = card(id); return (
+                    <button class={`slot ${rarity(c.name)}`} style={`grid-area:${area}`} data-card={id} title={c.name} aria-label={c.name}>
+                      <img src={icon(c.name)} alt="" />
+                      {area.startsWith("set2") && <i class="set">II</i>}
+                      {runes && <span class="runes">{runes.map((r) => <img src={icon(r)} alt={r} title={r} />)}</span>}
+                      {used[key(c)] && <span class="pc">{used[key(c)][0]}</span>}
+                      {rivals[key(c)] && <span class="dot" title="Top players differ here">!</span>}
+                    </button>); })}
+                </div>
+                {who === "you" && l.jewels.length > 0 && <div class="jewels"><small>Jewels</small>{l.jewels.map((id) => { const c = card(id); return <button class={`slot ${rarity(c.name)}`} data-card={id} title={c.name} aria-label={c.name}><img src={icon(c.name)} alt="" /></button>; })}</div>}
+              </div>))}
+          </div>))}
+        <p class="meta legend2"><span class="pc">66%</span> of level 90+ Squire Knights use it <span class="dot">!</span> top players often pick something else</p>
+      </section>
+
+      <section data-panel="order" hidden>
+        <p class="meta">Buy from the top down. Tick what you own and the next buy is marked. Ticks are saved in this browser.</p>
+        {steps.map((s, i) => (
+          <div class="group">
+            <h2>{i + 1}. {s.title} <small>{s.cost}</small></h2>
+            <p class="meta">{s.why}</p>
+            <ul class="buy">{cards.filter((c) => c.step === i).map((c) => (
+              <li>
+                <input type="checkbox" data-own={`${c.id}:${c.name}`} aria-label={`I have ${c.name}`} />
+                <button data-card={c.id}>
+                  <img src={icon(c.name)} alt="" loading="lazy" />
+                  <span class={`nm ${rarity(c.name)}`}>{c.name}{c.who === "Squire" && <em>Squire</em>}</span>
+                  <span class="pr">{c.price}</span>
+                </button>
+              </li>))}</ul>
+          </div>))}
+      </section>
+
+      <section data-panel="skills" hidden>
+        <p class="meta">Ascendancy order: <b>Esteemed Mentor</b> (gives the Squire), <b>Bannerlord</b>, <b>Lead the Crusade</b>, <b>Righteous Bastion</b>. Anoint: <b>Gigantic Following</b> (80% of level 98+ players).</p>
+        <div class="gems">{gems.map(([a, b, c]) => <div class="gem"><h3>{a}</h3><ul>{b.split(", ").map((g) => <li>{g}</li>)}</ul>{c && <p class="meta">{c}</p>}</div>)}</div>
+        <div class="prose">
+          <h2>How to play it</h2>
+          <ul>
+            <li>Start of map: Holyflame Link on the Squire, then just run.</li>
+            <li>Big target: Engage with the two Greentusks, then Freezing Mark to get back to the sceptre and shield.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section data-panel="other" hidden>
+        <div class="prose">
+          <h2>Which version</h2>
+          <div class="scroll"><table><thead><tr><th></th><th>Whirling Assault (main)</th><th>Aurabot</th></tr></thead><tbody>
+            <tr><td><b>Your defence</b></td><td>Armour, Life, a rare tower shield</td><td>Energy Shield from Strength, Svalinn block</td></tr>
+            <tr><td><b>Bosses</b></td><td>Swap to two swords, Engage, swap back</td><td>Drop War Banner</td></tr>
+            <tr><td><b>Gear aim</b></td><td>Strength, minion crit, item rarity</td><td>Strength and Purity auras</td></tr>
+            <tr><td><b>Fallen Formation</b></td><td>From the start</td><td>Endgame</td></tr>
+            <tr><td><b>Cost to start</b></td><td>About 34 Divines + rares</td><td>About 6 Divines + rares</td></tr>
+          </tbody></table></div>
+
+          <h2 id="levels">Another endgame setup</h2>
+          <p>Both guides agree on The Fallen Formation, The Hallowed Monarch, a tower shield, a Chronal Sceptre and Whirling Assault at the top end, with Mageblood last.</p>
+          <div class="scroll"><table><thead><tr><th>When</th><th>Unique items</th></tr></thead><tbody>
+            {levels.map((l) => <tr><td><b>{l.stage}</b><br /><small>{l.note}</small></td><td><div class="chips">{l.items.map(([n, pr]) => <a class="chipit" href={uniq(n)}><img src={icon(n)} alt="" loading="lazy" /><span>{n}<small>{pr}</small></span></a>)}</div></td></tr>)}
+          </tbody></table></div>
+          <h3>Other gear for the Squire</h3>
+          <div class="scroll"><table><tbody>
+            {squireSets.map((l) => <tr><td><b>{l.name}</b><br /><small>{l.note}</small></td><td><div class="chips">{l.items.map(([n, pr]) => <a class="chipit" href={uniq(n)}><img src={icon(n)} alt="" loading="lazy" /><span>{n}<small>{pr}</small></span></a>)}</div></td></tr>)}
+          </tbody></table></div>
+
+          <h2 id="aurabot">Other version: aurabot</h2>
+          <p>You support with auras and block, and the Squire does the damage. About 6 Divines plus rares to start.</p>
+          <details>
+            <summary><b>Show the aurabot upgrade order and skills</b></summary>
+            <BuildSteps steps={aurabot} prefix="aurabot" />
+            <GemTable rows={aurabotGems} />
+            <p>Second companion: a <b>Plague Harvester</b> with a Haste Aura (from Keth, Act 2), dropped at the Fallen Formation swap. Start of map: Holyflame Link, then Whispers of the Damned once near an enemy. Bosses: War Banner. Mapping stash search: <code>"!% ma|tes|a ch|f l"</code></p>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <aside class="detail" aria-live="polite">
+      <p class="empty">Pick an item to see its price, what it gives you and how to get it.</p>
+      {cards.map((c) => (
+        <article class={`tip ${rarity(c.name)}`} data-detail={c.id} hidden>
+          <header><button class="x" aria-label="Close">✕</button><h3>{c.name}</h3><small>{c.who === "Squire" ? "Squire wears this" : "You wear this"}</small></header>
+          <div class="body">
+            <img class="big" src={icon(c.name)} alt="" loading="lazy" />
+            <p class="price">{c.price}</p>
+            <p><RichText text={c.gain} /></p>
+            {used[key(c)] && <p class="use">Used by <b>{used[key(c)][0]}</b> of level 90+ Squire Knights, <b>{used[key(c)][1]}</b> at level 98+.</p>}
+            {rivals[key(c)] && <div class="rival"><p>Top players also pick these {rivals[key(c)].slot}:</p>{rivals[key(c)].list.map(([n, pc]) => <a class="chipit" href={uniq(n)}><img src={icon(n)} alt="" /><span>{n}<small>{pc}</small></span></a>)}<p class="meta">{rivals[key(c)].note}</p></div>}
+            {c.link && <p><a class="btn" href={c.link}>{c.link.startsWith("http") ? "Trade search" : "Full guide"}</a></p>}
+            {c.alt && <p class="meta"><a href={c.alt.href}><u>{c.alt.t}</u></a></p>}
+            {c.crafts?.map((k) => (
+              <details>
+                <summary>{k.t}</summary>
+                {k.find && <p><a href={k.find}><u>Search for the base</u></a></p>}
+                <ol>{k.steps.map((st) => <li><RichText text={st} /></li>)}</ol>
+              </details>))}
+          </div>
+        </article>))}
+    </aside>
+  </div>
+
   <div class="prose">
-    <h2>Which version</h2>
-    <p>There are two builds on this page. The main one is below. There is <a href="#levels">another endgame setup</a> after it, and the cheaper <a href="#aurabot">aurabot version</a> is at the end.</p>
-    <div class="scroll"><table><thead><tr><th></th><th>Whirling Assault (main)</th><th>Aurabot</th></tr></thead><tbody>
-      <tr><td><b>Your defence</b></td><td>Armour, Life, a rare tower shield</td><td>Energy Shield from Strength, Svalinn block</td></tr>
-      <tr><td><b>Bosses</b></td><td>Swap to two swords, Engage, swap back</td><td>Drop War Banner</td></tr>
-      <tr><td><b>Gear aim</b></td><td>Strength, minion crit, item rarity</td><td>Strength and Purity auras</td></tr>
-      <tr><td><b>Fallen Formation</b></td><td>From the start</td><td>Endgame</td></tr>
-      <tr><td><b>Cost to start</b></td><td>About 34 Divines + rares</td><td>About 6 Divines + rares</td></tr>
-    </tbody></table></div>
-
-    <h2>Upgrade order</h2>
-    <p>Buy from the top down, in the guide's stages. Open a craft to see its steps; hover or tap an orb for its name. Unique prices are the typical price on poe.ninja, and an upgraded or well-rolled copy costs more. <b>To check</b> means the rare item has not been priced yet: the link opens a starting trade search.</p>
-    <p>Ascendancy order: <b>Esteemed Mentor</b> (gives the Squire), <b>Bannerlord</b>, <b>Lead the Crusade</b>, <b>Righteous Bastion</b>.</p>
-    <BuildSteps steps={steps} prefix="step" />
-
-    <h2>Skills and supports</h2>
-    <GemTable rows={gems} />
-
-    <h2>How to play it</h2>
-    <ul>
-      <li>Start of map: Holyflame Link on the Squire, then just run.</li>
-      <li>Big target: Engage with the two Greentusks, then Freezing Mark to get back to the sceptre and shield.</li>
-    </ul>
-
-    <h2 id="levels">Another endgame setup</h2>
-    <p>Both guides agree on The Fallen Formation, The Hallowed Monarch, a tower shield, a Chronal Sceptre and Whirling Assault at the top end, with Mageblood last.</p>
-    <div class="scroll"><table><thead><tr><th>When</th><th>Unique items</th></tr></thead><tbody>
-      {levels.map((l) => <tr><td><b>{l.stage}</b><br /><small>{l.note}</small></td><td><div class="chips">{l.items.map(([n, pr]) => <a class="chipit" href={uniq(n)}><img src={icon(n)} alt="" loading="lazy" /><span>{n}<small>{pr}</small></span></a>)}</div></td></tr>)}
-    </tbody></table></div>
-    <h3>Other gear for the Squire</h3>
-    <div class="scroll"><table><tbody>
-      {squireSets.map((l) => <tr><td><b>{l.name}</b><br /><small>{l.note}</small></td><td><div class="chips">{l.items.map(([n, pr]) => <a class="chipit" href={uniq(n)}><img src={icon(n)} alt="" loading="lazy" /><span>{n}<small>{pr}</small></span></a>)}</div></td></tr>)}
-    </tbody></table></div>
-
-    <h2 id="aurabot">Other version: aurabot</h2>
-    <p>You support with auras and block, and the Squire does the damage. About 6 Divines plus rares to start.</p>
-    <details>
-      <summary><b>Show the aurabot upgrade order and skills</b></summary>
-      <BuildSteps steps={aurabot} prefix="aurabot" />
-      <GemTable rows={aurabotGems} />
-      <p>Second companion: a <b>Plague Harvester</b> with a Haste Aura (from Keth, Act 2), dropped at the Fallen Formation swap. Start of map: Holyflame Link, then Whispers of the Damned once near an enemy. Bosses: War Banner. Mapping stash search: <code>"!% ma|tes|a ch|f l"</code></p>
-    </details>
-
+    <p class="meta">Unique prices are the typical price on poe.ninja; a well-rolled copy costs more. <b>To check</b> means the rare item has not been priced yet. Usage is what 22,883 level 90+ Squire Knights (1,921 at level 98+) wore on poe.ninja on 31 December 2026. Popular is not the same as best.</p>
     <h2 id="references">References</h2>
     <ul class="src">
       <li><a href="https://mobalytics.gg/poe-2/builds/ruetoo-whirling-assault-squire-knight">Build guide: Whirling Assault Squire</a> (main version: passive trees, full craft steps)</li>
       <li><a href="https://mobalytics.gg/poe-2/builds/mattjestic-squire-knight-build">Build guide: Squire Knight, act by act and endgame variants</a></li>
       <li><a href="https://mobalytics.gg/poe-2/builds/allie-s-squire-aurabot-guide">Build guide: Squire aurabot</a></li>
       <li><a href="https://mobalytics.gg/poe-2/builds/strength-stacking-squire-knight">Build guide: Strength-stacking Squire Knight</a></li>
-      <li><a href="https://poe.ninja/poe2/economy">poe.ninja</a> unique prices, 31 December 2026</li>
+      <li><a href="https://poe.ninja/poe2/builds">poe.ninja</a> builds and unique prices, 31 December 2026</li>
     </ul>
   </div>
 </Base>
 
+<script>
+  const all = <T extends Element = HTMLElement>(q: string) => [...document.querySelectorAll<T>(q)];
+  const press = (group: HTMLElement[], on: HTMLElement, attr = "aria-pressed") => group.forEach((b) => b.setAttribute(attr, String(b === on)));
+  const detail = document.querySelector<HTMLElement>(".detail")!;
+  const open = (id: string | null) => {
+    all("[data-detail]").forEach((d) => (d.hidden = d.dataset.detail !== id));
+    all("[data-card]").forEach((b) => b.classList.toggle("on", b.dataset.card === id));
+    detail.classList.toggle("open", !!id);
+    detail.scrollTop = 0;
+  };
+  all("[data-card]").forEach((b) => b.addEventListener("click", () => open(b.dataset.card!)));
+  all(".tip .x").forEach((b) => b.addEventListener("click", () => open(null)));
+  document.addEventListener("keydown", (e) => e.key === "Escape" && open(null));
+
+  const tabs = all("[data-tab]");
+  const show = (name: string) => {
+    const tab = tabs.find((t) => t.dataset.tab === name) ?? tabs[0];
+    press(tabs, tab, "aria-selected");
+    all("[data-panel]").forEach((p) => (p.hidden = p.dataset.panel !== tab.dataset.tab));
+    document.querySelector(".layout")!.classList.toggle("wide", tab.dataset.tab === "skills" || tab.dataset.tab === "other");
+    open(null);
+  };
+  tabs.forEach((t) => t.addEventListener("click", () => show(t.dataset.tab!)));
+
+  const stages = all("[data-stage]"), whos = all("[data-who]");
+  let who = "you";
+  const dolls = () => all("[data-doll]").forEach((d) => (d.hidden = d.dataset.doll !== who));
+  stages.forEach((b) => b.addEventListener("click", () => { press(stages, b); all("[data-load]").forEach((l) => (l.hidden = l.dataset.load !== b.dataset.stage)); open(null); }));
+  whos.forEach((b) => b.addEventListener("click", () => { press(whos, b); who = b.dataset.who!; dolls(); open(null); }));
+
+  // Ticks: what you already own, kept in this browser.
+  const boxes = all<HTMLInputElement>("[data-own]");
+  const KEY = "esk-knight-squire-owned";
+  let own: string[] = [];
+  try { own = JSON.parse(localStorage.getItem(KEY) ?? "[]"); } catch {}
+  const mark = () => {
+    all(".buy li").forEach((li) => li.classList.remove("next"));
+    boxes.find((b) => !b.checked)?.closest("li")?.classList.add("next");
+  };
+  boxes.forEach((b) => {
+    b.checked = own.includes(b.dataset.own!);
+    b.addEventListener("change", () => {
+      own = boxes.filter((x) => x.checked).map((x) => x.dataset.own!);
+      try { localStorage.setItem(KEY, JSON.stringify(own)); } catch {}
+      mark();
+    });
+  });
+  mark();
+</script>
+
 <style>
+  [hidden] { display: none !important; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 1px solid #5a4a2c; margin-bottom: 1rem; }
+  .tabs button { background: none; border: 0; border-bottom: 3px solid transparent; padding: .5rem 1rem; font: 600 1.2rem "Barlow Condensed"; color: #8c8475; }
+  .tabs button[aria-selected="true"] { color: #f0d592; border-color: #c9a35a; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 1.5rem; align-items: start; }
+  .layout.wide { grid-template-columns: minmax(0, 1fr); }
+  .layout.wide .detail { display: none; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; margin-bottom: .5rem; }
+  .seg { display: flex; }
+  .seg button { background: #14110d; border: 1px solid #3a2e21; padding: .3rem .9rem; font: 600 1.05rem "Barlow Condensed"; color: #8c8475; }
+  .seg button[aria-pressed="true"] { color: #f0d592; border-color: #c9a35a; background: #2a2012; }
+
+  .inv { container-type: inline-size; max-width: 480px; margin: .6rem auto 0; }
+  .doll, .jewels { border: 1px solid #5a4a2c; background: radial-gradient(ellipse at 50% 30%, #25211b, #0d0c0a 75%); box-shadow: inset 0 0 0 3px #0a0908, inset 0 0 0 4px #3a2e21; }
+  .doll { --u: calc((100cqw - 20px - 7 * 4px) / 8); display: grid; gap: 4px; padding: 10px; grid-template-columns: repeat(8, var(--u)); grid-auto-rows: var(--u); justify-content: center;
+    grid-template-areas:
+      "weapon weapon .     helmet helmet .      weapon2 weapon2"
+      "weapon weapon .     helmet helmet .      weapon2 weapon2"
+      "weapon weapon .     body   body   amulet weapon2 weapon2"
+      "weapon weapon ringl body   body   ringr  weapon2 weapon2"
+      ".      gloves gloves body  body   boots  boots   ."
+      ".      gloves gloves belt  belt   boots  boots   ."
+      "set2a  set2a  flask1 charm1 charm2 charm3 set2b   set2b"
+      "set2a  set2a  .      charm4 .      .      set2b   set2b"; }
+  [data-doll="squire"] .doll { grid-template-areas:
+      "weapon weapon .     helmet helmet .     ."
+      "weapon weapon .     helmet helmet .     ."
+      "weapon weapon .     body   body   .     ."
+      "weapon weapon .     body   body   .     ."
+      ". gloves gloves body body boots boots"
+      ". gloves gloves . . boots boots"; grid-template-columns: repeat(7, var(--u)); }
+  .slot { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; padding: 3px; background: linear-gradient(#17140f, #0b0a08); border: 1px solid #4a3d26; box-shadow: inset 0 0 16px #000; }
+  .slot:hover, .slot.on { border-color: #f0d592; box-shadow: inset 0 0 18px #c9a35a55; }
+  .slot.uq { border-color: #8a4514; } .slot.uq:hover, .slot.uq.on { border-color: #f06916; }
+  .slot > img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; }
+  .runes { position: absolute; inset: 0; display: flex; flex-wrap: wrap; gap: 2px; align-content: center; justify-content: center; pointer-events: none; }
+  .runes img { width: calc(var(--u) * .55); height: calc(var(--u) * .55); border-radius: 50%; background: #0b0a08cc; border: 1px solid #7d6638; }
+  .pc { font: 600 .8rem "Barlow Condensed"; background: #000d; color: #f0d592; border: 1px solid #7d6638; padding: 0 4px; line-height: 1.4; }
+  .slot .pc { position: absolute; left: 2px; bottom: 2px; }
+  .set { position: absolute; top: 2px; left: 4px; font: 600 .8rem serif; color: #c9a35a; }
+  .dot { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #c9a35a; color: #000; font: 700 .85rem serif; }
+  .slot .dot { position: absolute; top: 2px; right: 2px; }
+  .jewels { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 10px; margin-top: 6px; }
+  .jewels small { color: #8c8475; margin-right: .3rem; }
+  .jewels .slot { width: 52px; height: 52px; }
+  .legend2 { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; margin-top: .6rem; }
+
+  .group h2 small { font-weight: 400; }
+  .buy { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: 4px; }
+  .buy li { display: flex; align-items: center; gap: 10px; border: 1px solid rgba(201,163,90,.25); padding: 0 0 0 10px; }
+  .buy li.next { border-color: #f0d592; box-shadow: 0 0 10px #c9a35a66; }
+  .buy li.next::after { content: "Next"; color: #f0d592; font: 600 .9rem "Barlow Condensed"; padding-right: 10px; }
+  .buy li:has(input:checked) { opacity: .45; }
+  .buy input { width: 20px; height: 20px; accent-color: #c9a35a; flex: none; }
+  .buy button { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; background: none; border: 0; text-align: left; padding: 4px 8px 4px 0; }
+  .buy button.on { background: #2a2012; }
+  .buy img { width: 34px; height: 44px; object-fit: contain; flex: none; }
+  .buy .nm { font-weight: 600; }
+  .buy em { font-style: normal; font-size: .75rem; border: 1px solid #7d6638; color: #c9a35a; padding: 0 5px; margin-left: 8px; }
+  .buy .pr { margin-left: auto; text-align: right; white-space: nowrap; font-size: .95rem; }
+  .nm.uq { color: #f08a48; } .nm.ra { color: #fee055; } .nm.mg { color: #97adfc; }
+
+  .detail { position: sticky; top: 4.5rem; max-height: calc(100vh - 5.5rem); overflow-y: auto; }
+  .empty { border: 1px dashed #5a4a2c; color: #8c8475; padding: 1.2rem; text-align: center; }
+  .detail.open .empty { display: none; }
+  .tip { background: #0c0b09; border: 1px solid #7d6638; color: #dbd8ce; }
+  .tip header { position: relative; text-align: center; padding: .5rem 2rem; border-bottom: 1px solid #7d6638; background: linear-gradient(#2a2012, #120e09); }
+  .tip.uq { border-color: #8a4514; } .tip.uq header { background: linear-gradient(#3a1e0c, #150c06); border-color: #8a4514; }
+  .tip h3 { color: #fee055; font-variant: small-caps; letter-spacing: .03em; }
+  .tip.uq h3 { color: #f08a48; } .tip.mg h3 { color: #97adfc; }
+  .tip header small { color: #8c8475; }
+  .x { position: absolute; top: 6px; right: 6px; background: none; border: 1px solid #5a4a2c; width: 28px; height: 28px; }
+  .body { padding: .8rem 1rem 1rem; text-align: center; }
+  .body p { margin: .5rem 0 0; }
+  .big { max-width: 90px; max-height: 120px; }
+  .price { font-weight: 700; font-size: 1.15rem; color: #f0d592; }
+  .use { border-top: 1px solid #3a2e21; padding-top: .5rem; color: #b8b2a4; }
+  .rival { border: 1px solid #7d6638; padding: .4rem .6rem .6rem; margin-top: .7rem; }
+  .rival .chipit { justify-content: center; margin-top: .4rem; }
+  .body details { text-align: left; margin-top: .7rem; border-top: 1px solid #3a2e21; }
+  .body ol { padding-left: 1.3rem; margin: .3rem 0; }
+  .body li { line-height: 2; padding: 2px 0; }
+  .detail :global(.oi) { width: 26px; height: 26px; object-fit: contain; vertical-align: middle; margin: 0 1px; }
+
+  .gems { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+  .gem { border: 1px solid rgba(201,163,90,.3); background: #100e0b; padding: .7rem .9rem; }
+  .gem h3 { color: #73c9be; }
+  .gem ul { padding-left: 1.1rem; margin: .3rem 0; }
+
   .chips { display: flex; flex-wrap: wrap; gap: 8px 16px; }
-  .chipit { display: flex; gap: 8px; align-items: center; }
+  .chipit { display: flex; gap: 8px; align-items: center; text-align: left; }
   .chipit img { width: 40px; height: 52px; object-fit: contain; }
   .chipit small { display: block; opacity: .75; }
   .scroll { overflow-x: auto; }
-  summary { cursor: pointer; padding: 8px 0; }
+  summary { cursor: pointer; padding: 8px 0; color: #c9a35a; }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .detail { position: fixed; inset: auto 0 0 0; top: auto; max-height: 75vh; z-index: 30; display: none; box-shadow: 0 -8px 30px #000; }
+    .detail.open { display: block; }
+    .empty { display: none; }
+    .tabs button { padding: .5rem .6rem; font-size: 1.05rem; }
+    .bar > .seg:first-child { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  }
 </style>
