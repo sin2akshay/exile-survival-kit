@@ -12,6 +12,9 @@ Astro 7 (static) + MDX content + Preact islands + Pagefind. Prices load in the b
 ## Bossing page
 `/bosses/` (`src/components/BossBoard.tsx`, maths in `src/lib/bosses.ts`) prices every keyed boss: the cheapest way in, the average of chance times price over its drops, and a simulation of runs of 1 to 100 kills. Entry items, drops and chances are in `src/data/bosses.json`; currency and unique prices load live, with the figures of the `seen` date as fallback. Sources and gaps: `docs/kb/bosses.md`.
 
+## Temporary build page
+`/builds/knight-squire/` (`src/pages/builds/knight-squire.astro`) is reached by link only: it is not in the menu or site search. Unique prices are written in the page (poe.ninja, 31 December 2026); rare items are not priced yet. Item art is in `public/img/items/`; delete both together.
+
 ## Craft materials
 A crafting guide lists what it uses in `materials:` frontmatter: `base` (the item you start from), `use` (currency slugs the main route needs, in order) and `maybe` (alternatives, fixes and optional finishers). The sidebar shows them with icons and live prices, and the build fails on a slug with no icon. A guide without its own `## References` heading gets its `sources` listed at the end.
 

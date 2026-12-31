@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.87.0 (2026-12-31)
+- Temporary page /builds/knight-squire/: Squire aurabot Knight, what to buy first and what to upgrade next, with unique prices and trade searches. Not in the menu or site search.
+
 ## 0.86.2 (2026-12-31)
 - Tablet crafting guide: the most valuable Expedition search now also finds the additional Runic Modifier chance.
 
