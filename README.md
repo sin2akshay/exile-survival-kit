@@ -37,7 +37,7 @@ Add `src/content/farming/<slug>.mdx` or `src/content/crafting/<slug>.mdx`. The f
 `npm run dev`, `npm run build` (builds the site and the search index), `npm run check`, `npm run check:guides`, `npm run icons` (see `docs/icons.md`).
 
 ## Guide checks
-Guides can link a trade search. The link carries the whole query (gzip, then base64url, after the league name in the `/trade2/search/poe2/` address). Weapon mods such as attack speed need the local stat id, not the general one, or the search finds nothing.
+Guides can link a trade search. The link carries the whole query (gzip, then base64url, after the league name in the `/trade2/search/poe2/` address). Weapon mods such as attack speed need the local stat id, not the general one, or the search finds nothing. For "one must-have modifier plus any extra", use an `and` group for the required ids and a `count` group with `value.min` 1 for the extras.
 
 `npm run check:guides` compares every item card line with game data: the value sits in its printed range, the range is a real mod tier, essence or desecrated roll, the prefix or suffix label is right, and an essence step shows what that essence adds. It runs as a git pre-push hook (installed by `npm install`) and in the deploy action. It does not check prose. After a game patch, refresh the data with `python3 -I scripts/kb/build_facts.py <mods.min.json>` (file from repoe-fork.github.io/poe2; essences come from poe2db). A line the data cannot judge goes in `scripts/check-guides.ignore.json` as `{"file", "text", "why"}`.
 
