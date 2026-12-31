@@ -75,8 +75,8 @@ const steps: Step[] = [
   { title: "The Squire's core", cost: "About 0.8 Divines + rares", why: "The first buys. Strength turns into the Squire's attack damage.", items: [
     { name: "Irongrasp", who: "Squire", price: "0.3 Divines", gain: "+100 Strength, and Strength becomes spell damage. Put Greater Robust Runes in it.", link: uniq("Irongrasp") },
     { name: "Crown of Eyes", who: "Squire", price: "0.3 Divines", gain: "Spell damage also applies to attacks. Put a Bear Idol in it.", link: uniq("Crown of Eyes") },
-    { name: "Duality", who: "Squire", price: "0.2 Divines", gain: "Buy or upgrade to the Runemastered one. Attack speed on it doesn't matter for Whirling Assault.", link: T("3cwdr4pr") },
-    { name: "Massive Mitts", who: "Squire", price: "To check", gain: "+2 to melee skills and flat damage, with a Boar Idol.", link: T("mwmn5te3"), alt: { t: "A cheaper search if you are very short", href: T("4kj7u24y") } },
+    { name: "Duality", who: "Squire", price: "0.2 Divines", gain: "Buy or upgrade to the Runemastered one. Attack speed on it doesn't matter for Whirling Assault. Upgraded at the bench it is about 700 DPS, enough until you craft a staff.", link: T("3cwdr4pr") },
+    { name: "Massive Mitts", who: "Squire", price: "To check", gain: "+2 to melee skills and flat damage, with a Boar Idol. +2 to melee skills works on the Squire's gloves only, not on yours.", link: T("mwmn5te3"), alt: { t: "A cheaper search if you are very short", href: T("4kj7u24y") } },
     { name: "Tasalian Greaves", who: "Squire", price: "To check", gain: "Life, movement speed and Strength, so it keeps up with you. Immunity to freeze is a bonus.", link: trade({ type: "Tasalian Greaves", stats: mins([[MOVE], [LIFE]]), filters: open }) },
   ] },
   { title: "Starter uniques and rares", cost: "About 3.7 Divines + rares", why: "Buy the unique pieces, then buy or craft the cheap rares one at a time.", items: [
@@ -92,7 +92,7 @@ const steps: Step[] = [
       "If one modifier is bad, use {Incurable Hide} to reroll it.",
     ] }] },
     { name: "Tasalian Greaves", who: "You", price: "To check", gain: "Life, armour, 30% movement speed, armour applying to elemental. Chill immunity, rarity and Strength are good extras. {Incurable Hide} rerolls bad modifiers.", link: T("bdfyst8a") },
-    { name: "Fine Belt", who: "You", price: "To check", gain: "Life, armour and resistances.", link: T("ymcuu8k3") },
+    { name: "Fine Belt", who: "You", price: "To check", gain: "Life, armour and resistances. Without Mageblood, a belt with minion area makes Whirling Assault bigger.", link: T("ymcuu8k3") },
     { name: "Prismatic Ring", who: "You", price: "To check", gain: "Two of them: Life, Strength, rarity.", link: T("4ex2nwwf"), crafts: [{ t: "Add minion damage", titles: ["Get the base", "Add minion damage", "If it goes wrong"], steps: [
       "Buy the rare ring, or start from your own magic ring with Strength and use a rarity essence.",
       "Activate {Omen of Sinistral Necromancy} and {Omen of the Liege}, then use {Preserved Collarbone} to get minion damage as a prefix.",
@@ -125,7 +125,7 @@ const steps: Step[] = [
     ] }] },
   ] },
   { title: "Crafted rares", cost: "Price still to be checked", why: "Multi step crafts. Do them one at a time, as currency allows.", items: [
-    { name: "Sinister Quarterstaff", who: "Squire", price: "To check", gain: "Three sockets, critical rolls and three flat damage rolls. The Squire's main damage jump.", link: trade({ type: "Sinister Quarterstaff", stats: mins([[MELEE, 4]]), filters: open }), crafts: [{ t: "Craft it", titles: ["Lock a critical roll", "Get the other critical roll", "Finish the suffixes", "First flat damage", "Second flat damage", "Third damage roll"], steps: [
+    { name: "Sinister Quarterstaff", who: "Squire", price: "To check", gain: "Three sockets, critical rolls and three flat damage rolls. The Squire's main damage jump. A finished example on a Bolting Quarterstaff has fire, lightning and cold damage, critical chance and damage, and +3 to attack skills.", link: trade({ type: "Sinister Quarterstaff", stats: mins([[MELEE, 4]]), filters: open }), crafts: [{ t: "Craft it", titles: ["Lock a critical roll", "Get the other critical roll", "Finish the suffixes", "First flat damage", "Second flat damage", "Third damage roll"], steps: [
       "Start with a three socket base. Use {Chaos Orb} until top critical damage or critical chance, then use {Fracturing Orb} to try to lock it.",
       "Use {Chaos Orb} to reroll until you also have the other critical roll.",
       "Activate {Omen of Sinistral Exaltation} and use {Exalted Orb} to add a prefix. Then activate {Omen of Sinistral Crystallisation} and use {Greater Essence of Battle} to finish the suffixes.",
@@ -133,7 +133,7 @@ const steps: Step[] = [
       "Use {Perfect Exalted Orb} for a second flat roll. If it misses, activate {Omen of Whittling} and {Omen of Sinistral Erasure} and use {Perfect Chaos Orb} to reroll the weakest prefix.",
       "Use {Ancient Jawbone} for a third flat roll or elemental damage with attacks, with {Omen of Abyssal Echoes} to reroll the choices. To retry, remove it with {Omen of Light} and {Orb of Annulment}.",
     ] }] },
-    { name: "Amethyst Ring", who: "You", price: "To check", gain: "Better version of the earlier ring. Tier 1 is 45 to 52 critical chance and 31 to 35 critical damage.", link: T("33uzn7p7"), crafts: [{ t: "Craft it", titles: ["Pick the base", "Add quality", "Clear the prefixes", "Add Life", "Add minion damage"], steps: [
+    { name: "Amethyst Ring", who: "You", price: "To check", gain: "Better version of the earlier ring. Tier 1 is 45 to 52 critical chance and 31 to 35 critical damage. A finished example has 40% quality, 71% minion critical chance, 44% critical damage, 130 Life and all resistances. If you do not need Life or resistances, just use Essence of the Breach and add minion damage.", link: T("33uzn7p7"), crafts: [{ t: "Craft it", titles: ["Pick the base", "Add quality", "Clear the prefixes", "Add Life", "Add minion damage"], steps: [
       "Start with a base that has minion critical chance and damage, ideally with a useful suffix. {Omen of Whittling} with {Chaos Orb} helps replace a weak suffix.",
       "Activate {Omen of Sinistral Crystallisation} and use {Essence of the Breach} to swap a prefix for 20% quality.",
       "Activate {Omen of Sinistral Annulment} and use {Orb of Annulment} to clear the prefixes.",
@@ -196,7 +196,7 @@ const steps: Step[] = [
     ] }] },
     { name: "Crown of Eyes", who: "Squire", price: "To check", gain: "Three sockets with three Bear Idols for more area.", link: uniq("Crown of Eyes") },
     { name: "Pale Sovereign's Demand", who: "You", price: "39 Divines and up", gain: "Lesser Influence with a moderate Influence, Vigour or Morale.", link: uniq("Pale Sovereign's Demand") },
-    { name: "Rite of Passage", who: "You", price: "200 Divines", gain: "Unique charm from the endgame setup.", link: uniq("Rite of Passage") },
+    { name: "Rite of Passage", who: "You", price: "200 Divines", gain: "Unique charm from the endgame setup. On a budget, a Staunching Charm in that slot stops bleeding.", link: uniq("Rite of Passage") },
     { name: "Mageblood", who: "You", price: "600 Divines", gain: "The endgame belt.", link: uniq("Mageblood") },
     { name: "Voices", who: "You", price: "700 Divines and up", gain: "Jewel from the last setup.", link: uniq("Voices") },
   ] },
@@ -252,7 +252,7 @@ const extra: Item[] = [
   { name: "Thawing Charm", who: "You", price: "To check", gain: "Magic charm: protection from freeze." },
   { name: "Ornate Mitts", who: "You", price: "To check", gain: "Rare gloves: the guide moves to this base for the ring upgrade and crafted setups." },
   { name: "Vaal Greaves", who: "Squire", price: "To check", gain: "Rare boots for the later stages: life, movement speed and Strength." },
-  { name: "Lavianga's Spirits", who: "You", price: "1.3 Divines", gain: "Unique flask in the crafted rares setup." },
+  { name: "Lavianga's Spirits", who: "You", price: "1.3 Divines", gain: "Unique flask in the crafted rares setup. A normal mana flask is fine until then." },
   { name: "The Black Cat", who: "You", price: "7 ex", gain: "Unique charm in the last setup.", link: uniq("The Black Cat") },
   { name: "From Nothing", who: "You", price: "18 ex", gain: "Unique jewel added with the crafted rares.", link: uniq("From Nothing") },
   { name: "Megalomaniac", who: "You", price: "0.7 Divines", gain: "Unique jewel in the last setup.", link: uniq("Megalomaniac") },
@@ -454,7 +454,27 @@ const effect = (slug: string, slot: string, who: string, item: string) => {
           <h2>How to play it</h2>
           <ul>
             <li><b>One button:</b> cast Holyflame Link on the Squire at the start of each map, then just run. Banners, curses and auras work by themselves. Nothing to press on bosses.</li>
+            <li><b>Optional on bosses:</b> drop a second War Banner for about 50% more attack damage. A dropped banner is not weakened by The Fallen Formation, and Subjugation currently works on it but not on the chest.</li>
             <li><b>Optional, for more boss damage:</b> Engage with the two Greentusks (the Squire does about 105% more to a parried target), then Freezing Mark to get back to the sceptre and shield. Any skill on the other weapon set, or the X key, also swaps you back. It is not needed for charges. Without it you can skip the Greentusks.</li>
+          </ul>
+          <h2>Why it works</h2>
+          <ul>
+            <li>Stack Strength (about 800). The Squire gets your attributes, and The Fallen Formation with Crown of Eyes turns that Strength into most of its damage.</li>
+            <li>A parried enemy takes 105% more damage and the Squire's critical chance against it is lucky.</li>
+            <li>Three banners each give resistance, so your suffixes are free for minion critical rolls and area.</li>
+            <li>The banners are weaker and smaller on The Fallen Formation, so aura magnitude matters: sceptre, amulet, the Idol of the Martyr and the passive tree.</li>
+          </ul>
+          <h2>Passive points and jewels</h2>
+          <ul>
+            <li>Weapon set points: parry magnitude on the sword set, shield passives on the sceptre and shield set.</li>
+            <li>Take Attributes where you can, since the Squire copies them. Momentum removes the slowing from your armour and shield.</li>
+            <li>Jewels: a Sapphire with exposure on hit, an Emerald with companion damage, a Ruby with minion area, and From Nothing for critical damage.</li>
+            <li>A Ruby that debilitates only does so with an Emerald and a Sapphire also in your tree.</li>
+          </ul>
+          <h2>What a finished version looks like</h2>
+          <ul>
+            <li>You: about 3,200 Life, 31,000 Armour, 40% block, 79% resistances.</li>
+            <li>Squire: about 90% less damage taken, 170% movement speed and 51% critical chance, lucky against parried enemies.</li>
           </ul>
           <h2>Good to know</h2>
           <ul>
@@ -545,6 +565,7 @@ const effect = (slug: string, slot: string, who: string, item: string) => {
     <h2 id="references">References</h2>
     <ul class="src">
       <li><a href="https://mobalytics.gg/poe-2/builds/ruetoo-whirling-assault-squire-knight">Build guide: Whirling Assault Squire</a> (main version: passive trees, full craft steps)</li>
+      <li><a href="https://www.youtube.com/watch?v=syL5cxlIqXc">Video: the Squire build explained</a></li>
       <li><a href="https://mobalytics.gg/poe-2/builds/mattjestic-squire-knight-build">Build guide: Squire Knight, act by act and endgame variants</a></li>
       <li><a href="https://mobalytics.gg/poe-2/builds/allie-s-squire-aurabot-guide">Build guide: Squire aurabot</a></li>
       <li><a href="https://mobalytics.gg/poe-2/builds/strength-stacking-squire-knight">Build guide: Strength-stacking Squire Knight</a></li>

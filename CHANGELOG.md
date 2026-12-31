@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.98.0 (2026-12-31)
+- Knight Squire page: added from the build video why the build works, passive points and jewels, finished-version numbers, the optional War Banner drop, budget notes on several items and the video link.
+
 ## 0.97.2 (2026-12-31)
 - Knight Squire page: the budget amulet craft is its own rare Gold Amulet, shown as the alternative to Astramentis, and currency icons in step text line up with the words.
 
