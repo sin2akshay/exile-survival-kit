@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.79.0 (2026-12-31)
+- Tablet crafting guide: new ranking at the top of the best 1, 2, 3 and 4 modifier tablets across all types, with the odds of rolling them, base buy links and price-check searches.
+
 ## 0.78.6 (2026-12-31)
 - Ritual guide: tablets rewritten as cheap, mid, expensive three-tablet and four-tablet setups, with trade and stash searches. Freedom of Faith has 5 uses, so two are needed.
 - Ritual guide: refreshed omen and Head of the King prices, added the Annulment omens to the drop list, and replaced written currency names with orb icons.
