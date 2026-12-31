@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.85.0 (2026-12-31)
+- Bossing: added Uhtred, the Stardrinker, with the Depleted Mana Rune and what Runeseeker's Call sells for.
+
 ## 0.84.4 (2026-12-31)
 - Purity sceptre guide: asking prices from 31 December, including the one combination listed from 20 Divines.
 

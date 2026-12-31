@@ -7,7 +7,7 @@ interface Props { bosses: Boss[]; items: Record<string, BossItem>; seen: string;
 interface Market { price: Record<string, number>; thin: Set<string> }
 
 const SIZES = [1, 10, 25, 50, 100];
-const BASIS = { log: "Logged kills", community: "Community estimate", old: "Older game version" };
+const BASIS = { log: "Logged kills", community: "Community estimate", old: "Older game version", unknown: "Chances unknown" };
 
 async function loadMarket(items: Record<string, BossItem>): Promise<Market | null> {
   try {
@@ -59,9 +59,12 @@ export default function BossBoard({ bosses, items, seen, icons, base }: Props) {
     const cost = mine ?? way?.cost ?? null;
     const drops = chances(boss, edited[boss.id]);
     const back = returns(drops, price);
-    const run = cost === null ? null : runs(drops, price, cost, size);
-    const verdict = cost === null || !run ? { id: "risky", label: "Depends on your key", rank: 1 } : bossVerdict(cost, back.average, run.loss);
-    return { boss, way, cost, back, run, verdict, profit: cost === null ? null : back.average - cost };
+    // With no chance for any drop there is no average to judge.
+    const known = drops.some((d) => d.p !== null);
+    const run = cost === null || !known ? null : runs(drops, price, cost, size);
+    const verdict = boss.jackpot ? { id: "risky", label: "Jackpot chase", rank: 1 }
+      : cost === null || !run ? { id: "risky", label: "Depends on your key", rank: 1 } : bossVerdict(cost, back.average, run.loss);
+    return { boss, way, cost, back, run, verdict, known, profit: cost === null || !known ? null : back.average - cost };
   }).sort((a, b) => a.verdict.rank - b.verdict.rank || (b.profit ?? -1e9) - (a.profit ?? -1e9)), [market, size, edited, paid]);
 
   return (
@@ -71,14 +74,15 @@ export default function BossBoard({ bosses, items, seen, icons, base }: Props) {
         {SIZES.map((n) => <button type="button" key={n} class={`chip${size === n ? " on" : ""}`} aria-pressed={size === n} onClick={() => setSize(n)}>{n}</button>)}
       </div>
       <div class="boss-head" aria-hidden="true"><span>Boss</span><span>Entry</span><span>Average back</span><span>Per kill</span><span>Usual {size} kills</span><span>Ends at a loss</span><span>Verdict</span></div>
-      {rows.map(({ boss, way, cost, back, run, verdict, profit }) => {
+      {rows.map(({ boss, way, cost, back, run, verdict, known, profit }) => {
         const on = open === boss.id;
+        const jack = boss.jackpot, prize = jack ? price(jack.becomes) : null;
         return (
           <section key={boss.id} id={boss.id} class={`boss${on ? " open" : ""}`}>
             <button type="button" class="boss-row" aria-expanded={on} onClick={() => setOpen(on ? null : boss.id)}>
-              <span class="who"><img src={`${icons}/${boss.face}.png`} alt="" loading="lazy" /><span><b>{boss.title}</b><small>{boss.mechanic}</small></span></span>
+              <span class="who"><img src={`${icons}/${boss.face}.png`} alt="" loading="lazy" /><span><b>{boss.title}</b><small>{boss.mechanic}{jack && prize !== null && <> · <Icon slug={jack.becomes} /> <Money text={money(prize)} /></>}</small></span></span>
               <span data-l="Entry">{cost === null ? "?" : <Money text={money(cost)} />}</span>
-              <span data-l="Average back"><Money text={money(back.average)} /></span>
+              <span data-l="Average back">{known ? <Money text={money(back.average)} /> : "?"}</span>
               <span data-l="Per kill" class={profit === null ? "" : tone(profit)}>{profit === null ? "?" : <Money text={signed(profit)} />}</span>
               <span data-l={`Usual ${size} kills`} class={run ? tone(run.typical) : ""}>{run ? <Money text={signed(run.typical)} /> : "?"}</span>
               <span data-l="Ends at a loss">{run ? pct(run.loss) : "?"}</span>
@@ -97,6 +101,14 @@ export default function BossBoard({ bosses, items, seen, icons, base }: Props) {
                   </label>
                   {boss.ownCost && <p>It pays off if your key costs less than <Money text={money(back.average)} />.</p>}
                 </div>
+                {jack && prize !== null && (
+                  <div class="jackpot">
+                    <h3>Jackpot</h3>
+                    <p><span class="part"><Icon slug={jack.slug} /> {items[jack.slug]?.name}</span> <span class="part">becomes <Icon slug={jack.becomes} /> {items[jack.becomes]?.name} <em><Money text={money(prize)} /></em>{market?.thin.has(jack.becomes) && <i class="thin">few for sale</i>}</span></p>
+                    <p>{jack.note}</p>
+                    {cost !== null && cost > 0 && <p>One sale pays for about {Math.floor(prize / cost).toLocaleString("en-US")} runs, so chasing it pays if it drops more often than that.</p>}
+                  </div>
+                )}
                 {run && cost !== null && (
                   <dl class="run">
                     <div><dt>Keys for {size} kills</dt><dd><Money text={money(cost * size)} /></dd></div>
@@ -118,7 +130,7 @@ export default function BossBoard({ bosses, items, seen, icons, base }: Props) {
                             onChange={(e) => { const v = e.currentTarget.value; const mine = { ...edited[boss.id] }; if (v === "") delete mine[d.slug]; else mine[d.slug] = Math.min(100, Math.max(0, +v)) / 100; setEdited({ ...edited, [boss.id]: mine }); }} />
                         </td>
                         <td>{d.value === null ? "no price" : <Money text={money(d.value)} />}</td>
-                        <td>{d.p === null ? "not counted" : <Money text={money(d.share)} />}</td>
+                        <td>{d.p === null ? "?" : <Money text={money(d.share)} />}</td>
                       </tr>
                     ))}
                   </tbody>

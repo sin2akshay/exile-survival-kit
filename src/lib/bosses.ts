@@ -6,11 +6,13 @@ export interface Boss {
   id: string; title: string; mechanic: string; face: string;
   entry: Record<string, number>[];
   drops: BossDrop[];
-  basis: "log" | "community" | "old";
+  basis: "log" | "community" | "old" | "unknown";
   note: string;
   sources: { title: string; url: string }[];
   guide?: string;
   ownCost?: boolean; // the entry item has no market price
+  // A rare drop that only pays once per character, so it stays out of averages and bulk runs.
+  jackpot?: { slug: string; becomes: string; note: string };
 }
 export interface BossItem { name: string; kind?: "c" | "u"; key?: string; fallback?: number }
 
