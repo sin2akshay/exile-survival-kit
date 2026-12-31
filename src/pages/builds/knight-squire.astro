@@ -630,7 +630,7 @@ const hasTip = new Set(itemTips.map((t) => t.key));
             <h3>{k.t}</h3>
             <dl class="bases">
               <div><dt>Buy this base</dt><dd><RichText text={k.base} /> <a href={k.find}>Search for the base</a>{ours(k.find) && " (not tested yet)"}</dd></div>
-              <div><dt>Mods you are after</dt><dd>{k.need} {finished[craftNo.indexOf(k) + 1] ? <Fragment><a href={finished[craftNo.indexOf(k) + 1].link}>Compare finished ones at top rolls</a><small> Asks for {finished[craftNo.indexOf(k) + 1].asks}.</small></Fragment> : <em>The search for finished ones was wrong and is being fixed.</em>}</dd></div>
+              <div><dt>Mods you are after</dt><dd>{k.need} {finished[craftNo.indexOf(k) + 1] ? <Fragment><a href={finished[craftNo.indexOf(k) + 1].link}>Compare finished ones at top rolls</a><small> Asks for {finished[craftNo.indexOf(k) + 1].asks}.</small></Fragment> : null}</dd></div>
             </dl>
             <CraftSteps steps={k.steps} titles={k.titles} fallback={icon(c.name)} />
           </div>))}
