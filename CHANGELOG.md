@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.79.4 (2026-12-31)
+- Tablet ranking: re-ranked on the cheapest trade listings in every currency. The earlier figures were far too high.
+
 ## 0.79.3 (2026-12-31)
 - Tablet ranking: marked the prices as too high (the sample missed cheaper listings) and removed the bulk-buy cost estimate until they are rechecked.
 
