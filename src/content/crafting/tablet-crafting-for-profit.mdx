@@ -37,10 +37,13 @@ import Branch from "../../components/Branch.astro";
 import ItemCard from "../../components/ItemCard.astro";
 import Switcher from "../../components/Switcher.astro";
 import RegexList from "../../components/RegexList.astro";
+import TabletNav from "../../components/TabletNav.astro";
 
 <Callout kind="warn" title="Prices move">
 The ranking below is from 31 December. The per-type sections further down are older (Expedition 25 December, the rest 18 December). Open the trade site and check each modifier pair before you buy. Some good modifiers sell slowly, so keep some currency spare.
 </Callout>
+
+<TabletNav />
 
 ## Best tablets by number of good modifiers
 All tablet types in one list, ranked by the cheapest listings on 31 December (instant buyout, at least 10 uses, any currency). These are asking prices, not sales, so expect to sell at or below them.
@@ -79,7 +82,7 @@ All tablet types in one list, ranked by the cheapest listings on 31 December (in
 |---|---|---|---|---|
 | 1 | Overseer | Both Spirit modifiers + Monster Rarity | About 98 Divines, only 10 listed | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WOzQqDMBCEX6XsWcQYU7Uv0UtvpYSoawloEvIjLZJ3b7TtUfawMPPN7qzgvPDBwWUFbbzUCi7gsA9WdBNCzMC_DSbtuqB1iPZ02wwP2R5Mufv6R4QakjzKySd0N-SQZOMwDDr_Lq7C3KHleuTBoeMWZyGVVM-UXMQUcCsyy9SCFDFmvxP4MpPspc-3n7yuGWvroqFwAFDWkLIlBTkCKlKVZ0YbWkJ8pPkAiLAi8wYBAAA) |
 | 2 | Expedition | Remnant chance + Effectiveness + Monster Rarity | 18 Divines | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WOwQqDMBBEf6XsWSRGY6v3_kFvpYRo1rKgMZikWMR_b6ztUfawMPNmdxZwXvngoF5gtJ5GAzU4bMOkmh5hTcC_LUbtOlvUtAGn22Z5SL7RmLwvf0gZHeWOeo_TbpCOsnUY9JjuS5owNDjJsZPBoZMTDooMmWdMvlQfcKsyUOyRsXVNfidwtj215NPtp8xLkZ-rggsBBwRnpRCM8aw6Ioqs4PHMJeewPuJ8AG7ErQgKAQAA) |
-| 3 | Ritual | 3 rerolls + Omen chance + Effectiveness | Not priced yet | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WO3QqDMAxGX2XkWqT1Z-oeY-xujFI1jkBtxbZjQ_ruq3O7GpKLwMl3kixgnXTewmkBMzkyGk5gsfOzbBVCSMC9JozsTM5Ldbis2EHy0aJ1XX4BqfuIB1IO521AfcSTRd-bdGtC-7HFWZhBeItWzDhK0qTv0XxI5XF9Y6T4A2chJN8V-JwUdeTS9abgGavyqimyPyffU4qMN3WZ85rBTiJjx7JkLOYg3GK9AaaODmkXAQAA) |
+| 3 | Ritual | 3 rerolls + Omen chance + Effectiveness | From 27 Divines, no more than the pair without it | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WO3QqDMAxGX2XkWqT1Z-oeY-xujFI1jkBtxbZjQ_ruq3O7GpKLwMl3kixgnXTewmkBMzkyGk5gsfOzbBVCSMC9JozsTM5Ldbis2EHy0aJ1XX4BqfuIB1IO521AfcSTRd-bdGtC-7HFWZhBeItWzDhK0qTv0XxI5XF9Y6T4A2chJN8V-JwUdeTS9abgGavyqimyPyffU4qMN3WZ85rBTiJjx7JkLOYg3GK9AaaODmkXAQAA) |
 
 </div>
 <div>
@@ -106,6 +109,8 @@ Only Ritual's 3 rerolls sells for much on one modifier alone. Buy normal tablets
 | Expedition: Remnant chance + additional random Modifier | 0.4% | 280 tablets |
 
 The chances assume every modifier is equally likely, as [poe2db](https://poe2db.tw/us/Tablet) lists them.
+
+Cheapest normal tablets on 31 December (at least 10 uses): Breach and Expedition about 2 <Currency slug="chance" />, Irradiated about 3, Ritual about 10, Abyss about 100 Exalted Orbs, Overseer 2 Divines or more (very few listed).
 
 **Buy normal bases:** [Ritual](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1WPSwrDQAiGr1Jch9Juc4zSXQmD6ZgizCM4Wghh7t5JQyF1o376-1ihKKoV6FfIs3JO0EOhpwmOgaB2oMtMjd1YDcPpvmGF7itrqsf6a8DkG544KMleYN_wXMh8Pu_OJYsjicuTs0LFCUXkxOnVlG8MRtsZkdsN10utQx0OA_dF7pAfQkFhXf6eSFkiBqibfQAFE2nq5gAAAA) · [Abyss](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1WPTQrDQAiFr1Jch9Jus-sduithMB1ThPkJ6hRCmLt30lBI3aifPH2uoIZWFPoV8mycE_Sg9CyCYyCoHdgyU2O3cVE93Tdq0H1VTfRYf3NMvuGJg5HsA_YNz0rF5_OeXCpxJHF5ckVJnVBETpxeTfnGUGhzEblZuF5qHepwWLgfcof-UAoK2_L3Q8oSMUDd4gO43S_t5QAAAA) · [Overseer](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1VPywrDQAj8leI5lPaan-iltxIW05gi7COoGwhh_72bhELqRZ1xdFxBDS0rtCukyThFaEHpnQV7T1AasGWiij1mEiWSy3MjDJpdWHWv9TeCcajwyN7q6E7wUOFJKQ_peiQXc-hJXBpdVlInFJAjx09VzugzbUYCVxf3Wyld6U4Lj0Pu1J9KQWFb_t6ISQJ6KFt8Af0_YzvoAAAA) · [Expedition](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1VPywoCMQz8Fcl5Eb169w-8yVKyNiuBvkhTcVn677YuwppLkplMMlkhK2rJcFkhJuUY4AKZHkVwcgR1AF0SNez6TmS5DxxunVIYvtKmvK-_IQy2wTM7JdkItg1OmYqNxy2ZUPxEYuJsSqZshDxy4PBsyhe6Qt2K5-bjfKp1rONu4XbI7PpdKSisy98jIYpHB7XHBzroNIPqAAAA) · [Irradiated](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1VPTQvCMAz9K5LzEL3uH3j3JqNkNpNAP0aaCmP0v9tZhJpLkvfykpcdkqLmBOMOcVWOAUZI9MyCsyMoA-i2UsVuImgZlezpflAKw1dalY_9N4TBVnhhpySNYFvhNVG28dySCdnPJCYuJidKRsgjBw6vqnyjy3RY8Vx9XC-lTGXqFrZDpuu7UlBYt79HQhSPDsoRH9DADXvqAAAA) · [Breach](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1WPzQrCMAzHX0VyHqLXHX0GbzJKtmUa6MdIU2GUvrudQ6i5JPkl_3xkiIqaIvQZwqocPPQQaUqCoyUoHei2UmU3IZxep_uOFbqvrKoe-deAfq54YaskR4HnitdIaQ7nwxmf3EhiwmJSpGiEHLJn_6zKN9pE-xmO6w3XSylDGZqBxyLT5E0oKKzb3xM-iEMLZbcPS0FZy-YAAAA)
 
@@ -168,7 +173,7 @@ The first two searches find the extra Verisium Remnant chance, 1 additional rand
 | Verisium Remnant chance alone | about 28 Chaos to 1 Divine |
 | Boss encased in ice and unique monsters with an extra Rare modifier | 7 to 10 Divines |
 
-**Juicing modifiers** are Monster Rarity and monster Effectiveness. A high roll matters. Rarity of Items found adds only a few <Currency slug="chaos" />, so do not pay or roll for it. When price checking, leave out filler such as explosive area or buried Strongboxes.
+**Juicing modifiers** are Monster Rarity and monster Effectiveness. Duplicated Runic Monsters and an extra Runic Modifier also count, and 1 additional random Modifier with another Expedition modifier is solid. A high roll matters. Rarity of Items found adds only a few <Currency slug="chaos" />, so do not pay or roll for it. When price checking, leave out filler such as explosive area or buried Strongboxes.
 
 The boss encased in ice is worth nothing without the unique monsters modifier, and the other way round.
 
@@ -194,6 +199,8 @@ The boss encased in ice is worth nothing without the unique monsters modifier, a
 A batch of 339 sold for about 57 Divines with 3 more listed, against about 15 Divines for the tablets at 1 Chaos each plus orbs. One tablet brought 19 Divines, so expect less from a small batch.
 
 ## Delirium tablets
+Price an uncrafted one before you craft. They are rare and can be worth close to a Divine as they are.
+
 Normal and Magic tablets cost about 14 Chaos. A Rare with no good modifiers resells for about 13 Chaos.
 
 [Open the Delirium tablet trade search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACq2Sy2rDMBBFf6XMWoTRyCNLWvcTuivBOLFSBH5hSSUl-N-Lm6SbYJxFVlqM7rlnhC4QU51yBHeBYUxh6MFB9Mc81YfWwywg_YweHLz7Nkwhd28fyyCB-AtGcJ-X-5W6b0DAKbTJT9dBaMDBGH1uht31qPrcHfxUDacqRx-ryXd16EP_BQK-6zb7RaQLPTiJ8yxuCH8e23AMabd0VooZpTZkLAhoQlyEGnBpyn4lQaiZEUk-Jh5rBXT1GZzk1f7SKsmMhjZpxDeaWqWRQo1Iptx2M3c1WlWzmqxGRLO96L_a6kMzSyyQbPEKmDJKM0tpy1fQLKJViuUTMLrBSK-qqVKiYV3KZz8UG8OSCvNYP-_n_fwLZJwICVYDAAA)
@@ -311,31 +318,29 @@ A normal Abyss tablet costs about 6 Chaos and a Magic one about 5. A Rare with n
 
 **Pricing the rest:** list the leftovers at about 50% over the buying price to cover high rolls, then go down over time.
 
-## Other tablet types
-- **Breach:** the key modifier is unstable Breaches spawning 2 additional rare monsters when stabilised. It needs a roll of 2, and each effectiveness modifier added to it roughly doubles the price. Quantity of Hiveblood and Wombgifts are only worth it at 50% or more, and are worth more together. Prefix pairs from effectiveness, rarity, monster rarity and number of rare monsters all sell.
-- **Irradiated:** the jackpot is 1 additional random Modifier on the suffix, which Expedition players use. With effectiveness it sells for 10 to 15 Divines. Double rarity and effectiveness rolls are cheap on their own.
-- **Expedition:** see the Expedition section above. Juicing modifiers also include duplicated Runic monsters and an additional Runic modifier, and 1 additional random Modifier with another Expedition modifier is solid.
-- **Temple:** only the 5 to 10% chance to gain an additional Crystal from Vaal Beacons matters. Price the roll strictly, because a 10% roll can sell for over a Divine more than a 5% roll. The other modifiers are nearly worthless.
-- **Overseer (Spirits):** additional Azmeri Spirits on both a prefix and a suffix is worth about 12 Divines, and about 18 with Strongboxes added. Strongboxes alone sell for nothing.
-- **Delirium:** price an uncrafted one before you craft. They are rare and can be worth close to a Divine as they are.
+## Breach tablets
+The key modifier is unstable Breaches spawning 2 additional rare monsters when stabilised. It needs a roll of 2, and each effectiveness modifier added to it roughly doubles the price. Quantity of Hiveblood and Wombgifts are only worth it at 50% or more, and are worth more together. Prefix pairs from effectiveness, rarity, monster rarity and number of rare monsters all sell.
 
-## Searches for the other tablet types
-Use the magic search after <Currency slug="transmute" /> and <Currency slug="aug" />, and the rare search after the tablets are Rare. Price check each hit, since other modifiers can add to it.
-
-**Breach:** 2 additional rare monsters, Hiveblood or Wombgifts. The rare search wants the 2 rare monsters, or Hiveblood and Wombgifts together.
+**Searches:** 2 additional rare monsters, Hiveblood or Wombgifts. The rare search wants the 2 rare monsters, or Hiveblood and Wombgifts together. Use the magic search after <Currency slug="transmute" /> and <Currency slug="aug" />, and the rare search after the tablets are Rare.
 <RegexList items={[
  { label: "Magic tablets (step 2)", text: '"n 2|eb|ts f"' },
  { label: "Rare tablets (step 5)", text: '"n 2|eb" "n 2|ts f"' },
 ]} />
 
-**Irradiated:** 1 additional random Modifier.
+## Irradiated tablets
+The jackpot is 1 additional random Modifier on the suffix, which Expedition players use. With effectiveness it sells for 10 to 15 Divines. Double rarity and effectiveness rolls are cheap on their own. The prices here are from 18 December; the ranking at the top is newer.
+
+**Searches:** 1 additional random Modifier. Use the magic search after <Currency slug="transmute" /> and <Currency slug="aug" />, and the rare search after the tablets are Rare.
 <RegexList items={[
  { label: "Magic tablets (step 2)", text: '"ndo"' },
  { label: "Rare tablets (step 5)", text: '"ndo"' },
  { label: "Most valuable only", text: '"ndo" "^monsters h"' },
 ]} />
 
-**Overseer:** additional Azmeri Spirits.
+## Overseer tablets
+Additional Azmeri Spirits on both a prefix and a suffix is worth about 12 Divines, and about 18 with Strongboxes added. Strongboxes alone sell for nothing. The prices here are from 18 December; the ranking at the top is newer.
+
+**Searches:** additional Azmeri Spirits. Use the magic search after <Currency slug="transmute" /> and <Currency slug="aug" />, and the rare search after the tablets are Rare.
 <RegexList items={[
  { label: "Magic tablets (step 2)", text: '"l azm"' },
  { label: "Rare tablets (step 5)", text: '"l azm"' },
@@ -343,7 +348,10 @@ Use the magic search after <Currency slug="transmute" /> and <Currency slug="aug
  { label: "Spirits with Monster Rarity", text: '"l azm" "rity$"' },
 ]} />
 
-**Temple:** the chance for an extra Crystal, or an extra Rare modifier on unique monsters.
+## Temple tablets
+Only the 5 to 10% chance to gain an additional Crystal from Vaal Beacons matters. Price the roll strictly, because a 10% roll can sell for over a Divine more than a 5% roll. The other modifiers are nearly worthless.
+
+**Searches:** the chance for an extra Crystal, or an extra Rare modifier on unique monsters. Use the magic search after <Currency slug="transmute" /> and <Currency slug="aug" />, and the rare search after the tablets are Rare.
 <RegexList items={[
  { label: "Magic tablets (step 2)", text: '"o g|^uniq"' },
  { label: "Rare tablets (step 5)", text: '"o g|^uniq"' },

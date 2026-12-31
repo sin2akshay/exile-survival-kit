@@ -1,0 +1,27 @@
+---
+// Jump buttons to each tablet type's section, with the game's own tablet art.
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const types = [
+  ["expedition", "Expedition", "expedition-tablets-your-grand-expedition-leftovers"],
+  ["ritual", "Ritual", "ritual-tablets-riskier-biggest-jackpots"],
+  ["delirium", "Delirium", "delirium-tablets"],
+  ["abyss", "Abyss", "abyss-tablets"],
+  ["breach", "Breach", "breach-tablets"],
+  ["irradiated", "Irradiated", "irradiated-tablets"],
+  ["overseer", "Overseer", "overseer-tablets"],
+  ["temple", "Temple", "temple-tablets"],
+];
+---
+<nav class="tabnav" aria-label="Jump to a tablet type">
+  {types.map(([icon, name, id]) => (
+    <a href={`#${id}`}><img src={`${base}/img/tablets/${icon}.webp`} alt="" width="40" height="40" /><span>{name}</span></a>
+  ))}
+</nav>
+<style>
+  .tabnav { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); gap: .5rem; margin: 1rem 0 1.5rem; }
+  .tabnav a { display: flex; flex-direction: column; align-items: center; gap: .25rem; margin: 0; padding: .55rem .3rem; background: var(--panel); border: 1px solid #2a2f3a; color: #fff; text-decoration: none; font: 600 .95rem "Barlow Condensed", sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+  .tabnav a:hover { border-color: var(--amber); }
+  .tabnav a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .tabnav img { width: 40px; height: 40px; margin: 0; }
+  @media (max-width: 640px) { .tabnav { grid-template-columns: repeat(4, 1fr); } }
+</style>
