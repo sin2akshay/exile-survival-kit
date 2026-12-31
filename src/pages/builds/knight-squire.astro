@@ -88,7 +88,7 @@ const steps: Step[] = [
     { name: "Astramentis", who: "You", price: "1.2 Divines", gain: "A large block of all attributes, so also Strength.", link: uniq("Astramentis") },
     { name: "Greentusk", who: "You", price: "0.15 Divines each", gain: "Optional. Only for Engage on bosses, where the Squire then does about 105% more damage. Skip them for the one-button style.", link: uniq("Greentusk") },
     { name: "For Utopia", who: "You", price: "1 Divine", gain: "The unique charm the guide runs from the start.", link: uniq("For Utopia") },
-    { name: "Fortress Tower Shield", who: "You", price: "To check", gain: "Armour and Life. Then, in order: armour applying to elemental damage, Strength, physical damage reduction, maximum resistance.", link: T("ay2azpd5"), crafts: [{ find: T("ay2azpd5"), base: "A rare Fortress Tower Shield with high Armour and Life and, if you can, Armour applying to elemental damage. It needs an open suffix, or the last step removes a modifier.", need: "Armour, Life, then in this order: Armour applies to elemental damage, Strength, physical damage reduction, maximum resistance.", done: trade({ type: "Fortress Tower Shield", stats: mins([[LIFE], [STR]]), filters: pick(0, 0) }), t: "Add the last stat yourself", titles: ["Add the last stat"], steps: ["Activate {Omen of Dextral Necromancy} and use {Preserved Rib} to add a hidden suffix. Hope it doesn't remove your elemental armour roll."] }] },
+    { name: "Tawhoan Tower Shield", who: "You", price: "To check", gain: "The starting shield: armour, Life and armour applying to elemental damage.", link: trade({ type: "Tawhoan Tower Shield", stats: mins([[LIFE]]), filters: pick(0, 0) }) },
     { name: "Titan Mitts", who: "You", price: "To check", gain: "Armour, Life, armour applying to elemental damage. Then rarity, Strength, resistance.", link: T("4u8npm4k"), crafts: [{ find: T("bxebnkcc"), base: "A magic (blue) Titan Mitts. The essence only works on a magic item. The guide gives no item level.", need: "Armour and Life, Armour applies to elemental damage, then rarity, Strength and resistances.", done: trade({ type: "Titan Mitts", stats: mins([[LIFE], [ELE_ARMOUR]]), filters: pick(0, 0) }), t: "Craft them", titles: ["Make it rare", "Fill to 5 modifiers", "Add the last modifier", "Reroll a bad one"], steps: [
       "Use {Greater Essence of the Body} on a base from the search to make it rare with a guaranteed Life roll.",
       "Use {Greater Exalted Orb} to add modifiers until it has 5.",
@@ -109,6 +109,7 @@ const steps: Step[] = [
     { name: "Chronal Sceptre", who: "You", price: "To check", gain: "On your second weapon set: flat cold, fire or lightning for allies and critical chance.", link: T("4w9xwa9d"), crafts: [{ find: T("4w9xwa9d"), base: "A rare Chronal Sceptre with flat cold, fire or lightning damage for allies (a prefix) and allies' critical chance (a suffix), with room for more suffixes.", need: "Flat elemental damage and critical chance for allies, and aura magnitude.", done: trade({ type: "Chronal Sceptre", stats: mins([[ALLY_CRIT]]), filters: pick(0, 0) }), t: "Craft it", titles: ["Fill the suffixes", "Add aura magnitude"], steps: ["Use {Greater Exalted Orb} until all suffixes are filled.", "Use {Perfect Essence of Command}. It removes a random suffix, because the suffixes are full, and adds aura magnitude. Your prefixes are safe."] }] },
   ] },
   { title: "Ring pair and gloves", cost: "About 70 Divines + crafts", why: "Gloves first for their sockets, then the ring. The guide says not to go cheap on the ring, critical chance above all.", items: [
+    { name: "Fortress Tower Shield", who: "You", price: "To check", gain: "Armour and Life. Then, in order: armour applying to elemental damage, Strength, physical damage reduction, maximum resistance.", link: T("ay2azpd5"), crafts: [{ find: T("ay2azpd5"), base: "A rare Fortress Tower Shield with high Armour and Life and, if you can, Armour applying to elemental damage. It needs an open suffix, or the last step removes a modifier.", need: "Armour, Life, then in this order: Armour applies to elemental damage, Strength, physical damage reduction, maximum resistance.", done: trade({ type: "Fortress Tower Shield", stats: mins([[LIFE], [STR]]), filters: pick(0, 0) }), t: "Add the last stat yourself", titles: ["Add the last stat"], steps: ["Activate {Omen of Dextral Necromancy} and use {Preserved Rib} to add a hidden suffix. Hope it doesn't remove your elemental armour roll."] }] },
     { name: "Massive Mitts", who: "Squire", price: "To check", gain: "Two sockets: Boar Idol (no rage support needed) and Ulaman's Gaze (much more single target).", link: T("yjzyptrf"), crafts: [{ find: T("yjzyptrf"), base: "A rare Massive Mitts, not corrupted, with +2 to melee skills and flat damage, and one socket.", need: "+2 to melee skills, flat damage, two sockets. Mystic Alloy adds 10 to 15% area of effect for attacks in place of a random modifier.", done: trade({ type: "Massive Mitts", stats: mins([[MELEE]]), filters: pick(0, 2) }), t: "Add the second socket", titles: ["Add the second socket"], steps: ["On uncorrupted gloves, try {Mystic Alloy} for its modifier first, then use {Vaal Orb} to try for the second socket."] }] },
     { name: "Amethyst Ring", who: "You", price: "To check", gain: "Minion critical chance and damage. The trade site shows every roll as tier 1 and many rings have catalysts, so check the numbers on poe2db: 54 critical chance with 40% quality is really a tier 3.", link: T("33uzn7p7"), alt: { t: "Exact tiers on poe2db", href: "https://poe2db.tw/us/Rings#ModifiersCalc" }, crafts: [{ find: T("33uzn7p7"), base: "A rare Amethyst Ring that is not fractured and already has minion critical chance and damage. These two only come with the base, so buy them on it.", need: "Minion critical chance and damage, 20% more maximum quality, Life, minion damage.", done: trade({ type: "Amethyst Ring", stats: mins([[M_CRIT], [M_CDMG]]), filters: pick(0, 0) }), t: "Craft it", titles: ["Pick the base", "Add quality", "Clear the prefixes", "Add Life", "Add minion damage"], steps: [
       "Start from a good base that isn't fractured.",
@@ -186,7 +187,7 @@ const steps: Step[] = [
       "Use {Essence of Horror} to add the socket effect. It is a 50/50 which modifier it removes.",
       "Put {Emergent Protection} and {Rune of Renown} in the sockets for regeneration and glory.",
     ] }] },
-    { name: "Tasalian Greaves", who: "You", price: "To check", gain: "Sprint speed is the aim. Two sockets, item level 82.", link: T("bdfyst8a"), crafts: [{ find: T("bdfyst8a"), base: "A cheap rare Tasalian Greaves of item level 82 with 2 sockets. Chill immunity on it is a head start.", need: "Movement or sprint speed, Life, rarity, and one free: resistance, Strength or Armour applies to elemental damage.", done: trade({ type: "Tasalian Greaves", stats: mins([[MOVE], [LIFE]]), filters: pick(82, 2) }), t: "Craft them", titles: ["Lock two good rolls", "Roll speed or Life", "Add the third", "Add rarity"], steps: [
+    { name: "Noble Sabatons", who: "You", price: "To check", gain: "Sprint speed is the aim. Two sockets, item level 82.", link: trade({ type: "Noble Sabatons", filters: pick(82, 2) }), crafts: [{ find: trade({ type: "Noble Sabatons", filters: pick(82, 2) }), base: "A cheap rare pair of boots with 2 sockets, item level 82 or higher. The guide wears Noble Sabatons. Chill immunity on it is a head start.", need: "Movement or sprint speed, Life, rarity, and one free: resistance, Strength or Armour applies to elemental damage.", done: trade({ type: "Noble Sabatons", stats: mins([[MOVE], [LIFE]]), filters: pick(82, 2) }), t: "Craft them", titles: ["Lock two good rolls", "Roll speed or Life", "Add the third", "Add rarity"], steps: [
       "Use {Bloodvial of Eldra} to try to lock chill immunity. Or use {Incurable Hide} on a prefix first and hope to lock two modifiers (Life and movement speed).",
       "Use {Chaos Orb} until top movement speed, sprint speed or Life, then {Exalted Orb} to add a second and {Orb of Annulment} to undo a miss.",
       "Use {Ancient Rib} to add the third, with {Omen of Abyssal Echoes} to reroll the choices and {Omen of Light} to remove it and retry.",
@@ -281,26 +282,26 @@ interface Loadout { tab: string; note: string; you: Slot[]; squire: Slot[]; jewe
 const earlySquire: Slot[] = [["weapon", ref(0, "Duality", "Squire")], ["helmet", ref(0, "Crown of Eyes", "Squire")], ["body", ref(0, "Irongrasp", "Squire")], ["gloves", ref(0, "Massive Mitts", "Squire")], ["boots", ref(0, "Tasalian Greaves", "Squire")]];
 const loadouts: Loadout[] = [
   { tab: "Starter", note: "The budget setup.", jewels: [ref(1, "Sapphire")], squire: earlySquire, you: [
-    ["weapon", ref(1, "Greentusk")], ["weapon2", ref(1, "Greentusk")], ["set2a", ref(2, "Chronal Sceptre")], ["set2b", ref(1, "Fortress Tower Shield")],
+    ["weapon", ref(1, "Greentusk")], ["weapon2", ref(1, "Greentusk")], ["set2a", ref(2, "Chronal Sceptre")], ["set2b", ref(1, "Tawhoan Tower Shield")],
     ["helmet", ref(1, "The Hallowed Monarch")], ["body", ref(2, "The Fallen Formation")], ["belt", ref(1, "Fine Belt")], ["amulet", ref(1, "Astramentis")],
     ["ringl", ref(1, "Prismatic Ring")], ["ringr", ref(1, "Prismatic Ring")], ["gloves", ref(1, "Titan Mitts")], ["boots", ref(1, "Tasalian Greaves")],
     ["charm1", ref(1, "For Utopia")], ["charm2", x("Thawing Charm")]] },
-  { tab: "Ring upgrade", note: "New gloves and the ring pair.", jewels: [ref(1, "Sapphire")], squire: earlySquire.map((s): Slot => s[0] === "gloves" ? ["gloves", ref(3, "Massive Mitts", "Squire")] : s), you: [
-    ["weapon", ref(1, "Greentusk")], ["weapon2", ref(1, "Greentusk")], ["set2a", ref(2, "Chronal Sceptre")], ["set2b", ref(1, "Fortress Tower Shield")],
+  { tab: "Ring upgrade", note: "A Fortress shield, new gloves and the ring pair.", jewels: [ref(1, "Sapphire")], squire: earlySquire.map((s): Slot => s[0] === "gloves" ? ["gloves", ref(3, "Massive Mitts", "Squire")] : s), you: [
+    ["weapon", ref(1, "Greentusk")], ["weapon2", ref(1, "Greentusk")], ["set2a", ref(2, "Chronal Sceptre")], ["set2b", ref(3, "Fortress Tower Shield")],
     ["helmet", ref(1, "The Hallowed Monarch")], ["body", ref(2, "The Fallen Formation")], ["belt", ref(1, "Fine Belt")], ["amulet", ref(1, "Astramentis")],
     ["ringl", ref(3, "Amethyst Ring")], ["ringr", ref(3, "Kalandra's Touch")], ["gloves", x("Ornate Mitts")], ["boots", ref(1, "Tasalian Greaves")],
     ["charm1", ref(1, "For Utopia")], ["charm2", x("Thawing Charm")]] },
   { tab: "Crafted rares", note: "Crafted rares and Mageblood.", jewels: [ref(4, "Sapphire"), x("From Nothing")], squire: [
     ["weapon", ref(4, "Sinister Quarterstaff", "Squire")], ["helmet", ref(0, "Crown of Eyes", "Squire")], ["body", ref(0, "Irongrasp", "Squire")], ["gloves", ref(4, "Massive Mitts", "Squire")], ["boots", x("Vaal Greaves", "Squire")]], you: [
-    ["weapon", ref(1, "Greentusk")], ["weapon2", ref(1, "Greentusk")], ["set2a", ref(4, "Clasped Sceptre")], ["set2b", ref(1, "Fortress Tower Shield")],
+    ["weapon", ref(1, "Greentusk")], ["weapon2", ref(1, "Greentusk")], ["set2a", ref(4, "Clasped Sceptre")], ["set2b", ref(3, "Fortress Tower Shield")],
     ["helmet", ref(1, "The Hallowed Monarch")], ["body", ref(2, "The Fallen Formation")], ["belt", ref(5, "Mageblood")], ["amulet", ref(4, "Gold Amulet")],
     ["ringl", ref(4, "Amethyst Ring")], ["ringr", ref(3, "Kalandra's Touch")], ["gloves", x("Ornate Mitts")], ["boots", ref(1, "Tasalian Greaves")],
     ["charm1", ref(1, "For Utopia")], ["charm2", x("Thawing Charm")], ["charm3", ref(5, "Rite of Passage")], ["flask1", x("Lavianga's Spirits")]] },
   { tab: "Mirror tier", note: "The best version of every slot.", jewels: [ref(5, "Sapphire"), ref(5, "Voices"), x("Megalomaniac"), ref(5, "Pale Sovereign's Demand")], squire: [
     ["weapon", ref(4, "Sinister Quarterstaff", "Squire")], ["helmet", ref(5, "Crown of Eyes", "Squire")], ["body", ref(0, "Irongrasp", "Squire")], ["gloves", ref(4, "Massive Mitts", "Squire")], ["boots", x("Vaal Greaves", "Squire")]], you: [
-    ["weapon", ref(1, "Greentusk")], ["weapon2", ref(1, "Greentusk")], ["set2a", ref(5, "Chronal Sceptre")], ["set2b", ref(1, "Fortress Tower Shield")],
+    ["weapon", ref(1, "Greentusk")], ["weapon2", ref(1, "Greentusk")], ["set2a", ref(5, "Chronal Sceptre")], ["set2b", ref(3, "Fortress Tower Shield")],
     ["helmet", ref(1, "The Hallowed Monarch")], ["body", ref(2, "The Fallen Formation")], ["belt", ref(5, "Mageblood")], ["amulet", ref(4, "Gold Amulet")],
-    ["ringl", ref(4, "Amethyst Ring")], ["ringr", ref(3, "Kalandra's Touch")], ["gloves", ref(5, "Vaal Mitts")], ["boots", ref(5, "Tasalian Greaves")],
+    ["ringl", ref(4, "Amethyst Ring")], ["ringr", ref(3, "Kalandra's Touch")], ["gloves", ref(5, "Vaal Mitts")], ["boots", ref(5, "Noble Sabatons")],
     ["charm1", ref(1, "For Utopia")], ["charm2", x("Thawing Charm")], ["charm3", ref(5, "Rite of Passage")], ["charm4", x("The Black Cat")]] },
 ];
 const card = (id: string) => cards.find((c) => c.id === id)!;
@@ -394,11 +395,7 @@ const tipFor = (l: Loadout, i: number, who: "you" | "squire", slot: string, id: 
   // In the first guide, ids starting with q are the Squire's own gear.
   const found = list.filter((x) => (rares[x].base === name || rares[x].base === `Runeforged ${name}`) && (i >= 4 || x.startsWith("q") === (who === "squire")));
   const hit = rares[found[slot === "ringr" && found.length > 1 ? 1 : 0]];
-  if (!hit) {
-    // Two slots where the first guide itself wears a different base from the one listed here.
-    const other = rares[({ "0-you-set2b": "sh0", "3-you-boots": "boot3" } as Record<string, string>)[key]];
-    return other ? { key, name: other.base, rarity: "ra", ilvl: other.ilvl, quality: other.quality, implicit: baseImplicit[other.base], sockets, mods: other.mods, note: "The guide wears this base here." } : null;
-  }
+  if (!hit) return null;
   return { key, name, rarity: rarity(name), ilvl: hit.ilvl, quality: hit.quality, implicit: baseImplicit[name], sockets, mods: hit.mods, note: "Mods on the guide's own item." };
 };
 const itemTips: Tip[] = loadouts.flatMap((l, i) => [
