@@ -1,16 +1,16 @@
 # Changelog
 
-## 0.87.0 (2026-12-31)
+## 0.88.0 (2026-12-31)
 - Temporary page /builds/knight-squire/: Squire aurabot Knight, what to buy first and what to upgrade next, with unique prices and trade searches. Not in the menu or site search.
+
+## 0.87.0 (2026-12-31)
+- New guide: Grand Spectrum jewel Vaal flips, with Ruby asking prices by enchant, break-even figures and trade searches.
 
 ## 0.86.2 (2026-12-31)
 - Tablet crafting guide: the most valuable Expedition search now also finds the additional Runic Modifier chance.
 
 ## 0.86.1 (2026-12-31)
 - Tablet ranking: added a confirmed 18 Divine Expedition tablet sale to the 3 mods tab.
-
-## 0.87.0 (2026-12-31)
-- New guide: Grand Spectrum jewel Vaal flips, with Ruby asking prices by enchant, break-even figures and trade searches.
 
 ## 0.86.0 (2026-12-31)
 - Bossing: added Uhtred, the Stardrinker, with the Depleted Mana Rune and what Runeseeker's Call sells for.
