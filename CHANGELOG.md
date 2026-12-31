@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.102.0 (2026-12-31)
+- New crafting guide: Mageblood-mod belts from cheap Rares (Bloodvial of Sevira, then an optional double corruption with Orb of Sacrifice), with trade links and a profit figure. Added the Kamasa's Orb of Sacrifice icon.
+
 ## 0.101.1 (2026-12-31)
 - Tablet ranking: added Expedition Remnant chance with the additional Runic Modifier, alone and with Monster Rarity.
 

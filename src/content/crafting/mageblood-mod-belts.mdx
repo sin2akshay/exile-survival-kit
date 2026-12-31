@@ -1,0 +1,98 @@
+---
+title: "Mageblood-mod belts from cheap Rares"
+summary: "A Bloodvial gives a cheap belt a 1 in 8 chance of a Mageblood Legacy mod. Sell the hit, or corrupt it twice for more Strength."
+group: item
+slot: jewellery
+budget: budget
+difficulty: intermediate
+itemTypes: [Belt]
+icon: bloodvial-of-sevira
+validFor: "1.0"
+checked: 2026-12-31
+confidence: draft
+profit:
+  fixed: 0.2
+  inputs:
+    - { slug: bloodvial-of-sevira, qty: 22, fallback: 0.172 }
+  sell: [3, 80]
+  per: "22 belts (about 3 Legacy hits)"
+  note: "Roll and sell, without corruption. The low figure is three cheap flasks at about 1 Divine each, the high figure is the three hits shown in the video (about 12, 22 and 47 Divines). Asking prices, not sales. Gold is extra."
+  seen: 2026-12-31
+sources:
+  - { title: "Video: Mageblood mods on belts and double corruption (YouTube)", url: "https://youtu.be/sqLKSn9OUh8" }
+  - { title: "poe2db: Belt modifiers", url: "https://poe2db.tw/us/Belts", note: "checked 2026-12-31: 8 Bloodforged belt mods, corruption enchantments and their upgrades" }
+  - { title: "poe2db: Kamasa's Orb of Sacrifice", url: "https://poe2db.tw/us/Kamasas_Orb_of_Sacrifice" }
+  - { title: "poe2db: Essence of Insanity", url: "https://poe2db.tw/us/Essence_of_Insanity" }
+materials:
+  base: "Rare belt, item level 65+, not corrupted"
+  use: [bloodvial-of-sevira]
+  maybe: [essence-of-insanity, vaal, kamasas-orb-of-sacrifice]
+---
+import Callout from "../../components/Callout.astro";
+import Currency from "../../components/Currency.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Branch from "../../components/Branch.astro";
+import ItemCard from "../../components/ItemCard.astro";
+
+**Target:** a belt with **Legacy of** a Mageblood flask, plus Life, Strength and Resistance.
+
+**Base:** a Rare belt with two mods you want and **one suffix you can lose** ([trade search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAC_5VR246DIBD9F55Ng0Cl9lc2xlAcNyR4CQzNNoZ_X7RNo7Fmsz7hOXMuMBPxqDB4cp3IMKIZenIlHnRw6maBxGzhE_01EXyMkFjVNyQjrbEI7kmYJsHwM1qjDZ5mQc1ZWXIhqeBp9q5sgDmhM8k-pzTG7KNK0AsV-aUQYqdi5xirWfZqoYfQ4947_t2MS3Zmggm5U_PisBhjlDJZMvEPUV7InMuCHyRVsVqVfV6sXv2vjlohfA_usdmS0hq8T-jpBhbnVTnlDG6HErRs0di7facX6S0T1hmvjwIH58KI0GzMWmX94tY6pTE4aGqD0H2amb9fkiWLd1wCAAA): Life 100+, Strength 25+, one Resistance 36+, asked 1 to 2 Exalted Orbs on 31 December). Item level **65 or higher**, not corrupted, nothing fractured and no crafted mod.
+
+**Check prices:** [Legacy of Quicksilver, Bismuth, Diamond, Ruby or Sapphire belts](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAC_42QQQqDMBBF7zJrEbVWWq9SRMY4lkCqkkwKkubuTVoocVPMKpn3-GG-A8PI1kDrYFlZLjO0YEhYjYMi8NmHB3xzwNtKgeI8QgaTVEw6gs5nPyYWO3OgT1SWYuZDhsDSp74DOQZ10ijYahrz-ENfNXXVVMW5fl0gBv53Tgec-oBzPeCUBfjOd8kK33X75J1cBTLdF73tGkUhyJgwzQdSHGvVqCXvpTAKjcfzBh57Ul2WAQAA).
+
+<Callout kind="warn" title="Most hits are small">
+On 31 December the eight cheapest of these belts were all **Sapphire**, mostly at **1 Divine**, far under the video's 23 Divines. The money is in the better flasks.
+</Callout>
+
+## Roll the Legacy
+<CraftFlow>
+<Step title="Apply the vial" icon="bloodvial-of-sevira">
+Use a <Currency slug="bloodvial-of-sevira" /> and pick the suffix to replace.
+<ItemCard rarity="rare" base="Utility Belt" ilvl={65} mods={[
+ { t: "+120 to maximum Life", k: "prefix" },
+ { t: "+28 to Strength", k: "suffix" },
+ { t: "+38% to Fire Resistance", k: "suffix" },
+ { t: "A mod you don't want", k: "suffix" },
+]} note="before the vial" />
+</Step>
+<Step title="Reforge" icon="bloodvial-of-sevira">
+Reforge at Varric's Reforging Bench. The mark turns into one of **8 fractured mods**. Nothing changes until you reforge.
+<Branch when="Legacy (about 1 in 8)">sell it, or carry on to the corruption.</Branch>
+<Branch when="A Purity skill (about 3 in 8)">sell it cheaply or use it. They asked 10 Exalted Orbs to 1 Chaos Orb.</Branch>
+<Branch when="Ring bonus, charm slot or Blood Nova">not priced. List it cheaply.</Branch>
+</Step>
+</CraftFlow>
+
+The odds assume all 8 mods are equally likely. The video got **3 Legacy mods from 22 belts**. A Legacy mod is one of 14 flasks.
+
+### Is it worth it?
+Each try costs one vial, so a Legacy hit costs about 8 vials (under 1.5 Divines). Cheap flasks do not quite cover that. One good flask does: the video quotes **Quicksilver 110+**, **Bismuth about 48** and **Ruby about 13** Divines. Those were not checked here.
+
+## Optional: corrupt it for big rolls
+Do this only on a belt worth improving. It can destroy the good mods.
+<CraftFlow>
+<Step title="Add the two-enchantment mod" icon="essence-of-insanity">
+Use <Currency slug="essence-of-insanity" />. It removes a random mod and adds a suffix that makes corruption give **two enchantments**. The fractured Legacy stays. With all suffixes full, one of your two good suffixes goes.
+</Step>
+<Step title="Corrupt" icon="vaal">
+Use a <Currency slug="vaal" />. Strength (10 to 15), Life (30 to 40) and Fire, Cold or Lightning Resistance are among 12 possible enchantments.
+<Branch when="Neither enchantment helps">sell it as it is.</Branch>
+</Step>
+<Step title="Upgrade an enchantment" icon="kamasas-orb-of-sacrifice">
+Use <Currency slug="kamasas-orb-of-sacrifice" />. It **removes a random mod** and upgrades an enchantment: Strength becomes **35 to 50**, Life **120 to 160**, a Resistance **50 to 75%**. The best loss is the two-enchantment suffix, which has done its job.
+<Branch when="It removed a junk mod and both enchantments are good">you can use a second orb on the other one, at the cost of another random mod.</Branch>
+<ItemCard rarity="rare" base="Utility Belt" ilvl={65} mods={[
+ { t: "Legacy of Sapphire", k: "fractured" },
+ { t: "+120 to maximum Life", k: "prefix" },
+ { t: "+38% to Fire Resistance", k: "suffix" },
+]} note="plus an upgraded enchantment such as +41 to Strength" />
+</Step>
+</CraftFlow>
+
+<Callout title="Not confirmed">
+Fractured mods are normally safe from removal, but we have not confirmed it for this orb.
+</Callout>
+
+## Only want a Purity belt?
+Buy it. Belts with Life 100+, Strength 25+ and [Purity of Lightning](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAC_3VQ2wqDMAz9lzzLqFo39VeGSK1xFDqVNo6J9N8X5wbKWJ6ScwknWcCToslDucAwkhl6KMGjnpxqLEKI3jzT1wVoHpFZ1bcQQWcsodsI0zLcOaVpctieVkedJnGWSSFFxks-EnyO1mhDX0VRpPIiZMrrHspOuIa4G04QCxH-uKTIhYzzs5Q_riQLoQrVLtuWud7Nu1Yrwtvg5sPpSmv0ntFTg5bW-51yho4ihvg1a70AjeUMNT8BAAA) asked 10 Exalted Orbs to 1 Chaos Orb on 31 December, less than rolling one.
