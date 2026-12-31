@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.86.1 (2026-12-31)
+- Tablet ranking: added a confirmed 18 Divine Expedition tablet sale to the 3 mods tab.
+
 ## 0.86.0 (2026-12-31)
 - Bossing: added Uhtred, the Stardrinker, with the Depleted Mana Rune and what Runeseeker's Call sells for.
 
@@ -27,7 +30,7 @@
 ## 0.82.0 (2026-12-31)
 - Crafting guides: the sidebar now lists the materials the craft uses (base item, orbs, omens, essences and bones) with their icons and live prices, in place of the list of sources. Sources stay under References at the end of each guide.
 
-## 0.81.1 (2026-12-31)
+## 0.86.1 (2026-12-31)
 - Guide boxes: bold text inside a note or warning no longer breaks onto its own line.
 
 ## 0.81.0 (2026-12-31)
