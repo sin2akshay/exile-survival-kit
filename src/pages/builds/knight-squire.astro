@@ -339,6 +339,8 @@ const groups = [...new Set(approaches.map((a) => a.group))];
 
 type Rune = { name: string; mods: string[]; price: string; value: number; one: boolean };
 const runes = runeData as Record<string, Rune>;
+// As in game: two sockets a row, filled left to right, then right to left, and so on.
+const socketAt = (n: number) => `grid-row:${Math.floor(n / 2) + 1};grid-column:${Math.floor(n / 2) % 2 ? 2 - (n % 2) : 1 + (n % 2)}`;
 const runeIcon = (slug: string) => url(`/img/items/${slug}.webp`);
 const split = (v?: string) => (v ? v.split("+") : []);
 const socketed = /^(weapon|weapon2|set2a|set2b|offhand|helmet|body|gloves|boots)$/;
@@ -396,7 +398,7 @@ const total = (l: Loadout) => Math.round(shopping(l).reduce((t, [s, n]) => t + r
                   {l[who].map(([slot, id]) => { const c = card(id); const area = slot === "set2a" ? "weapon" : slot === "set2b" ? "weapon2" : slot; const socks = split(l.sockets?.[who]?.[slot]); return (
                     <button class={`slot ${rarity(c.name)} ${slot.startsWith("set2") ? "s2" : slot === "weapon" || slot === "weapon2" ? "s1" : ""}`} style={`grid-area:${area}`} data-card={id} data-socks={socketed.test(slot) ? `${i}-${who}-${slot}` : undefined} title={c.name} aria-label={c.name}>
                       <img src={icon(c.name)} alt="" />
-                      {socks.length > 0 && <span class="runes">{socks.map((r) => <img src={runeIcon(r)} alt={runes[r].name} title={runes[r].name} />)}</span>}
+                      {socks.length > 0 && <span class={socks.length === 1 ? "runes one" : "runes"}>{socks.map((r, n) => <img src={runeIcon(r)} alt={runes[r].name} title={runes[r].name} style={socks.length > 1 ? socketAt(n) : undefined} />)}</span>}
                       {used[key(c)] && <span class="pc">{used[key(c)][0]}</span>}
                       {rivals[key(c)] && <span class="dot" title="Many pick something else">!</span>}
                     </button>); })}
@@ -619,8 +621,7 @@ const total = (l: Loadout) => Math.round(shopping(l).reduce((t, [s, n]) => t + r
       "weapon weapon ringl body   body   ringr  weapon2 weapon2"
       ".      gloves gloves body  body   boots  boots   ."
       ".      gloves gloves belt  belt   boots  boots   ."
-      ".      .      flask1 charm1 charm2 charm3 .       ."
-      ".      .      .      charm4 .      .      .       ."; }
+      ".      .      flask1 charm1 charm2 charm3 charm4  ."; }
   [data-doll="squire"] .doll { grid-template-columns: repeat(6, var(--u)); grid-template-areas:
       "weapon weapon helmet helmet offhand offhand"
       "weapon weapon helmet helmet offhand offhand"
@@ -663,8 +664,9 @@ const total = (l: Loadout) => Math.round(shopping(l).reduce((t, [s, n]) => t + r
   .slot:hover, .slot.on { border-color: #f0d592; box-shadow: inset 0 0 18px #c9a35a55; }
   .slot.uq { border-color: #8a4514; } .slot.uq:hover, .slot.uq.on { border-color: #f06916; }
   .slot > img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; }
-  .runes { position: absolute; inset: 0; display: flex; flex-wrap: wrap; gap: 2px; align-content: center; justify-content: center; pointer-events: none; }
-  .runes img { width: calc(var(--u) * .46); height: calc(var(--u) * .46); border-radius: 50%; background: #0b0a08cc; border: 1px solid #7d6638; }
+  .runes { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(2, calc(var(--u) * .6)); grid-auto-rows: calc(var(--u) * .6); gap: 3px; place-content: center; pointer-events: none; }
+  .runes.one { grid-template-columns: calc(var(--u) * .6); }
+  .runes img { width: 100%; height: 100%; border-radius: 50%; background: #0b0a08cc; border: 1px solid #7d6638; }
   .pc { font: 600 .8rem "Barlow Condensed"; background: #000d; color: #f0d592; border: 1px solid #7d6638; padding: 0 4px; line-height: 1.4; }
   .slot .pc { position: absolute; left: 2px; bottom: 2px; }
   .set { position: absolute; top: 2px; left: 4px; font: 600 .8rem serif; color: #c9a35a; }

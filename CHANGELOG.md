@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.96.2 (2026-12-31)
+- Knight Squire page: sockets sit two to a row as in game.
+
 ## 0.96.1 (2026-12-31)
 - Knight Squire page: buying, charm, quality and gem level tips from the aurabot guide.
 
