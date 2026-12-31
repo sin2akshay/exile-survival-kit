@@ -369,12 +369,6 @@ const effect = (slug: string, slot: string, who: string, item: string) => {
   }
   return (lines.length ? lines : r.mods).join(". ");
 };
-const shopping = (l: Loadout) => {
-  const count = new Map<string, number>();
-  for (const who of ["you", "squire"] as const) for (const v of Object.values(l.sockets?.[who] ?? {})) for (const s of split(v)) count.set(s, (count.get(s) ?? 0) + 1);
-  return [...count].sort((a, b) => runes[b[0]].value - runes[a[0]].value);
-};
-const total = (l: Loadout) => Math.round(shopping(l).reduce((t, [s, n]) => t + runes[s].value * n, 0));
 ---
 <Base title="Knight Squire build" description="Whirling Assault Squire Knight: what to buy first and what to upgrade next." search={false}>
   <meta name="robots" content="noindex" slot="head" />
@@ -413,18 +407,12 @@ const total = (l: Loadout) => Math.round(shopping(l).reduce((t, [s, n]) => t + r
                       <img src={icon(c.name)} alt="" />
                       {socks.length > 0 && <span class={socks.length === 1 ? "runes one" : "runes"}>{socks.map((r, n) => <img src={runeIcon(r)} alt={runes[r].name} title={runes[r].name} style={socks.length > 1 ? socketAt(n) : undefined} />)}</span>}
                       {used[key(c)] && <span class="pc">{used[key(c)][0]}</span>}
-                      {craftFor(id) && <span class="ham" title="Has crafting steps">⚒</span>}
+                      {craftFor(id) && <span class="ham" title="Has crafting steps"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 6h14v3c-3 .3-5 1.6-5.5 3.5H15V15l3 2v2H8v-2l3-2v-2.5C7.5 12 3.5 10.5 2 7.5h6z"/></svg></span>}
                       {rivals[key(c)] && <span class="dot" title="Many pick something else">!</span>}
                     </button>); })}
                 </div>
               </div>))}
-            {l.jewels.length > 0 && <div class="jewels"><small>Your passive tree jewels</small>{l.jewels.map((id) => { const c = card(id); return <button class={`slot ${rarity(c.name)}`} data-card={id} title={c.name} aria-label={c.name}><img src={icon(c.name)} alt="" /></button>; })}</div>}
-            {shopping(l).length > 0 && (
-              <div class="shop">
-                <h3>What to socket in this setup</h3>
-                <ul>{shopping(l).map(([r, n]) => <li><img src={runeIcon(r)} alt="" loading="lazy" /><span><b>{n} × {runes[r].name}</b><small>{runes[r].mods.join(". ")}</small></span><em>{runes[r].price}{n > 1 ? " each" : ""}</em></li>)}</ul>
-                <p class="meta">{total(l) > 0 ? `About ${total(l)} Divines for all of them. ` : ""}Buy items with the sockets already on them where you can. An Artificer's Orb adds a socket up to the base's limit; more than that needs corruption or a special item. Socketed augments cannot be taken out, only replaced.</p>
-              </div>)}
+            {l.jewels.length > 0 && <div class="jewels"><small>Your passive tree jewels</small>{l.jewels.map((id) => { const c = card(id); return <button data-craftref={craftFor(id)} class={`slot ${rarity(c.name)}`} data-card={id} title={c.name} aria-label={c.name}><img src={icon(c.name)} alt="" />{craftFor(id) && <span class="ham" title="Has crafting steps"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 6h14v3c-3 .3-5 1.6-5.5 3.5H15V15l3 2v2H8v-2l3-2v-2.5C7.5 12 3.5 10.5 2 7.5h6z"/></svg></span>}</button>; })}</div>}
             {l.tree && (
               <div class="tree">
                 <p><a class="btn" href={guide(i < 4 ? "ruetoo-whirling-assault-squire-knight" : "mattjestic-squire-knight-build", l.tree.variant)}>Open this passive tree</a></p>
@@ -435,7 +423,7 @@ const total = (l: Loadout) => Math.round(shopping(l).reduce((t, [s, n]) => t + r
                 {i >= 4 && <p class="meta">This guide says its trees were redone from memory after a bug, and most jewels are missing.</p>}
               </div>)}
           </div>))}
-        <p class="meta legend2"><span class="pc">66%</span> of level 90+ Squire Knights use it <span class="ham static">⚒</span> has crafting steps below <span class="dot">!</span> many pick something else (all Squire builds counted together, so not a mistake)</p>
+        <p class="meta legend2"><span class="pc">66%</span> of level 90+ Squire Knights use it <span class="ham static"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 6h14v3c-3 .3-5 1.6-5.5 3.5H15V15l3 2v2H8v-2l3-2v-2.5C7.5 12 3.5 10.5 2 7.5h6z"/></svg></span> has crafting steps below <span class="dot">!</span> many pick something else (all Squire builds counted together, so not a mistake)</p>
       </section>
 
       <section data-panel="order" hidden>
@@ -672,14 +660,12 @@ const total = (l: Loadout) => Math.round(shopping(l).reduce((t, [s, n]) => t + r
   .sets { position: absolute; top: 6px; left: 10px; right: 10px; display: flex; justify-content: center; gap: 4px; grid-area: auto !important; }
   .sets button { width: 40px; background: #14110d; border: 1px solid #3a2e21; font: 600 .95rem serif; color: #8c8475; }
   .sets button[aria-pressed="true"] { color: #f0d592; border-color: #c9a35a; background: #2a2012; }
-  .shop { max-width: 480px; margin: .6rem auto 0; border: 1px solid #3a2e21; padding: .6rem .9rem; }
-  .shop h3 { font-variant: small-caps; color: #f0d592; }
-  .shop ul, .socks ul { list-style: none; padding: 0; margin: .4rem 0; }
-  .shop li, .socks li { display: flex; gap: 8px; align-items: center; padding: 4px 0; border-bottom: 1px solid #241d13; text-align: left; }
-  .shop li img, .socks li img { width: 34px; height: 34px; flex: none; }
-  .shop li span, .socks li span { flex: 1; min-width: 0; }
-  .shop small, .socks small { display: block; color: #9b9383; }
-  .shop em, .socks em { font-style: normal; white-space: nowrap; font-size: .9rem; color: #f0d592; }
+  .socks ul { list-style: none; padding: 0; margin: .4rem 0; }
+  .socks li { display: flex; gap: 8px; align-items: center; padding: 4px 0; border-bottom: 1px solid #241d13; text-align: left; }
+  .socks li img { width: 34px; height: 34px; flex: none; }
+  .socks li span { flex: 1; min-width: 0; }
+  .socks small { display: block; color: #9b9383; }
+  .socks em { font-style: normal; white-space: nowrap; font-size: .9rem; color: #f0d592; }
   .socks { border: 1px solid #7d6638; background: #0c0b09; padding: .6rem .9rem; margin-top: .5rem; }
   .socks h4 { margin: 0; color: #f0d592; font-variant: small-caps; }
   @media (max-width: 900px) { .detail .socks { margin: 0; border-width: 1px 0 0; } }
@@ -691,8 +677,9 @@ const total = (l: Loadout) => Math.round(shopping(l).reduce((t, [s, n]) => t + r
   .crafting h3 a { font: 400 .95rem Barlow; text-decoration: underline; color: #c9a35a; }
   .crafting > section > div { max-width: 780px; }
   .jump { color: #c9a35a; text-decoration: underline; }
-  .ham { display: inline-grid; place-items: center; width: 18px; height: 18px; background: #000d; border: 1px solid #c9a35a; color: #f0d592; font-size: .75rem; line-height: 1; }
-  .slot .ham { position: absolute; right: 2px; bottom: 2px; }
+  .ham { display: inline-grid; place-items: center; width: 20px; height: 18px; border-radius: 3px; background: #000d; border: 1px solid #c9a35a; color: #f0d592; }
+  .ham svg { width: 16px; height: 16px; }
+  .slot .ham { position: absolute; left: 2px; top: 2px; }
   .picks { display: flex; flex-wrap: wrap; gap: 6px; margin: .4rem 0; }
   .picks button { display: flex; align-items: center; gap: 8px; background: #14110d; border: 1px solid #3a2e21; padding: 4px 12px 4px 6px; }
   .picks button[aria-pressed="true"] { border-color: #f0d592; background: #2a2012; }

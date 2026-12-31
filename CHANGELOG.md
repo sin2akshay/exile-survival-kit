@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.97.1 (2026-12-31)
+- Knight Squire page: craftable items carry a small anvil mark, on both gear panels and the tree jewels. The "What to socket" list is gone; socket details stay in the item panel.
+
 ## 0.97.0 (2026-12-31)
 - Knight Squire page: a Crafting section is always shown under the gear panel with the craftable items of the chosen setup, a hammer mark on those items, and a note or guide link where there are no steps.
 
