@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.90.0 (2026-12-31)
+- Knight Squire page: upgrades follow the trusted guide's stages, with the crafting steps and its trade searches under each item.
+
 ## 0.89.0 (2026-12-31)
 - Knight Squire page: now follows the Whirling Assault version, with level-by-level setups from a second guide and the aurabot version kept below as the cheaper alternative.
 

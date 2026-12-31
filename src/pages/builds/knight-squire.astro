@@ -15,7 +15,7 @@ const open = { misc_filters: { filters: { corrupted: { option: "false" } } } };
 const cat = (category: string) => ({ type_filters: { filters: { category: { option: category } } }, ...open });
 const STR = "4080418644", LIFE = "3299347043", RES = "2901986750", MOVE = "2250533757", ATTR = "1379411836", MELEE = "9187492", ALLY_AS = "1998951374", ALLY_DMG = "1798257884";
 
-interface Item { name: string; who: "You" | "Squire"; price: string; gain: string; link?: string; craft?: { t: string; use: string[] }; alt?: { t: string; href: string } }
+interface Item { name: string; who: "You" | "Squire"; price: string; gain: string; link?: string; craft?: { t: string; use: string[] }; crafts?: { t: string; steps: string[]; find?: string }[]; alt?: { t: string; href: string } }
 interface Step { title: string; cost: string; why: string; items: Item[]; then?: string[] }
 
 const aurabot: Step[] = [
@@ -63,46 +63,146 @@ const aurabot: Step[] = [
   ], then: ["Third sockets on body armour, boots and gloves, and <b>level 21</b> skill gems for the Squire (it must be level 90)."] },
 ];
 
-// Main path: the Whirling Assault version. Currency slugs in `use` are shown as icons.
+// Main path: the Whirling Assault version, in the trusted guide's stages. {Names} in crafting steps are drawn as icons.
+// `find` links are that guide's own trade searches.
+const T = (id: string) => `https://tinyurl.com/${id}`;
 const steps: Step[] = [
-  { title: "Level to 56", cost: "About 3.5 Divines, all optional", why: "Don't level as a Squire. Fight with two swords (Bloodied Blade and Charged Slash), then Eviscerate from level 41.", items: [
-    { name: "Agnar", who: "You", price: "2.7 Divines", gain: "The sword that makes leveling fast. Skip it on a tight budget.", link: uniq("Agnar") },
+  { title: "Level to 56", cost: "About 3.5 Divines, all optional", why: "Don't level as a Squire. Fight with two swords (Bloodied Blade and Charged Slash, opening bosses with Engage), then Eviscerate from level 41.", items: [
+    { name: "Agnar", who: "You", price: "2.7 Divines", gain: "The sword that makes leveling fast. Skip it on a tight budget.", link: uniq("Agnar"), crafts: [{ t: "Free damage from cheap rings and gloves", steps: ["Gamble level 1 Iron Rings or gloves and use {Omen of Putrefaction} on them to get three flat damage rolls."] }] },
     { name: "Seven-League Step", who: "You", price: "0.85 Divines", gain: "Movement speed for the acts. Optional.", link: uniq("Seven-League Step") },
     { name: "Edyrn's Tusks", who: "You", price: "1 ex", gain: "Cheap body armour for the early levels.", link: uniq("Edyrn's Tusks") },
   ] },
-  { title: "Swap at 56: the Squire", cost: "About 0.7 Divines + rares", why: "The first buys for the swap. Strength turns into the Squire's attack damage.", items: [
-    { name: "Irongrasp", who: "Squire", price: "0.3 Divines", gain: "+100 Strength, and Strength becomes spell damage.", link: uniq("Irongrasp") },
-    { name: "Crown of Eyes", who: "Squire", price: "0.3 Divines", gain: "Spell damage also applies to attacks.", link: uniq("Crown of Eyes") },
-    { name: "Trampletoe", who: "Squire", price: "0.1 Divines", gain: "Overkill explosions for early clear. Replaced by rare boots later.", link: uniq("Trampletoe") },
-    { name: "Hefty Quarterstaff", who: "Squire", price: "To check", gain: "A rare staff with flat cold, fire and lightning damage.", link: trade({ stats: [], filters: cat("weapon.warstaff") }) },
-    { name: "Embroidered Gloves", who: "Squire", price: "To check", gain: "+2 to melee skills.", link: trade({ stats: mins([[MELEE, 2]]), filters: cat("armour.gloves") }) },
+  { title: "Swap at 56: the Squire", cost: "About 0.7 Divines + rares", why: "The first buys for the swap. Give the Squire boots too, so it keeps up with you.", items: [
+    { name: "Irongrasp", who: "Squire", price: "0.3 Divines", gain: "+100 Strength, and Strength becomes spell damage. Put Greater Robust Runes in it.", link: uniq("Irongrasp") },
+    { name: "Crown of Eyes", who: "Squire", price: "0.3 Divines", gain: "Spell damage also applies to attacks. Put a Bear Idol in it.", link: uniq("Crown of Eyes") },
+    { name: "Trampletoe", who: "Squire", price: "0.1 Divines", gain: "Overkill explosions for early clear. Replaced by rare boots (Life, movement speed, Strength) later.", link: uniq("Trampletoe") },
+    { name: "Embroidered Gloves", who: "Squire", price: "To check", gain: "+2 to melee skills and flat damage, with a Boar Idol.", link: T("mwmn5te3"), alt: { t: "A cheaper search if you are very short", href: T("4kj7u24y") } },
+    { name: "Hefty Quarterstaff", who: "Squire", price: "To check", gain: "A rare staff with flat cold, fire and lightning damage, until level 65.", link: trade({ stats: [], filters: cat("weapon.warstaff") }) },
+    { name: "Duality", who: "Squire", price: "0.2 Divines", gain: "From level 65. Buy or upgrade to the Runemastered one. Attack speed on it doesn't matter for Whirling Assault.", link: T("3cwdr4pr") },
   ] },
-  { title: "Your own cheap pieces", cost: "About 3.7 Divines + rares", why: "Flame Link, attributes and the boss swords.", items: [
-    { name: "The Hallowed Monarch", who: "You", price: "1.2 Divines", gain: "Flame Link: the Squire takes less damage and gets fire damage from 2% of your Life.", link: uniq("The Hallowed Monarch") },
-    { name: "Astramentis", who: "You", price: "1.2 Divines", gain: "A large block of all attributes, so also Strength.", link: uniq("Astramentis") },
+  { title: "Stage 0: your budget pieces", cost: "About 3.7 Divines + rares", why: "Buy the unique pieces, then buy or craft the cheap rares one at a time.", items: [
+    { name: "The Hallowed Monarch", who: "You", price: "1.2 Divines", gain: "Flame Link: the Squire takes less damage and gets fire damage from 2% of your Life. Try for a level 19 link.", link: uniq("The Hallowed Monarch") },
+    { name: "Astramentis", who: "You", price: "1.2 Divines", gain: "A large block of all attributes, so also Strength.", link: uniq("Astramentis"), crafts: [{ t: "No money for it? Craft a budget amulet", find: T("n9hfe4wp"), steps: [
+      "{Greater Regal Orb} on a base from the search.",
+      "If it added a prefix: {Omen of Sinistral Crystallisation} + {Perfect Essence of the Infinite}. If a suffix: use {Omen of Dextral Crystallisation} instead. You need to win 1 in 2, then 1 in 3 to get Strength.",
+      "{Omen of Dextral Necromancy} + {Omen of the Liege} + {Preserved Collarbone}. Take aura magnitude first, then fire and chaos resistance, then Strength.",
+      "No Life on it? {Flesh Catalyst} to 20%, then {Omen of Catalysing Exaltation} + {Greater Exalted Orb}.",
+      "Too poor for the Gigantic Following anoint: use Growing Swarm and the Hulking Minions gem.",
+    ] }] },
     { name: "Greentusk", who: "You", price: "0.15 Divines each", gain: "Buy two. Engage with them on a boss and the Squire does about 105% more damage.", link: uniq("Greentusk") },
     { name: "For Utopia", who: "You", price: "1 Divine", gain: "The unique charm the guide runs from the start.", link: uniq("For Utopia") },
-    { name: "Prismatic Ring", who: "You", price: "To check", gain: "Two of them: Life, Strength, rarity of items, resistances.", link: trade({ type: "Prismatic Ring", stats: mins([[STR], [LIFE, 70]]), filters: open }) },
-    { name: "Fortress Tower Shield", who: "You", price: "To check", gain: "High armour and Life, then armour applying to elemental damage. Armour is your defence: this version uses no Energy Shield.", link: trade({ stats: mins([[LIFE, 80]]), filters: cat("armour.shield") }) },
+    { name: "Fortress Tower Shield", who: "You", price: "To check", gain: "Armour and Life. Then, in order: armour applying to elemental damage, Strength, physical damage reduction, maximum resistance.", link: T("ay2azpd5"), crafts: [{ t: "Add the last stat yourself", steps: ["{Omen of Dextral Necromancy} + {Preserved Rib}, and hope it doesn't remove your elemental armour roll."] }] },
+    { name: "Titan Mitts", who: "You", price: "To check", gain: "Armour, Life, armour applying to elemental damage. Then rarity, Strength, resistance.", link: T("4u8npm4k"), crafts: [{ t: "Craft them", find: T("bxebnkcc"), steps: [
+      "{Greater Essence of the Body} on a base from the search.",
+      "{Greater Exalted Orb} until it has 5 modifiers.",
+      "{Preserved Rib}. As a prefix take armour, or armour with Life. As a suffix take rarity, resistance or Strength.",
+      "{Incurable Hide} rerolls a bad modifier.",
+    ] }] },
+    { name: "Tasalian Greaves", who: "You", price: "To check", gain: "Life, armour, 30% movement speed, armour applying to elemental. Chill immunity, rarity and Strength are good extras. {Incurable Hide} rerolls bad modifiers.", link: T("bdfyst8a") },
+    { name: "Fine Belt", who: "You", price: "To check", gain: "Life, armour and resistances.", link: T("ymcuu8k3") },
+    { name: "Prismatic Ring", who: "You", price: "To check", gain: "Two of them: Life, Strength, rarity.", link: T("4ex2nwwf"), crafts: [{ t: "Add minion damage", steps: [
+      "Buy the rare ring, or start from your own magic ring with Strength and use a rarity essence.",
+      "{Omen of Sinistral Necromancy} + {Omen of the Liege} + {Preserved Collarbone} to get minion damage as a prefix.",
+      "If you miss, or lose your Life roll, start over.",
+    ] }] },
+    { name: "Sapphire", who: "Squire", price: "To check", gain: "Jewel with the exposure modifier. On a budget, a Ruby with minion area and an Emerald with companion damage.", link: T("ykud32fj"), alt: { t: "Ruby search", href: T("5cdjemyz") }, crafts: [{ t: "Get the exposure modifier", find: T("442xx9pp"), steps: ["{Potent Liquid Melancholy} on the Sapphire. The search here is for the Emerald."] }] },
   ] },
-  { title: "The banner body armour", cost: "About 30 Divines", why: "The guide's budget setup already includes it. It is by far the biggest early buy, and the damage and resistances come from it.", items: [
-    { name: "The Fallen Formation", who: "You", price: "29 Divines", gain: "Enduring Legacy keeps War, Defiance and Dread Banner up: more damage and attack speed, movement, armour and maximum resistance.", link: uniq("The Fallen Formation") },
-    { name: "Duality", who: "Squire", price: "0.2 Divines", gain: "Buy the Runemastered one. Attack speed on it doesn't matter for Whirling Assault. Needs level 65.", link: uniq("Duality", "Runemastered Warding Quarterstaff") },
-    { name: "Chronal Sceptre", who: "You", price: "To check", gain: "On your second weapon set: flat cold, fire or lightning for allies and critical chance.", link: trade({ type: "Chronal Sceptre", stats: mins([[ALLY_AS]]), filters: open }), craft: { t: "Or craft it: Exalt until the suffixes are full, then the essence.", use: ["greater-exalted-orb", "perfect-essence-of-command"] } },
+  { title: "Stage 0: banner armour and sceptre", cost: "About 30 Divines", why: "The guide's budget setup already includes these. The body armour is by far the biggest early buy, and much of your damage and resistance comes from it.", items: [
+    { name: "The Fallen Formation", who: "You", price: "29 Divines", gain: "Enduring Legacy (try for level 19) keeps War, Defiance and Dread Banner up: damage, attack speed, movement, armour and maximum resistance.", link: uniq("The Fallen Formation") },
+    { name: "Chronal Sceptre", who: "You", price: "To check", gain: "On your second weapon set: flat cold, fire or lightning for allies and critical chance.", link: T("4w9xwa9d"), crafts: [{ t: "Craft it", steps: ["Buy a base from the search. {Greater Exalted Orb} until the suffixes are full.", "{Perfect Essence of Command}."] }] },
   ] },
-  { title: "First real upgrades", cost: "About 70 Divines + crafts", why: "Gloves first for their sockets, then the ring. The guide says not to go cheap on the ring.", items: [
-    { name: "Massive Mitts", who: "Squire", price: "To check", gain: "Two sockets (Boar Idol and Ulaman's Gaze), flat damage and +2 melee skills. A big single target step.", link: trade({ type: "Massive Mitts", stats: mins([[MELEE, 2]]), filters: { equipment_filters: { filters: { rune_sockets: { min: 2 } } }, ...open } }) },
-    { name: "Amethyst Ring", who: "You", price: "To check", gain: "Minion critical chance and damage. Check the roll on poe2db before paying: not every one is top tier.", link: trade({ stats: [], filters: cat("accessory.ring") }) },
+  { title: "Stage 1: defences and a damage jump", cost: "About 70 Divines + crafts", why: "Gloves first for their sockets, then the ring. The guide says not to go cheap on the ring, critical chance above all.", items: [
+    { name: "Massive Mitts", who: "Squire", price: "To check", gain: "Two sockets: Boar Idol (no rage support needed) and Ulaman's Gaze (much more single target).", link: T("yjzyptrf"), crafts: [{ t: "Add the second socket", steps: ["On uncorrupted gloves try {Mystic Alloy}, then {Vaal Orb} for the second socket."] }] },
+    { name: "Amethyst Ring", who: "You", price: "To check", gain: "Minion critical chance and damage. The trade site shows every roll as tier 1 and many rings have catalysts, so check the numbers on poe2db: 54 critical chance with 40% quality is really a tier 3.", link: T("33uzn7p7"), alt: { t: "Exact tiers on poe2db", href: "https://poe2db.tw/us/Rings#ModifiersCalc" }, crafts: [{ t: "Craft it", steps: [
+      "Start from a good base that isn't fractured.",
+      "{Omen of Sinistral Crystallisation} + {Essence of the Breach}.",
+      "{Omen of Sinistral Annulment} to clear the other prefixes.",
+      "Want Life? {Flesh Catalyst}, then {Omen of Catalysing Exaltation} + {Perfect Exalted Orb}. Repeat if it misses.",
+      "{Omen of the Liege} + {Preserved Collarbone} for minion damage.",
+    ] }] },
     { name: "Kalandra's Touch", who: "You", price: "67 Divines", gain: "Mirrors that ring, so your best ring counts twice.", link: uniq("Kalandra's Touch") },
-    { name: "Gold Amulet", who: "You", price: "To check", gain: "Craft it early for rarity: fracture rarity, then add Strength and aura magnitude.", link: trade({ type: "Gold Amulet", stats: mins([[ATTR]]), filters: open }), craft: { t: "In order:", use: ["fracturing-orb", "annul", "chaos", "omen-of-sinistral-crystallisation", "essence-of-the-infinite", "omen-of-the-liege", "preserved-collarbone", "omen-of-abyssal-echoes"] } },
+    { name: "Gold Amulet", who: "You", price: "To check", gain: "Craft it early, for rarity. Item level 82, magic or 4 modifiers, with top rarity as a PREFIX.", link: trade({ type: "Gold Amulet", stats: mins([[ATTR]]), filters: open }), crafts: [{ t: "Craft it", steps: [
+      "{Fracturing Orb} until rarity is fractured.",
+      "{Orb of Annulment} down to 2 modifiers.",
+      "{Chaos Orb} until top all attributes.",
+      "{Omen of Sinistral Exaltation} + {Exalted Orb}.",
+      "{Omen of Sinistral Crystallisation} + {Perfect Essence of the Infinite} for increased Strength. If you get intelligence or dexterity, annul and try again.",
+      "{Omen of Dextral Necromancy} + {Omen of the Liege} + {Preserved Collarbone}, with {Omen of Abyssal Echoes} before revealing. Aura magnitude, then chaos resistance, then Strength.",
+      "{Flesh Catalyst} to 20%, {Omen of Catalysing Exaltation} + {Perfect Exalted Orb} for top Life. {Omen of Sinistral Annulment} if it misses. The last modifier is random.",
+    ] }] },
   ] },
-  { title: "Craft the good rares", cost: "Price still to be checked", why: "Each of these is a multi step craft. The guide has the exact steps.", items: [
-    { name: "Sinister Quarterstaff", who: "Squire", price: "To check", gain: "Three sockets, critical rolls and three flat damage rolls. The Squire's main damage jump.", link: trade({ type: "Sinister Quarterstaff", stats: mins([[MELEE, 4]]), filters: open }), craft: { t: "Main materials:", use: ["chaos", "fracturing-orb", "exalted", "greater-essence-of-battle", "omen-of-light"] } },
-    { name: "Clasped Sceptre", who: "You", price: "To check", gain: "Allies' critical chance and damage, aura magnitude and flat damage.", link: trade({ type: "Clasped Sceptre", stats: mins([[ALLY_DMG]]), filters: open }) },
-    { name: "Sapphire", who: "Squire", price: "To check", gain: "Jewels with minion damage and attack speed, raised with Potent Liquid Ferocity.", link: url("/crafting/strength-jewels/"), craft: { t: "Materials:", use: ["preserved-cranium", "potent-liquid-ferocity"] } },
+  { title: "Stage 2: craft the good rares", cost: "Price still to be checked", why: "Multi step crafts. Do them one at a time, as currency allows.", items: [
+    { name: "Sinister Quarterstaff", who: "Squire", price: "To check", gain: "Three sockets, critical rolls and three flat damage rolls. The Squire's main damage jump.", link: trade({ type: "Sinister Quarterstaff", stats: mins([[MELEE, 4]]), filters: open }), crafts: [{ t: "Craft it", steps: [
+      "Three socket base. {Chaos Orb} until top critical damage or critical chance, then try to fracture it.",
+      "{Chaos Orb} until you have the other one.",
+      "{Omen of Sinistral Exaltation} + {Exalted Orb}, then {Omen of Sinistral Crystallisation} + {Greater Essence of Battle} to finish the suffixes.",
+      "{Perfect Exalted Orb} until at least a tier 2 flat damage roll, fixing with {Omen of Sinistral Erasure} + {Perfect Chaos Orb}.",
+      "{Perfect Exalted Orb} for a second flat roll. {Omen of Whittling} + {Omen of Sinistral Erasure} + {Perfect Chaos Orb} to hit another.",
+      "{Ancient Jawbone} + {Omen of Abyssal Echoes} (and {Omen of Light} to retry) for a third flat roll or elemental damage with attacks.",
+    ] }] },
+    { name: "Amethyst Ring", who: "You", price: "To check", gain: "Better version of the Stage 1 ring. Tier 1 is 45 to 52 critical chance and 31 to 35 critical damage.", link: url("#step-5"), crafts: [{ t: "Craft it", steps: [
+      "Base with minion critical chance and damage, ideally with a useful suffix. {Omen of Whittling} helps fix suffixes.",
+      "{Omen of Sinistral Crystallisation} + {Essence of the Breach} for 20% quality.",
+      "{Omen of Sinistral Annulment} to clear the prefixes.",
+      "{Flesh Catalyst} to 20 quality, then {Omen of Catalysing Exaltation} + {Perfect Exalted Orb}. Repeat until Life.",
+      "{Omen of the Liege} + {Preserved Collarbone} with {Omen of Abyssal Echoes} for minion damage.",
+    ] }] },
+    { name: "Clasped Sceptre", who: "You", price: "To check", gain: "Allies' critical chance and damage, aura magnitude.", link: trade({ type: "Clasped Sceptre", stats: mins([[ALLY_DMG]]), filters: open }), crafts: [{ t: "Craft it", steps: [
+      "Fracture top ally critical chance or critical damage, then {Chaos Orb} until the other.",
+      "{Omen of Sinistral Exaltation} + {Exalted Orb}.",
+      "{Omen of Sinistral Crystallisation} + {Perfect Essence of Command}. Suffixes are done.",
+      "{Omen of Greater Exaltation} + {Perfect Exalted Orb} for prefixes, then {Ancient Jawbone} for the last one.",
+    ] }] },
+    { name: "Gold Amulet", who: "You", price: "To check", gain: "A cheaper route to a strong amulet.", link: trade({ type: "Gold Amulet", stats: mins([[ATTR]]), filters: open }), crafts: [{ t: "Craft it", steps: [
+      "Any base with top all attributes and 2 open suffixes.",
+      "{Omen of Sinistral Crystallisation} for % Strength.",
+      "{Omen of Dextral Necromancy} + {Omen of the Liege} for aura effect.",
+      "{Flesh Catalyst} + {Omen of Catalysing Exaltation} for Life. Live with the rest.",
+    ] }] },
+    { name: "Massive Mitts", who: "Squire", price: "To check", gain: "Flat damage and +2 melee skills or critical chance.", link: T("yjzyptrf"), crafts: [{ t: "Craft them", steps: [
+      "Item level 82, 2 sockets, any base without Energy Shield. {Chaos Orb} until top critical chance or +2 melee, then fracture it.",
+      "{Chaos Orb} until you have the other.",
+      "{Omen of Sinistral Exaltation} + {Exalted Orb}, then {Omen of Sinistral Crystallisation} + {Mystic Alloy}.",
+      "{Perfect Exalted Orb} + {Omen of Sinistral Annulment} for a top flat elemental roll.",
+      "{Perfect Exalted Orb} for another. If it misses: {Omen of Whittling} + {Omen of Sinistral Erasure} + {Perfect Chaos Orb}.",
+      "{Ancient Rib} + {Omen of Abyssal Echoes} + {Omen of Light} for the last flat roll.",
+    ] }] },
+    { name: "Sapphire", who: "Squire", price: "To check", gain: "Jewels with minion damage and attack speed.", link: url("/crafting/strength-jewels/"), crafts: [{ t: "Craft them", steps: [
+      "Buy a jewel with minion damage and minion attack speed.",
+      "{Omen of Sinistral Necromancy} + {Preserved Cranium}, then {Potent Liquid Ferocity} to gamble more suffix effect.",
+      "If it hits, reveal with {Omen of Abyssal Echoes}.",
+    ] }] },
   ] },
-  { title: "Luxury and mirror tier", cost: "40 to 700+ Divines", why: "Only when everything else is done.", items: [
-    { name: "Pale Sovereign's Demand", who: "You", price: "39 Divines and up", gain: "Needs the right affinities: Lesser Influence with a moderate one.", link: uniq("Pale Sovereign's Demand") },
+  { title: "Stage 3: mirror tier", cost: "Hundreds of Divines", why: "The end of the road. Only when everything else is done. Move the anoint to Growing Swarm, Right Hand of Darkness or Gigantic Following for more area.", items: [
+    { name: "Chronal Sceptre", who: "You", price: "To check", gain: "Two sockets, item level 82. Aura magnitude, allies' critical chance and damage, flat or minion damage. Spirit only if you fight castle sieges.", link: trade({ type: "Chronal Sceptre", stats: mins([[ALLY_AS]]), filters: open }), crafts: [{ t: "Craft it", steps: [
+      "Fracture tier 2 Spirit. {Orb of Annulment} to 2 modifiers, {Chaos Orb} until allies' critical chance.",
+      "{Omen of Sinistral Exaltation} + {Exalted Orb}, then {Omen of Sinistral Crystallisation} + {Perfect Essence of Command} for aura magnitude.",
+      "{Omen of Dextral Necromancy} + {Ancient Jawbone}. Reveal it later.",
+      "{Perfect Exalted Orb} + {Omen of Sinistral Exaltation} for lightning, cold or fire damage, or minion damage (best, much rarer). Fix a third prefix with {Omen of Whittling} + {Perfect Chaos Orb}, or {Omen of Sinistral Annulment} if you hit +4 minions.",
+      "Reveal with {Omen of Abyssal Echoes}: critical damage, else attack speed.",
+    ] }] },
+    { name: "Vaal Mitts", who: "You", price: "To check", gain: "Two sockets, item level 82, with 60% socket effect. Socket Emergent Protection and Rune of Renown for regeneration and glory.", link: trade({ type: "Vaal Mitts", stats: mins([[LIFE]]), filters: open }), crafts: [{ t: "Craft them", steps: [
+      "Fracture top armour applying to elemental. {Orb of Annulment} to 2 modifiers. {Chaos Orb} until top Life or armour.",
+      "{Perfect Exalted Orb} + {Omen of Sinistral Exaltation} for a second prefix, annul if it misses.",
+      "{Omen of Sinistral Necromancy} + {Ancient Rib} for the third, with {Omen of Light} and {Omen of Abyssal Echoes} until it hits.",
+      "{Omen of Greater Exaltation} + {Perfect Exalted Orb} for a top resistance. {Omen of Dextral Annulment} and repeat if it misses.",
+      "{Essence of Horror}, a 50/50 to remove the other one, for the socket effect.",
+      "{Emergent Protection} and {Rune of Renown} in the sockets.",
+    ] }] },
+    { name: "Tasalian Greaves", who: "You", price: "To check", gain: "Sprint speed is the aim. Two sockets, item level 82.", link: T("bdfyst8a"), crafts: [{ t: "Craft them", steps: [
+      "{Bloodvial of Eldra} to try to fracture chill immunity. Or {Incurable Hide} on a prefix first, and hope for two fractures (Life and movement speed).",
+      "{Chaos Orb} until top movement speed, sprint speed or Life, then {Exalted Orb} and {Orb of Annulment} for a second.",
+      "{Ancient Rib} + {Omen of Light} + {Omen of Abyssal Echoes} for the third.",
+      "Rarity: {Greater Exalted Orb}, rerolled with {Omen of Dextral Erasure} + {Greater Chaos Orb}. The last one is free: resistance, Strength or armour to elemental.",
+    ] }] },
+    { name: "Sapphire", who: "Squire", price: "To check", gain: "Fractured minion critical damage with attack speed. Don't chase the aura roll: about 1 in 20.", link: url("/crafting/strength-jewels/"), crafts: [{ t: "Craft them", steps: [
+      "Fracture 24% minion critical damage. {Orb of Annulment} to 2 modifiers, {Chaos Orb} until minion attack speed.",
+      "{Exalted Orb}, then {Potent Liquid Ferocity} (50/50 to raise the suffixes).",
+      "{Preserved Cranium} + {Omen of Abyssal Echoes}: any minion damage. A miss is usually cheaper to undo with {Orb of Annulment} than {Omen of Light}.",
+      "{Refined Necrotic Catalyst} for quality, then Divine it.",
+    ] }] },
+    { name: "Crown of Eyes", who: "Squire", price: "To check", gain: "Three sockets with three Bear Idols for more area.", link: uniq("Crown of Eyes") },
+    { name: "Pale Sovereign's Demand", who: "You", price: "39 Divines and up", gain: "Lesser Influence with a moderate Influence, Vigour or Morale.", link: uniq("Pale Sovereign's Demand") },
     { name: "Rite of Passage", who: "You", price: "200 Divines", gain: "Unique charm from the endgame setup.", link: uniq("Rite of Passage") },
     { name: "Mageblood", who: "You", price: "600 Divines", gain: "The endgame belt.", link: uniq("Mageblood") },
     { name: "Voices", who: "You", price: "700 Divines and up", gain: "Jewel from the last setup.", link: uniq("Voices") },
@@ -167,7 +267,7 @@ const aurabotGems: [string, string, string][] = [
     </tbody></table></div>
 
     <h2>Upgrade order</h2>
-    <p>Buy from the top down. Unique prices are the typical price on poe.ninja, and an upgraded or well-rolled copy costs more. <b>To check</b> means the rare item has not been priced yet: the link opens a starting trade search.</p>
+    <p>Buy from the top down, in the guide's stages. Open a craft to see its steps; hover or tap an orb for its name. Unique prices are the typical price on poe.ninja, and an upgraded or well-rolled copy costs more. <b>To check</b> means the rare item has not been priced yet: the link opens a starting trade search.</p>
     <p>Ascendancy order: <b>Esteemed Mentor</b> (gives the Squire), <b>Bannerlord</b>, <b>Lead the Crusade</b>, <b>Righteous Bastion</b>.</p>
     <BuildSteps steps={steps} prefix="step" />
 
