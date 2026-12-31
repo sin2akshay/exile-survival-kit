@@ -2,7 +2,8 @@
 // Temporary build page: reachable by link only (not in the menu or site search). Delete with public/img/items/ when done.
 import { gzipSync } from "node:zlib";
 import Base from "../../layouts/Base.astro";
-import { approaches, squireSetups } from "../../data/squire-approaches";
+import runeData from "../../data/squire-runes.json";
+import { approaches, squireSetups, approachSockets, squireSockets } from "../../data/squire-approaches";
 import BuildSteps from "../../components/BuildSteps.astro";
 import GemTable from "../../components/GemTable.astro";
 import RichText from "../../components/RichText.astro";
@@ -267,33 +268,33 @@ const ref = (step: number, name: string, who: "You" | "Squire" = "You") => {
 };
 const x = (name: string, who: "You" | "Squire" = "You") => ref(-1, name, who);
 
-type Slot = [area: string, id: string, runes?: string[]];
+type Slot = [area: string, id: string];
+type Sockets = Record<string, string>;
 interface Tree { variant: string; from?: string; add: string[]; drop: string[] }
-interface Loadout { tab: string; note: string; you: Slot[]; squire: Slot[]; jewels: string[]; group?: string; squireNote?: string; cost?: string; tree?: Tree }
-const bear = ["Bear Idol"], gr = ["Greater Robust Rune", "Greater Robust Rune"];
-const earlySquire: Slot[] = [["weapon", ref(0, "Duality", "Squire")], ["helmet", ref(0, "Crown of Eyes", "Squire"), bear], ["body", ref(0, "Irongrasp", "Squire"), gr], ["gloves", ref(0, "Massive Mitts", "Squire"), ["Boar Idol"]], ["boots", ref(0, "Tasalian Greaves", "Squire")]];
+interface Loadout { tab: string; note: string; you: Slot[]; squire: Slot[]; jewels: string[]; group?: string; squireNote?: string; cost?: string; tree?: Tree; sockets?: { you: Sockets; squire: Sockets } }
+const earlySquire: Slot[] = [["weapon", ref(0, "Duality", "Squire")], ["helmet", ref(0, "Crown of Eyes", "Squire")], ["body", ref(0, "Irongrasp", "Squire")], ["gloves", ref(0, "Massive Mitts", "Squire")], ["boots", ref(0, "Tasalian Greaves", "Squire")]];
 const loadouts: Loadout[] = [
   { tab: "Starter", note: "The budget setup.", jewels: [ref(1, "Sapphire")], squire: earlySquire, you: [
     ["weapon", ref(1, "Greentusk")], ["weapon2", ref(1, "Greentusk")], ["set2a", ref(2, "Chronal Sceptre")], ["set2b", ref(1, "Fortress Tower Shield")],
     ["helmet", ref(1, "The Hallowed Monarch")], ["body", ref(2, "The Fallen Formation")], ["belt", ref(1, "Fine Belt")], ["amulet", ref(1, "Astramentis")],
     ["ringl", ref(1, "Prismatic Ring")], ["ringr", ref(1, "Prismatic Ring")], ["gloves", ref(1, "Titan Mitts")], ["boots", ref(1, "Tasalian Greaves")],
     ["charm1", ref(1, "For Utopia")], ["charm2", x("Thawing Charm")]] },
-  { tab: "Ring upgrade", note: "New gloves and the ring pair.", jewels: [ref(1, "Sapphire")], squire: earlySquire.map((s): Slot => s[0] === "gloves" ? ["gloves", ref(3, "Massive Mitts", "Squire"), ["Boar Idol", "Ulaman's Gaze"]] : s), you: [
+  { tab: "Ring upgrade", note: "New gloves and the ring pair.", jewels: [ref(1, "Sapphire")], squire: earlySquire.map((s): Slot => s[0] === "gloves" ? ["gloves", ref(3, "Massive Mitts", "Squire")] : s), you: [
     ["weapon", ref(1, "Greentusk")], ["weapon2", ref(1, "Greentusk")], ["set2a", ref(2, "Chronal Sceptre")], ["set2b", ref(1, "Fortress Tower Shield")],
     ["helmet", ref(1, "The Hallowed Monarch")], ["body", ref(2, "The Fallen Formation")], ["belt", ref(1, "Fine Belt")], ["amulet", ref(1, "Astramentis")],
     ["ringl", ref(3, "Amethyst Ring")], ["ringr", ref(3, "Kalandra's Touch")], ["gloves", x("Ornate Mitts")], ["boots", ref(1, "Tasalian Greaves")],
     ["charm1", ref(1, "For Utopia")], ["charm2", x("Thawing Charm")]] },
   { tab: "Crafted rares", note: "Crafted rares and Mageblood.", jewels: [ref(4, "Sapphire"), x("From Nothing")], squire: [
-    ["weapon", ref(4, "Sinister Quarterstaff", "Squire")], ["helmet", ref(0, "Crown of Eyes", "Squire"), bear], ["body", ref(0, "Irongrasp", "Squire"), gr], ["gloves", ref(4, "Massive Mitts", "Squire")], ["boots", x("Vaal Greaves", "Squire")]], you: [
+    ["weapon", ref(4, "Sinister Quarterstaff", "Squire")], ["helmet", ref(0, "Crown of Eyes", "Squire")], ["body", ref(0, "Irongrasp", "Squire")], ["gloves", ref(4, "Massive Mitts", "Squire")], ["boots", x("Vaal Greaves", "Squire")]], you: [
     ["weapon", ref(1, "Greentusk")], ["weapon2", ref(1, "Greentusk")], ["set2a", ref(4, "Clasped Sceptre")], ["set2b", ref(1, "Fortress Tower Shield")],
     ["helmet", ref(1, "The Hallowed Monarch")], ["body", ref(2, "The Fallen Formation")], ["belt", ref(5, "Mageblood")], ["amulet", ref(4, "Gold Amulet")],
     ["ringl", ref(4, "Amethyst Ring")], ["ringr", ref(3, "Kalandra's Touch")], ["gloves", x("Ornate Mitts")], ["boots", ref(1, "Tasalian Greaves")],
     ["charm1", ref(1, "For Utopia")], ["charm2", x("Thawing Charm")], ["charm3", ref(5, "Rite of Passage")], ["flask1", x("Lavianga's Spirits")]] },
   { tab: "Mirror tier", note: "The best version of every slot.", jewels: [ref(5, "Sapphire"), ref(5, "Voices"), x("Megalomaniac"), ref(5, "Pale Sovereign's Demand")], squire: [
-    ["weapon", ref(4, "Sinister Quarterstaff", "Squire")], ["helmet", ref(5, "Crown of Eyes", "Squire"), ["Bear Idol", "Bear Idol", "Bear Idol"]], ["body", ref(0, "Irongrasp", "Squire"), gr], ["gloves", ref(4, "Massive Mitts", "Squire")], ["boots", x("Vaal Greaves", "Squire")]], you: [
+    ["weapon", ref(4, "Sinister Quarterstaff", "Squire")], ["helmet", ref(5, "Crown of Eyes", "Squire")], ["body", ref(0, "Irongrasp", "Squire")], ["gloves", ref(4, "Massive Mitts", "Squire")], ["boots", x("Vaal Greaves", "Squire")]], you: [
     ["weapon", ref(1, "Greentusk")], ["weapon2", ref(1, "Greentusk")], ["set2a", ref(5, "Chronal Sceptre")], ["set2b", ref(1, "Fortress Tower Shield")],
     ["helmet", ref(1, "The Hallowed Monarch")], ["body", ref(2, "The Fallen Formation")], ["belt", ref(5, "Mageblood")], ["amulet", ref(4, "Gold Amulet")],
-    ["ringl", ref(4, "Amethyst Ring")], ["ringr", ref(3, "Kalandra's Touch")], ["gloves", ref(5, "Vaal Mitts"), ["Emergent Protection", "Rune of Renown"]], ["boots", ref(5, "Tasalian Greaves")],
+    ["ringl", ref(4, "Amethyst Ring")], ["ringr", ref(3, "Kalandra's Touch")], ["gloves", ref(5, "Vaal Mitts")], ["boots", ref(5, "Tasalian Greaves")],
     ["charm1", ref(1, "For Utopia")], ["charm2", x("Thawing Charm")], ["charm3", ref(5, "Rite of Passage")], ["charm4", x("The Black Cat")]] },
 ];
 const card = (id: string) => cards.find((c) => c.id === id)!;
@@ -310,7 +311,8 @@ const mainTrees: Tree[] = [
   { variant: "39cd8a9d-5520-4be0-a046-75bb4c50670a", from: "Ring upgrade", add: ["Bond of the Mamba"], drop: ["Sic 'Em", "Captivating Companionship", "Emergency Aid"] },
   { variant: "f37b87c8-3af4-4c35-9823-b5617d52c509", from: "Crafted rares", add: ["Momentum", "Emergency Aid", "Hunter's Talisman", "Lucky Rabbit Foot", "Time Manipulation", "Feathered Fletching"], drop: ["Bond of the Owl", "Bond of the Mamba", "Remorseless"] },
 ];
-loadouts.forEach((l, i) => (l.tree = mainTrees[i]));
+const mainSockets: { you: Sockets; squire: Sockets }[] = [{"you": {"weapon": "soul-core-of-azcapa", "weapon2": "soul-core-of-azcapa", "set2b": "idol-of-greust", "helmet": "saqawals-rune-of-erosion", "body": "soul-core-of-tacati+soul-core-of-tacati", "boots": "farruls-rune-of-the-chase", "gloves": "greater-robust-rune"}, "squire": {"weapon": "saqawals-rune-of-the-sky+idol-of-the-sycophant", "helmet": "bear-idol", "body": "greater-robust-rune+greater-robust-rune", "boots": "farruls-rune-of-the-chase", "gloves": "boar-idol"}}, {"you": {"weapon": "soul-core-of-azcapa", "weapon2": "soul-core-of-azcapa", "set2b": "idol-of-greust", "helmet": "saqawals-rune-of-erosion", "body": "soul-core-of-tacati+rabbit-idol", "boots": "farruls-rune-of-the-chase", "gloves": "cadigans-epiphany"}, "squire": {"weapon": "idol-of-the-sycophant+saqawals-rune-of-the-sky", "helmet": "bear-idol+perfect-robust-rune", "body": "perfect-robust-rune+perfect-robust-rune+perfect-robust-rune", "boots": "farruls-rune-of-the-chase", "gloves": "boar-idol+ulamans-gaze"}}, {"you": {"weapon": "soul-core-of-azcapa+soul-core-of-azcapa", "weapon2": "soul-core-of-azcapa", "set2a": "idol-of-the-martyr", "set2b": "idol-of-greust", "helmet": "saqawals-rune-of-erosion+perfect-desert-rune", "body": "the-greatwolfs-rune-of-willpower+rabbit-idol+legacy-of-blackbraid", "boots": "farruls-rune-of-the-chase", "gloves": "cadigans-epiphany"}, "squire": {"weapon": "saqawals-rune-of-the-sky+idol-of-the-sycophant+soul-core-of-citaqualotl", "helmet": "boar-idol+perfect-robust-rune", "body": "greater-robust-rune+greater-robust-rune+greater-robust-rune", "boots": "farruls-rune-of-the-chase", "gloves": "boar-idol+ulamans-gaze"}}, {"you": {"weapon": "soul-core-of-azcapa+soul-core-of-azcapa", "weapon2": "soul-core-of-azcapa", "set2a": "idol-of-the-martyr+idol-of-the-sycophant", "set2b": "idol-of-greust", "helmet": "idol-of-egrin+raven-touched-shard", "body": "the-greatwolfs-rune-of-willpower+rabbit-idol+legacy-of-blackbraid", "boots": "uhtreds-sidereus+farruls-rune-of-the-chase", "gloves": "emergent-protection+rune-of-renown"}, "squire": {"weapon": "serles-triumph+idol-of-the-sycophant+saqawals-rune-of-the-sky", "helmet": "bear-idol+bear-idol+bear-idol", "body": "perfect-robust-rune+perfect-robust-rune+perfect-robust-rune", "boots": "perfect-robust-rune+perfect-robust-rune", "gloves": "boar-idol+ulamans-gaze"}}];
+loadouts.forEach((l, i) => { l.tree = mainTrees[i]; l.sockets = mainSockets[i]; });
 
 // The other approaches. Unique prices: cheapest poe.ninja line on 31 December 2026, in Divines.
 const worth: Record<string, number> = { "Astramentis": 1.2, "The Hallowed Monarch": 1.2, "The Fallen Formation": 29, "Geofri's Sanctuary": 0, "Aegis Aurora": 0.06, "Lavianga's Spirits": 1.3, "Forsaken Bangle": 0.03, "For Utopia": 1, "Mageblood": 600, "Rite of Passage": 200, "The Hammer of Faith": 0.45, "The Fall of the Axe": 1, "Against the Darkness": 4, "Megalomaniac": 0.7, "Pale Sovereign's Demand": 39, "Brutus' Lead Sprinkler": 0.45, "Crown of Eyes": 0.3, "Irongrasp": 0.3, "Trampletoe": 0.1, "Pillar of the Caged God": 1, "Abyssus": 0.03, "Bristleboar": 0, "Wake of Destruction": 0 };
@@ -330,9 +332,33 @@ for (const a of approaches) {
   const squire: Slot[] = a.squire ? Object.entries(squireSetups[a.squire]).map(([slot, n]) => [slot, other(n!, "Squire")]) : [];
   const names = [...Object.values(a.you), ...(a.squire ? Object.values(squireSetups[a.squire]) : []), ...a.jewels].filter((n): n is string => !!n?.startsWith("*")).map((n) => n.slice(1));
   const total = names.reduce((t, n) => t + (worth[n] ?? 0), 0);
-  loadouts.push({ tab: a.name, group: a.group, note: a.goal, you, squire, jewels: a.jewels.map((j) => other(j, "You")), squireNote: a.squire ? undefined : "The guide gives no Squire gear for this one.", cost: `About ${Math.round(total)} Divines in uniques, plus rares.`, tree: { variant: a.variant, from: a.from, add: a.add, drop: a.drop } });
+  loadouts.push({ tab: a.name, group: a.group, note: a.goal, you, squire, jewels: a.jewels.map((j) => other(j, "You")), squireNote: a.squire ? undefined : "The guide gives no Squire gear for this one.", cost: `About ${Math.round(total)} Divines in uniques, plus rares.`, tree: { variant: a.variant, from: a.from, add: a.add, drop: a.drop }, sockets: { you: approachSockets[a.key] ?? {}, squire: a.squire ? squireSockets[a.squire] : {} } });
 }
 const groups = [...new Set(approaches.map((a) => a.group))];
+
+type Rune = { name: string; mods: string[]; price: string; value: number; one: boolean };
+const runes = runeData as Record<string, Rune>;
+const runeIcon = (slug: string) => url(`/img/items/${slug}.webp`);
+const split = (v?: string) => (v ? v.split("+") : []);
+const socketed = /^(weapon|weapon2|set2a|set2b|offhand|helmet|body|gloves|boots)$/;
+const slotName: Record<string, string> = { weapon: "Weapon", weapon2: "Off-hand", set2a: "Weapon, set II", set2b: "Off-hand, set II", offhand: "Off-hand", helmet: "Helmet", body: "Body armour", gloves: "Gloves", boots: "Boots" };
+// What each kind of augment does depends on the item: keep the line that fits the slot.
+const fits = (slot: string, who: string) => slot === "helmet" ? /^Helmet|^All Equipment|^Armour/ : slot === "body" ? /^Body|^All Equipment|^Armour/ : slot === "gloves" ? /^Gloves|^All Equipment|^Armour/ : slot === "boots" ? /^Boots|^All Equipment|^Armour/ : /^Martial|^Sceptre|Shield|^Caster|^Wand|^All Equipment|^Armour/;
+const effect = (slug: string, slot: string, who: string, item: string) => {
+  const r = runes[slug];
+  let lines = r.mods.filter((m) => fits(slot, who).test(m));
+  if (/weapon|set2|offhand/.test(slot)) {
+    const kind = /Sceptre/.test(item) ? /^Sceptre|^All/ : /Shield|Aegis|Svalinn/.test(item) ? /Shield|^Armour|^All/ : /^Martial|^All/;
+    lines = lines.filter((m) => kind.test(m));
+  }
+  return (lines.length ? lines : r.mods).join(". ");
+};
+const shopping = (l: Loadout) => {
+  const count = new Map<string, number>();
+  for (const who of ["you", "squire"] as const) for (const v of Object.values(l.sockets?.[who] ?? {})) for (const s of split(v)) count.set(s, (count.get(s) ?? 0) + 1);
+  return [...count].sort((a, b) => runes[b[0]].value - runes[a[0]].value);
+};
+const total = (l: Loadout) => Math.round(shopping(l).reduce((t, [s, n]) => t + runes[s].value * n, 0));
 ---
 <Base title="Knight Squire build" description="Whirling Assault Squire Knight: what to buy first and what to upgrade next." search={false}>
   <meta name="robots" content="noindex" slot="head" />
@@ -365,17 +391,23 @@ const groups = [...new Set(approaches.map((a) => a.group))];
                 <div class="doll">
                   {who === "squire" && l.squireNote && <p class="nogear">{l.squireNote}</p>}
                   {who === "squire" && !l.squire.some(([a]) => a === "offhand") && <div class="slot none" style="grid-area:offhand" title="Off-hand: empty in this setup"></div>}
-                  {l[who].map(([area, id, runes]) => { const c = card(id); return (
-                    <button class={`slot ${rarity(c.name)}`} style={`grid-area:${area}`} data-card={id} title={c.name} aria-label={c.name}>
+                  {who === "you" && <div class="sets" style="grid-area:sets"><button data-set="1" aria-pressed="true">I</button><button data-set="2" aria-pressed="false">II</button></div>}
+                  {l[who].map(([slot, id]) => { const c = card(id); const area = slot === "set2a" ? "weapon" : slot === "set2b" ? "weapon2" : slot; const socks = split(l.sockets?.[who]?.[slot]); return (
+                    <button class={`slot ${rarity(c.name)} ${slot.startsWith("set2") ? "s2" : slot === "weapon" || slot === "weapon2" ? "s1" : ""}`} style={`grid-area:${area}`} data-card={id} data-socks={socketed.test(slot) ? `${i}-${who}-${slot}` : undefined} title={c.name} aria-label={c.name}>
                       <img src={icon(c.name)} alt="" />
-                      {area.startsWith("set2") && <i class="set">II</i>}
-                      {runes && <span class="runes">{runes.map((r) => <img src={icon(r)} alt={r} title={r} />)}</span>}
+                      {socks.length > 0 && <span class="runes">{socks.map((r) => <img src={runeIcon(r)} alt={runes[r].name} title={runes[r].name} />)}</span>}
                       {used[key(c)] && <span class="pc">{used[key(c)][0]}</span>}
                       {rivals[key(c)] && <span class="dot" title="Many pick something else">!</span>}
                     </button>); })}
                 </div>
               </div>))}
             {l.jewels.length > 0 && <div class="jewels"><small>Your passive tree jewels</small>{l.jewels.map((id) => { const c = card(id); return <button class={`slot ${rarity(c.name)}`} data-card={id} title={c.name} aria-label={c.name}><img src={icon(c.name)} alt="" /></button>; })}</div>}
+            {shopping(l).length > 0 && (
+              <div class="shop">
+                <h3>What to socket in this setup</h3>
+                <ul>{shopping(l).map(([r, n]) => <li><img src={runeIcon(r)} alt="" loading="lazy" /><span><b>{n} × {runes[r].name}</b><small>{runes[r].mods.join(". ")}</small></span><em>{runes[r].price}{n > 1 ? " each" : ""}</em></li>)}</ul>
+                <p class="meta">{total(l) > 0 ? `About ${total(l)} Divines for all of them. ` : ""}Buy items with the sockets already on them where you can. An Artificer's Orb adds a socket up to the base's limit; more than that needs corruption or a special item. Socketed augments cannot be taken out, only replaced.</p>
+              </div>)}
             {l.tree && (
               <div class="tree">
                 <p><a class="btn" href={guide(i < 4 ? "ruetoo-whirling-assault-squire-knight" : "mattjestic-squire-knight-build", l.tree.variant)}>Open this passive tree</a></p>
@@ -465,6 +497,13 @@ const groups = [...new Set(approaches.map((a) => a.group))];
               </details>))}
           </div>
         </article>))}
+      {loadouts.flatMap((l, i) => (["you", "squire"] as const).flatMap((who) => l[who].filter(([slot]) => socketed.test(slot)).map(([slot, id]) => { const socks = split(l.sockets?.[who]?.[slot]); const before = i > 0 && i < 4 ? loadouts[i - 1].sockets?.[who]?.[slot] : undefined; return (
+        <div class="socks" data-socklist={`${i}-${who}-${slot}`} hidden>
+          <h4>{slotName[slot]} sockets in {l.tab}</h4>
+          {socks.length === 0 ? <p>The guide lists no sockets for this item.</p> : <p>Look for <b>{socks.length}</b> {socks.length === 1 ? "socket" : "sockets"}.</p>}
+          <ul>{socks.map((r) => <li><img src={runeIcon(r)} alt="" loading="lazy" /><span><b>{runes[r].name}</b><small>{effect(r, slot, who, card(id).name)}</small></span><em>{runes[r].price}</em></li>)}</ul>
+          {before && before !== l.sockets?.[who]?.[slot] && <p class="meta">Cheaper stand-in from {loadouts[i - 1].tab}: {split(before).map((r) => runes[r].name).join(", ")}.</p>}
+        </div>); })))}
     </aside>
   </div>
 
@@ -485,13 +524,15 @@ const groups = [...new Set(approaches.map((a) => a.group))];
   const all = <T extends Element = HTMLElement>(q: string) => [...document.querySelectorAll<T>(q)];
   const press = (group: HTMLElement[], on: HTMLElement, attr = "aria-pressed") => group.forEach((b) => b.setAttribute(attr, String(b === on)));
   const detail = document.querySelector<HTMLElement>(".detail")!;
-  const open = (id: string | null) => {
+  const open = (id: string | null, socks?: string) => {
+    all("[data-socklist]").forEach((d) => (d.hidden = d.dataset.socklist !== socks));
     all("[data-detail]").forEach((d) => (d.hidden = d.dataset.detail !== id));
     all("[data-card]").forEach((b) => b.classList.toggle("on", b.dataset.card === id));
     detail.classList.toggle("open", !!id);
     detail.scrollTop = 0;
   };
-  all("[data-card]").forEach((b) => b.addEventListener("click", () => open(b.dataset.card!)));
+  all("[data-card]").forEach((b) => b.addEventListener("click", () => open(b.dataset.card!, b.dataset.socks)));
+  all("[data-set]").forEach((b) => b.addEventListener("click", () => { all(".doll").forEach((d) => d.classList.toggle("two", b.dataset.set === "2")); all("[data-set]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.set === b.dataset.set))); open(null); }));
   all(".tip .x").forEach((b) => b.addEventListener("click", () => open(null)));
   document.addEventListener("keydown", (e) => e.key === "Escape" && open(null));
 
@@ -557,8 +598,8 @@ const groups = [...new Set(approaches.map((a) => a.group))];
       "weapon weapon ringl body   body   ringr  weapon2 weapon2"
       ".      gloves gloves body  body   boots  boots   ."
       ".      gloves gloves belt  belt   boots  boots   ."
-      "set2a  set2a  flask1 charm1 charm2 charm3 set2b   set2b"
-      "set2a  set2a  .      charm4 .      .      set2b   set2b"; }
+      ".      .      flask1 charm1 charm2 charm3 .       ."
+      ".      .      .      charm4 .      .      .       ."; }
   [data-doll="squire"] .doll { grid-template-columns: repeat(6, var(--u)); grid-template-areas:
       "weapon weapon helmet helmet offhand offhand"
       "weapon weapon helmet helmet offhand offhand"
@@ -570,6 +611,23 @@ const groups = [...new Set(approaches.map((a) => a.group))];
   .more { background: #14110d; color: #f0d592; border: 1px solid #3a2e21; padding: .3rem .6rem; font: 600 1.05rem "Barlow Condensed"; }
   .tree { max-width: 480px; margin: .6rem auto 0; border: 1px solid #3a2e21; padding: .6rem .9rem; text-align: center; font-size: .95rem; }
   .tree p { margin: .35rem 0; }
+  .doll .s2, .doll.two .s1 { display: none; }
+  .doll.two .s2 { display: grid; }
+  [data-doll="you"] .doll { padding-top: 36px; position: relative; }
+  .sets { position: absolute; top: 6px; left: 10px; right: 10px; display: flex; justify-content: center; gap: 4px; grid-area: auto !important; }
+  .sets button { width: 40px; background: #14110d; border: 1px solid #3a2e21; font: 600 .95rem serif; color: #8c8475; }
+  .sets button[aria-pressed="true"] { color: #f0d592; border-color: #c9a35a; background: #2a2012; }
+  .shop { max-width: 480px; margin: .6rem auto 0; border: 1px solid #3a2e21; padding: .6rem .9rem; }
+  .shop h3 { font-variant: small-caps; color: #f0d592; }
+  .shop ul, .socks ul { list-style: none; padding: 0; margin: .4rem 0; }
+  .shop li, .socks li { display: flex; gap: 8px; align-items: center; padding: 4px 0; border-bottom: 1px solid #241d13; text-align: left; }
+  .shop li img, .socks li img { width: 34px; height: 34px; flex: none; }
+  .shop li span, .socks li span { flex: 1; min-width: 0; }
+  .shop small, .socks small { display: block; color: #9b9383; }
+  .shop em, .socks em { font-style: normal; white-space: nowrap; font-size: .9rem; color: #f0d592; }
+  .socks { border: 1px solid #7d6638; background: #0c0b09; padding: .6rem .9rem; margin-top: .5rem; }
+  .socks h4 { margin: 0; color: #f0d592; font-variant: small-caps; }
+  @media (max-width: 900px) { .detail .socks { margin: 0; border-width: 1px 0 0; } }
   .slot.none { border-color: #2a2418; }
   .slot.none:hover { border-color: #2a2418; box-shadow: inset 0 0 16px #000; }
   .slot { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; padding: 3px; background: linear-gradient(#17140f, #0b0a08); border: 1px solid #4a3d26; box-shadow: inset 0 0 16px #000; }
@@ -577,7 +635,7 @@ const groups = [...new Set(approaches.map((a) => a.group))];
   .slot.uq { border-color: #8a4514; } .slot.uq:hover, .slot.uq.on { border-color: #f06916; }
   .slot > img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; }
   .runes { position: absolute; inset: 0; display: flex; flex-wrap: wrap; gap: 2px; align-content: center; justify-content: center; pointer-events: none; }
-  .runes img { width: calc(var(--u) * .55); height: calc(var(--u) * .55); border-radius: 50%; background: #0b0a08cc; border: 1px solid #7d6638; }
+  .runes img { width: calc(var(--u) * .46); height: calc(var(--u) * .46); border-radius: 50%; background: #0b0a08cc; border: 1px solid #7d6638; }
   .pc { font: 600 .8rem "Barlow Condensed"; background: #000d; color: #f0d592; border: 1px solid #7d6638; padding: 0 4px; line-height: 1.4; }
   .slot .pc { position: absolute; left: 2px; bottom: 2px; }
   .set { position: absolute; top: 2px; left: 4px; font: 600 .8rem serif; color: #c9a35a; }

@@ -1,0 +1,451 @@
+{
+ "soul-core-of-tacati": {
+  "name": "Soul Core of Tacati",
+  "mods": [
+   "Martial Weapon: 25% increased Magnitude of Poison you inflict",
+   "Armour: +13% to Chaos Resistance"
+  ],
+  "price": "0.27 Divines",
+  "value": 0.2665,
+  "one": false
+ },
+ "soul-core-of-azcapa": {
+  "name": "Soul Core of Azcapa",
+  "mods": [
+   "Martial Weapon: +15 to Spirit",
+   "Gloves: 10% increased Quantity of Gold Dropped by Slain Enemies"
+  ],
+  "price": "2.3 Divines",
+  "value": 2.31,
+  "one": false
+ },
+ "soul-core-of-citaqualotl": {
+  "name": "Soul Core of Citaqualotl",
+  "mods": [
+   "Martial Weapon: 40% increased Elemental Damage with Attacks",
+   "Armour: +6% to all Elemental Resistances"
+  ],
+  "price": "0.19 Divines",
+  "value": 0.1885,
+  "one": false
+ },
+ "soul-core-of-jiquani": {
+  "name": "Soul Core of Jiquani",
+  "mods": [
+   "Martial Weapon: Recover 5% of maximum Life on Kill",
+   "Body Armours: 5% increased maximum Life"
+  ],
+  "price": "1.8 Divines",
+  "value": 1.75,
+  "one": true
+ },
+ "tzamotos-soul-core-of-ferocity": {
+  "name": "Tzamoto's Soul Core of Ferocity",
+  "mods": [
+   "Helmets: +4 to Maximum Rage"
+  ],
+  "price": "6.3 Divines",
+  "value": 6.3,
+  "one": true
+ },
+ "estazuntis-soul-core-of-convalescence": {
+  "name": "Estazunti's Soul Core of Convalescence",
+  "mods": [
+   "Boots: 15% increased speed of Recoup Effects",
+   "Helmets: 10% of Damage taken Recouped as Life"
+  ],
+  "price": "12 ex",
+  "value": 0.0369,
+  "one": true
+ },
+ "farruls-rune-of-the-chase": {
+  "name": "Farrul's Rune of the Chase",
+  "mods": [
+   "Boots: 5% increased Movement Speed"
+  ],
+  "price": "0.17 Divines",
+  "value": 0.1719,
+  "one": true
+ },
+ "greater-robust-rune": {
+  "name": "Greater Robust Rune",
+  "mods": [
+   "All Equipment: +12 to Strength"
+  ],
+  "price": "5 ex",
+  "value": 0.01582,
+  "one": false
+ },
+ "perfect-robust-rune": {
+  "name": "Perfect Robust Rune",
+  "mods": [
+   "All Equipment: +15 to Strength"
+  ],
+  "price": "2.1 Divines",
+  "value": 2.15,
+  "one": false
+ },
+ "saqawals-rune-of-erosion": {
+  "name": "Saqawal's Rune of Erosion",
+  "mods": [
+   "Helmets: 25% increased Exposure Effect"
+  ],
+  "price": "6 ex",
+  "value": 0.01755,
+  "one": true
+ },
+ "saqawals-rune-of-the-sky": {
+  "name": "Saqawal's Rune of the Sky",
+  "mods": [
+   "Martial Weapon: Gain 5% of Damage as Extra Damage of all Elements",
+   "Wand or Staff: Gain 7% of Damage as Extra Damage of all Elements"
+  ],
+  "price": "27 ex",
+  "value": 0.08254,
+  "one": true
+ },
+ "the-greatwolfs-rune-of-willpower": {
+  "name": "The Greatwolf's Rune of Willpower",
+  "mods": [
+   "Body Armours: 15% of Damage is taken from Mana before Life"
+  ],
+  "price": "19 ex",
+  "value": 0.05701,
+  "one": true
+ },
+ "perfect-desert-rune": {
+  "name": "Perfect Desert Rune",
+  "mods": [
+   "Martial Weapon: Adds 17 to 20 Fire Damage",
+   "Wand or Staff: Gain 18% of Damage as Extra Fire Damage",
+   "Armour: +22% to Fire Resistance"
+  ],
+  "price": "2 Divines",
+  "value": 2.04,
+  "one": false
+ },
+ "greater-desert-rune": {
+  "name": "Greater Desert Rune",
+  "mods": [
+   "Martial Weapon: Adds 13 to 16 Fire Damage",
+   "Wand or Staff: Gain 16% of Damage as Extra Fire Damage",
+   "Armour: +18% to Fire Resistance"
+  ],
+  "price": "1 ex",
+  "value": 0.001356,
+  "one": false
+ },
+ "iron-rune": {
+  "name": "Iron Rune",
+  "mods": [
+   "Martial Weapon: 16% increased Physical Damage",
+   "Wand or Staff: 40% increased Spell Damage",
+   "Armour: 16% increased Armour, Evasion and Energy Shield"
+  ],
+  "price": "22 ex",
+  "value": 0.06764,
+  "one": false
+ },
+ "greater-iron-rune": {
+  "name": "Greater Iron Rune",
+  "mods": [
+   "Martial Weapon: 18% increased Physical Damage",
+   "Wand or Staff: 50% increased Spell Damage",
+   "Armour: 18% increased Armour, Evasion and Energy Shield"
+  ],
+  "price": "3 ex",
+  "value": 0.008461,
+  "one": false
+ },
+ "perfect-iron-rune": {
+  "name": "Perfect Iron Rune",
+  "mods": [
+   "Martial Weapon: 20% increased Physical Damage",
+   "Wand or Staff: 60% increased Spell Damage",
+   "Armour: 20% increased Armour, Evasion and Energy Shield"
+  ],
+  "price": "2 Divines",
+  "value": 1.98,
+  "one": false
+ },
+ "greater-storm-rune": {
+  "name": "Greater Storm Rune",
+  "mods": [
+   "Martial Weapon: Adds 1 to 30 Lightning Damage",
+   "Wand or Staff: Gain 16% of Damage as Extra Lightning Damage",
+   "Armour: +18% to Lightning Resistance"
+  ],
+  "price": "1 ex",
+  "value": 0.001916,
+  "one": false
+ },
+ "perfect-storm-rune": {
+  "name": "Perfect Storm Rune",
+  "mods": [
+   "Martial Weapon: Adds 1 to 40 Lightning Damage",
+   "Wand or Staff: Gain 18% of Damage as Extra Lightning Damage",
+   "Armour: +22% to Lightning Resistance"
+  ],
+  "price": "2 Divines",
+  "value": 1.96,
+  "one": false
+ },
+ "perfect-glacial-rune": {
+  "name": "Perfect Glacial Rune",
+  "mods": [
+   "Martial Weapon: Adds 16 to 20 Cold Damage",
+   "Wand or Staff: Gain 18% of Damage as Extra Cold Damage",
+   "Armour: +22% to Cold Resistance"
+  ],
+  "price": "2 Divines",
+  "value": 2.04,
+  "one": false
+ },
+ "greater-rune-of-alacrity": {
+  "name": "Greater Rune of Alacrity",
+  "mods": [
+   "Martial Weapon: 8% increased Skill Speed",
+   "Armour: Debuffs on you expire 8% faster"
+  ],
+  "price": "5.5 Divines",
+  "value": 5.47,
+  "one": false
+ },
+ "fenumus-rune-of-agony": {
+  "name": "Fenumus' Rune of Agony",
+  "mods": [
+   "Martial Weapon: Gain 13% of Damage as Extra Chaos Damage",
+   "Wand or Staff: Gain 13% of Damage as Extra Chaos Damage"
+  ],
+  "price": "12 ex",
+  "value": 0.03754,
+  "one": true
+ },
+ "rune-of-renown": {
+  "name": "Rune of Renown",
+  "mods": [
+   "Gloves: 50% increased Glory generation",
+   "Caster Weapon: Archon recovery period expires 30% faster"
+  ],
+  "price": "0.21 Divines",
+  "value": 0.2065,
+  "one": true
+ },
+ "boar-idol": {
+  "name": "Boar Idol",
+  "mods": [
+   "Gloves: Gain 1 Rage on Melee Hit",
+   "Sceptres: Allies in your Presence Regenerate 0.5% of your Maximum Life per second"
+  ],
+  "price": "5 ex",
+  "value": 0.01416,
+  "one": false
+ },
+ "bear-idol": {
+  "name": "Bear Idol",
+  "mods": [
+   "Helmets: 10% increased Area of Effect",
+   "Sceptres: Allies in your Presence deal 12 to 18 added Attack Physical Damage"
+  ],
+  "price": "12 ex",
+  "value": 0.03612,
+  "one": false
+ },
+ "ox-idol": {
+  "name": "Ox Idol",
+  "mods": [
+   "Shields: 15% increased Block chance",
+   "Sceptres: Allies in your Presence have +12% to all Elemental Resistances"
+  ],
+  "price": "10 ex",
+  "value": 0.02994,
+  "one": false
+ },
+ "hawk-idol": {
+  "name": "Hawk Idol",
+  "mods": [
+   "Body Armours: 10% increased Deflection Rating",
+   "Sceptres: Companions have 12% increased Attack Speed"
+  ],
+  "price": "16 ex",
+  "value": 0.04908,
+  "one": true
+ },
+ "snake-idol": {
+  "name": "Snake Idol",
+  "mods": [
+   "Gloves: 8% increased Curse Magnitudes",
+   "Sceptres: Allies in your Presence have 10% increased Attack Speed"
+  ],
+  "price": "3 ex",
+  "value": 0.0101,
+  "one": false
+ },
+ "panther-idol": {
+  "name": "Panther Idol",
+  "mods": [
+   "Body Armours: +10% of Armour also applies to Chaos Damage",
+   "Sceptres: Minions have +20% to Chaos Resistance"
+  ],
+  "price": "8 ex",
+  "value": 0.02567,
+  "one": true
+ },
+ "rabbit-idol": {
+  "name": "Rabbit Idol",
+  "mods": [
+   "Body Armours: 12% increased Rarity of Items found",
+   "Sceptres: 15% increased Spirit"
+  ],
+  "price": "0.35 Divines",
+  "value": 0.3459,
+  "one": true
+ },
+ "idol-of-greust": {
+  "name": "Idol of Greust",
+  "mods": [
+   "Parrying Shields: Gain Deflection Rating equal to 20% of Evasion Rating",
+   "Other Shields: +25% of Armour also applies to Elemental Damage",
+   "Sceptres: Companions deal 10% more Damage for each different type of dead Companion you have"
+  ],
+  "price": "7.7 Divines",
+  "value": 7.72,
+  "one": true
+ },
+ "idol-of-the-sycophant": {
+  "name": "Idol of the Sycophant",
+  "mods": [
+   "Martial Weapon, Wand or Staff: Gain 20% of Damage as Extra Damage of a random Element, -20% to all Elemental Resistances",
+   "Sceptres: Companions in your Presence have -20% to all Elemental Resistances, Companions in your Presence Gain 20% of Damage as Extra Damage of a random Element"
+  ],
+  "price": "27 ex",
+  "value": 0.08208,
+  "one": true
+ },
+ "idol-of-the-martyr": {
+  "name": "Idol of the Martyr",
+  "mods": [
+   "Martial Weapon, Wand or Staff: 25% reduced Spirit, Meta Skills gain 40% increased Energy",
+   "Sceptres: 40% reduced Presence Area of Effect, Aura Skills have 25% increased Magnitudes"
+  ],
+  "price": "0.1 Divines",
+  "value": 0.1036,
+  "one": true
+ },
+ "idol-of-egrin": {
+  "name": "Idol of Egrin",
+  "mods": [
+   "Helmets: Enemies you Curse take 6% increased Damage",
+   "Sceptres: 20% increased Curse Duration"
+  ],
+  "price": "26 ex",
+  "value": 0.08104,
+  "one": true
+ },
+ "idol-of-sirrius": {
+  "name": "Idol of Sirrius",
+  "mods": [
+   "Gloves: 8% increased Attack Speed",
+   "Sceptres: Allies in your Presence have 8% increased Movement Speed"
+  ],
+  "price": "0.92 Divines",
+  "value": 0.9239,
+  "one": true
+ },
+ "legacy-of-blackbraid": {
+  "name": "Legacy of Blackbraid",
+  "mods": [
+   "Body Armours: +50% of Armour also applies to Elemental Damage"
+  ],
+  "price": "",
+  "value": 0,
+  "one": true
+ },
+ "legacy-of-greymake": {
+  "name": "Legacy of Greymake",
+  "mods": [
+   "Helmets: +50 to all Attributes"
+  ],
+  "price": "",
+  "value": 0,
+  "one": true
+ },
+ "cadigans-epiphany": {
+  "name": "Cadigan's Epiphany",
+  "mods": [
+   "Gloves: Destroys all Augment Sockets on the item to create a Jewel Socket"
+  ],
+  "price": "0.65 Divines",
+  "value": 0.6487,
+  "one": true
+ },
+ "uhtreds-sidereus": {
+  "name": "Uhtred's Sidereus",
+  "mods": [
+   "Boots: Can roll Chronomancy modifiers"
+  ],
+  "price": "0.63 Divines",
+  "value": 0.6324,
+  "one": true
+ },
+ "emergent-protection": {
+  "name": "Emergent Protection",
+  "mods": [
+   "Helmets: Gain 1 Endurance Charge on reaching Low Life, only once every 2 seconds",
+   "Gloves: Banners also grant 2% of Life Regenerated per second to affected targets",
+   "Boots: When you stop Sprinting, gain Guard equal to 4% of maximum Life per second spent Sprinting, up to a maximum of 20%, for 4 seconds"
+  ],
+  "price": "15 Divines",
+  "value": 15.1,
+  "one": true
+ },
+ "raven-touched-shard": {
+  "name": "Raven-Touched Shard",
+  "mods": [
+   "Helmets: Raven-Touched"
+  ],
+  "price": "224 Divines",
+  "value": 224.1,
+  "one": true
+ },
+ "ulamans-gaze": {
+  "name": "Ulaman's Gaze",
+  "mods": [
+   "Helmets: +1 to Accuracy Rating per 1 Item Evasion Rating on Equipped Helmet",
+   "Gloves: Critical Hit chance is Lucky against Parried enemies",
+   "Body Armours: Prevent +3% of Damage from Deflected Hits"
+  ],
+  "price": "8.9 Divines",
+  "value": 8.93,
+  "one": true
+ },
+ "tecrods-gaze": {
+  "name": "Tecrod's Gaze",
+  "mods": [
+   "Body Armours: Regenerate 1.5% of maximum Life per second",
+   "Gloves: 25% increased Life Cost Efficiency",
+   "Boots: 10% increased Movement Speed when on Low Life"
+  ],
+  "price": "33 Divines",
+  "value": 32.82,
+  "one": true
+ },
+ "serles-triumph": {
+  "name": "Serle's Triumph",
+  "mods": [
+   "All Equipment: +1 Suffix Modifier allowed, local maximum mods allowed + [1]"
+  ],
+  "price": "0.81 Divines",
+  "value": 0.8129,
+  "one": true
+ },
+ "astrids-creativity": {
+  "name": "Astrid's Creativity",
+  "mods": [
+   "All Equipment: Can have 1 additional Crafted Modifiers"
+  ],
+  "price": "1.4 Divines",
+  "value": 1.43,
+  "one": true
+ }
+}

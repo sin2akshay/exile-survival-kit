@@ -28,7 +28,7 @@ export const approaches: Approach[] = [
     { ...speed, weapon: "Chronal Sceptre", weapon2: "Tawhoan Tower Shield", set2a: "Rattling Sceptre", belt: "Wide Belt", boots: "Sekhema Sandals", gloves: "Adherent Cuffs", ringl: "Topaz Ring", ringr: "Ruby Ring", charm3: "Amethyst Charm" },
     "Auto aura", "Bond of the Cat; Long Distance Relationship; Urgent Call; Lifelong Friend", "Bond of the Owl"),
   a("shrine", "Two maces, Sunder", "Double shrine", "Keeps two shrine buffs up all the time.", "560e0309-2897-44d1-b45c-89c6b896564d", "maces",
-    { ...speed, weapon: "*The Hammer of Faith", set2a: "Chronal Sceptre", belt: "Wide Belt", boots: "Ornate Greaves", gloves: "Ancient Cuffs", ringl: "Topaz Ring", ringr: "Ruby Ring", charm3: "Amethyst Charm" },
+    { ...speed, weapon: "*The Hammer of Faith", weapon2: "Chronal Sceptre", belt: "Wide Belt", boots: "Ornate Greaves", gloves: "Ancient Cuffs", ringl: "Topaz Ring", ringr: "Ruby Ring", charm3: "Amethyst Charm" },
     "Fast movement", "Emergency Aid; Giant's Blood", "Sturdy Ally; Bond of the Cat; Urgent Call"),
   a("rage", "Two maces, Sunder", "Rage damage", "Stacks Rage for much more Squire damage.", "419d11af-4b75-4ad2-80f8-956257784629", "maces",
     { ...rage, weapon: "Chronal Sceptre", belt: "Fine Belt", boots: "Ornate Greaves", ringl: "Sapphire Ring", ringr: "Sapphire Ring" },
@@ -49,11 +49,32 @@ export const approaches: Approach[] = [
     { ...big, weapon: "Chronal Sceptre", weapon2: "Vaal Tower Shield", amulet: "Stellar Amulet", boots: "Ornate Greaves", gloves: "Vaal Mitts", ringl: "Vitalic Ring", ringr: "Vitalic Ring" },
     "Speed and area", "", "Bond of the Cat", "*Against the Darkness"),
   a("giants", "Caged God, Whirling Assault", "Giant's Blood", "Its biggest damage setup: Giant's Blood, auras and two shrines.", "9897cd84-0eee-4830-90b7-2a995001e53a", "caged",
-    { ...big, weapon: "*The Hammer of Faith", weapon2: undefined, set2a: "Chronal Sceptre", amulet: "Stellar Amulet", boots: "Ornate Greaves", gloves: "Massive Mitts", ringl: "Vitalic Ring", ringr: "Vitalic Ring", charm1: "*Rite of Passage", charm2: "*For Utopia", charm3: "*The Fall of the Axe" },
+    { ...big, weapon: "*The Hammer of Faith", weapon2: "Chronal Sceptre", amulet: "Stellar Amulet", boots: "Ornate Greaves", gloves: "Massive Mitts", ringl: "Vitalic Ring", ringr: "Vitalic Ring", charm1: "*Rite of Passage", charm2: "*For Utopia", charm3: "*The Fall of the Axe" },
     "Attack speed", "Hunter's Talisman; Giant's Blood", "", "*Megalomaniac; *Against the Darkness; *Pale Sovereign's Demand"),
 ];
 
 export const squireSetups: Record<"maces" | "caged", Partial<Record<"weapon" | "offhand" | "helmet" | "body" | "gloves" | "boots", string>>> = {
   maces: { weapon: "*Brutus' Lead Sprinkler", offhand: "*Brutus' Lead Sprinkler", helmet: "*Crown of Eyes", body: "*Irongrasp", boots: "*Trampletoe", gloves: "Suede Bracers" },
   caged: { weapon: "*Pillar of the Caged God", helmet: "*Abyssus", body: "*Bristleboar", boots: "*Wake of Destruction", gloves: "Grand Bracers" },
+};
+
+// Sockets the guide puts on each slot (slugs of src/data/squire-runes.json, joined with +).
+export const approachSockets: Record<string, Record<string, string>> = {
+  tank15: { body: "greater-robust-rune+tecrods-gaze+greater-robust-rune", boots: "greater-robust-rune", gloves: "greater-robust-rune", helmet: "estazuntis-soul-core-of-convalescence", set2a: "iron-rune+iron-rune", weapon2: "ox-idol+ox-idol" },
+  tank16: { body: "perfect-robust-rune+perfect-robust-rune+tecrods-gaze+perfect-robust-rune", boots: "perfect-robust-rune+perfect-robust-rune", gloves: "perfect-robust-rune+perfect-robust-rune", helmet: "estazuntis-soul-core-of-convalescence", weapon: "hawk-idol+snake-idol", weapon2: "ox-idol+ox-idol" },
+  strstack: { body: "perfect-robust-rune+perfect-robust-rune+tecrods-gaze+perfect-robust-rune", boots: "perfect-robust-rune+perfect-robust-rune+perfect-robust-rune", gloves: "perfect-robust-rune+perfect-robust-rune+perfect-robust-rune", helmet: "perfect-robust-rune+legacy-of-greymake+perfect-robust-rune", weapon: "hawk-idol+snake-idol", set2a: "hawk-idol", weapon2: "ox-idol+ox-idol" },
+  auto: { body: "tecrods-gaze+panther-idol+the-greatwolfs-rune-of-willpower", boots: "perfect-robust-rune+perfect-robust-rune+perfect-robust-rune", gloves: "perfect-robust-rune+perfect-robust-rune+perfect-robust-rune", helmet: "perfect-robust-rune+legacy-of-greymake+perfect-robust-rune", set2a: "hawk-idol+snake-idol", weapon2: "greater-storm-rune+perfect-glacial-rune" },
+  fast: { body: "tecrods-gaze+panther-idol+the-greatwolfs-rune-of-willpower", boots: "astrids-creativity+farruls-rune-of-the-chase+perfect-robust-rune", gloves: "perfect-robust-rune+perfect-robust-rune+perfect-robust-rune", helmet: "legacy-of-greymake+raven-touched-shard", weapon: "snake-idol+hawk-idol", set2a: "hawk-idol+snake-idol", weapon2: "greater-storm-rune+perfect-glacial-rune" },
+  shrine: { body: "tecrods-gaze+panther-idol+the-greatwolfs-rune-of-willpower", boots: "greater-desert-rune+greater-iron-rune+farruls-rune-of-the-chase", gloves: "greater-desert-rune+greater-robust-rune+perfect-storm-rune", helmet: "raven-touched-shard+legacy-of-greymake", weapon: "soul-core-of-azcapa+soul-core-of-azcapa+soul-core-of-azcapa+soul-core-of-azcapa", weapon2: "hawk-idol+snake-idol" },
+  rage: { body: "tecrods-gaze+panther-idol+the-greatwolfs-rune-of-willpower", boots: "perfect-robust-rune+perfect-robust-rune+perfect-robust-rune", gloves: "perfect-robust-rune+greater-robust-rune+perfect-robust-rune", helmet: "raven-touched-shard+legacy-of-greymake", weapon: "hawk-idol+snake-idol", weapon2: "greater-desert-rune+perfect-desert-rune" },
+  speeddmg: { body: "tecrods-gaze+soul-core-of-tacati+panther-idol", boots: "soul-core-of-tacati+soul-core-of-tacati+soul-core-of-tacati", gloves: "perfect-robust-rune+perfect-robust-rune+perfect-robust-rune", helmet: "raven-touched-shard+legacy-of-greymake", weapon2: "idol-of-greust" },
+  cagedrage: { body: "tecrods-gaze+panther-idol+the-greatwolfs-rune-of-willpower", boots: "perfect-robust-rune+perfect-robust-rune+perfect-robust-rune", gloves: "perfect-robust-rune+greater-robust-rune+perfect-robust-rune", helmet: "raven-touched-shard+legacy-of-greymake", weapon2: "perfect-storm-rune+perfect-desert-rune" },
+  immortal: { body: "tecrods-gaze+soul-core-of-tacati+panther-idol", boots: "soul-core-of-tacati+soul-core-of-tacati+soul-core-of-tacati", gloves: "perfect-robust-rune+perfect-robust-rune+perfect-robust-rune", helmet: "raven-touched-shard+legacy-of-greymake", weapon: "idol-of-the-martyr", weapon2: "idol-of-greust+soul-core-of-tacati" },
+  cagedfast: { body: "soul-core-of-tacati+tecrods-gaze+panther-idol", boots: "perfect-robust-rune+perfect-robust-rune+perfect-robust-rune", gloves: "perfect-robust-rune+perfect-robust-rune+perfect-robust-rune", helmet: "raven-touched-shard+legacy-of-greymake", weapon: "idol-of-the-martyr", weapon2: "idol-of-greust" },
+  atkspeed: { body: "soul-core-of-tacati+tecrods-gaze+panther-idol", boots: "perfect-robust-rune+perfect-robust-rune+perfect-robust-rune", gloves: "perfect-robust-rune+perfect-robust-rune+perfect-robust-rune", helmet: "raven-touched-shard+legacy-of-greymake", weapon2: "idol-of-greust+ox-idol" },
+  giants: { body: "tecrods-gaze+soul-core-of-jiquani", boots: "perfect-robust-rune+perfect-robust-rune+perfect-robust-rune", gloves: "perfect-robust-rune+perfect-robust-rune+perfect-robust-rune", helmet: "raven-touched-shard+legacy-of-greymake", weapon: "perfect-iron-rune+perfect-iron-rune", weapon2: "idol-of-the-sycophant+idol-of-the-martyr" },
+};
+export const squireSockets: Record<"maces" | "caged", Record<string, string>> = {
+  maces: { weapon: "greater-rune-of-alacrity", offhand: "fenumus-rune-of-agony", body: "perfect-robust-rune+perfect-robust-rune", boots: "perfect-robust-rune", gloves: "idol-of-sirrius", helmet: "perfect-robust-rune" },
+  caged: { weapon: "saqawals-rune-of-the-sky+idol-of-the-sycophant+fenumus-rune-of-agony", body: "perfect-robust-rune+perfect-robust-rune", boots: "perfect-robust-rune", gloves: "cadigans-epiphany", helmet: "tzamotos-soul-core-of-ferocity" },
 };

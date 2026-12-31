@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.95.0 (2026-12-31)
+- Knight Squire page: sockets drawn on every item that has them, a socket list beside each item, a "What to socket" list per setup, and weapon sets I and II share the weapon slots as in game.
+
 ## 0.94.0 (2026-12-31)
 - Knight Squire page: 13 other level 90+ approaches selectable in the gear panel, and each setup shows its passive tree link and what to respec.
 
