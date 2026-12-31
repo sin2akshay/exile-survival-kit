@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.86.2 (2026-12-31)
+- Tablet crafting guide: the most valuable Expedition search now also finds the additional Runic Modifier chance.
+
 ## 0.86.1 (2026-12-31)
 - Tablet ranking: added a confirmed 18 Divine Expedition tablet sale to the 3 mods tab.
 
