@@ -27,6 +27,42 @@ const STR = "4080418644", LIFE = "3299347043", RES = "2901986750", MOVE = "22505
 // Minimum item level and sockets for a trade search; 0 leaves either one open.
 const pick = (ilvl: number, sockets: number) => ({ ...open, ...(ilvl ? { type_filters: { filters: { ilvl: { min: ilvl } } } } : {}), ...(sockets ? { equipment_filters: { filters: { rune_sockets: { min: sockets } } } } : {}) });
 
+// Tier 1 "finished item" searches that were run against the trade site and returned matching items.
+// Keyed by the item and the craft's place among that item's crafts. "id:min" pairs: all of `all`, and `n` of `any`.
+const stats = (list: string) => list.split(" ").map((f) => { const [id, min] = f.split(":"); return { id: `explicit.stat_${id}`, ...(min ? { value: { min: Number(min) } } : {}) }; });
+const statName: Record<string, string> = {
+  3299347043: "Life", 4080418644: "Strength", 2337295272: "minion damage if you've hit recently", 3917489142: "rarity", 2951965588: "Elemental Exposure on hit", 1589917703: "minion damage", 3811191316: "minion area",
+  1250712710: "allies' critical chance", 315791320: "aura magnitude", 849987426: "allies' added fire damage (average)", 2347036682: "allies' added cold damage (average)", 2854751904: "allies' added lightning damage (average)",
+  9187492: "levels of melee skills", 1573130764: "added fire damage (average)", 4067062424: "added cold damage (average)", 1754445556: "added lightning damage (average)", 3032590688: "added physical damage (average)",
+  491450213: "minion critical chance", 1854213750: "minion critical damage", 2039822488: "maximum quality", 1379411836: "all attributes", 734614379: "% increased Strength", 2923486259: "chaos resistance",
+  3057012405: "allies' critical damage", 1798257884: "allies' damage", 1574590649: "allies' added physical damage (average)", 2162097452: "levels of minion skills", 3984865854: "increased Spirit", 3091578504: "minion attack and cast speed", 2475221757: "suffix effect",
+};
+const words = (list: string) => list.split(" ").map((f) => { const [id, min] = f.split(":"); return `${statName[id]}${min ? ` ${min}+` : ""}`; }).join(", ");
+const tested = (type: string | null, all: string, any = "", n = 1, sockets = 0, quality = 0, corrupted = false) => ({ asks: `${words(all)}${any ? `, and at least ${n} of: ${words(any)}` : ""}${sockets ? `, ${sockets} sockets` : ""}${quality ? `, ${quality}% quality` : ""}${type ? "" : ", on any amulet"}`, link: trade({
+  ...(type ? { type } : {}),
+  stats: [{ type: "and", filters: stats(all) }, ...(any ? [{ type: "count", value: { min: n }, filters: stats(any) }] : [])],
+  filters: {
+    ...(corrupted ? {} : open),
+    ...(type ? {} : { type_filters: { filters: { category: { option: "accessory.amulet" } } } }),
+    ...(sockets || quality ? { equipment_filters: { filters: { ...(sockets ? { rune_sockets: { min: sockets } } : {}), ...(quality ? { quality: { min: quality } } : {}) } } } : {}),
+  },
+}) });
+const allyFlat = "849987426:32 2347036682:26.5 2854751904:30.5";
+const finished: Record<number, { asks: string; link: string }> = {
+  2: tested("Prismatic Ring", "3299347043:120 4080418644:31 2337295272:15", "3917489142:15"),
+  3: tested("Sapphire", "2951965588", "1589917703:11 3811191316:5"),
+  4: tested("Chronal Sceptre", "1250712710:35 315791320:15", allyFlat),
+  6: tested("Massive Mitts", "9187492:2", "1573130764:31 4067062424:26.5 1754445556:30.5 3032590688:17", 1, 2, 0, true),
+  7: tested("Amethyst Ring", "491450213:45 1854213750:31 2039822488:20", "3299347043:120 2337295272:15", 2),
+  8: tested("Gold Amulet", "3917489142:16 1379411836:23 734614379:7 3299347043:140", "315791320:8 2923486259:24"),
+  10: tested("Amethyst Ring", "491450213:45 1854213750:31 2039822488:20", "3299347043:120 2337295272:15", 2),
+  11: tested("Clasped Sceptre", "1250712710:35 3057012405:35 315791320:15", `1798257884:105 ${allyFlat} 1574590649:17 2162097452:4 3984865854:61`, 2),
+  12: tested(null, "1379411836:23 734614379:7 315791320:8 3299347043:140"),
+  14: tested("Sapphire", "1589917703:11 3091578504:4 2475221757:40"),
+  15: tested("Chronal Sceptre", "3984865854:56 1250712710:35 315791320:15 3057012405:35", `${allyFlat} 1798257884:105`, 1, 2),
+  18: tested("Sapphire", "1854213750:24 3091578504:4 1589917703:11", "", 1, 0, 20),
+};
+
 interface Item { budget?: boolean; name: string; who: "You" | "Squire"; price: string; gain: string; link?: string; craft?: { t: string; use: string[] }; crafts?: { t: string; titles: string[]; steps: string[]; find: string; base: string; need: string; done: string }[]; alt?: { t: string; href: string } }
 interface Step { title: string; cost: string; why: string; items: Item[]; then?: string[] }
 
@@ -100,7 +136,7 @@ const steps: Step[] = [
     ] }] },
     { name: "Tasalian Greaves", who: "You", price: "To check", gain: "Life, armour, 30% movement speed, armour applying to elemental. Chill immunity, rarity and Strength are good extras. {Incurable Hide} rerolls bad modifiers.", link: T("bdfyst8a") },
     { name: "Fine Belt", who: "You", price: "To check", gain: "Life, armour and resistances. Without Mageblood, a belt with minion area makes Whirling Assault bigger.", link: T("ymcuu8k3") },
-    { name: "Prismatic Ring", who: "You", price: "To check", gain: "Two of them: Life, Strength, rarity.", link: T("4ex2nwwf"), crafts: [{ find: T("4ex2nwwf"), base: "A rare Prismatic Ring that already has Life, Strength and rarity and an open prefix, or your own magic ring with Strength plus a rarity essence.", need: "Life, Strength, rarity, and minion damage as a prefix.", done: trade({ type: "Prismatic Ring", stats: mins([[LIFE], [STR], [RARITY]]), filters: pick(0, 0) }), t: "Add minion damage", titles: ["Get the base", "Add minion damage", "If it goes wrong"], steps: [
+    { name: "Prismatic Ring", who: "You", price: "To check", gain: "Two of them: Life, Strength, rarity.", link: T("4ex2nwwf"), crafts: [{ find: T("4ex2nwwf"), base: "A rare Prismatic Ring that already has Life, Strength and rarity and an open prefix, or your own magic ring with Strength plus a rarity essence.", need: "Life, Strength, rarity, and, as a prefix, minions dealing more damage if you have hit recently.", done: trade({ type: "Prismatic Ring", stats: mins([[LIFE], [STR], [RARITY]]), filters: pick(0, 0) }), t: "Add minion damage", titles: ["Get the base", "Add minion damage", "If it goes wrong"], steps: [
       "Buy the rare ring, or start from your own magic ring with Strength and use a rarity essence.",
       "Activate {Omen of Sinistral Necromancy} and {Omen of the Liege}, then use {Preserved Collarbone} to get minion damage as a prefix.",
       "If you miss, or lose your Life roll, start over.",
@@ -114,7 +150,7 @@ const steps: Step[] = [
   { title: "Ring pair and gloves", cost: "About 70 Divines + crafts", why: "Gloves first for their sockets, then the ring. The guide says not to go cheap on the ring, critical chance above all.", items: [
     { name: "Fortress Tower Shield", who: "You", price: "To check", gain: "Armour and Life. Then, in order: armour applying to elemental damage, Strength, physical damage reduction, maximum resistance.", link: T("ay2azpd5"), crafts: [{ find: T("ay2azpd5"), base: "A rare Fortress Tower Shield with high Armour and Life and, if you can, Armour applying to elemental damage. It needs an open suffix, or the last step removes a modifier.", need: "Armour, Life, then in this order: Armour applies to elemental damage, Strength, physical damage reduction, maximum resistance.", done: trade({ type: "Fortress Tower Shield", stats: mins([[LIFE], [STR]]), filters: pick(0, 0) }), t: "Add the last stat yourself", titles: ["Add the last stat"], steps: ["Activate {Omen of Dextral Necromancy} and use {Preserved Rib} to add a hidden suffix. Hope it doesn't remove your elemental armour roll."] }] },
     { name: "Massive Mitts", who: "Squire", price: "To check", gain: "Two sockets: Boar Idol (no rage support needed) and Ulaman's Gaze (much more single target).", link: T("yjzyptrf"), crafts: [{ find: T("yjzyptrf"), base: "A rare Massive Mitts, not corrupted, with +2 to melee skills and flat damage, and one socket.", need: "+2 to melee skills, flat damage, two sockets. Mystic Alloy adds 10 to 15% area of effect for attacks in place of a random modifier.", done: trade({ type: "Massive Mitts", stats: mins([[MELEE]]), filters: pick(0, 2) }), t: "Add the second socket", titles: ["Add the second socket"], steps: ["On uncorrupted gloves, try {Mystic Alloy} for its modifier first, then use {Vaal Orb} to try for the second socket."] }] },
-    { name: "Amethyst Ring", who: "You", price: "To check", gain: "Minion critical chance and damage. The trade site shows every roll as tier 1 and many rings have catalysts, so check the numbers on poe2db: 54 critical chance with 40% quality is really a tier 3.", link: T("33uzn7p7"), alt: { t: "Exact tiers on poe2db", href: "https://poe2db.tw/us/Rings#ModifiersCalc" }, crafts: [{ find: T("33uzn7p7"), base: "A rare Amethyst Ring that is not fractured and already has minion critical chance and damage. These two only come with the base, so buy them on it.", need: "Minion critical chance and damage, 20% more maximum quality, Life, minion damage.", done: trade({ type: "Amethyst Ring", stats: mins([[M_CRIT], [M_CDMG]]), filters: pick(0, 0) }), t: "Craft it", titles: ["Pick the base", "Add quality", "Clear the prefixes", "Add Life", "Add minion damage"], steps: [
+    { name: "Amethyst Ring", who: "You", price: "To check", gain: "Minion critical chance and damage. The trade site shows every roll as tier 1 and many rings have catalysts, so check the numbers on poe2db: 54 critical chance with 40% quality is really a tier 3.", link: T("33uzn7p7"), alt: { t: "Exact tiers on poe2db", href: "https://poe2db.tw/us/Rings#ModifiersCalc" }, crafts: [{ find: T("33uzn7p7"), base: "A rare Amethyst Ring that is not fractured and already has minion critical chance and damage. These two only come with the base, so buy them on it.", need: "Minion critical chance and damage, 20% more maximum quality, Life, and minions dealing more damage if you have hit recently.", done: trade({ type: "Amethyst Ring", stats: mins([[M_CRIT], [M_CDMG]]), filters: pick(0, 0) }), t: "Craft it", titles: ["Pick the base", "Add quality", "Clear the prefixes", "Add Life", "Add minion damage"], steps: [
       "Start from a good base that isn't fractured.",
       "Activate {Omen of Sinistral Crystallisation} and use {Essence of the Breach}, which replaces a prefix and raises the ring's quality.",
       "Activate {Omen of Sinistral Annulment} and use {Orb of Annulment} to clear the other prefixes.",
@@ -141,7 +177,7 @@ const steps: Step[] = [
       "Use {Perfect Exalted Orb} for a second flat roll. If it misses, activate {Omen of Whittling} and {Omen of Sinistral Erasure} and use {Perfect Chaos Orb} to reroll the weakest prefix.",
       "Use {Ancient Jawbone} for a third flat roll or elemental damage with attacks, with {Omen of Abyssal Echoes} to reroll the choices. To retry, remove it with {Omen of Light} and {Orb of Annulment}.",
     ] }] },
-    { name: "Amethyst Ring", who: "You", price: "To check", gain: "Better version of the earlier ring. Tier 1 is 45 to 52 critical chance and 31 to 35 critical damage. A finished example has 40% quality, 71% minion critical chance, 44% critical damage, 130 Life and all resistances. If you do not need Life or resistances, just use Essence of the Breach and add minion damage.", link: T("33uzn7p7"), crafts: [{ find: T("33uzn7p7"), base: "A rare Amethyst Ring with minion critical chance (top tier 45 to 52%) and critical damage (31 to 35%), ideally with a suffix worth keeping: Strength, rarity or resistance. Not fractured.", need: "Both minion critical rolls, 20% more maximum quality, Life, minion damage.", done: trade({ type: "Amethyst Ring", stats: mins([[M_CRIT, 45], [M_CDMG, 31], [LIFE]]), filters: pick(0, 0) }), t: "Craft it", titles: ["Pick the base", "Add quality", "Clear the prefixes", "Add Life", "Add minion damage"], steps: [
+    { name: "Amethyst Ring", who: "You", price: "To check", gain: "Better version of the earlier ring. Tier 1 is 45 to 52 critical chance and 31 to 35 critical damage. A finished example has 40% quality, 71% minion critical chance, 44% critical damage, 130 Life and all resistances. If you do not need Life or resistances, just use Essence of the Breach and add minion damage.", link: T("33uzn7p7"), crafts: [{ find: T("33uzn7p7"), base: "A rare Amethyst Ring with minion critical chance (top tier 45 to 52%) and critical damage (31 to 35%), ideally with a suffix worth keeping: Strength, rarity or resistance. Not fractured.", need: "Both minion critical rolls, 20% more maximum quality, Life, and minions dealing more damage if you have hit recently.", done: trade({ type: "Amethyst Ring", stats: mins([[M_CRIT, 45], [M_CDMG, 31], [LIFE]]), filters: pick(0, 0) }), t: "Craft it", titles: ["Pick the base", "Add quality", "Clear the prefixes", "Add Life", "Add minion damage"], steps: [
       "Start with a base that has minion critical chance and damage, ideally with a useful suffix. {Omen of Whittling} with {Chaos Orb} helps replace a weak suffix.",
       "Activate {Omen of Sinistral Crystallisation} and use {Essence of the Breach} to swap a prefix for 20% quality.",
       "Activate {Omen of Sinistral Annulment} and use {Orb of Annulment} to clear the prefixes.",
@@ -308,6 +344,8 @@ const loadouts: Loadout[] = [
     ["charm1", ref(1, "For Utopia")], ["charm2", x("Thawing Charm")], ["charm3", ref(5, "Rite of Passage")], ["charm4", x("The Black Cat")]] },
 ];
 const card = (id: string) => cards.find((c) => c.id === id)!;
+// Crafts in page order, to match each with its tested search.
+const craftNo = cards.flatMap((c) => c.crafts ?? []);
 const uniques = new Set(["Irongrasp", "Crown of Eyes", "Duality", "The Hallowed Monarch", "Astramentis", "Greentusk", "For Utopia", "The Fallen Formation", "Kalandra's Touch", "Pale Sovereign's Demand", "Rite of Passage", "Mageblood", "Voices", "Lavianga's Spirits", "The Black Cat", "From Nothing", "Megalomaniac"]);
 const rarity = (n: string) => uniques.has(n) ? "uq" : /Charm$/.test(n) ? "mg" : "ra";
 const treeJewels = new Set(["Sapphire", "Voices", "Megalomaniac", "Pale Sovereign's Demand", "From Nothing"]);
@@ -592,7 +630,7 @@ const hasTip = new Set(itemTips.map((t) => t.key));
             <h3>{k.t}</h3>
             <dl class="bases">
               <div><dt>Buy this base</dt><dd><RichText text={k.base} /> <a href={k.find}>Search for the base</a>{ours(k.find) && " (not tested yet)"}</dd></div>
-              <div><dt>Mods you are after</dt><dd>{k.need} <em>The search for finished ones was wrong and is being fixed.</em></dd></div>
+              <div><dt>Mods you are after</dt><dd>{k.need} {finished[craftNo.indexOf(k) + 1] ? <Fragment><a href={finished[craftNo.indexOf(k) + 1].link}>Compare finished ones at top rolls</a><small> Asks for {finished[craftNo.indexOf(k) + 1].asks}.</small></Fragment> : <em>The search for finished ones was wrong and is being fixed.</em>}</dd></div>
             </dl>
             <CraftSteps steps={k.steps} titles={k.titles} fallback={icon(c.name)} />
           </div>))}
@@ -776,6 +814,7 @@ const hasTip = new Set(itemTips.map((t) => t.key));
   .bases div { border: 1px solid #7d6638; background: #16120c; padding: 8px 12px; }
   .bases dt { font: 600 1rem "Barlow Condensed"; color: #c9a35a; font-variant: small-caps; }
   .bases dd { margin: 0; }
+  .bases small { display: block; color: #9b9383; }
   .bases a { text-decoration: underline; color: #f0d592; white-space: nowrap; }
   .slot.none { border-color: #2a2418; }
   .slot.none:hover { border-color: #2a2418; box-shadow: inset 0 0 16px #000; }
