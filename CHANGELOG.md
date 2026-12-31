@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.91.0 (2026-12-31)
+- Knight Squire page: for level 90 and up only; leveling, act and early map gear removed.
+
 ## 0.90.0 (2026-12-31)
 - Knight Squire page: upgrades follow the trusted guide's stages, with the crafting steps and its trade searches under each item.
 

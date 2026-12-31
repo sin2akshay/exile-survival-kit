@@ -23,7 +23,7 @@ const aurabot: Step[] = [
     { name: "Irongrasp", who: "Squire", price: "0.3 Divines", gain: "+100 Strength, and Strength becomes projectile and spell damage.", link: uniq("Irongrasp") },
     { name: "Crown of Eyes", who: "Squire", price: "0.3 Divines", gain: "Spell damage also applies to attacks, so Irongrasp's bonus reaches the Squire's hits.", link: uniq("Crown of Eyes") },
     { name: "Pillar of the Caged God", who: "Squire", price: "1 Divine", gain: "Buy the Runemastered one. 10% weapon damage per 10 Strength.", link: uniq("Pillar of the Caged God", "Runemastered Long Quarterstaff"), alt: { t: "Or Brutus' Lead Sprinkler (0.45 Divines): more single target, weaker clear", href: uniq("Brutus' Lead Sprinkler") } },
-    { name: "Trampletoe", who: "Squire", price: "0.1 Divines", gain: "Overkill damage explodes onto nearby enemies. This is your early clear.", link: uniq("Trampletoe") },
+    { name: "Trampletoe", who: "Squire", price: "0.1 Divines", gain: "Overkill damage explodes onto nearby enemies. This is your clear.", link: uniq("Trampletoe") },
     { name: "Pledge of Absolution", who: "Squire", price: "10 ex", gain: "Cheap gloves with attack speed and Divine Strikes to help clearing.", link: uniq("Pledge of Absolution") },
   ] },
   { title: "Keep both of you alive", cost: "About 4.5 Divines", why: "Block, Energy Shield and the link that shields the Squire. With these the swap is complete and you can map.", items: [
@@ -67,18 +67,12 @@ const aurabot: Step[] = [
 // `find` links are that guide's own trade searches.
 const T = (id: string) => `https://tinyurl.com/${id}`;
 const steps: Step[] = [
-  { title: "Level to 56", cost: "About 3.5 Divines, all optional", why: "Don't level as a Squire. Fight with two swords (Bloodied Blade and Charged Slash, opening bosses with Engage), then Eviscerate from level 41.", items: [
-    { name: "Agnar", who: "You", price: "2.7 Divines", gain: "The sword that makes leveling fast. Skip it on a tight budget.", link: uniq("Agnar"), crafts: [{ t: "Free damage from cheap rings and gloves", steps: ["Gamble level 1 Iron Rings or gloves and use {Omen of Putrefaction} on them to get three flat damage rolls."] }] },
-    { name: "Seven-League Step", who: "You", price: "0.85 Divines", gain: "Movement speed for the acts. Optional.", link: uniq("Seven-League Step") },
-    { name: "Edyrn's Tusks", who: "You", price: "1 ex", gain: "Cheap body armour for the early levels.", link: uniq("Edyrn's Tusks") },
-  ] },
-  { title: "Swap at 56: the Squire", cost: "About 0.7 Divines + rares", why: "The first buys for the swap. Give the Squire boots too, so it keeps up with you.", items: [
+  { title: "The Squire's core", cost: "About 0.8 Divines + rares", why: "The first buys. Strength turns into the Squire's attack damage.", items: [
     { name: "Irongrasp", who: "Squire", price: "0.3 Divines", gain: "+100 Strength, and Strength becomes spell damage. Put Greater Robust Runes in it.", link: uniq("Irongrasp") },
     { name: "Crown of Eyes", who: "Squire", price: "0.3 Divines", gain: "Spell damage also applies to attacks. Put a Bear Idol in it.", link: uniq("Crown of Eyes") },
-    { name: "Trampletoe", who: "Squire", price: "0.1 Divines", gain: "Overkill explosions for early clear. Replaced by rare boots (Life, movement speed, Strength) later.", link: uniq("Trampletoe") },
-    { name: "Embroidered Gloves", who: "Squire", price: "To check", gain: "+2 to melee skills and flat damage, with a Boar Idol.", link: T("mwmn5te3"), alt: { t: "A cheaper search if you are very short", href: T("4kj7u24y") } },
-    { name: "Hefty Quarterstaff", who: "Squire", price: "To check", gain: "A rare staff with flat cold, fire and lightning damage, until level 65.", link: trade({ stats: [], filters: cat("weapon.warstaff") }) },
-    { name: "Duality", who: "Squire", price: "0.2 Divines", gain: "From level 65. Buy or upgrade to the Runemastered one. Attack speed on it doesn't matter for Whirling Assault.", link: T("3cwdr4pr") },
+    { name: "Duality", who: "Squire", price: "0.2 Divines", gain: "Buy or upgrade to the Runemastered one. Attack speed on it doesn't matter for Whirling Assault.", link: T("3cwdr4pr") },
+    { name: "Massive Mitts", who: "Squire", price: "To check", gain: "+2 to melee skills and flat damage, with a Boar Idol.", link: T("mwmn5te3"), alt: { t: "A cheaper search if you are very short", href: T("4kj7u24y") } },
+    { name: "Tasalian Greaves", who: "Squire", price: "To check", gain: "Life, movement speed and Strength, so it keeps up with you. Immunity to freeze is a bonus.", link: trade({ type: "Tasalian Greaves", stats: mins([[MOVE], [LIFE]]), filters: open }) },
   ] },
   { title: "Stage 0: your budget pieces", cost: "About 3.7 Divines + rares", why: "Buy the unique pieces, then buy or craft the cheap rares one at a time.", items: [
     { name: "The Hallowed Monarch", who: "You", price: "1.2 Divines", gain: "Flame Link: the Squire takes less damage and gets fire damage from 2% of your Life. Try for a level 19 link.", link: uniq("The Hallowed Monarch") },
@@ -140,7 +134,7 @@ const steps: Step[] = [
       "{Perfect Exalted Orb} for a second flat roll. {Omen of Whittling} + {Omen of Sinistral Erasure} + {Perfect Chaos Orb} to hit another.",
       "{Ancient Jawbone} + {Omen of Abyssal Echoes} (and {Omen of Light} to retry) for a third flat roll or elemental damage with attacks.",
     ] }] },
-    { name: "Amethyst Ring", who: "You", price: "To check", gain: "Better version of the Stage 1 ring. Tier 1 is 45 to 52 critical chance and 31 to 35 critical damage.", link: url("#step-5"), crafts: [{ t: "Craft it", steps: [
+    { name: "Amethyst Ring", who: "You", price: "To check", gain: "Better version of the Stage 1 ring. Tier 1 is 45 to 52 critical chance and 31 to 35 critical damage.", link: url("#step-4"), crafts: [{ t: "Craft it", steps: [
       "Base with minion critical chance and damage, ideally with a useful suffix. {Omen of Whittling} helps fix suffixes.",
       "{Omen of Sinistral Crystallisation} + {Essence of the Breach} for 20% quality.",
       "{Omen of Sinistral Annulment} to clear the prefixes.",
@@ -221,11 +215,8 @@ const gems: [string, string, string][] = [
   ["Tornado", "Overabundance II, Charge Inhibitor, Mobility, Swift Affliction II", "Only there for Gem Enthusiast"],
 ];
 
-// Extra level-by-level setups from a second guide. Where they differ from the main path, the main path wins.
+// Extra endgame setups from a second guide. Where they differ from the main path, the main path wins.
 const levels: { stage: string; note: string; items: [string, string][] }[] = [
-  { stage: "Acts 2 and 3", note: "Cheap gear if you want the Squire early. The main path waits until 56.", items: [["Enfolding Dawn", "1 ex"], ["Carrion Call", "1 ex"], ["Birthright Buckle", "1 ex"], ["Bones of Ullr", "8 ex"]] },
-  { stage: "Acts 4 to 6", note: "A bigger weapon for you while leveling.", items: [["Trenchtimbre", "5 ex"]] },
-  { stage: "Tiers 1 to 10", note: "First maps.", items: [["Geofri's Sanctuary", "1 ex"], ["The Vertex", "7 Divines"], ["Chober Chaber", "1 ex"]] },
   { stage: "Tiers 15 and 16", note: "A tankier setup with Energy Shield, like the aurabot version.", items: [["Astramentis", "1.2 Divines"], ["The Hallowed Monarch", "1.2 Divines"], ["Aegis Aurora", "19 ex"], ["For Utopia", "1 Divine"]] },
 ];
 const squireSets: { name: string; note: string; items: [string, string][] }[] = [
@@ -250,14 +241,14 @@ const aurabotGems: [string, string, string][] = [
   <h1>Knight Squire build</h1>
   <p class="lead">Whirling Assault version. The <b>Squire</b> clears the screen; you run around, keep it linked and buff it with banners and curses. Upgrades below go from small to big.</p>
   <div class="strip">
-    <div><small>Swap at</small><b>Level 56</b></div>
+    <div><small>For</small><b>Level 90 and up</b></div>
     <div><small>To start</small><b>About 34 Divines + rares</b></div>
     <div><small>Prices seen</small><b>31 December 2026</b></div>
   </div>
 
   <div class="prose">
     <h2>Which version</h2>
-    <p>There are two builds on this page. The main one is below. There are <a href="#levels">more setups level by level</a> after it, and the cheaper <a href="#aurabot">aurabot version</a> is at the end.</p>
+    <p>There are two builds on this page. The main one is below. There is <a href="#levels">another endgame setup</a> after it, and the cheaper <a href="#aurabot">aurabot version</a> is at the end.</p>
     <div class="scroll"><table><thead><tr><th></th><th>Whirling Assault (main)</th><th>Aurabot</th></tr></thead><tbody>
       <tr><td><b>Your defence</b></td><td>Armour, Life, a rare tower shield</td><td>Energy Shield from Strength, Svalinn block</td></tr>
       <tr><td><b>Bosses</b></td><td>Swap to two swords, Engage, swap back</td><td>Drop War Banner</td></tr>
@@ -280,8 +271,8 @@ const aurabotGems: [string, string, string][] = [
       <li>Big target: Engage with the two Greentusks, then Freezing Mark to get back to the sceptre and shield.</li>
     </ul>
 
-    <h2 id="levels">More setups, level by level</h2>
-    <p>Extra steps between the main ones. Both guides agree on The Fallen Formation, The Hallowed Monarch, a tower shield, a Chronal Sceptre and Whirling Assault at the top end, with Mageblood last.</p>
+    <h2 id="levels">Another endgame setup</h2>
+    <p>Both guides agree on The Fallen Formation, The Hallowed Monarch, a tower shield, a Chronal Sceptre and Whirling Assault at the top end, with Mageblood last.</p>
     <div class="scroll"><table><thead><tr><th>When</th><th>Unique items</th></tr></thead><tbody>
       {levels.map((l) => <tr><td><b>{l.stage}</b><br /><small>{l.note}</small></td><td><div class="chips">{l.items.map(([n, pr]) => <a class="chipit" href={uniq(n)}><img src={icon(n)} alt="" loading="lazy" /><span>{n}<small>{pr}</small></span></a>)}</div></td></tr>)}
     </tbody></table></div>
@@ -291,10 +282,9 @@ const aurabotGems: [string, string, string][] = [
     </tbody></table></div>
 
     <h2 id="aurabot">Other version: aurabot</h2>
-    <p>You support with auras and block, and the Squire does the damage. Swap at level 66, about 6 Divines plus rares to start.</p>
+    <p>You support with auras and block, and the Squire does the damage. About 6 Divines plus rares to start.</p>
     <details>
       <summary><b>Show the aurabot upgrade order and skills</b></summary>
-      <p class="row"><img class="lv" src={url("/img/items/radiant-grief.webp")} alt="" /><span>Level with <a href={uniq("Radiant Grief")}>Radiant Grief</a> and its Radiance skill (about 4 ex), then swap at 66.</span></p>
       <BuildSteps steps={aurabot} prefix="aurabot" />
       <GemTable rows={aurabotGems} />
       <p>Second companion: a <b>Plague Harvester</b> with a Haste Aura (from Keth, Act 2), dropped at the Fallen Formation swap. Start of map: Holyflame Link, then Whispers of the Damned once near an enemy. Bosses: War Banner. Mapping stash search: <code>"!% ma|tes|a ch|f l"</code></p>
@@ -312,12 +302,10 @@ const aurabotGems: [string, string, string][] = [
 </Base>
 
 <style>
-  .row { display: flex; gap: 14px; align-items: center; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px 16px; }
   .chipit { display: flex; gap: 8px; align-items: center; }
   .chipit img { width: 40px; height: 52px; object-fit: contain; }
   .chipit small { display: block; opacity: .75; }
-  .lv { width: 56px; height: 72px; object-fit: contain; flex: none; }
   .scroll { overflow-x: auto; }
   summary { cursor: pointer; padding: 8px 0; }
 </style>
