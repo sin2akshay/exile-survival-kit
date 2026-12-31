@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.84.4 (2026-12-31)
+- Purity sceptre guide: asking prices from 31 December, including the one combination listed from 20 Divines.
+
 ## 0.84.3 (2026-12-31)
 - The Bosses page is now called Bossing. Its address is unchanged.
 
