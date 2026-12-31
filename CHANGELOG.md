@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.97.0 (2026-12-31)
+- Knight Squire page: a Crafting section is always shown under the gear panel with the craftable items of the chosen setup, a hammer mark on those items, and a note or guide link where there are no steps.
+
 ## 0.96.2 (2026-12-31)
 - Knight Squire page: sockets sit two to a row as in game.
 

@@ -147,7 +147,7 @@ const steps: Step[] = [
       "Activate {Omen of the Liege} and use {Preserved Collarbone} to add minion damage, with {Omen of Abyssal Echoes} to reroll the choices.",
     ] }] },
     { name: "Clasped Sceptre", who: "You", price: "To check", gain: "Allies' critical chance and damage, aura magnitude.", link: trade({ type: "Clasped Sceptre", stats: mins([[ALLY_DMG]]), filters: open }), crafts: [{ t: "Craft it", titles: ["Get both critical rolls", "Add a prefix", "Add aura magnitude", "Finish the prefixes"], steps: [
-      "Use {Fracturing Orb} to lock a top ally critical chance or critical damage roll, then Use {Chaos Orb} to reroll until you also have the other one.",
+      "Use {Fracturing Orb} to lock a top ally critical chance or critical damage roll, then use {Chaos Orb} to reroll until you also have the other one.",
       "Activate {Omen of Sinistral Exaltation} and use {Exalted Orb} to add a prefix.",
       "Activate {Omen of Sinistral Crystallisation} and use {Perfect Essence of Command} to add aura magnitude. That finishes the suffixes.",
       "Activate {Omen of Greater Exaltation} and use {Perfect Exalted Orb} to add two prefixes at once, then use {Ancient Jawbone} for the last one.",
@@ -339,6 +339,19 @@ const groups = [...new Set(approaches.map((a) => a.group))];
 
 type Rune = { name: string; mods: string[]; price: string; value: number; one: boolean };
 const runes = runeData as Record<string, Rune>;
+// Crafting: an item's own steps, else the steps another setup gives for the same base.
+const craftFor = (id: string) => { const c = card(id); return c.crafts ? c.id : cards.find((x) => x.crafts && x.name === c.name && x.who === c.who)?.id; };
+const guideFor = (name: string): [string, string] | undefined => ([
+  [/Sinew/, "sinew-belt-purity", "Sinew Belt guide"], [/Sapphire/, "strength-jewels", "Strength jewel guide"], [/Sceptre/, "purity-sceptre", "Purity sceptre guide"],
+  [/Mitts|Gauntlets|Cuffs|Bracers/, "gloves", "Gloves guide"], [/Greaves|Leggings|Sandals/, "strength-armour-boots", "Strength boots guide"],
+  [/Belt/, "belt", "Belt guide"], [/Ring$/, "ring", "Ring guide"], [/Shield/, "shield", "Shield guide"],
+] as [RegExp, string, string][]).filter(([r]) => r.test(name)).map(([, slug, t]) => [url(`/crafting/${slug}/`), t] as [string, string])[0];
+const craftList = (l: Loadout) => {
+  const ids = [...l.you.map(([, id]) => id), ...l.squire.map(([, id]) => id), ...l.jewels];
+  const items = [...new Map(ids.map((id) => [key(card(id)), card(id)])).values()];
+  return { steps: items.filter((c) => craftFor(c.id)), none: items.filter((c) => !craftFor(c.id) && rarity(c.name) === "ra") };
+};
+
 // As in game: two sockets a row, filled left to right, then right to left, and so on.
 const socketAt = (n: number) => `grid-row:${Math.floor(n / 2) + 1};grid-column:${Math.floor(n / 2) % 2 ? 2 - (n % 2) : 1 + (n % 2)}`;
 const runeIcon = (slug: string) => url(`/img/items/${slug}.webp`);
@@ -396,10 +409,11 @@ const total = (l: Loadout) => Math.round(shopping(l).reduce((t, [s, n]) => t + r
                   {who === "squire" && !l.squire.some(([a]) => a === "offhand") && <div class="slot none" style="grid-area:offhand" title="Off-hand: empty in this setup"></div>}
                   {who === "you" && <div class="sets" style="grid-area:sets"><button data-set="1" aria-pressed="true">I</button><button data-set="2" aria-pressed="false">II</button></div>}
                   {l[who].map(([slot, id]) => { const c = card(id); const area = slot === "set2a" ? "weapon" : slot === "set2b" ? "weapon2" : slot; const socks = split(l.sockets?.[who]?.[slot]); return (
-                    <button class={`slot ${rarity(c.name)} ${slot.startsWith("set2") ? "s2" : slot === "weapon" || slot === "weapon2" ? "s1" : ""}`} style={`grid-area:${area}`} data-card={id} data-socks={socketed.test(slot) ? `${i}-${who}-${slot}` : undefined} title={c.name} aria-label={c.name}>
+                    <button data-craftref={craftFor(id)} class={`slot ${rarity(c.name)} ${slot.startsWith("set2") ? "s2" : slot === "weapon" || slot === "weapon2" ? "s1" : ""}`} style={`grid-area:${area}`} data-card={id} data-socks={socketed.test(slot) ? `${i}-${who}-${slot}` : undefined} title={c.name} aria-label={c.name}>
                       <img src={icon(c.name)} alt="" />
                       {socks.length > 0 && <span class={socks.length === 1 ? "runes one" : "runes"}>{socks.map((r, n) => <img src={runeIcon(r)} alt={runes[r].name} title={runes[r].name} style={socks.length > 1 ? socketAt(n) : undefined} />)}</span>}
                       {used[key(c)] && <span class="pc">{used[key(c)][0]}</span>}
+                      {craftFor(id) && <span class="ham" title="Has crafting steps">⚒</span>}
                       {rivals[key(c)] && <span class="dot" title="Many pick something else">!</span>}
                     </button>); })}
                 </div>
@@ -421,7 +435,7 @@ const total = (l: Loadout) => Math.round(shopping(l).reduce((t, [s, n]) => t + r
                 {i >= 4 && <p class="meta">This guide says its trees were redone from memory after a bug, and most jewels are missing.</p>}
               </div>)}
           </div>))}
-        <p class="meta legend2"><span class="pc">66%</span> of level 90+ Squire Knights use it <span class="dot">!</span> many pick something else (all Squire builds counted together, so not a mistake)</p>
+        <p class="meta legend2"><span class="pc">66%</span> of level 90+ Squire Knights use it <span class="ham static">⚒</span> has crafting steps below <span class="dot">!</span> many pick something else (all Squire builds counted together, so not a mistake)</p>
       </section>
 
       <section data-panel="order" hidden>
@@ -501,7 +515,7 @@ const total = (l: Loadout) => Math.round(shopping(l).reduce((t, [s, n]) => t + r
             {rivals[key(c)] && <div class="rival"><p>Also common as {rivals[key(c)].slot}, across all Squire builds:</p>{rivals[key(c)].list.map(([n, pc]) => <a class="chipit" href={uniq(n)}><img src={icon(n)} alt="" /><span>{n}<small>{pc}</small></span></a>)}<p class="meta">{rivals[key(c)].note}</p></div>}
             {c.link && <p><a class="btn" href={c.link}>{c.link.startsWith("http") ? "Trade search" : "Full guide"}</a></p>}
             {c.alt && <p class="meta"><a href={c.alt.href}><u>{c.alt.t}</u></a></p>}
-            {c.crafts && <p><a class="jump" href="#crafting">Crafting steps below ↓</a></p>}
+            {craftFor(c.id) ? <p><a class="jump" href="#crafting" data-showcraft={craftFor(c.id)}>Crafting steps below ↓</a></p> : rarity(c.name) === "ra" && <p class="meta">The guides give no crafting steps for this item.{guideFor(c.name) && <Fragment> Closest: <a href={guideFor(c.name)![0]}><u>{guideFor(c.name)![1]}</u></a></Fragment>}</p>}
           </div>
         </article>))}
       {loadouts.flatMap((l, i) => (["you", "squire"] as const).flatMap((who) => l[who].filter(([slot]) => socketed.test(slot)).map(([slot, id]) => { const socks = split(l.sockets?.[who]?.[slot]); const before = i > 0 && i < 4 ? loadouts[i - 1].sockets?.[who]?.[slot] : undefined; return (
@@ -515,6 +529,14 @@ const total = (l: Loadout) => Math.round(shopping(l).reduce((t, [s, n]) => t + r
   </div>
 
   <div id="crafting" class="crafting">
+    <h2 class="chead">Crafting</h2>
+    {loadouts.map((l, i) => { const list = craftList(l); return (
+      <div class="craftlist" data-craftlist={i} hidden={i !== 0}>
+        {list.steps.length > 0
+          ? <Fragment><p class="meta">Pick an item in {l.tab} to see its steps.</p><div class="picks">{list.steps.map((c) => <button data-showcraft={craftFor(c.id)}><img src={icon(c.name)} alt="" loading="lazy" />{c.name}{c.who === "Squire" && <em>Squire</em>}</button>)}</div></Fragment>
+          : <p class="meta">The guides give no crafting steps for any item in {l.tab}.</p>}
+        {list.none.length > 0 && <p class="meta">No steps, buy these ready: {list.none.map((c, n) => <Fragment>{n > 0 && ", "}{c.name}{guideFor(c.name) && <Fragment> (<a href={guideFor(c.name)![0]}><u>{guideFor(c.name)![1]}</u></a>)</Fragment>}</Fragment>)}.</p>}
+      </div>); })}
     {cards.filter((c) => c.crafts).map((c) => (
       <section data-craft={c.id} hidden>
         <h2><img src={icon(c.name)} alt="" loading="lazy" /> Craft: {c.name}{c.who === "Squire" && <em> for the Squire</em>}</h2>
@@ -544,14 +566,24 @@ const total = (l: Loadout) => Math.round(shopping(l).reduce((t, [s, n]) => t + r
   const press = (group: HTMLElement[], on: HTMLElement, attr = "aria-pressed") => group.forEach((b) => b.setAttribute(attr, String(b === on)));
   const detail = document.querySelector<HTMLElement>(".detail")!;
   const open = (id: string | null, socks?: string) => {
-    all("[data-craft]").forEach((d) => (d.hidden = d.dataset.craft !== id));
     all("[data-socklist]").forEach((d) => (d.hidden = d.dataset.socklist !== socks));
     all("[data-detail]").forEach((d) => (d.hidden = d.dataset.detail !== id));
     all("[data-card]").forEach((b) => b.classList.toggle("on", b.dataset.card === id));
     detail.classList.toggle("open", !!id);
     detail.scrollTop = 0;
   };
-  all("[data-card]").forEach((b) => b.addEventListener("click", () => open(b.dataset.card!, b.dataset.socks)));
+  all("[data-card]").forEach((b) => b.addEventListener("click", () => { open(b.dataset.card!, b.dataset.socks); const c = b.dataset.craftref ?? (b.closest(".buy") ? document.querySelector<HTMLElement>(`[data-detail="${b.dataset.card}"] [data-showcraft]`)?.dataset.showcraft : undefined); if (c) craft(c); }));
+  const craft = (id?: string) => {
+    all("[data-craft]").forEach((d) => (d.hidden = d.dataset.craft !== id));
+    all(".picks button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.showcraft === id)));
+  };
+  all("[data-showcraft]").forEach((b) => b.addEventListener("click", () => craft(b.dataset.showcraft)));
+  // A setup always opens with its first craft on show.
+  const listFor = (i: string) => {
+    all("[data-craftlist]").forEach((d) => (d.hidden = d.dataset.craftlist !== i));
+    craft(document.querySelector<HTMLElement>(`[data-craftlist="${i}"] [data-showcraft]`)?.dataset.showcraft);
+  };
+  listFor("0");
   all("[data-set]").forEach((b) => b.addEventListener("click", () => { all(".doll").forEach((d) => d.classList.toggle("two", b.dataset.set === "2")); all("[data-set]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.set === b.dataset.set))); open(null); }));
   // Closing the card keeps the crafting steps on screen; on a phone the jump link closes the card to show them.
   const close = () => { detail.classList.remove("open"); all("[data-detail]").forEach((d) => (d.hidden = true)); all("[data-socklist]").forEach((d) => (d.hidden = true)); };
@@ -566,6 +598,7 @@ const total = (l: Loadout) => Math.round(shopping(l).reduce((t, [s, n]) => t + r
     all("[data-panel]").forEach((p) => (p.hidden = p.dataset.panel !== tab.dataset.tab));
     document.querySelector(".layout")!.classList.toggle("wide", tab.dataset.tab === "skills" || tab.dataset.tab === "other");
     open(null);
+    document.getElementById("crafting")!.hidden = tab.dataset.tab === "skills" || tab.dataset.tab === "other";
   };
   tabs.forEach((t) => t.addEventListener("click", () => show(t.dataset.tab!)));
 
@@ -573,7 +606,7 @@ const total = (l: Loadout) => Math.round(shopping(l).reduce((t, [s, n]) => t + r
   let who = "you";
   const dolls = () => all("[data-doll]").forEach((d) => (d.hidden = d.dataset.doll !== who));
   const more = document.querySelector<HTMLSelectElement>(".more")!;
-  const load = (i: string) => { all("[data-load]").forEach((l) => (l.hidden = l.dataset.load !== i)); open(null); };
+  const load = (i: string) => { all("[data-load]").forEach((l) => (l.hidden = l.dataset.load !== i)); open(null); listFor(i); };
   stages.forEach((b) => b.addEventListener("click", () => { press(stages, b); more.value = ""; load(b.dataset.stage!); }));
   more.addEventListener("change", () => { const i = more.value || "0"; press(stages, stages.find((b) => b.dataset.stage === i) ?? more); load(i); });
   whos.forEach((b) => b.addEventListener("click", () => { press(whos, b); who = b.dataset.who!; dolls(); open(null); }));
@@ -658,6 +691,14 @@ const total = (l: Loadout) => Math.round(shopping(l).reduce((t, [s, n]) => t + r
   .crafting h3 a { font: 400 .95rem Barlow; text-decoration: underline; color: #c9a35a; }
   .crafting > section > div { max-width: 780px; }
   .jump { color: #c9a35a; text-decoration: underline; }
+  .ham { display: inline-grid; place-items: center; width: 18px; height: 18px; background: #000d; border: 1px solid #c9a35a; color: #f0d592; font-size: .75rem; line-height: 1; }
+  .slot .ham { position: absolute; right: 2px; bottom: 2px; }
+  .picks { display: flex; flex-wrap: wrap; gap: 6px; margin: .4rem 0; }
+  .picks button { display: flex; align-items: center; gap: 8px; background: #14110d; border: 1px solid #3a2e21; padding: 4px 12px 4px 6px; }
+  .picks button[aria-pressed="true"] { border-color: #f0d592; background: #2a2012; }
+  .picks img { width: 30px; height: 36px; object-fit: contain; }
+  .picks em { font-style: normal; font-size: .75rem; color: #c9a35a; border: 1px solid #7d6638; padding: 0 5px; }
+  .chead { margin-bottom: 0; }
   .slot.none { border-color: #2a2418; }
   .slot.none:hover { border-color: #2a2418; box-shadow: inset 0 0 16px #000; }
   .slot { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; padding: 3px; background: linear-gradient(#17140f, #0b0a08); border: 1px solid #4a3d26; box-shadow: inset 0 0 16px #000; }
