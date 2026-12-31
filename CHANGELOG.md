@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.99.0 (2026-12-31)
+- Knight Squire page: every craft says which base to buy and which mods to end with, with trade links for both. Fixed the quarterstaff essence (Perfect Essence of Battle) and the Sapphire base link.
+
 ## 0.98.0 (2026-12-31)
 - Knight Squire page: added from the build video why the build works, passive points and jewels, finished-version numbers, the optional War Banner drop, budget notes on several items and the video link.
 
