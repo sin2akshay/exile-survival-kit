@@ -16,7 +16,10 @@ import { url } from "../../lib/site";
 
 const trade = (q: object) =>
   `https://www.pathofexile.com/trade2/search/poe2/${encodeURIComponent(ACTIVE_LEAGUE.name)}/${gzipSync(JSON.stringify({ status: { option: "securable" }, ...q })).toString("base64url")}`;
-const uniq = (name: string, type?: string) => trade({ name, ...(type ? { type } : {}) });
+// Searches built here (not the guide's own short links) that have not been run against the trade site.
+const byName = new Set<string>();
+const ours = (link: string) => link.startsWith("https://www.pathofexile.com") && !byName.has(link);
+const uniq = (name: string, type?: string) => { const link = trade({ name, ...(type ? { type } : {}) }); byName.add(link); return link; };
 const mins = (list: [string, number?][]) => [{ type: "and", filters: list.map(([id, min]) => ({ id: `explicit.stat_${id}`, ...(min ? { value: { min } } : {}) })) }];
 const open = { misc_filters: { filters: { corrupted: { option: "false" } } } };
 const cat = (category: string) => ({ type_filters: { filters: { category: { option: category } } }, ...open });
@@ -556,7 +559,7 @@ const hasTip = new Set(itemTips.map((t) => t.key));
             <p><RichText text={c.gain} /></p>
             {used[key(c)] && <p class="use">Used by <b>{used[key(c)][0]}</b> of level 90+ Squire Knights, <b>{used[key(c)][1]}</b> at level 98+.</p>}
             {rivals[key(c)] && <div class="rival"><p>Also common as {rivals[key(c)].slot}, across all Squire builds:</p>{rivals[key(c)].list.map(([n, pc]) => <a class="chipit" href={uniq(n)}><img src={icon(n)} alt="" /><span>{n}<small>{pc}</small></span></a>)}<p class="meta">{rivals[key(c)].note}</p></div>}
-            {c.link && <p><a class="btn" href={c.link}>{c.link.startsWith("http") ? "Trade search" : "Full guide"}</a></p>}
+            {c.link && <p><a class="btn" href={c.link}>{c.link.startsWith("http") ? "Trade search" : "Full guide"}</a>{ours(c.link) && " Not tested yet."}</p>}
             {c.alt && <p class="meta"><a href={c.alt.href}><u>{c.alt.t}</u></a></p>}
             {c.name === "Astramentis" && <p><a class="jump" href="#crafting" data-showcraft={budgetAmulet().id}>Not using it? Craft a rare Gold Amulet instead ↓</a></p>}
             {craftFor(c.id) ? <p><a class="jump" href="#crafting" data-showcraft={craftFor(c.id)}>Crafting steps below ↓</a></p> : rarity(c.name) === "ra" && <p class="meta">The guides give no crafting steps for this item.{guideFor(c.name) && <Fragment> Closest: <a href={guideFor(c.name)![0]}><u>{guideFor(c.name)![1]}</u></a></Fragment>}</p>}
@@ -588,8 +591,8 @@ const hasTip = new Set(itemTips.map((t) => t.key));
           <div>
             <h3>{k.t}</h3>
             <dl class="bases">
-              <div><dt>Buy this base</dt><dd><RichText text={k.base} /> <a href={k.find}>Search for the base</a></dd></div>
-              <div><dt>Mods you are after</dt><dd>{k.need} <a href={k.done}>Compare finished ones</a></dd></div>
+              <div><dt>Buy this base</dt><dd><RichText text={k.base} /> <a href={k.find}>Search for the base</a>{ours(k.find) && " (not tested yet)"}</dd></div>
+              <div><dt>Mods you are after</dt><dd>{k.need} <em>The search for finished ones was wrong and is being fixed.</em></dd></div>
             </dl>
             <CraftSteps steps={k.steps} titles={k.titles} fallback={icon(c.name)} />
           </div>))}
