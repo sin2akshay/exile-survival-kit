@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.80.0 (2026-12-31)
+- Tablet crafting guide: new magic and rare stash searches for every tablet type, matched to current prices. Ritual, Abyss and Breach searches no longer depend on roll numbers. Rarity of Items is no longer treated as a juicing modifier on Expedition tablets, and the Remnant chance and Monster Rarity pair joins the ranking.
+
 ## 0.79.5 (2026-12-31)
 - Tablet ranking, 4 mods: added a confirmed Expedition tablet sale at 74 Divines.
 

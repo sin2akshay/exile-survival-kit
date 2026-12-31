@@ -154,10 +154,11 @@ These pile up while you farm [Grand Expedition](../../farming/grand-expedition/)
 
 <RegexList items={[
  { label: "Magic tablets (step 2)", text: '"(xped)" "nca|ndo|^uniq|ant$"' },
- { label: "Rare tablets (step 5)", text: '"(xped)" "ndo|^uniq|ant$"' },
+ { label: "Rare tablets (step 5)", text: '"(xped)" "ant$|ndo|nca" "ant$|ndo|^uniq"' },
+ { label: "Most valuable only", text: '"(xped)" "ant$" "rity$|^monsters h|ndo|on m|r of ra"' },
 ]} />
 
-The searches find: the extra Verisium Remnant chance, 1 additional random Modifier, unique monsters with an extra Rare modifier, and (first search only) the boss encased in ice.
+The first two searches find the extra Verisium Remnant chance, 1 additional random Modifier, and the boss encased in ice with unique monsters that have an extra Rare modifier. The last one shows only the Remnant chance together with a good second modifier.
 
 ### What sells
 | Tablet | Asking price |
@@ -217,13 +218,13 @@ Extra Delirium duration adds no value.
 ]} note="a good pair plus two singles" />
 
 **Magic tablets:** search this, then <Currency slug="regal" /> and <Currency slug="exalted" /> the hits.
-<RegexList items={[{ label: "Single modifiers", text: '"nh|nco|har|ndo"' }]} />
-
-**Rare tablets:** use an <Currency slug="alch" /> on the rest and enter these one at a time.
 <RegexList items={[
- { label: "Single modifiers", text: '"nh|nco|har|ndo"' },
- { label: "Effectiveness and rare monsters", text: '"^monsters h" "r of ra"' },
- { label: "Effectiveness and item Rarity", text: '"^monsters h" "ms f"' },
+ { label: "Magic tablets (step 2)", text: '"nh|nco|har|ndo"' },
+]} />
+
+**Rare tablets:** use an <Currency slug="alch" /> on the rest. The first search finds one of those modifiers, or Effectiveness with rare monsters or item Rarity. The second finds the rare suffix pair.
+<RegexList items={[
+ { label: "Rare tablets (step 5)", text: '"nh|nco|har|ndo|^monsters h" "nh|nco|har|ndo|r of ra|ms f"' },
  { label: "Suffix pair", text: '"fra" "tac"' },
 ]} />
 
@@ -249,15 +250,16 @@ A tablet with additional rerolls and a good second Ritual suffix sells for much 
  { t: "Ritual Favours in Map have 55% increased chance to be Omens", k: "suffix", range: "(35–70)" },
 ]} note="the best Magic result" />
 
-**Magic tablets:** this finds additional rerolls and Omen chance of 50% and above. Take those out, then <Currency slug="regal" /> and <Currency slug="exalted" />.
-<RegexList items={[{ label: "Rerolls and Omen chance 50%+", text: '"allo|l fa.*([5-6]\\d|70)\\("' }]} />
-
-**Rare tablets:** make the rest Rare with an <Currency slug="alch" /> and enter these one at a time.
+**Magic tablets:** this finds additional rerolls and Omen chance. Take those out, then <Currency slug="regal" /> and <Currency slug="exalted" />.
 <RegexList items={[
- { label: "Single modifiers", text: '"l fa|allo"' },
- { label: "Deferring and Tribute gained", text: '"rri" "iced"' },
- { label: "Deferring and Rerolling", text: '"rri" "^rer"' },
- { label: "Tribute gained and Rerolling", text: '"iced" "^rer"' },
+ { label: "Magic tablets (step 2)", text: '"allo|l fa"' },
+]} />
+
+**Rare tablets:** make the rest Rare with an <Currency slug="alch" /> and search again. The second search shows only tablets with both.
+<RegexList items={[
+ { label: "Rare tablets (step 5)", text: '"allo|l fa"' },
+ { label: "Most valuable only", text: '"allo" "l fa"' },
+ { label: "Tribute pairs (older, cheaper picks)", text: '"rri|iced" "rri|^rer" "iced|^rer"' },
 ]} />
 
 **For your own [Ritual runs](../../farming/ritual/):** these find the two tablets that go with Freedom of Faith.
@@ -295,23 +297,16 @@ A normal Abyss tablet costs about 6 Chaos and a Magic one about 5. A Rare with n
  { t: "Abysses in Map have 15% increased chance to lead to an Abyssal Depths", k: "suffix", range: "(10–20)" },
 ]} note="a good prefix pair plus two suffixes" />
 
-**Magic tablets:** enter these one at a time, and check again once a tablet has four modifiers.
+**Magic tablets:** search this, then <Currency slug="regal" /> and <Currency slug="exalted" /> the hits.
 <RegexList items={[
- { label: "Single modifiers", text: '"nh|ead|ndo"' },
- { label: "Rare monsters and Abyssal Depths", text: '"r of ra" "ead"' },
- { label: "Effectiveness and per closed Pit", text: '"^monsters h" "t,"' },
+ { label: "Magic tablets (step 2)", text: '"nh|ndo|ead|t,|four"' },
 ]} />
 
-**Rare tablets:** make the rest Rare with an <Currency slug="alch" /> and enter these one at a time.
+**Rare tablets:** make the rest Rare with an <Currency slug="alch" />. The first search finds a headline suffix. The second shows only those that also have a good second modifier.
 <RegexList items={[
- { label: "Single modifiers", text: '"nh|ead|ndo"' },
- { label: "Rare monsters and Abyssal Depths", text: '"r of ra" "ead"' },
- { label: "Effectiveness and per closed Pit", text: '"^monsters h" "t,"' },
- { label: "Effectiveness and rare monsters", text: '"^monsters h" "r of ra"' },
- { label: "Effectiveness and item Rarity", text: '"^monsters h" "ms f"' },
- { label: "Four Abysses and per closed Pit", text: '"four" "t,"' },
- { label: "Four Abysses and rare monsters from Abysses", text: '"four" "wne"' },
- { label: "Four Abysses and Abyssal Depths", text: '"four" "ead"' },
+ { label: "Rare tablets (step 5)", text: '"nh|ndo|ead|t,|four"' },
+ { label: "Most valuable only", text: '"ndo|ead|t,|four" "ndo|wne|r of ra|^monsters h|ms f"' },
+ { label: "Good prefix pairs", text: '"^monsters h" "r of ra|ms f"' },
 ]} />
 
 **Pricing the rest:** list the leftovers at about 50% over the buying price to cover high rolls, then go down over time.
@@ -325,15 +320,33 @@ A normal Abyss tablet costs about 6 Chaos and a Magic one about 5. A Rare with n
 - **Delirium:** price an uncrafted one before you craft. They are rare and can be worth close to a Divine as they are.
 
 ## Searches for the other tablet types
-Enter the first line, price check each hit, then enter the second line on the tablets that are left. The searches cover the main jackpot modifiers, not every valuable pair, so price check each highlighted tablet by its other modifiers too.
+Use the magic search after <Currency slug="transmute" /> and <Currency slug="aug" />, and the rare search after the tablets are Rare. Price check each hit, since other modifiers can add to it.
+
+**Breach:** 2 additional rare monsters, Hiveblood or Wombgifts. The rare search wants the 2 rare monsters, or Hiveblood and Wombgifts together.
 <RegexList items={[
- { label: "Breach: 2 rare monsters, 50%+ Hiveblood or Wombgifts", text: '"2\\(.*wh|(5\\d|60)\\(.*eb|(5\\d|60)\\(.*ts f"' },
- { label: "Breach: Hiveblood and Wombgifts together", text: '"eb" "ts f"' },
- { label: "Ritual: rerolls or Omen chance", text: '"allo|l fa"' },
- { label: "Ritual: deferring and rerolling Tribute", text: '"rri" "^rer"' },
- { label: "Temple: extra Crystal or extra Rare modifier", text: '"o g|^uniq"' },
- { label: "Abyss: depths, per-pit effectiveness, Rogue Exile", text: '"nh|t,|ead"' },
- { label: "Abyss: rare monsters with monster rarity", text: '"rity$" "r of ra"' },
+ { label: "Magic tablets (step 2)", text: '"n 2|eb|ts f"' },
+ { label: "Rare tablets (step 5)", text: '"n 2|eb" "n 2|ts f"' },
+]} />
+
+**Irradiated:** 1 additional random Modifier.
+<RegexList items={[
+ { label: "Magic tablets (step 2)", text: '"ndo"' },
+ { label: "Rare tablets (step 5)", text: '"ndo"' },
+ { label: "Most valuable only", text: '"ndo" "^monsters h"' },
+]} />
+
+**Overseer:** additional Azmeri Spirits.
+<RegexList items={[
+ { label: "Magic tablets (step 2)", text: '"l azm"' },
+ { label: "Rare tablets (step 5)", text: '"l azm"' },
+ { label: "Both Spirit modifiers", text: '"ns 1 .*azm" "ns 2 .*azm"' },
+ { label: "Spirits with Monster Rarity", text: '"l azm" "rity$"' },
+]} />
+
+**Temple:** the chance for an extra Crystal, or an extra Rare modifier on unique monsters.
+<RegexList items={[
+ { label: "Magic tablets (step 2)", text: '"o g|^uniq"' },
+ { label: "Rare tablets (step 5)", text: '"o g|^uniq"' },
 ]} />
 
 ## Extras
@@ -361,8 +374,8 @@ Result: about 70 Divines of listings plus about 13 Divines for the leftovers, cl
   - Abyss: [5:38](https://youtu.be/tclJRwqDLHM?t=338), process [6:29](https://youtu.be/tclJRwqDLHM?t=389).
   - Extras: [6:51](https://youtu.be/tclJRwqDLHM?t=411).
   - Worked example: [7:20](https://youtu.be/tclJRwqDLHM?t=440), results [9:54](https://youtu.be/tclJRwqDLHM?t=594) and [10:22](https://youtu.be/tclJRwqDLHM?t=622).
-- Prices dated 18 December, all search strings and the trade searches: the video description (Delirium, Ritual and Abyss sections).
+- Prices dated 18 December and the per-section trade searches: the video description (Delirium, Ritual and Abyss sections). Stash search strings are checked against the modifier text on poe2db and have not all been tried in game.
 - Video: [Farming and crafting every tablet](https://youtu.be/QBpjmvO_3sw) (YouTube): crafting route and Forge Master reforge [7:20](https://youtu.be/QBpjmvO_3sw?t=440), Breach, Temple, Expedition and Delirium notes [9:35](https://youtu.be/QBpjmvO_3sw?t=575), [10:19](https://youtu.be/QBpjmvO_3sw?t=619), [11:04](https://youtu.be/QBpjmvO_3sw?t=664), [12:35](https://youtu.be/QBpjmvO_3sw?t=755).
 - Video: [Tablet farming strategy and strongest mods](https://youtu.be/S7SbzomemL0) (YouTube, German): lowest orbs and Forge Master reforge [11:38](https://youtu.be/S7SbzomemL0?t=698), batch crafting [14:20](https://youtu.be/S7SbzomemL0?t=860), Breach, Irradiated, Expedition and Overseer modifiers [15:18](https://youtu.be/S7SbzomemL0?t=918), [17:15](https://youtu.be/S7SbzomemL0?t=1035), [19:15](https://youtu.be/S7SbzomemL0?t=1155), [20:37](https://youtu.be/S7SbzomemL0?t=1237), Temple [21:13](https://youtu.be/S7SbzomemL0?t=1273).
-- Maxroll, [Tablet Farming Strategy](https://maxroll.gg/poe2/currency/tablet-farming-strategy): the Identify, Transmute, Augment, Alchemy and Reforging Bench order, the jackpot modifiers per type, and the search strings under Searches for the other tablet types.
+- Maxroll, [Tablet Farming Strategy](https://maxroll.gg/poe2/currency/tablet-farming-strategy): the Identify, Transmute, Augment, Alchemy and Reforging Bench order, the jackpot modifiers per type.
 - poe2db, [Tablet modifiers](https://poe2db.tw/us/Tablet): example card wording and ranges.
