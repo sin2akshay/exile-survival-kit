@@ -6,8 +6,8 @@ import type { Boss, BossItem } from "../lib/bosses";
 import "../styles/bosses.css";
 import { url, BASE } from "../lib/site";
 ---
-<Base title="Boss profit" description="Every boss you pay to enter in Path of Exile 2: key cost, drop value and whether it pays to run them in bulk, with live prices." nav="bosses">
-  <h1>Boss farming: <span>is it worth running?</span></h1>
+<Base title="Bossing" description="Every boss you pay to enter in Path of Exile 2: key cost, drop value and whether it pays to run them in bulk, with live prices." nav="bosses">
+  <h1>Bossing: <span>is it worth running?</span></h1>
   <p class="lead">What each key costs, what the drops sell for, and how a run of many kills usually ends. Open a boss for its drops.</p>
   <BossBoard client:load bosses={data.bosses as unknown as Boss[]} items={data.items as Record<string, BossItem>} seen={data.seen} icons={url("/img/currency")} base={BASE} />
   <h2>How to read it</h2>

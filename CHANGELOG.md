@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.84.3 (2026-12-31)
+- The Bosses page is now called Bossing. Its address is unchanged.
+
 ## 0.84.2 (2026-12-31)
 - Purity sceptre guide, high-end version: weighted-sum base search, bases to avoid, desecrate before exalting, and cheaper retries.
 
