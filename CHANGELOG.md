@@ -1,7 +1,10 @@
 # Changelog
 
-## 0.85.0 (2026-12-31)
+## 0.86.0 (2026-12-31)
 - Bossing: added Uhtred, the Stardrinker, with the Depleted Mana Rune and what Runeseeker's Call sells for.
+
+## 0.85.0 (2026-12-31)
+- Farming guides: trade searches beside the tablet suggestions (Abyss, map rushing, Grand Mirror, Irradiated tablet farming, Grand Expedition, Breach, gold and castle farming). The must-have modifier is required and at least one of the listed extras must be present.
 
 ## 0.84.4 (2026-12-31)
 - Purity sceptre guide: asking prices from 31 December, including the one combination listed from 20 Divines.
