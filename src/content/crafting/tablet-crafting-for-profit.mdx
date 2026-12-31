@@ -35,6 +35,7 @@ import CraftFlow from "../../components/CraftFlow.astro";
 import Step from "../../components/Step.astro";
 import Branch from "../../components/Branch.astro";
 import ItemCard from "../../components/ItemCard.astro";
+import Switcher from "../../components/Switcher.astro";
 import RegexList from "../../components/RegexList.astro";
 
 <Callout kind="warn" title="Prices move">
@@ -44,7 +45,9 @@ The ranking below is from 31 December. The per-type sections further down are ol
 ## Best tablets by number of good modifiers
 All tablet types in one list. Prices are what sellers asked on 31 December, not what sold, and the sample only holds listings priced in Divines, so cheaper sales are missing. Check the search in game before you buy a stack.
 
-### 1 modifier
+<Switcher name="tabs-mods" labels={["1 mod", "2 mods", "3 mods", "4 mods"]}>
+<div>
+
 | # | Tablet | Modifiers | Asking price | Check |
 |---|---|---|---|---|
 | 1 | Ritual | Rerolling Favours 3 additional times | Mostly 29 to 35 Divines, lowest 6 | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2WO3QrCMAxGX0VyPcZ-hOEeQ7wTKd2WSaBrS5uKMvruZk6vJBeBk5zkWyGy5hShX8F5Jmehh4hjCnowCLkAfnkUdiZO2hwuG2YoPppY1_W3oO0keCbDGPYBTYJ9xDS5cm_KpmXAoNysUsSoAi6aLNm7mA9tEm4xFpIMdZVz8T2BT29oJC63n6puqq7tTsfmz2lzvkm9AQbyXuzTAAAA) |
@@ -56,7 +59,9 @@ All tablet types in one list. Prices are what sellers asked on 31 December, not 
 
 Omen chance alone, unique Delirium bosses and the Temple Crystal chance ask about the same as any other tablet (5 Divines or less), so they are not worth rolling for on their own.
 
-### 2 modifiers
+</div>
+<div>
+
 | # | Tablet | Modifiers | Asking price | Check |
 |---|---|---|---|---|
 | 1 | Overseer | 1 additional Azmeri Spirit (prefix) + additional Azmeri Spirits (suffix) | About 130 Divines, from 60 | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WOzQqDQAyEX6XkLOJWxJ-X6KW3UpZVYwmsu7I_0iL77o22PZYcAt_MJLOBDypED90GdglkDXTgcYhO9RohZRBeCzK7rOg8ojtddyFAdgQ5d9t-FmVGxhPpwNZDoJHx4jGONv8saeLco5N2ktGjlw5nRYbMg5Or0hH3IjNxC1GklH1P4HPRNFDI95-yrquqrYumhD-GsmrEuRWFgHTneQMHcznE5AAAAA) |
@@ -65,7 +70,9 @@ Omen chance alone, unique Delirium bosses and the Temple Crystal chance ask abou
 | 4 | Abyss | 1 additional random Modifier + more Rare Monsters | About 36 Divines, lowest 4 | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WOzQqDMBCEX6XsWURrg6m3vkNvpYSoa1mISchPqUjevbG2x7KHhW92dmYFH2SIHroVjA1kNHTgcYhO9gohFRAWi5ld-sX7w3WjAYqPK5tu60-Xesx4IhXQ7QKNGVuPcTTlvoSOc49OmElEj144nCVp0o_sfEoVcWsxU65QVykV3xf4sooGCuWWKRjnrD6eeAt_Dpr23NSMVfwI6Z7nDTSx0ibiAAAA) |
 | 5 | Irradiated | 1 additional random Modifier + monster Effectiveness | About 9 Divines, the top ones 18 | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WOzQrCMBCEX0X2XEpajNa-gXdvIiFttrKQJiE_opS8u6nVo-xh4ZuZ3VkgRBlTgH4B6yJZAz0EHJOXg0bIFcSXw8LO3ktFMqLaXVYpQvWJluR1-ZmkUQVPpCP6TSBVsAuYlK23JUyaB_TCTiIFDMLjLMmQuZfkQ-qEa5WZSo-G5Vx9T-DTaRop1utPwbuON-2-O8IfQ8sOnDPWNifItzJv-8OlJecAAAA) |
 
-### 3 modifiers
+</div>
+<div>
+
 | # | Tablet | Modifiers | Asking price | Check |
 |---|---|---|---|---|
 | 1 | Overseer | Both Spirit modifiers + Monster Rarity | About 130 Divines, from 60 | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WOzQqDMBCEX6XsWcQYU7Uv0UtvpYSoawloEvIjLZJ3b7TtUfawMPPN7qzgvPDBwWUFbbzUCi7gsA9WdBNCzMC_DSbtuqB1iPZ02wwP2R5Mufv6R4QakjzKySd0N-SQZOMwDDr_Lq7C3KHleuTBoeMWZyGVVM-UXMQUcCsyy9SCFDFmvxP4MpPspc-3n7yuGWvroqFwAFDWkLIlBTkCKlKVZ0YbWkJ8pPkAiLAi8wYBAAA) |
@@ -74,7 +81,9 @@ Omen chance alone, unique Delirium bosses and the Temple Crystal chance ask abou
 
 Only 6 to 11 listings sit behind each of these.
 
-### 4 modifiers
+</div>
+<div>
+
 Four exact modifiers are too rare to rank. These are dear listings that were up, one of each, apart from row 2.
 
 | # | Tablet | Modifiers | Asking price | Check |
@@ -85,6 +94,9 @@ Four exact modifiers are too rare to rank. These are dear listings that were up,
 | 4 | Expedition | Remnant chance + additional random Modifier + Rarity of Items + Monster Rarity | 75 Divines | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WOwQqDMBBEf6XsWUSj0ei9f9BbKSHqWhY0BpMUi_jvjbU9yh4WZt7s7ArWKect1CtMxtGkoQaLrZ9VMyBsEbi3waBdF4Md7cDltlsOom80JO_rH1K6C3JPg8P5MKgLsrHouyk-ltR-bHCWUy-9RStnHBVp0s-QfKnB4_7KSOGPNNm26HcCFzNQSy7eO2VW8KyscsY5nBBcCJ6yXJRnAMuSIkmYKKszIk9zFnpExmB7hPkAUTwmlisBAAA) |
 
 In all of them one or two modifiers carry the price.
+
+</div>
+</Switcher>
 
 ### Buy a stack and roll it?
 It works best where one modifier is enough. Buy normal tablets, use <Currency slug="alch" />, and keep the hits.

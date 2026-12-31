@@ -1,0 +1,11 @@
+---
+// One panel at a time, picked with buttons. Plain radios and CSS, so no script.
+// Give it one <div> per label.
+interface Props { name: string; labels: string[] }
+const { name, labels } = Astro.props;
+---
+<div class="swt">
+  {labels.map((l, i) => <input type="radio" name={name} id={`${name}-${i}`} aria-label={l} checked={i === 0} />)}
+  <div class="swt-tabs">{labels.map((l, i) => <label for={`${name}-${i}`}>{l}</label>)}</div>
+  <div class="swt-panels"><slot /></div>
+</div>

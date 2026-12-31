@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.79.1 (2026-12-31)
+- Tablet ranking: one table with buttons for 1, 2, 3 and 4 modifiers.
+
 ## 0.79.0 (2026-12-31)
 - Tablet crafting guide: new ranking at the top of the best 1, 2, 3 and 4 modifier tablets across all types, with the odds of rolling them, base buy links and price-check searches.
 
