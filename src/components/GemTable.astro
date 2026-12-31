@@ -1,0 +1,6 @@
+---
+interface Props { rows: [string, string, string][] }
+const { rows } = Astro.props;
+---
+<div style="overflow-x:auto"><table><thead><tr><th>Skill</th><th>Supports</th><th>Note</th></tr></thead>
+  <tbody>{rows.map(([a, b, c]) => <tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>)}</tbody></table></div>

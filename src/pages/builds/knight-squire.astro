@@ -2,8 +2,10 @@
 // Temporary build page: reachable by link only (not in the menu or site search). Delete with public/img/items/ when done.
 import { gzipSync } from "node:zlib";
 import Base from "../../layouts/Base.astro";
+import BuildSteps from "../../components/BuildSteps.astro";
+import GemTable from "../../components/GemTable.astro";
 import { ACTIVE_LEAGUE } from "../../data/games";
-import { url, baseSlug, baseIconByName } from "../../lib/site";
+import { url, baseSlug } from "../../lib/site";
 
 const trade = (q: object) =>
   `https://www.pathofexile.com/trade2/search/poe2/${encodeURIComponent(ACTIVE_LEAGUE.name)}/${gzipSync(JSON.stringify({ status: { option: "securable" }, ...q })).toString("base64url")}`;
@@ -13,10 +15,10 @@ const open = { misc_filters: { filters: { corrupted: { option: "false" } } } };
 const cat = (category: string) => ({ type_filters: { filters: { category: { option: category } } }, ...open });
 const STR = "4080418644", LIFE = "3299347043", RES = "2901986750", MOVE = "2250533757", ATTR = "1379411836", MELEE = "9187492", ALLY_AS = "1998951374", ALLY_DMG = "1798257884";
 
-interface Item { name: string; who: "You" | "Squire"; price: string; gain: string; link?: string; alt?: { t: string; href: string } }
+interface Item { name: string; who: "You" | "Squire"; price: string; gain: string; link?: string; craft?: { t: string; use: string[] }; alt?: { t: string; href: string } }
 interface Step { title: string; cost: string; why: string; items: Item[]; then?: string[] }
 
-const steps: Step[] = [
+const aurabot: Step[] = [
   { title: "The Squire's engine", cost: "About 1.7 Divines", why: "The first thing to buy. It turns the Strength you give the Squire into damage, so everything you buy afterwards counts for more.", items: [
     { name: "Irongrasp", who: "Squire", price: "0.3 Divines", gain: "+100 Strength, and Strength becomes projectile and spell damage.", link: uniq("Irongrasp") },
     { name: "Crown of Eyes", who: "Squire", price: "0.3 Divines", gain: "Spell damage also applies to attacks, so Irongrasp's bonus reaches the Squire's hits.", link: uniq("Crown of Eyes") },
@@ -61,7 +63,77 @@ const steps: Step[] = [
   ], then: ["Third sockets on body armour, boots and gloves, and <b>level 21</b> skill gems for the Squire (it must be level 90)."] },
 ];
 
+// Main path: the Whirling Assault version. Currency slugs in `use` are shown as icons.
+const steps: Step[] = [
+  { title: "Level to 56", cost: "About 3.5 Divines, all optional", why: "Don't level as a Squire. Fight with two swords (Bloodied Blade and Charged Slash), then Eviscerate from level 41.", items: [
+    { name: "Agnar", who: "You", price: "2.7 Divines", gain: "The sword that makes leveling fast. Skip it on a tight budget.", link: uniq("Agnar") },
+    { name: "Seven-League Step", who: "You", price: "0.85 Divines", gain: "Movement speed for the acts. Optional.", link: uniq("Seven-League Step") },
+    { name: "Edyrn's Tusks", who: "You", price: "1 ex", gain: "Cheap body armour for the early levels.", link: uniq("Edyrn's Tusks") },
+  ] },
+  { title: "Swap at 56: the Squire", cost: "About 0.7 Divines + rares", why: "The first buys for the swap. Strength turns into the Squire's attack damage.", items: [
+    { name: "Irongrasp", who: "Squire", price: "0.3 Divines", gain: "+100 Strength, and Strength becomes spell damage.", link: uniq("Irongrasp") },
+    { name: "Crown of Eyes", who: "Squire", price: "0.3 Divines", gain: "Spell damage also applies to attacks.", link: uniq("Crown of Eyes") },
+    { name: "Trampletoe", who: "Squire", price: "0.1 Divines", gain: "Overkill explosions for early clear. Replaced by rare boots later.", link: uniq("Trampletoe") },
+    { name: "Hefty Quarterstaff", who: "Squire", price: "To check", gain: "A rare staff with flat cold, fire and lightning damage.", link: trade({ stats: [], filters: cat("weapon.warstaff") }) },
+    { name: "Embroidered Gloves", who: "Squire", price: "To check", gain: "+2 to melee skills.", link: trade({ stats: mins([[MELEE, 2]]), filters: cat("armour.gloves") }) },
+  ] },
+  { title: "Your own cheap pieces", cost: "About 3.7 Divines + rares", why: "Flame Link, attributes and the boss swords.", items: [
+    { name: "The Hallowed Monarch", who: "You", price: "1.2 Divines", gain: "Flame Link: the Squire takes less damage and gets fire damage from 2% of your Life.", link: uniq("The Hallowed Monarch") },
+    { name: "Astramentis", who: "You", price: "1.2 Divines", gain: "A large block of all attributes, so also Strength.", link: uniq("Astramentis") },
+    { name: "Greentusk", who: "You", price: "0.15 Divines each", gain: "Buy two. Engage with them on a boss and the Squire does about 105% more damage.", link: uniq("Greentusk") },
+    { name: "For Utopia", who: "You", price: "1 Divine", gain: "The unique charm the guide runs from the start.", link: uniq("For Utopia") },
+    { name: "Prismatic Ring", who: "You", price: "To check", gain: "Two of them: Life, Strength, rarity of items, resistances.", link: trade({ type: "Prismatic Ring", stats: mins([[STR], [LIFE, 70]]), filters: open }) },
+    { name: "Fortress Tower Shield", who: "You", price: "To check", gain: "High armour and Life, then armour applying to elemental damage. Armour is your defence: this version uses no Energy Shield.", link: trade({ stats: mins([[LIFE, 80]]), filters: cat("armour.shield") }) },
+  ] },
+  { title: "The banner body armour", cost: "About 30 Divines", why: "The guide's budget setup already includes it. It is by far the biggest early buy, and the damage and resistances come from it.", items: [
+    { name: "The Fallen Formation", who: "You", price: "29 Divines", gain: "Enduring Legacy keeps War, Defiance and Dread Banner up: more damage and attack speed, movement, armour and maximum resistance.", link: uniq("The Fallen Formation") },
+    { name: "Duality", who: "Squire", price: "0.2 Divines", gain: "Buy the Runemastered one. Attack speed on it doesn't matter for Whirling Assault. Needs level 65.", link: uniq("Duality", "Runemastered Warding Quarterstaff") },
+    { name: "Chronal Sceptre", who: "You", price: "To check", gain: "On your second weapon set: flat cold, fire or lightning for allies and critical chance.", link: trade({ type: "Chronal Sceptre", stats: mins([[ALLY_AS]]), filters: open }), craft: { t: "Or craft it: Exalt until the suffixes are full, then the essence.", use: ["greater-exalted-orb", "perfect-essence-of-command"] } },
+  ] },
+  { title: "First real upgrades", cost: "About 70 Divines + crafts", why: "Gloves first for their sockets, then the ring. The guide says not to go cheap on the ring.", items: [
+    { name: "Massive Mitts", who: "Squire", price: "To check", gain: "Two sockets (Boar Idol and Ulaman's Gaze), flat damage and +2 melee skills. A big single target step.", link: trade({ type: "Massive Mitts", stats: mins([[MELEE, 2]]), filters: { equipment_filters: { filters: { rune_sockets: { min: 2 } } }, ...open } }) },
+    { name: "Amethyst Ring", who: "You", price: "To check", gain: "Minion critical chance and damage. Check the roll on poe2db before paying: not every one is top tier.", link: trade({ stats: [], filters: cat("accessory.ring") }) },
+    { name: "Kalandra's Touch", who: "You", price: "67 Divines", gain: "Mirrors that ring, so your best ring counts twice.", link: uniq("Kalandra's Touch") },
+    { name: "Gold Amulet", who: "You", price: "To check", gain: "Craft it early for rarity: fracture rarity, then add Strength and aura magnitude.", link: trade({ type: "Gold Amulet", stats: mins([[ATTR]]), filters: open }), craft: { t: "In order:", use: ["fracturing-orb", "annul", "chaos", "omen-of-sinistral-crystallisation", "essence-of-the-infinite", "omen-of-the-liege", "preserved-collarbone", "omen-of-abyssal-echoes"] } },
+  ] },
+  { title: "Craft the good rares", cost: "Price still to be checked", why: "Each of these is a multi step craft. The guide has the exact steps.", items: [
+    { name: "Sinister Quarterstaff", who: "Squire", price: "To check", gain: "Three sockets, critical rolls and three flat damage rolls. The Squire's main damage jump.", link: trade({ type: "Sinister Quarterstaff", stats: mins([[MELEE, 4]]), filters: open }), craft: { t: "Main materials:", use: ["chaos", "fracturing-orb", "exalted", "greater-essence-of-battle", "omen-of-light"] } },
+    { name: "Clasped Sceptre", who: "You", price: "To check", gain: "Allies' critical chance and damage, aura magnitude and flat damage.", link: trade({ type: "Clasped Sceptre", stats: mins([[ALLY_DMG]]), filters: open }) },
+    { name: "Sapphire", who: "Squire", price: "To check", gain: "Jewels with minion damage and attack speed, raised with Potent Liquid Ferocity.", link: url("/crafting/strength-jewels/"), craft: { t: "Materials:", use: ["preserved-cranium", "potent-liquid-ferocity"] } },
+  ] },
+  { title: "Luxury and mirror tier", cost: "40 to 700+ Divines", why: "Only when everything else is done.", items: [
+    { name: "Pale Sovereign's Demand", who: "You", price: "39 Divines and up", gain: "Needs the right affinities: Lesser Influence with a moderate one.", link: uniq("Pale Sovereign's Demand") },
+    { name: "Rite of Passage", who: "You", price: "200 Divines", gain: "Unique charm from the endgame setup.", link: uniq("Rite of Passage") },
+    { name: "Mageblood", who: "You", price: "600 Divines", gain: "The endgame belt.", link: uniq("Mageblood") },
+    { name: "Voices", who: "You", price: "700 Divines and up", gain: "Jewel from the last setup.", link: uniq("Voices") },
+  ] },
+];
+
+const icon = (n: string) => url(`/img/items/${baseSlug(n)}.webp`);
 const gems: [string, string, string][] = [
+  ["Squire: Summon Squire", "Whirling Assault, Tempest Bell, Feeding Frenzy II, Ancestral Call II, Magnified Area II", "Vorana's Siege and Elemental Armament II later"],
+  ["Enduring Legacy", "Dread Banner, Defiance Banner, War Banner, Expanse", "From The Fallen Formation"],
+  ["Holyflame Link", "Efficiency II, Fire Mastery, Rapid Casting II", "Cast on the Squire at the start of each map"],
+  ["Blasphemy", "Elemental Weakness, Ritualistic Curse, Magnified Area II, Heightened Curse", ""],
+  ["Engage (sword set)", "Ancestral Call II, Rapid Attacks II, Potent Exposure, Punch Through", "Bosses"],
+  ["Freezing Mark (sceptre set)", "Eternal Mark, Charged Mark, Prolonged Duration II, Efficiency II", "Swaps you back"],
+  ["Frost Bomb", "Prolonged Duration II, Cooldown Recovery II", "Only there for Gem Enthusiast"],
+  ["Tornado", "Overabundance II, Charge Inhibitor, Mobility, Swift Affliction II", "Only there for Gem Enthusiast"],
+];
+
+// Extra level-by-level setups from a second guide. Where they differ from the main path, the main path wins.
+const levels: { stage: string; note: string; items: [string, string][] }[] = [
+  { stage: "Acts 2 and 3", note: "Cheap gear if you want the Squire early. The main path waits until 56.", items: [["Enfolding Dawn", "1 ex"], ["Carrion Call", "1 ex"], ["Birthright Buckle", "1 ex"], ["Bones of Ullr", "8 ex"]] },
+  { stage: "Acts 4 to 6", note: "A bigger weapon for you while leveling.", items: [["Trenchtimbre", "5 ex"]] },
+  { stage: "Tiers 1 to 10", note: "First maps.", items: [["Geofri's Sanctuary", "1 ex"], ["The Vertex", "7 Divines"], ["Chober Chaber", "1 ex"]] },
+  { stage: "Tiers 15 and 16", note: "A tankier setup with Energy Shield, like the aurabot version.", items: [["Astramentis", "1.2 Divines"], ["The Hallowed Monarch", "1.2 Divines"], ["Aegis Aurora", "19 ex"], ["For Utopia", "1 Divine"]] },
+];
+const squireSets: { name: string; note: string; items: [string, string][] }[] = [
+  { name: "Two maces", note: "More single target.", items: [["Irongrasp", "0.3 Divines"], ["Crown of Eyes", "0.3 Divines"], ["Trampletoe", "0.1 Divines"], ["Brutus' Lead Sprinkler", "0.45 Divines each"]] },
+  { name: "Caged God", note: "Wider area.", items: [["Pillar of the Caged God", "1 Divine"], ["Abyssus", "9 ex"], ["Bristleboar", "1 ex"], ["Wake of Destruction", "1 ex"]] },
+];
+
+const aurabotGems: [string, string, string][] = [
   ["Squire: Summon Squire", "Whirling Assault, Tempest Bell, Rage III, Ancestral Call II, Rapid Attacks II", "Medved's Felling and Uul-Netol's Embrace replace Rage and Rapid Attacks"],
   ["Squire: second attack", "Sunder, Rage III, Rapid Attacks II, Aftershock II, Elemental Armament II", "Use Sunder for bosses, Whirling Assault for maps"],
   ["Holyflame Link", "Efficiency II, Fire Mastery, Lifetap, Rapid Casting II", "Cast on the Squire at the start of each map"],
@@ -72,75 +144,80 @@ const gems: [string, string, string][] = [
   ["Resonating Shield", "Blinding Potency, Pursuit III, Dark Torture, Close Combat II", ""],
   ["Magma Barrier", "Arbiter's Reach, Vitality I, Fire Mastery", ""],
 ];
-const icon = (n: string) => url(`/img/items/${baseSlug(n)}.webp`);
 ---
-<Base title="Knight Squire build" description="Squire aurabot Knight: what to buy first and what to upgrade next." search={false}>
+<Base title="Knight Squire build" description="Whirling Assault Squire Knight: what to buy first and what to upgrade next." search={false}>
   <meta name="robots" content="noindex" slot="head" />
   <h1>Knight Squire build</h1>
-  <p class="lead">You play a shield Knight who supports, and the Squire does the killing. Stack <b>Strength</b>; <b>Sturdy Ally</b> passes it to the Squire. Upgrades below go from small to big.</p>
+  <p class="lead">Whirling Assault version. The <b>Squire</b> clears the screen; you run around, keep it linked and buff it with banners and curses. Upgrades below go from small to big.</p>
   <div class="strip">
-    <div><small>Swap at</small><b>Level 66</b></div>
-    <div><small>To start</small><b>About 6 Divines + rares</b></div>
+    <div><small>Swap at</small><b>Level 56</b></div>
+    <div><small>To start</small><b>About 34 Divines + rares</b></div>
     <div><small>Prices seen</small><b>31 December 2026</b></div>
   </div>
 
   <div class="prose">
-    <h2>Before level 66</h2>
-    <p class="row"><img class="it" src={icon("Radiant Grief")} alt="" /><span>Don't level as a Squire. Level with <b><a href={uniq("Radiant Grief")}>Radiant Grief</a></b> and its Radiance skill (about 4 ex), and buy the gear for steps 1 and 2 as you go.</span></p>
-    <p>Ascendancy order: <b>Esteemed Mentor</b> (gives the Squire), <b>Bannerlord</b>, <b>Lead the Crusade</b>, <b>Righteous Bastion</b>. The first is all you need to start.</p>
+    <h2>Which version</h2>
+    <p>There are two builds on this page. The main one is below. There are <a href="#levels">more setups level by level</a> after it, and the cheaper <a href="#aurabot">aurabot version</a> is at the end.</p>
+    <div class="scroll"><table><thead><tr><th></th><th>Whirling Assault (main)</th><th>Aurabot</th></tr></thead><tbody>
+      <tr><td><b>Your defence</b></td><td>Armour, Life, a rare tower shield</td><td>Energy Shield from Strength, Svalinn block</td></tr>
+      <tr><td><b>Bosses</b></td><td>Swap to two swords, Engage, swap back</td><td>Drop War Banner</td></tr>
+      <tr><td><b>Gear aim</b></td><td>Strength, minion crit, item rarity</td><td>Strength and Purity auras</td></tr>
+      <tr><td><b>Fallen Formation</b></td><td>From the start</td><td>Endgame</td></tr>
+      <tr><td><b>Cost to start</b></td><td>About 34 Divines + rares</td><td>About 6 Divines + rares</td></tr>
+    </tbody></table></div>
 
     <h2>Upgrade order</h2>
-    <p>Buy from the top down. Unique prices are the typical price on poe.ninja, and an upgraded or well-rolled copy costs more. <b>To check</b> means the rare item has not been priced yet: the link opens its trade search.</p>
-    {steps.map((s, i) => (
-      <section class="step">
-        <h3 id={`step-${i + 1}`}>{i + 1}. {s.title} <small>{s.cost}</small></h3>
-        <p>{s.why}</p>
-        <ul class="items">{s.items.map((x) => (
-          <li>
-            <img class="it" src={baseIconByName(x.name) ?? icon(x.name)} alt="" loading="lazy" />
-            <div>
-              <div class="hd"><a href={x.link}><b>{x.name}</b></a><span class={`who ${x.who === "Squire" ? "sq" : ""}`}>{x.who === "Squire" ? "Squire wears" : "You wear"}</span><span class="pr">{x.price}</span></div>
-              <p>{x.gain}</p>
-              {x.alt && <p class="alt"><a href={x.alt.href}>{x.alt.t}</a></p>}
-            </div>
-          </li>))}</ul>
-        {s.then && <ul>{s.then.map((t) => <li set:html={t} />)}</ul>}
-      </section>))}
+    <p>Buy from the top down. Unique prices are the typical price on poe.ninja, and an upgraded or well-rolled copy costs more. <b>To check</b> means the rare item has not been priced yet: the link opens a starting trade search.</p>
+    <p>Ascendancy order: <b>Esteemed Mentor</b> (gives the Squire), <b>Bannerlord</b>, <b>Lead the Crusade</b>, <b>Righteous Bastion</b>.</p>
+    <BuildSteps steps={steps} prefix="step" />
 
     <h2>Skills and supports</h2>
-    <div class="scroll"><table><thead><tr><th>Skill</th><th>Supports (midgame)</th><th>Note</th></tr></thead>
-      <tbody>{gems.map(([a, b, c]) => <tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>)}</tbody></table></div>
-    <p>Level and quality first the gems with reservation efficiency, since you need the Spirit. Only the two Squire attacks are worth 6 sockets.</p>
-    <p>Second companion: a <b>Plague Harvester</b> with a Haste Aura (from Keth, Act 2). It is dropped at the Fallen Formation swap.</p>
+    <GemTable rows={gems} />
 
     <h2>How to play it</h2>
     <ul>
-      <li>Start of map: Holyflame Link on the Squire, then Whispers of the Damned once near an enemy.</li>
-      <li>Bosses, abysses and breaches: put War Banner down.</li>
-      <li>Mapping stash search: <code>"!% ma|tes|a ch|f l"</code></li>
+      <li>Start of map: Holyflame Link on the Squire, then just run.</li>
+      <li>Big target: Engage with the two Greentusks, then Freezing Mark to get back to the sceptre and shield.</li>
     </ul>
+
+    <h2 id="levels">More setups, level by level</h2>
+    <p>Extra steps between the main ones. Both guides agree on The Fallen Formation, The Hallowed Monarch, a tower shield, a Chronal Sceptre and Whirling Assault at the top end, with Mageblood last.</p>
+    <div class="scroll"><table><thead><tr><th>When</th><th>Unique items</th></tr></thead><tbody>
+      {levels.map((l) => <tr><td><b>{l.stage}</b><br /><small>{l.note}</small></td><td><div class="chips">{l.items.map(([n, pr]) => <a class="chipit" href={uniq(n)}><img src={icon(n)} alt="" loading="lazy" /><span>{n}<small>{pr}</small></span></a>)}</div></td></tr>)}
+    </tbody></table></div>
+    <h3>Other gear for the Squire</h3>
+    <div class="scroll"><table><tbody>
+      {squireSets.map((l) => <tr><td><b>{l.name}</b><br /><small>{l.note}</small></td><td><div class="chips">{l.items.map(([n, pr]) => <a class="chipit" href={uniq(n)}><img src={icon(n)} alt="" loading="lazy" /><span>{n}<small>{pr}</small></span></a>)}</div></td></tr>)}
+    </tbody></table></div>
+
+    <h2 id="aurabot">Other version: aurabot</h2>
+    <p>You support with auras and block, and the Squire does the damage. Swap at level 66, about 6 Divines plus rares to start.</p>
+    <details>
+      <summary><b>Show the aurabot upgrade order and skills</b></summary>
+      <p class="row"><img class="lv" src={url("/img/items/radiant-grief.webp")} alt="" /><span>Level with <a href={uniq("Radiant Grief")}>Radiant Grief</a> and its Radiance skill (about 4 ex), then swap at 66.</span></p>
+      <BuildSteps steps={aurabot} prefix="aurabot" />
+      <GemTable rows={aurabotGems} />
+      <p>Second companion: a <b>Plague Harvester</b> with a Haste Aura (from Keth, Act 2), dropped at the Fallen Formation swap. Start of map: Holyflame Link, then Whispers of the Damned once near an enemy. Bosses: War Banner. Mapping stash search: <code>"!% ma|tes|a ch|f l"</code></p>
+    </details>
 
     <h2 id="references">References</h2>
     <ul class="src">
-      <li><a href="https://mobalytics.gg/poe-2/builds/allie-s-squire-aurabot-guide">Build guide: Squire aurabot, leveling to endgame</a> (passive trees, per-stage gear, export file)</li>
-      <li><a href="https://mobalytics.gg/poe-2/builds/strength-stacking-squire-knight">Build guide: Strength-stacking Squire Knight</a> (a second take, with two Lead Sprinklers)</li>
+      <li><a href="https://mobalytics.gg/poe-2/builds/ruetoo-whirling-assault-squire-knight">Build guide: Whirling Assault Squire</a> (main version: passive trees, full craft steps)</li>
+      <li><a href="https://mobalytics.gg/poe-2/builds/mattjestic-squire-knight-build">Build guide: Squire Knight, act by act and endgame variants</a></li>
+      <li><a href="https://mobalytics.gg/poe-2/builds/allie-s-squire-aurabot-guide">Build guide: Squire aurabot</a></li>
+      <li><a href="https://mobalytics.gg/poe-2/builds/strength-stacking-squire-knight">Build guide: Strength-stacking Squire Knight</a></li>
       <li><a href="https://poe.ninja/poe2/economy">poe.ninja</a> unique prices, 31 December 2026</li>
     </ul>
   </div>
 </Base>
 
 <style>
-  .items { list-style: none; padding: 0; display: grid; gap: 10px; }
-  .items li { display: flex; gap: 14px; align-items: flex-start; border: 1px solid rgba(201,163,90,.3); padding: 10px 12px; margin: 0; }
-  .items li > div { min-width: 0; flex: 1; }
-  .items p { margin: 4px 0 0; }
-  .it { width: 56px; height: 72px; object-fit: contain; flex: none; }
-  .hd { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
-  .who { font-size: .8rem; opacity: .7; border: 1px solid currentColor; padding: 0 6px; }
-  .who.sq { color: #c9a35a; opacity: 1; }
-  .pr { margin-left: auto; font-weight: 600; }
-  .alt { font-size: .92rem; }
   .row { display: flex; gap: 14px; align-items: center; }
-  h3 small { font-weight: 400; opacity: .75; margin-left: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .chipit { display: flex; gap: 8px; align-items: center; }
+  .chipit img { width: 40px; height: 52px; object-fit: contain; }
+  .chipit small { display: block; opacity: .75; }
+  .lv { width: 56px; height: 72px; object-fit: contain; flex: none; }
   .scroll { overflow-x: auto; }
+  summary { cursor: pointer; padding: 8px 0; }
 </style>

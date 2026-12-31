@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.89.0 (2026-12-31)
+- Knight Squire page: now follows the Whirling Assault version, with level-by-level setups from a second guide and the aurabot version kept below as the cheaper alternative.
+
 ## 0.88.0 (2026-12-31)
 - Temporary page /builds/knight-squire/: Squire aurabot Knight, what to buy first and what to upgrade next, with unique prices and trade searches. Not in the menu or site search.
 

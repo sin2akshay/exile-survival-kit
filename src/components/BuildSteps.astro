@@ -1,0 +1,39 @@
+---
+// Numbered upgrade steps of the temporary build page (src/pages/builds/).
+import Tile from "./Tile.astro";
+import { url, baseSlug, baseIconByName, currencyName, hasIcon } from "../lib/site";
+interface Props { prefix: string; steps: { title: string; cost: string; why: string; then?: string[]; items: { name: string; who: string; price: string; gain: string; link?: string; alt?: { t: string; href: string }; craft?: { t: string; use: string[] } }[] }[] }
+const { steps, prefix } = Astro.props;
+const icon = (n: string) => baseIconByName(n) ?? url(`/img/items/${baseSlug(n)}.webp`);
+---
+{steps.map((s, i) => (
+  <section class="step">
+    <h3 id={`${prefix}-${i + 1}`}>{i + 1}. {s.title} <small>{s.cost}</small></h3>
+    <p>{s.why}</p>
+    <ul class="items">{s.items.map((x) => (
+      <li>
+        <img class="it" src={icon(x.name)} alt="" loading="lazy" />
+        <div>
+          <div class="hd"><a href={x.link}><b>{x.name}</b></a><span class={`who ${x.who === "Squire" ? "sq" : ""}`}>{x.who === "Squire" ? "Squire wears" : "You wear"}</span><span class="pr">{x.price}</span></div>
+          <p>{x.gain}</p>
+          {x.alt && <p class="alt"><a href={x.alt.href}>{x.alt.t}</a></p>}
+          {x.craft && <div class="craft"><span>{x.craft.t}</span>{x.craft.use.map((c) => hasIcon(c) ? <Tile slug={c} size="sm" /> : <b>{currencyName(c)}</b>)}</div>}
+        </div>
+      </li>))}</ul>
+    {s.then && <ul>{s.then.map((t) => <li set:html={t} />)}</ul>}
+  </section>))}
+
+<style>
+  .items { list-style: none; padding: 0; display: grid; gap: 10px; }
+  .items li { display: flex; gap: 14px; align-items: flex-start; border: 1px solid rgba(201,163,90,.3); padding: 10px 12px; margin: 0; }
+  .items li > div { min-width: 0; flex: 1; }
+  .items p { margin: 4px 0 0; }
+  .it { width: 56px; height: 72px; object-fit: contain; flex: none; }
+  .hd { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+  .who { font-size: .8rem; opacity: .7; border: 1px solid currentColor; padding: 0 6px; }
+  .who.sq { color: #c9a35a; opacity: 1; }
+  .pr { margin-left: auto; font-weight: 600; }
+  .alt { font-size: .92rem; }
+  .craft { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; font-size: .92rem; }
+  h3 small { font-weight: 400; opacity: .75; margin-left: 8px; }
+</style>
