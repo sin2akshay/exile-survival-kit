@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.101.1 (2026-12-31)
+- Tablet ranking: added Expedition Remnant chance with the additional Runic Modifier, alone and with Monster Rarity.
+
 ## 0.101.0 (2026-12-31)
 - Irradiated tablet farming: added the cheap version that sells tablets unrolled, with a 50-map result repriced at 31 December prices, and currency icons in place of names.
 
