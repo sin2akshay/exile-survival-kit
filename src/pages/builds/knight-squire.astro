@@ -2,6 +2,7 @@
 // Temporary build page: reachable by link only (not in the menu or site search). Delete with public/img/items/ when done.
 import { gzipSync } from "node:zlib";
 import Base from "../../layouts/Base.astro";
+import { approaches, squireSetups } from "../../data/squire-approaches";
 import BuildSteps from "../../components/BuildSteps.astro";
 import GemTable from "../../components/GemTable.astro";
 import RichText from "../../components/RichText.astro";
@@ -216,15 +217,6 @@ const gems: [string, string, string][] = [
   ["Tornado", "Overabundance II, Charge Inhibitor, Mobility, Swift Affliction II", "Only there for Gem Enthusiast"],
 ];
 
-// Extra endgame setups from a second guide. Where they differ from the main path, the main path wins.
-const levels: { stage: string; note: string; items: [string, string][] }[] = [
-  { stage: "Tiers 15 and 16", note: "A tankier setup with Energy Shield, like the aurabot version.", items: [["Astramentis", "1.2 Divines"], ["The Hallowed Monarch", "1.2 Divines"], ["Aegis Aurora", "19 ex"], ["For Utopia", "1 Divine"]] },
-];
-const squireSets: { name: string; note: string; items: [string, string][] }[] = [
-  { name: "Two maces", note: "More single target.", items: [["Irongrasp", "0.3 Divines"], ["Crown of Eyes", "0.3 Divines"], ["Trampletoe", "0.1 Divines"], ["Brutus' Lead Sprinkler", "0.45 Divines each"]] },
-  { name: "Caged God", note: "Wider area.", items: [["Pillar of the Caged God", "1 Divine"], ["Abyssus", "9 ex"], ["Bristleboar", "1 ex"], ["Wake of Destruction", "1 ex"]] },
-];
-
 const aurabotGems: [string, string, string][] = [
   ["Squire: Summon Squire", "Whirling Assault, Tempest Bell, Rage III, Ancestral Call II, Rapid Attacks II", "Medved's Felling and Uul-Netol's Embrace replace Rage and Rapid Attacks"],
   ["Squire: second attack", "Sunder, Rage III, Rapid Attacks II, Aftershock II, Elemental Armament II", "Use Sunder for bosses, Whirling Assault for maps"],
@@ -276,7 +268,8 @@ const ref = (step: number, name: string, who: "You" | "Squire" = "You") => {
 const x = (name: string, who: "You" | "Squire" = "You") => ref(-1, name, who);
 
 type Slot = [area: string, id: string, runes?: string[]];
-interface Loadout { tab: string; note: string; you: Slot[]; squire: Slot[]; jewels: string[] }
+interface Tree { variant: string; from?: string; add: string[]; drop: string[] }
+interface Loadout { tab: string; note: string; you: Slot[]; squire: Slot[]; jewels: string[]; group?: string; squireNote?: string; cost?: string; tree?: Tree }
 const bear = ["Bear Idol"], gr = ["Greater Robust Rune", "Greater Robust Rune"];
 const earlySquire: Slot[] = [["weapon", ref(0, "Duality", "Squire")], ["helmet", ref(0, "Crown of Eyes", "Squire"), bear], ["body", ref(0, "Irongrasp", "Squire"), gr], ["gloves", ref(0, "Massive Mitts", "Squire"), ["Boar Idol"]], ["boots", ref(0, "Tasalian Greaves", "Squire")]];
 const loadouts: Loadout[] = [
@@ -308,6 +301,38 @@ const uniques = new Set(["Irongrasp", "Crown of Eyes", "Duality", "The Hallowed 
 const rarity = (n: string) => uniques.has(n) ? "uq" : /Charm$/.test(n) ? "mg" : "ra";
 const treeJewels = new Set(["Sapphire", "Voices", "Megalomaniac", "Pale Sovereign's Demand", "From Nothing"]);
 const key = (c: Item) => `${c.who}:${c.name}`;
+
+// Passive tree of the four main setups: change in notables and keystones from the setup before.
+const guide = (slug: string, variant: string) => `https://mobalytics.gg/poe-2/builds/${slug}?ws-ngf5-f7d82102-7e77-4a44-ad24-33b67e8ae7bf=activeVariantId%2C${variant}`;
+const mainTrees: Tree[] = [
+  { variant: "1082846b-48fe-40f4-9e2f-ecee1d8064c6", add: [], drop: [] },
+  { variant: "89f175bb-e1eb-4c69-8ee4-6756a97dce87", from: "Starter", add: [], drop: [] },
+  { variant: "39cd8a9d-5520-4be0-a046-75bb4c50670a", from: "Ring upgrade", add: ["Bond of the Mamba"], drop: ["Sic 'Em", "Captivating Companionship", "Emergency Aid"] },
+  { variant: "f37b87c8-3af4-4c35-9823-b5617d52c509", from: "Crafted rares", add: ["Momentum", "Emergency Aid", "Hunter's Talisman", "Lucky Rabbit Foot", "Time Manipulation", "Feathered Fletching"], drop: ["Bond of the Owl", "Bond of the Mamba", "Remorseless"] },
+];
+loadouts.forEach((l, i) => (l.tree = mainTrees[i]));
+
+// The other approaches. Unique prices: cheapest poe.ninja line on 31 December 2026, in Divines.
+const worth: Record<string, number> = { "Astramentis": 1.2, "The Hallowed Monarch": 1.2, "The Fallen Formation": 29, "Geofri's Sanctuary": 0, "Aegis Aurora": 0.06, "Lavianga's Spirits": 1.3, "Forsaken Bangle": 0.03, "For Utopia": 1, "Mageblood": 600, "Rite of Passage": 200, "The Hammer of Faith": 0.45, "The Fall of the Axe": 1, "Against the Darkness": 4, "Megalomaniac": 0.7, "Pale Sovereign's Demand": 39, "Brutus' Lead Sprinkler": 0.45, "Crown of Eyes": 0.3, "Irongrasp": 0.3, "Trampletoe": 0.1, "Pillar of the Caged God": 1, "Abyssus": 0.03, "Bristleboar": 0, "Wake of Destruction": 0 };
+const area: Record<string, string> = { weapon: "weapon", offhand: "offhand" };
+const other = (raw: string, who: "You" | "Squire") => {
+  const unique = raw.startsWith("*"), name = raw.replace("*", "");
+  if (unique) uniques.add(name);
+  const found = cards.find((c) => c.name === name && c.who === who && (unique || c.step === -2));
+  if (found) return found.id;
+  const price = unique && name in worth ? (worth[name] >= 0.1 ? `${worth[name]} Divines` : "Under 0.1 Divines") : "To check";
+  const id = `o${cards.length}`;
+  cards.push({ id, step: -2, name, who, price, gain: unique ? "Worn in one of the other approaches." : "A rare on this base, in one of the other approaches.", link: unique ? uniq(name) : trade({ type: name, filters: open }) });
+  return id;
+};
+for (const a of approaches) {
+  const you: Slot[] = Object.entries(a.you).filter(([, n]) => n).map(([slot, n]) => [area[slot] ?? slot, other(n!, "You")]);
+  const squire: Slot[] = a.squire ? Object.entries(squireSetups[a.squire]).map(([slot, n]) => [slot, other(n!, "Squire")]) : [];
+  const names = [...Object.values(a.you), ...(a.squire ? Object.values(squireSetups[a.squire]) : []), ...a.jewels].filter((n): n is string => !!n?.startsWith("*")).map((n) => n.slice(1));
+  const total = names.reduce((t, n) => t + (worth[n] ?? 0), 0);
+  loadouts.push({ tab: a.name, group: a.group, note: a.goal, you, squire, jewels: a.jewels.map((j) => other(j, "You")), squireNote: a.squire ? undefined : "The guide gives no Squire gear for this one.", cost: `About ${Math.round(total)} Divines in uniques, plus rares.`, tree: { variant: a.variant, from: a.from, add: a.add, drop: a.drop } });
+}
+const groups = [...new Set(approaches.map((a) => a.group))];
 ---
 <Base title="Knight Squire build" description="Whirling Assault Squire Knight: what to buy first and what to upgrade next." search={false}>
   <meta name="robots" content="noindex" slot="head" />
@@ -328,7 +353,8 @@ const key = (c: Item) => `${c.who}:${c.name}`;
     <div class="main">
       <section data-panel="gear">
         <div class="bar">
-          <div class="seg" aria-label="Setup">{loadouts.map((l, i) => <button data-stage={i} aria-pressed={i === 0 ? "true" : "false"}>{l.tab}</button>)}</div>
+          <div class="seg" aria-label="Setup">{loadouts.slice(0, 4).map((l, i) => <button data-stage={i} aria-pressed={i === 0 ? "true" : "false"}>{l.tab}</button>)}</div>
+          <select class="more" aria-label="Other approaches"><option value="">Other approaches…</option>{groups.map((g) => <optgroup label={g}>{loadouts.map((l, i) => l.group === g && <option value={i}>{l.tab}</option>)}</optgroup>)}</select>
           <div class="seg" aria-label="Character"><button data-who="you" aria-pressed="true">You</button><button data-who="squire" aria-pressed="false">Squire</button></div>
         </div>
         {loadouts.map((l, i) => (
@@ -337,6 +363,7 @@ const key = (c: Item) => `${c.who}:${c.name}`;
             {(["you", "squire"] as const).map((who) => (
               <div class="inv" data-doll={who} hidden={who !== "you"}>
                 <div class="doll">
+                  {who === "squire" && l.squireNote && <p class="nogear">{l.squireNote}</p>}
                   {who === "squire" && !l.squire.some(([a]) => a === "offhand") && <div class="slot none" style="grid-area:offhand" title="Off-hand: empty in this setup"></div>}
                   {l[who].map(([area, id, runes]) => { const c = card(id); return (
                     <button class={`slot ${rarity(c.name)}`} style={`grid-area:${area}`} data-card={id} title={c.name} aria-label={c.name}>
@@ -349,6 +376,15 @@ const key = (c: Item) => `${c.who}:${c.name}`;
                 </div>
               </div>))}
             {l.jewels.length > 0 && <div class="jewels"><small>Your passive tree jewels</small>{l.jewels.map((id) => { const c = card(id); return <button class={`slot ${rarity(c.name)}`} data-card={id} title={c.name} aria-label={c.name}><img src={icon(c.name)} alt="" /></button>; })}</div>}
+            {l.tree && (
+              <div class="tree">
+                <p><a class="btn" href={guide(i < 4 ? "ruetoo-whirling-assault-squire-knight" : "mattjestic-squire-knight-build", l.tree.variant)}>Open this passive tree</a></p>
+                {l.cost && <p>{l.cost}</p>}
+                {l.tree.from && !l.tree.add.length && !l.tree.drop.length && <p>Same notables as <b>{l.tree.from}</b>: no respec needed.</p>}
+                {l.tree.add.length > 0 && <p>Coming from <b>{l.tree.from}</b>, take: {l.tree.add.join(", ")}.</p>}
+                {l.tree.drop.length > 0 && <p>{l.tree.add.length ? "Drop" : <Fragment>Coming from <b>{l.tree.from}</b>, drop</Fragment>}: {l.tree.drop.join(", ")}.</p>}
+                {i >= 4 && <p class="meta">This guide says its trees were redone from memory after a bug, and most jewels are missing.</p>}
+              </div>)}
           </div>))}
         <p class="meta legend2"><span class="pc">66%</span> of level 90+ Squire Knights use it <span class="dot">!</span> many pick something else (all Squire builds counted together, so not a mistake)</p>
       </section>
@@ -394,15 +430,7 @@ const key = (c: Item) => `${c.who}:${c.name}`;
             <tr><td><b>Cost to start</b></td><td>About 34 Divines + rares</td><td>About 6 Divines + rares</td></tr>
           </tbody></table></div>
 
-          <h2 id="levels">Another endgame setup</h2>
-          <p>Both guides agree on The Fallen Formation, The Hallowed Monarch, a tower shield, a Chronal Sceptre and Whirling Assault at the top end, with Mageblood last.</p>
-          <div class="scroll"><table><thead><tr><th>When</th><th>Unique items</th></tr></thead><tbody>
-            {levels.map((l) => <tr><td><b>{l.stage}</b><br /><small>{l.note}</small></td><td><div class="chips">{l.items.map(([n, pr]) => <a class="chipit" href={uniq(n)}><img src={icon(n)} alt="" loading="lazy" /><span>{n}<small>{pr}</small></span></a>)}</div></td></tr>)}
-          </tbody></table></div>
-          <h3>Other gear for the Squire</h3>
-          <div class="scroll"><table><tbody>
-            {squireSets.map((l) => <tr><td><b>{l.name}</b><br /><small>{l.note}</small></td><td><div class="chips">{l.items.map(([n, pr]) => <a class="chipit" href={uniq(n)}><img src={icon(n)} alt="" loading="lazy" /><span>{n}<small>{pr}</small></span></a>)}</div></td></tr>)}
-          </tbody></table></div>
+          <p>More approaches (tanky, two maces with Sunder, Caged God) are in the Gear tab, under <b>Other approaches</b>.</p>
 
           <h2 id="aurabot">Other version: aurabot</h2>
           <p>You support with auras and block, and the Squire does the damage. About 6 Divines plus rares to start.</p>
@@ -480,7 +508,10 @@ const key = (c: Item) => `${c.who}:${c.name}`;
   const stages = all("[data-stage]"), whos = all("[data-who]");
   let who = "you";
   const dolls = () => all("[data-doll]").forEach((d) => (d.hidden = d.dataset.doll !== who));
-  stages.forEach((b) => b.addEventListener("click", () => { press(stages, b); all("[data-load]").forEach((l) => (l.hidden = l.dataset.load !== b.dataset.stage)); open(null); }));
+  const more = document.querySelector<HTMLSelectElement>(".more")!;
+  const load = (i: string) => { all("[data-load]").forEach((l) => (l.hidden = l.dataset.load !== i)); open(null); };
+  stages.forEach((b) => b.addEventListener("click", () => { press(stages, b); more.value = ""; load(b.dataset.stage!); }));
+  more.addEventListener("change", () => { const i = more.value || "0"; press(stages, stages.find((b) => b.dataset.stage === i) ?? more); load(i); });
   whos.forEach((b) => b.addEventListener("click", () => { press(whos, b); who = b.dataset.who!; dolls(); open(null); }));
 
   // Ticks: what you already own, kept in this browser.
@@ -535,6 +566,10 @@ const key = (c: Item) => `${c.who}:${c.name}`;
       "weapon weapon body   body   offhand offhand"
       "gloves gloves body   body   boots   boots"
       "gloves gloves body   body   boots   boots"; }
+  .nogear { grid-column: 1 / -1; grid-row: 1 / -1; align-self: center; text-align: center; color: #8c8475; }
+  .more { background: #14110d; color: #f0d592; border: 1px solid #3a2e21; padding: .3rem .6rem; font: 600 1.05rem "Barlow Condensed"; }
+  .tree { max-width: 480px; margin: .6rem auto 0; border: 1px solid #3a2e21; padding: .6rem .9rem; text-align: center; font-size: .95rem; }
+  .tree p { margin: .35rem 0; }
   .slot.none { border-color: #2a2418; }
   .slot.none:hover { border-color: #2a2418; box-shadow: inset 0 0 16px #000; }
   .slot { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; padding: 3px; background: linear-gradient(#17140f, #0b0a08); border: 1px solid #4a3d26; box-shadow: inset 0 0 16px #000; }

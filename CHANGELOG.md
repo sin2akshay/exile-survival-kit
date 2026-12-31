@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.94.0 (2026-12-31)
+- Knight Squire page: 13 other level 90+ approaches selectable in the gear panel, and each setup shows its passive tree link and what to respec.
+
 ## 0.93.0 (2026-12-31)
 - Knight Squire page: every craft step says what to do and why, with item names beside the icons; one-button play style explained, Greentusk marked optional.
 
