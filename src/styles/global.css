@@ -82,7 +82,7 @@ tr.row:hover{background:#0f1620}
 .boon{background:#101a14;border:1px solid #28523a;padding:.6rem .8rem}.boon b{font:700 1.15rem/1.2 "Barlow Condensed";color:#8fe3a8;display:block}.boon small{color:var(--mute)}
 .callout{border-left:3px solid var(--amber);background:var(--panel);padding:.6rem 1rem;margin:1rem 0;font-size:.95rem}
 .callout.warn{border-color:var(--dn);background:#1a0e0d;color:#e7b7b2}.callout.tip{border-color:var(--A)}
-.callout strong:first-child{display:block;color:#fff;font:700 1.05rem "Barlow Condensed"}
+.callout>strong:first-child{display:block;color:#fff;font:700 1.05rem "Barlow Condensed"}
 .cur{display:inline-flex;align-items:center;gap:.3rem;vertical-align:middle;white-space:nowrap;font-weight:600;color:#fff}
 .cur img{width:1.5em;height:1.5em;object-fit:contain}
 .src li{margin:.3rem 0}.src a{color:var(--amber)}.src a:hover{text-decoration:underline}

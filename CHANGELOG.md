@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.81.1 (2026-12-31)
+- Guide boxes: bold text inside a note or warning no longer breaks onto its own line.
+
 ## 0.81.0 (2026-12-31)
 - Tablet crafting guide: buttons at the top jump to each tablet type. Breach, Irradiated, Overseer and Temple now have their own sections.
 
