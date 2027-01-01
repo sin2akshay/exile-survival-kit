@@ -36,6 +36,7 @@ sources:
 import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import RegexList from "../../components/RegexList.astro";
+import PriceAge from "../../components/PriceAge.astro";
 import Currency from "../../components/Currency.astro";
 import NodeList from "../../components/NodeList.astro";
 
@@ -48,7 +49,7 @@ Ritual pays out omens and sometimes unique items. Omens are bought with Tribute.
 - **It is random.** Expect dry streaks. Plan for variance, not an hourly average.
 - **Pack size helps.** More monsters and respawns mean more Tribute. It is the main map stat that matters here.
 - **Item rarity is optional.** The main loot is the Favours window, which rarity does not change. Rarity only helps with normal drops.
-- **One omen covers the setup.** Expect at least one in about six maps and several in ten, and the good ones sold for about <Worth n={7} m={10} /> each on 31 December.
+- **One omen covers the setup.** Expect at least one in about six maps and several in ten. The good ones are valuable (see [Prices](#prices)).
 
 ## Chase items
 
@@ -63,15 +64,15 @@ Ritual pays out omens and sometimes unique items. Omens are bought with Tribute.
 
 ## Prices
 
-Live prices appear on the right. Omens and the Head of the King rose between 27 and 31 December:
+<PriceAge />
 
-| Item | 27 December | 31 December |
-| --- | --- | --- |
-| <Currency slug="omen-of-sinistral-erasure" /> | <Worth n={6} /> | <Worth n={8} /> |
-| <Currency slug="omen-of-dextral-erasure" /> | <Worth n={5} /> | <Worth n={8} /> |
-| <Currency slug="omen-of-whittling" /> | <Worth n={4.5} /> | <Worth n={7} /> |
-| <Currency slug="omen-of-chance" /> | <Worth n={9} /> | <Worth n={9.5} /> |
-| <Currency slug="head-of-the-king" /> | <Worth n={2.5} /> | <Worth n={4} /> |
+| Item | Price now |
+| --- | --- |
+| <Currency slug="omen-of-sinistral-erasure" /> | <Currency slug="omen-of-sinistral-erasure" name="" price /> |
+| <Currency slug="omen-of-dextral-erasure" /> | <Currency slug="omen-of-dextral-erasure" name="" price /> |
+| <Currency slug="omen-of-whittling" /> | <Currency slug="omen-of-whittling" name="" price /> |
+| <Currency slug="omen-of-chance" /> | <Currency slug="omen-of-chance" name="" price /> |
+| <Currency slug="head-of-the-king" /> | <Currency slug="head-of-the-king" name="" price /> |
 
 ## Full drop list
 

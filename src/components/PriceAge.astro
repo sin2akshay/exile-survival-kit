@@ -1,0 +1,13 @@
+---
+// "updated 12 min ago" for the live prices a guide shows.
+---
+<span class="priceage">Prices update hourly from poe.ninja.</span>
+<script>
+  import { loadPrices } from "../lib/prices";
+  loadPrices().then((p) => {
+    if (!p) return;
+    const mins = Math.max(0, Math.round((Date.now() / 1000 - p.fetchedAt) / 60));
+    const ago = mins < 90 ? `${mins} min ago` : mins < 2880 ? `${Math.round(mins / 60)} hours ago` : `${Math.round(mins / 1440)} days ago`;
+    for (const el of document.querySelectorAll(".priceage")) el.textContent = `Prices from poe.ninja, updated ${ago}.`;
+  });
+</script>

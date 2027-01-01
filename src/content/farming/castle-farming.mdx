@@ -40,6 +40,7 @@ sources:
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import Worth from "../../components/Worth.astro";
+import PriceAge from "../../components/PriceAge.astro";
 import Res from "../../components/Res.astro";
 
 <Callout>Since patch 1.0.1, **warlords can only be beckoned in Tier 15 or higher maps.** Use Tier 15 Waystones for every battle you want a warlord from.</Callout>
@@ -55,7 +56,7 @@ Castles are the army side of the league. The Karui, Ezomyte and Maraketh faction
 - **Troops:** build unit-production buildings first, then upgrade the trading post (hourly troop income), then upgrade units. One recruit pass reached about 152,000 to 170,000 <Res k="Power" />. Recruitment outposts give 5,000 to 6,000 <Res k="Power" /> each if you clear the connected map yourself, best with high waystone quality, Tier 16 and three tablets.
 - **Battles scale to your <Res k="Power" />.** Bringing far more than required makes the next fight harder, so use the fewest, tankiest units (healers, self-resurrecting spear blood vampires). See the low army power farm below. If your army dies, a button restarts the battle with all your troops. While you are losing, logging out to the hideout also resets the fight and your losses, though you still pay the supply and map cost. That is not possible in castle PvP.
 - **Rewards follow the map tier for item level, but not for chest amount.** Tier 1 maps drop <Currency slug="divine" name="" /> too, so use them for battles where you do not need a warlord.
-- **Mark of Silas (an item):** puts a blood moon on a castle and cuts its garrison <Res k="Power" /> by about 80%, needs a connecting tower. None were on the market. One sniped for <Worth d={400} />, and about <Worth d={350} /> went into farming them. It rewards pooling currency.
+- **Mark of Silas (an item):** puts a blood moon on a castle and cuts its garrison <Res k="Power" /> by about 80%, needs a connecting tower. It is rare and expensive, far more than one castle pays back, so it rewards pooling currency.
 - **Commanders** unlock as you defeat warlords. Give one troops and a map, and collect the rewards once its timer ends (one nearby map took 32 minutes). Rewards have been weak and troops may be lost. Patch 1.0.1 lowered the <Res k="Power" /> they need and use, and they now restart their queue on their own once they can run the next map.
 - **Sieges want overkill power.** Factions with fewer castles or members defend and siege more easily. Karui castles had millions of <Res k="Power" /> and the others 500,000 to 1 million. 
 
@@ -114,30 +115,29 @@ Signet and vial together, today: Laukoto <Worth items={{ "seviras-third-signet":
 
 ## What it makes
 
-**Four hours farming Laukoto** (24 kills) sold for about <Worth d={136} /> at that day's prices. The same drops are worth about <Worth items={{ "seviras-third-signet": 23, divine: 14, "auric-gold": 7, "bloodvial-of-komaki": 24, "sanguine-iron": 12, "seviras-second-signet": 4, "incurable-hide": 19 }} d={15} fallback={193} /> at today's prices. Every amount here follows the currency toggle at the top of the page.
+**Four hours farming Laukoto** (24 kills). At current prices those drops are worth about <Worth items={{ "seviras-third-signet": 23, divine: 14, "auric-gold": 7, "bloodvial-of-komaki": 24, "sanguine-iron": 12, "seviras-second-signet": 4, "incurable-hide": 19, annul: 19 }} d={7} fallback={193} />. <PriceAge />
 
-| Drop | In the run | Today |
-|---|---|---|
-| 23 <Currency slug="seviras-third-signet" name="third signets" /> | <Worth d={51.6} /> | <Worth items={{ "seviras-third-signet": 23 }} fallback={91} /> |
-| 14 raw <Currency slug="divine" name="" /> | <Worth d={14.2} /> | <Worth items={{ divine: 14 }} fallback={14} /> |
-| 7 <Currency slug="auric-gold" /> | <Worth d={13.4} /> | <Worth items={{ "auric-gold": 7 }} fallback={13} /> |
-| 24 <Currency slug="bloodvial-of-komaki" /> | <Worth d={12.8} /> | <Worth items={{ "bloodvial-of-komaki": 24 }} fallback={24} /> |
-| 12 <Currency slug="sanguine-iron" /> | <Worth d={11.0} /> | <Worth items={{ "sanguine-iron": 12 }} fallback={11} /> |
-| 4 <Currency slug="seviras-second-signet" name="second signets" /> | <Worth d={10.3} /> | <Worth items={{ "seviras-second-signet": 4 }} fallback={19} /> |
-| 19 <Currency slug="incurable-hide" /> | <Worth d={8.7} /> | <Worth items={{ "incurable-hide": 19 }} fallback={5} /> |
-| Everything else (19 <Currency slug="annul" />, lineage gems, orbs, and the quest signet that cannot be sold) | <Worth d={15.4} /> | <Worth d={15} /> (estimate) |
+| Drop | Worth now |
+|---|---|
+| 23 <Currency slug="seviras-third-signet" name="third signets" /> | <Worth items={{ "seviras-third-signet": 23 }} fallback={91} /> |
+| 24 <Currency slug="bloodvial-of-komaki" /> | <Worth items={{ "bloodvial-of-komaki": 24 }} fallback={24} /> |
+| 4 <Currency slug="seviras-second-signet" name="second signets" /> | <Worth items={{ "seviras-second-signet": 4 }} fallback={19} /> |
+| 14 raw <Currency slug="divine" name="" /> | <Worth items={{ divine: 14 }} fallback={14} /> |
+| 7 <Currency slug="auric-gold" /> | <Worth items={{ "auric-gold": 7 }} fallback={13} /> |
+| 12 <Currency slug="sanguine-iron" /> | <Worth items={{ "sanguine-iron": 12 }} fallback={11} /> |
+| 19 <Currency slug="annul" /> | <Worth items={{ annul: 19 }} fallback={8} /> |
+| 19 <Currency slug="incurable-hide" /> | <Worth items={{ "incurable-hide": 19 }} fallback={5} /> |
+| Lineage gems, other orbs and the rest (estimate, not live) | about <Worth d={7} /> |
 
-Tablets and Waystones picked up along the way were worth another <Worth d={1} /> to <Worth d={2} />. Instead of selling signets, you can buy the ones you are missing and [farm Sevira](#farming-sevira), but selling is the safer choice.
+Tablets and Waystones picked up along the way add a little more. Instead of selling signets, you can buy the ones you are missing and [farm Sevira](#farming-sevira), but selling is the safer choice.
 
-At today's prices that is about <Worth items={{ "seviras-third-signet": 23, divine: 14, "auric-gold": 7, "bloodvial-of-komaki": 24, "sanguine-iron": 12, "seviras-second-signet": 4, "incurable-hide": 19 }} d={15} fallback={193} per={4} /> an hour of battles and kills. **With gathering** <Res k="Supplies" /> **it is nearer** <Worth items={{ "seviras-third-signet": 23, divine: 14, "auric-gold": 7, "bloodvial-of-komaki": 24, "sanguine-iron": 12, "seviras-second-signet": 4, "incurable-hide": 19 }} d={15} fallback={193} per={6} /> to <Worth items={{ "seviras-third-signet": 23, divine: 14, "auric-gold": 7, "bloodvial-of-komaki": 24, "sanguine-iron": 12, "seviras-second-signet": 4, "incurable-hide": 19 }} d={15} fallback={193} per={5} /> **an hour** (estimate: one to two more hours to bank 100,000).
-
-**A shorter run** of just over an hour on a strong build made about <Worth d={34} />, including a <Currency slug="omen-of-whittling" /> and Precursor Tablets with good rolls.
+That is about <Worth items={{ "seviras-third-signet": 23, divine: 14, "auric-gold": 7, "bloodvial-of-komaki": 24, "sanguine-iron": 12, "seviras-second-signet": 4, "incurable-hide": 19, annul: 19 }} d={7} fallback={193} per={4} /> an hour of battles and kills. **With gathering** <Res k="Supplies" /> **it is nearer** <Worth items={{ "seviras-third-signet": 23, divine: 14, "auric-gold": 7, "bloodvial-of-komaki": 24, "sanguine-iron": 12, "seviras-second-signet": 4, "incurable-hide": 19, annul: 19 }} d={7} fallback={193} per={6} /> to <Worth items={{ "seviras-third-signet": 23, divine: 14, "auric-gold": 7, "bloodvial-of-komaki": 24, "sanguine-iron": 12, "seviras-second-signet": 4, "incurable-hide": 19, annul: 19 }} d={7} fallback={193} per={5} /> **an hour** (estimate: one to two more hours to bank 100,000).
 
 The hides, irons and golds are explained in [Crimson Iron and Forgemarks](../../crafting/crimson-iron-and-forgemarks/).
 
 ## Farming Sevira
 
-**Selling your signets is the safer choice, unless you want to gamble on <Currency slug="silas-hunger" price />.** At today's prices a full set costs about <Worth items={{ "seviras-first-signet": 1, "seviras-second-signet": 1, "seviras-third-signet": 1 }} fallback={10.1} />. At 1 January prices the average kill returned about <Worth d={9.3} /> with the logged drop rates, and about <Worth d={12} /> if the higher diamond rate that others report is right. Most of either figure is Silas' Hunger, at about a 2 to 3% chance, and the diamond. Without Silas' Hunger a kill returns only about <Worth d={4} /> to <Worth d={7} />. One 50-kill run (December) spent <Worth d={342} /> on signets and got back about 200, and only about 100 before identifying two diamonds.
+**Selling your signets is the safer choice, unless you want to gamble on <Currency slug="silas-hunger" price />.** Right now a full set costs about <Worth items={{ "seviras-first-signet": 1, "seviras-second-signet": 1, "seviras-third-signet": 1 }} fallback={10.1} />. The average kill returns about <Worth boss="sevira:back" /> with the logged drop rates, or <Worth boss="sevira:back-community" /> if the higher diamond rate that others report is right. Much of that is two rare drops: without the ones at 5% or less, a kill returns about <Worth boss="sevira:sure" />. A run of 50 kills can easily come out behind.
 
 Use the quest set anyway: it cannot be sold.
 
@@ -145,17 +145,17 @@ Use the quest set anyway: it cannot be sold.
 One of each, used up on every attempt: <Currency slug="seviras-first-signet" price />, <Currency slug="seviras-second-signet" price /> and <Currency slug="seviras-third-signet" price />. Place them in the Sanguar Sanctuary.
 
 ### Drops
-Every kill gives a <Currency slug="bloodvial-of-sevira" price /> and one of seven uniques. Chances are from 112 logged kills since patch 1.0.1, so treat them as rough. Unique prices are the 1 January market figures.
+Every kill gives a <Currency slug="bloodvial-of-sevira" price /> and one of seven uniques. Chances are from 112 logged kills since patch 1.0.1, so treat them as rough. The prices are live.
 
 | Unique | Chance | Price |
 |---|---|---|
-| <Currency slug="pale-sovereigns-demand" /> (Diamond) | 8% (others report 14%) | <Worth d={45} /> unidentified |
-| <Currency slug="belmunds-bane" /> | 10% (others report 4%) | <Worth d={1.5} /> |
-| <Currency slug="cradle-of-blood" /> | 9% | <Worth d={1} /> |
-| <Currency slug="sable-edge" /> | 13% | <Worth d={1} /> |
-| <Currency slug="penance" /> | 10% | under <Worth d={0.05} /> |
-| <Currency slug="belmunds-bandolier" /> | 27% | under <Worth d={0.01} /> |
-| <Currency slug="reins-of-the-lord" /> | 24% | under <Worth d={0.01} /> |
+| <Currency slug="pale-sovereigns-demand" /> (Diamond) | 8% (others report 14%) | <Worth unique="pale-sovereigns-demand" /> unidentified |
+| <Currency slug="belmunds-bane" /> | 10% (others report 4%) | <Worth unique="belmunds-bane" /> |
+| <Currency slug="cradle-of-blood" /> | 9% | <Worth unique="cradle-of-blood" /> |
+| <Currency slug="sable-edge" /> | 13% | <Worth unique="sable-edge" /> |
+| <Currency slug="penance" /> | 10% | <Worth unique="penance" /> |
+| <Currency slug="belmunds-bandolier" /> | 27% | <Worth unique="belmunds-bandolier" /> |
+| <Currency slug="reins-of-the-lord" /> | 24% | <Worth unique="reins-of-the-lord" /> |
 
 | Lineage support (sometimes) | Chance |
 |---|---|
@@ -166,7 +166,7 @@ Every kill gives a <Currency slug="bloodvial-of-sevira" price /> and one of seve
 
 At a 2 to 3% chance, a quarter to a third of 50-kill runs see no Silas' Hunger at all.
 
-**Identifying the diamond is a gamble.** It rolls a lesser affinity, a moderate one and sometimes a greater one. Ones with a good greater affinity were listed around <Worth d={80} /> in December, but plain ones have been listed below the unidentified price. Two good results in one run do not show it pays on average.
+**Identifying the diamond is a gamble.** It rolls a lesser affinity, a moderate one and sometimes a greater one. Ones with a good greater affinity list well above that, but plain ones can list below the unidentified price. Two good results in one run do not show it pays on average.
 
 ### The fight
 - **Take the vault key.** After the kill, walk to the end of the arena and past the door (clicking the door sends you back to the start), then open the Reliquary chest. The <Currency slug="cryptic-key" price /> can drop there, but the chest is usually poor.

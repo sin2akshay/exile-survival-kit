@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.107.0 (2027-01-01)
+- Old prices removed where a live one exists (castle farming, ritual, pinnacle rush, Crimson Iron, abyss, physical bow). The castle run, Sevira costs, returns and unique prices are live, with the time prices were updated.
+
 ## 0.106.0 (2027-01-01)
 - "On this page" lists on all long farming and crafting guides, Ritual Atlas picks with icons, written currency amounts now follow the currency toggle, and resource icons (Gold, Supplies, Power) say what they are on hover or tap.
 
