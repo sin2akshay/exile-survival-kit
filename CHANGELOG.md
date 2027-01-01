@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.111.0 (2027-01-02)
+
+- More long text broken up: the Sevira fight and castle rewards (castle farming), Abyss run habits, Ritual waystones and Head of the King, and Trial of Chaos keys and wager prizes.
+
 ## 0.110.0 (2027-01-02)
 
 - Castle farming: How it works, Setup, Stock up first and Low army power are now cards, steps and small tables instead of long text.

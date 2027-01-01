@@ -29,6 +29,8 @@ sources:
   - { title: "ConquestCapped: PoE 2 1.0 farming tier list", url: "https://conquestcapped.com/guides/path-of-exile-2/farming-tier-list/", note: "tier, investment and drop values" }
   - { title: "MagicFinder: PoE2 1.0 currency farming guide", url: "https://magicfinder.io/poe2-currency-farming-guide" }
 ---
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
 import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
@@ -106,11 +108,26 @@ Expected: 1 raw Divine per 3 maps and 1 Echo or Light omen per 7 to 9 maps.
 </Method>
 
 ## Run habits (all methods)
-- Take the Ulaman faction node, the increased omens % node and the abyss effectiveness per pit node.
-- Clear every abyssal depth monster. The omen chance there is very high with Ulaman.
-- Open every abyssal coffer. Coffers are very likely with Ulaman.
-- At the end of the depths, where rares guard the chests, let the Ulaman rare use its cloning skill before you kill it.
-- Rogue Exiles can stand in the middle of the abyss without becoming Lichborn. This is intended in 1.0.
+
+<CraftFlow>
+<Step title="Take the Atlas nodes" icon="omen-of-light">
+
+The Ulaman faction node, the increased omens % node and the abyss effectiveness per pit node.
+
+</Step>
+<Step title="Clear every depth" icon="omen-of-abyssal-echoes">
+
+Kill every abyssal depth monster (the omen chance there is very high with Ulaman) and open every abyssal coffer.
+
+</Step>
+<Step title="Let the rare clone" icon="preserved-jawbone">
+
+At the end of the depths, where rares guard the chests, let the Ulaman rare use its cloning skill before you kill it.
+
+</Step>
+</CraftFlow>
+
+Rogue Exiles can stand in the middle of the abyss without becoming Lichborn. This is intended in 1.0.
 
 - Ulaman beats Amanamu, because rare monsters duplicate one to three times and each drops separately.
 
