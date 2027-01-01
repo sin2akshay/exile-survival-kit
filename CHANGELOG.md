@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.113.0 (2027-01-02)
+
+- Notice asking AI tools not to copy or train on the site: a footer line, page tags, `llms.txt` and `AGENTS.md`.
+
 ## 0.112.0 (2027-01-02)
 
 - Long text broken into cards, steps and small tables in the tablet crafting, Crimson Iron and Forgemarks, rare crafting basics, Spirit cycling, melee Spirit amulet and gem flip guides.

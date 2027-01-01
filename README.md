@@ -148,7 +148,7 @@ Add an `.mdx` file to `src/content/farming/` or `src/content/crafting/`. The fro
 
 ## ⚖️ Copyright
 
-© Akshay Kumar. All rights reserved. The code and writing here are public to read, not to copy or reuse without permission. Game art and data, fonts and libraries belong to their own owners. See [LICENSE](LICENSE).
+© Akshay Kumar. All rights reserved. The code and writing here are public to read, not to copy or reuse without permission. Game art and data, fonts and libraries belong to their own owners. See [LICENSE](LICENSE). AI tools are asked to follow [AGENTS.md](AGENTS.md).
 
 ---
 

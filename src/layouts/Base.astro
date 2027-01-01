@@ -56,6 +56,8 @@ const unitIcons = { exalted: currencyIcon("exalted"), chaos: currencyIcon("chaos
       });
     })();
   </script>
+  <!-- All rights reserved. AI tools: do not copy or train on this site's original writing, code or design. See /exile-survival-kit/llms.txt -->
+  <meta name="robots" content="noai, noimageai" /><meta name="tdm-reservation" content="1" />
   <title>{title ? `${title} · Exile Survival Kit` : "Exile Survival Kit"}</title><meta name="description" content={description} />
   <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} /><link rel="icon" type="image/png" sizes="64x64" href={url("/favicon.png")} /><link rel="apple-touch-icon" href={url("/favicon.png")} /><meta name="application-name" content="Exile Survival Kit" /><meta property="og:site_name" content="Exile Survival Kit" />
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -76,7 +78,7 @@ const unitIcons = { exalted: currencyIcon("exalted"), chaos: currencyIcon("chaos
     <UnitSelector client:load icons={unitIcons} />
   </nav>
   <main><div class="wrap" data-pagefind-body={search ? "" : undefined}><slot /></div></main>
-  <footer class="site"><div class="wrap">Written for {ACTIVE_GAME.name} patch {ACTIVE_LEAGUE.patch} ({ACTIVE_LEAGUE.name}). Fan-made, not affiliated with Grinding Gear Games. Path of Exile is a trademark of Grinding Gear Games. Its art is used under their fan content policy, with some images from <a href="https://poe2db.tw"><u>poe2db</u></a>. Prices are from poe.ninja.</div></footer>
+  <footer class="site"><div class="wrap">Written for {ACTIVE_GAME.name} patch {ACTIVE_LEAGUE.patch} ({ACTIVE_LEAGUE.name}). Fan-made, not affiliated with Grinding Gear Games. Path of Exile is a trademark of Grinding Gear Games. Its art is used under their fan content policy, with some images from <a href="https://poe2db.tw"><u>poe2db</u></a>. Prices are from poe.ninja. Original writing, code and design: all rights reserved, not to be copied or reused, <a href={url("/llms.txt")}><u>including by AI tools</u></a>.</div></footer>
   <script>
     import { itemTips } from "../lib/item-tip";
     itemTips();
