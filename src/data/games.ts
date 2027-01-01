@@ -1,5 +1,5 @@
 // The games and leagues the site knows about. Only PoE 2 has content so far. Adding Path of Exile 1 means adding
-// its entry with `live: true`, giving guides `game: poe1`, and routing them under /poe1/ (see README, "Adding a game").
+// its entry with `live: true`, giving guides `game: poe1`, and routing them under /poe1/ (see docs/development.md, "Adding a game or league").
 export interface League { id: string; name: string; patch: string; live: boolean }
 export interface Game { id: "poe2" | "poe1"; name: string; short: string; live: boolean; leagues: League[] }
 export const GAMES: Game[] = [
