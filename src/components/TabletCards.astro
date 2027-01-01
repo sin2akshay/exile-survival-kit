@@ -1,0 +1,27 @@
+---
+// One card per tablet type, with the game's tablet art. `keep` marks the modifier worth money.
+import { url } from "../lib/site";
+interface Props { cards: { type: string; keep?: string; text: string; href?: string }[] }
+const { cards } = Astro.props;
+const name = (t: string) => t[0].toUpperCase() + t.slice(1);
+---
+<ul class="tcards">
+  {cards.map((c) => (
+    <li>
+      <div class="th"><img src={url(`/img/tablets/${c.type}.webp`)} alt="" width="44" height="44" loading="lazy" />
+        {c.href ? <a href={c.href}>{name(c.type)}</a> : <b>{name(c.type)}</b>}</div>
+      {c.keep && <p class="keep">{c.keep}</p>}
+      <p>{c.text}</p>
+    </li>
+  ))}
+</ul>
+<style>
+  .tcards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .6rem; margin: .8rem 0; }
+  .tcards li { margin: 0; padding: .7rem .8rem; background: var(--panel); border: 1px solid var(--line); }
+  .th { display: flex; align-items: center; gap: .6rem; }
+  .th img { width: 44px; height: 44px; margin: 0; }
+  .th a, .th b { font: 700 1.2rem "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .04em; color: #fff; }
+  .th a { text-decoration: underline; text-decoration-color: var(--amber); text-underline-offset: 3px; }
+  .tcards p { margin: .4rem 0 0; font-size: .92rem; color: #c3cfde; }
+  .tcards p.keep { color: var(--amber); font-weight: 600; font-size: .98rem; }
+</style>

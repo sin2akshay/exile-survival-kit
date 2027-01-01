@@ -10,9 +10,10 @@ icon: precursor-tablet
 validFor: "1.0"
 checked: 2026-12-31
 confidence: consensus
+contents: true
 drops:
   - { slug: precursor-tablet, label: "Tablets", group: Tablets, priced: false, note: "Expedition, Ritual, Breach, Abyss and Temple tablets; sell them crafted, or unrolled for less work" }
-  - { slug: divine, group: Side drops, note: "raw Divines from the juiced maps" }
+  - { slug: divine, group: Side drops, note: "raw drops from the juiced maps" }
 sources:
   - { title: "Video: Cheap tablet farm on the Ocean (YouTube)", url: "https://youtu.be/s-6ak60nWYs", note: "cheapest version, tablets sold unrolled, 50-map sample" }
   - { title: "poe2.re: tablet regex builder", url: "https://poe2.re/tablet", note: "stash search strings by tablet type, modifier and minimum roll" }
@@ -23,74 +24,136 @@ sources:
 ---
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
+import NodeList from "../../components/NodeList.astro";
+import TabletCards from "../../components/TabletCards.astro";
+import ItemCard from "../../components/ItemCard.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+
+export const craft = "../../crafting/tablet-crafting-for-profit/";
 
 <Callout kind="note" title="Swingy income">
-Tablet drops are random. One map can give 12 tablets and the next none. Judge the farm over 20 or more maps. A 100-map mid-budget run made 2 to 3 Divines of profit per map, a low-budget run made 140 to 170 Divines a day, and a 50-map cheap run comes to about 3.7 Divines per map at the prices of 31 December. Most of it came from selling tablets.
+Tablet drops are random. One map can give 12 tablets and the next none. Judge the farm over 20 or more maps. A 100-map mid-budget run made 2 to 3 <Currency slug="divine" name="" /> of profit per map, a low-budget run made 140 to 170 <Currency slug="divine" name="" /> a day, and a 50-map cheap run comes to about 3.7 <Currency slug="divine" name="" /> per map at the prices of 31 December. Most of it came from selling tablets.
 </Callout>
 
 ## How it works
 - Tablets drop from their own mechanic. A Ritual altar gives Ritual tablets, an Abyss gives Abyss tablets, and so on.
 - Using a tablet of one type lowers the drops of that type. Three Breach tablets will probably give you no Breach tablets.
 - An Irradiated Tablet adds one random league mechanic to the map, and that mechanic has no tablet drop penalty. One Breach added by an Irradiated Tablet drops more tablets than three added by Breach tablets.
-- Irradiated Tablets can roll the same mechanic twice. Two Abyss rolls give one Abyss with more pits, and two Temple rolls give two Vaal Beacons.
 - Waystone drop chance and monster effectiveness raise the tablet drops. Rarity of Items found does not. Roll for effectiveness and waystone drop chance, not item rarity.
 
-## Setup
-1. **Atlas:** complete the Atlas tree, with the picks below. The farm uses every mechanic, so each mechanic tree needs to be at least partly done.
-2. **Master:** Jado, with Partial Translations (0 to 40% increased effect of tablet modifiers, a reward for killing the Arbiter of Divinity) and Unexpected Missions (corrupted waystones open maps with 1 additional random modifier). The map layout reroll keeps the Mountain bonus from the biome you opened.
-3. **Tablets:** three Irradiated Tablets. Every tablet needs 30 to 40% increased Quantity of Waystones and monsters with 10 to 15% increased Effectiveness. They cost about 2 to 3 Chaos each. Extra modifiers, in order: 1 to 2 additional random map modifiers, more rare monsters, 15% or more monster rarity, 8% or more item rarity. To find them in your stash, search `"(rra)" "(3\d|40)\(.*es f" "^monsters h.*1[0-5]\("` (quotation marks included), or build your own at [poe2.re/tablet](https://poe2.re/tablet).
-   [Trade search: both required mods and at least one extra](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WQy2rDMBBFf6XM2gQ9LEvJH2TfXQlCsSZFYEtGj9Ji9O-Vk3RRWq8G5l7NOWiFlE0uCU4rhCW74OEECccSzXVCqN09b_HbCvlrwZYab6GDm5syxkfgbFsvCYsNh8fQvsxXjDrcdEmYdMTZOO_8e3v5YaaCG292DUZJrd3zBH4ukxtdPmxMzaSUjPWKUdhrkEEIQhg9Qr1snafhGIrPf0n1H-vfB4VSgjak3CNyeeS0MRXba_S0Z4Pgiu82GCdDk1bybn3pfqzPMRrrTEb78rp9fob6DRSC9n6eAQAA) (instant buyout, 10 or more uses, cheapest first).
-4. **Waystone:** Tier 15, 100% or more waystone drop chance and 29% or more monster effectiveness, <Currency slug="exalted" /> to six modifiers and <Currency slug="vaal" /> to corrupt. Buy these on the trade site, because they are hard to craft. Do not use Greater <Currency slug="exalted" /> orbs. Sell a map with very high effectiveness or rarity instead of running it.
-5. **Gear:** about 100% increased Rarity of Items found on your gear. It does not raise tablet drops, but it raises the value of everything else.
-6. **Biome:** Mountain. The Mountain Mastery passive gives 50% increased quantity of tablets found.
-   - **Ocean route:** take Cultivate the Sea on the Expedition tree. Ocean and Island areas then count as Mountain, and the bottom right of the Atlas is almost all Ocean. Skip Grand Expedition maps on the Ocean, because they spawn no league mechanics.
-   - **City route:** take the passive that makes cities count as Mountain and travel from citadel to citadel. The citadel fragments sell for 1 to 3 Divines.
-7. **Alternatives:** Breach strongholds, Abyssal ravines, or any start area that guarantees Delirium, Ritual, Breach or Abyss. A mechanic placed by the Atlas does not lower its own tablet drops. A Head of the King guarantees Ritual altars, but you must finish the Rituals to complete the map.
+## Atlas and Master
+Complete the Atlas tree first. The farm uses every mechanic, so each mechanic tree needs to be at least partly done.
 
-## Atlas picks
-- Mountain Mastery (50% increased quantity of tablets found). Mandatory.
-- Nemesis Rising (25% increased effectiveness of rare monsters) and The Journey Ahead (25% increased effectiveness of monsters). Take pack size or rare monster rarity instead if you die too often.
+<NodeList nodes={[
+ { art: "mountain", name: "Mountain Mastery", from: "Atlas, mandatory", effect: "50% increased quantity of tablets found in Mountain areas." },
+ { art: "monsters", name: "Nemesis Rising", from: "Atlas", effect: "25% increased effectiveness of rare monsters." },
+ { art: "monsters", name: "The Journey Ahead", from: "Atlas", effect: "25% increased effectiveness of monsters." },
+ { art: "sea", name: "Cultivate the Sea", from: "Expedition tree", effect: "Ocean and Island areas also count as Mountain." },
+ { art: "partial", name: "Partial Translations", from: "Jado, after the Arbiter of Divinity", effect: "0 to 40% increased effect of tablet modifiers, rolled at random." },
+ { art: "missions", name: "Unexpected Missions", from: "Jado", effect: "Corrupted waystones open a random map with 1 additional random modifier." },
+]} />
+
+- Take pack size or rare monster rarity instead of effectiveness if you die too often.
 - Magic monster pack size, always.
-- Cultivate the Sea (Ocean and Island count as Mountain), or the city route node.
 - Temple: the 20% chance that each Vaal Beacon adds a unique monster. Abyss: omens, the abyssal depths nodes, and 10% increased effectiveness for each closed pit. Delirium: simulacrum splinters and the Grand Mirror nodes. Expedition: the whole tree is quick to finish. Breach: the left side and the 30% rare Breach monster effectiveness node. Ritual needs no points.
 
-## In the map
-Tablets drop at different places for each mechanic:
+## Tablets
+Run three Irradiated Tablets. They cost about 2 to 3 <Currency slug="chaos" name="" /> each. The first two lines below are required.
 
-| Mechanic | Where the tablets drop |
-|---|---|
-| Expedition | Monsters unearthed at runic monster markers. Chase the flags on the ground and skip the remnants. This is the most reliable, about 6 per map and up to 15. |
-| Ritual | Monsters spawned on the altars. You do not need to finish the Ritual. |
-| Breach | Unstable Breach monsters and monsters from Ailith's Hive. A hive map no longer overrides the unstable breaches. |
-| Abyss | Monsters in the abyss. |
-| Temple | The chest at the end of a Vaal Beacon, a stack of 3 to 6 from the beacon's unique monsters. |
-| Delirium | Delirium monsters during an encounter, or under Grand Mirror fog. Rare in practice, about 3 in 100 maps. Do not plan around them. |
+<ItemCard rarity="rare" name="Tablet to buy" base="Irradiated Precursor Tablet" mods={[
+ { t: "35% increased Quantity of Waystones found in Map", range: "(30–40)" },
+ { t: "Monsters have 13% increased Effectiveness", range: "(10–15)" },
+ { t: "Map has 1 additional random Modifiers" },
+ { t: "Map has 30% increased number of Rare Monsters", range: "(25–35)" },
+]} note="the last two are the best extras" />
+
+Extra modifiers, in order: 1 to 2 additional random map modifiers, more rare monsters, 15% or more monster rarity, 8% or more item rarity.
+
+[Trade search: both required mods and at least one extra](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WQy2rDMBBFf6XM2gQ9LEvJH2TfXQlCsSZFYEtGj9Ji9O-Vk3RRWq8G5l7NOWiFlE0uCU4rhCW74OEECccSzXVCqN09b_HbCvlrwZYab6GDm5syxkfgbFsvCYsNh8fQvsxXjDrcdEmYdMTZOO_8e3v5YaaCG292DUZJrd3zBH4ukxtdPmxMzaSUjPWKUdhrkEEIQhg9Qr1snafhGIrPf0n1H-vfB4VSgjak3CNyeeS0MRXba_S0Z4Pgiu82GCdDk1bybn3pfqzPMRrrTEb78rp9fob6DRSC9n6eAQAA) (instant buyout, 10 or more uses, cheapest first).
+
+To find them in your stash, search `"(rra)" "(3\d|40)\(.*es f" "^monsters h.*1[0-5]\("` (quotation marks included), or build your own at [poe2.re/tablet](https://poe2.re/tablet).
+
+## Waystones and gear
+- **Waystone:** Tier 15, 100% or more waystone drop chance and 29% or more monster effectiveness, <Currency slug="exalted" /> to six modifiers and <Currency slug="vaal" /> to corrupt. Buy these on the trade site, because they are hard to craft. Do not use Greater <Currency slug="exalted" /> orbs. Sell a map with very high effectiveness or rarity instead of running it.
+- **Gear:** about 100% increased Rarity of Items found. It does not raise tablet drops, but it raises the value of everything else.
+
+## Where to map
+Run Mountain biomes, for the 50% from Mountain Mastery.
+
+- **Ocean route:** take Cultivate the Sea. The bottom right of the Atlas is almost all Ocean, so nearly every map gets the bonus. Skip Grand Expedition maps there, because they spawn no league mechanics.
+- **City route:** take the passive that makes cities count as Mountain and travel from citadel to citadel. The citadel fragments sell for 1 to 3 <Currency slug="divine" name="" />.
+- **Alternatives:** Breach strongholds, Abyssal ravines, or any start area that guarantees Delirium, Ritual, Breach or Abyss. A mechanic placed by the Atlas does not lower its own tablet drops. A Head of the King guarantees Ritual altars, but you must finish the Rituals to complete the map.
+
+## Where each tablet drops
+<TabletCards cards={[
+ { type: "expedition", keep: "About 6 a map, up to 15", text: "Unearthed monsters. Chase the flags on the ground and skip the remnants." },
+ { type: "ritual", text: "Monsters spawned on the altars. You do not need to finish the Ritual." },
+ { type: "breach", text: "Unstable Breach monsters and monsters from Ailith's Hive. A hive map no longer overrides the unstable breaches." },
+ { type: "abyss", text: "Monsters in the Abyss." },
+ { type: "temple", keep: "Stacks of 3 to 6", text: "The chest at the end of a Vaal Beacon, and the beacon's unique monsters." },
+ { type: "delirium", keep: "About 3 in 100 maps", text: "Delirium monsters during an encounter, or under Grand Mirror fog. Do not plan around them." },
+]} />
+
+## What to keep
+Keep a tablet that shows its type's orange line. The other modifiers only add to it. Tap a name for its stash searches, and see the [current price ranking](../../crafting/tablet-crafting-for-profit/).
+
+<TabletCards cards={[
+ { type: "expedition", href: craft + "#expedition-tablets-your-grand-expedition-leftovers", keep: "Extra Verisium Remnant chance", text: "Best with 1 additional random Modifier, the extra Runic Modifier chance, Effectiveness or Monster Rarity. The ice boss with unique monsters' extra Rare modifier also sells." },
+ { type: "ritual", href: craft + "#ritual-tablets-riskier-biggest-jackpots", keep: "3 additional Favour rerolls", text: "Better with Omen chance." },
+ { type: "abyss", href: craft + "#abyss-tablets", keep: "1 additional random Modifier", text: "Better with more Rare Monsters. Abyssal Depths chance also sells." },
+ { type: "irradiated", href: craft + "#irradiated-tablets", keep: "1 additional random Modifier", text: "Much better with monster Effectiveness." },
+ { type: "overseer", href: craft + "#overseer-tablets", keep: "Both Azmeri Spirit modifiers", text: "Best with Monster Rarity." },
+ { type: "breach", href: craft + "#breach-tablets", keep: "2 rare monsters on stabilising", text: "Also Hiveblood or Wombgifts at 50% or more, worth more together." },
+ { type: "temple", href: craft + "#temple-tablets", keep: "Extra Vaal Beacon Crystal chance", text: "A higher roll sells for more. The rest is nearly worthless." },
+ { type: "delirium", href: craft + "#delirium-tablets", keep: "Unique Boss chance", text: "Also pairs of Mirror Shards, Fracturing Mirrors and Simulacrum Splinters." },
+]} />
+
+## Craft the stack
+Keep every tablet in your stash and do not craft after each map. After 20 to 30 maps, craft the whole pile at once.
+
+<CraftFlow>
+<Step title="Two mods" icon="transmute">
+<Currency slug="transmute" /> then <Currency slug="aug" /> on each. Set aside the ones with a good modifier.
+</Step>
+<Step title="Reroll the misses" icon="alch">
+An <Currency slug="alch" /> replaces both old modifiers and gives four new ones. Search again.
+</Step>
+<Step title="Finish the hits" icon="regal">
+<Currency slug="regal" /> the ones you set aside, <Currency slug="exalted" /> to four modifiers and price each one.
+</Step>
+<Step title="Reforge the leftovers" icon="precursor-tablet">
+Three bad tablets at the Reforging Bench make one new Rare. Identify it and search again.
+</Step>
+</CraftFlow>
+
+The full guide with stash searches is [Tablet crafting for profit](../../crafting/tablet-crafting-for-profit/).
 
 ## Cheap version: sell the tablets unrolled
 The same farm with the cheapest inputs and no tablet crafting. Where it differs from the setup above:
 
 - **Master:** Doryani with Evolutionary Pressure (more monster effectiveness for each map modifier) and Improved Calibration (25% more effect of waystone prefixes or suffixes). The third point matters little. Jado is only worth it if your tablets have high rolls.
-- **Tablets:** three Irradiated with Quantity of Waystones and 14 to 15% Effectiveness, two or three modifiers. The run used 15 for 50 maps, at 3 Chaos each or 5 Chaos bought instantly.
-- **Waystones:** six modifiers with high waystone drop chance, about 1 Chaos each.
+- **Tablets:** three Irradiated with Quantity of Waystones and 14 to 15% Effectiveness, two or three modifiers. The run used 15 for 50 maps, at 3 <Currency slug="chaos" name="" /> each or 5 <Currency slug="chaos" name="" /> bought instantly.
+- **Waystones:** six modifiers with high waystone drop chance, about 1 <Currency slug="chaos" name="" /> each.
 - **Maps:** Ocean areas with Cultivate the Sea. The Expedition on them is close to guaranteed.
 - **Expedition:** do not cover the runes. Blow up as many runic monsters and chests as you can and leave. Stop for a rune only when it offers something like a <Currency slug="divine" name="" />.
 - **Ritual:** kill the monsters on the altars and leave the rituals unfinished.
 - **Bosses:** skip them unless you need the map for pathing.
 
 ### What 50 maps made
-About 4 hours of play, on a character with 100% rarity on gear. The video counted 270 Divines of profit, at 13.5 Chaos to 1 Divine. On 31 December it was about 18 Chaos to 1 Divine, and tablets had their own new prices:
+About 4 hours of play, on a character with 100% rarity on gear. The video counted 270 <Currency slug="divine" name="" /> of profit, at 13.5 <Currency slug="chaos" name="" /> to 1 <Currency slug="divine" name="" />. On 31 December it was about 18 <Currency slug="chaos" name="" /> to 1 <Currency slug="divine" name="" />, and tablets had their own new prices:
 
 | Part | In the video | On 31 December |
 |---|---|---|
-| Raw <Currency slug="chaos" name="" /> drops | 105 Divines | about 75 Divines |
-| Two <Currency slug="omen-of-light" name="" /> and other sales | 44 Divines | about 45 Divines |
-| Womb gifts | 2 Divines | 2 Divines |
-| 497 unrolled tablets | 126 Divines | about 65 Divines |
-| Cost of waystones and tablets | minus 7 Divines | minus 5 Divines |
-| **Profit** | **270 Divines** | **about 180 Divines** |
-| **Per hour** | 67 Divines | about 45 Divines |
+| Raw <Currency slug="chaos" name="" /> drops | 105 <Currency slug="divine" name="" /> | about 75 <Currency slug="divine" name="" /> |
+| Two <Currency slug="omen-of-light" name="" /> and other sales | 44 <Currency slug="divine" name="" /> | about 45 <Currency slug="divine" name="" /> |
+| Womb gifts | 2 <Currency slug="divine" name="" /> | 2 <Currency slug="divine" name="" /> |
+| 497 unrolled tablets | 126 <Currency slug="divine" name="" /> | about 65 <Currency slug="divine" name="" /> |
+| Cost of waystones and tablets | minus 7 <Currency slug="divine" name="" /> | minus 5 <Currency slug="divine" name="" /> |
+| **Profit** | **270 <Currency slug="divine" name="" />** | **about 180 <Currency slug="divine" name="" />** |
+| **Per hour** | 67 <Currency slug="divine" name="" /> | about 45 <Currency slug="divine" name="" /> |
 
-- Without the two <Currency slug="omen-of-light" name="" />, which were luck, it is about 135 Divines, or 34 Divines an hour.
+- Without the two <Currency slug="omen-of-light" name="" />, which were luck, it is about 135 <Currency slug="divine" name="" />, or 34 <Currency slug="divine" name="" /> an hour.
 - Expedition tablets are most of the pile: 360 of the 497, about 7 per map.
 - Cheapest normal tablets on 31 December: Expedition and Breach 2 <Currency slug="chance" name="" />, Irradiated 3 <Currency slug="chance" name="" />, Ritual about 10 <Currency slug="chance" name="" />, Abyss about 100 <Currency slug="exalted" name="" />. Delirium, Temple and Overseer are counted at the video's figures.
 - These are cheapest asking prices, not sales, and 500 tablets take a long time to sell. Selling time is not in the hourly figure.
@@ -100,10 +163,34 @@ A very broad search can hide the cheapest listings. Set a maximum price, or add 
 </Callout>
 
 ## Selling the tablets
-1. Keep every tablet in your stash. Do not craft after each map.
-2. After a session of 20 to 30 maps, craft the whole stack at once. See [Tablet crafting for profit](../../crafting/tablet-crafting-for-profit/) for the steps, the valuable modifiers and the stash searches. A full inventory or more is worth crafting at a time.
-3. A white tablet of a valuable type, such as Ritual, sells instantly for 8 to 9 Chaos, so price check before you list a normal tablet cheaply.
-4. Crafted tablets sell for about double the uncrafted price. The exception is Delirium, which is better sold uncrafted.
+- A white tablet of a valuable type, such as Ritual, sells instantly for 8 to 9 <Currency slug="chaos" name="" />, so price check before you list a normal tablet cheaply.
+- Crafted tablets sell for about double the uncrafted price. The exception is Delirium, which is better sold uncrafted.
+
+## Questions
+<details class="faq">
+<summary>Only one league mechanic showed up. Why?</summary>
+
+Irradiated Tablets can roll the same mechanic more than once. Three Abyss rolls give one Abyss with more pits, and two Temple rolls give two Vaal Beacons.
+
+</details>
+<details class="faq">
+<summary>Does Unexpected Missions lose the Mountain bonus when the map changes?</summary>
+
+No. The map layout is rerolled, but the bonus stays the one from the biome you opened. A Mountain map that turns into a Swamp layout still gets the Mountain tablet bonus, and no Swamp bonus.
+
+</details>
+<details class="faq">
+<summary>Does waystone drop chance raise tablet drops?</summary>
+
+Sources disagree. One says it raises them directly; another ran with and without it and saw no change. Effectiveness is the roll that matters most. Waystone chance stays on the tablets because it costs almost nothing.
+
+</details>
+<details class="faq">
+<summary>Is there a stash search for the good tablets?</summary>
+
+Yes, each type has its own in [Tablet crafting for profit](../../crafting/tablet-crafting-for-profit/).
+
+</details>
 
 ## References
 - Video: [Cheap tablet farm on the Ocean](https://youtu.be/s-6ak60nWYs) (YouTube):
@@ -124,4 +211,4 @@ A very broad search can hide the cheapest listings. Set a maximum price, or add 
   - Atlas nodes and biomes: [5:36](https://youtu.be/S7SbzomemL0?t=336), [6:52](https://youtu.be/S7SbzomemL0?t=412), [9:06](https://youtu.be/S7SbzomemL0?t=546).
   - Pricing and batch crafting: [10:26](https://youtu.be/S7SbzomemL0?t=626), [14:20](https://youtu.be/S7SbzomemL0?t=860).
   - Profit per day: [13:57](https://youtu.be/S7SbzomemL0?t=837).
-- Maxroll, [Tablet Farming Strategy](https://maxroll.gg/poe2/currency/tablet-farming-strategy): Atlas passives, Jado, tablet and waystone rolls, biome, where tablets drop and the FAQ. It says waystone drop chance raises tablet drops. See also [1:41](https://youtu.be/S7SbzomemL0?t=101) saw no change with or without it, so the effectiveness roll is the one that matters most. The guide keeps waystone chance on the tablets because it costs almost nothing.
+- Maxroll, [Tablet Farming Strategy](https://maxroll.gg/poe2/currency/tablet-farming-strategy): Atlas passives, Jado, tablet and waystone rolls, biome, where tablets drop and the FAQ. It says waystone drop chance raises tablet drops; the German video saw no change, [1:41](https://youtu.be/S7SbzomemL0?t=101).

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.104.0 (2027-01-01)
+- Irradiated tablet farming guide redesigned: "On this page" list, Atlas and Master picks with their icons, an example of the tablet to buy, cards for where each tablet drops and what to keep, a four-step batch craft and a questions section.
+
 ## 0.103.0 (2026-12-31)
 - New crafting guide (untested): Reservation Efficiency rings with a Bloodvial of Rithva, with trade links and a profit figure.
 

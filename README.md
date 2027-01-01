@@ -65,4 +65,6 @@ The crafting page groups item guides by item type. Which tile lists a guide come
 ## Knowledge base
 Farming guides with several methods list them in `methods:` frontmatter and use `<MethodPicker />` plus `<Method id="...">` sections (see `abyss-and-rogue-exiles.mdx`); each method gets an anchor and a link on the home board.
 
+A long farming guide can set `contents: true` for an "On this page" list of its sections (sidebar on desktop, a folding list on phones). `NodeList.astro` draws Atlas and Master picks with their icons (`public/img/atlas/`, from poe2db), and `TabletCards.astro` draws one card per tablet type.
+
 `docs/kb/` holds the facts guides are written from (mod tiers per slot, currency effects, drop sources, creator notes), each with its source and date. Start at `docs/kb/README.md`.

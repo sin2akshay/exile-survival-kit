@@ -310,3 +310,17 @@ dialog#spal::backdrop{background:#000a;backdrop-filter:blur(3px)}
 .swt>input:nth-of-type(4):checked~.swt-tabs label:nth-child(4){border-color:var(--amber);color:var(--amber);background:#1a1508}
 .swt>input:nth-of-type(4):focus-visible~.swt-tabs label:nth-child(4){outline:2px solid var(--amber);outline-offset:2px}
 .swt>input:nth-of-type(4):checked~.swt-panels>div:nth-child(4){display:block}
+/* "On this page" list and question boxes on long guides */
+.toc ol{list-style:none;padding:0;margin:.4rem 0 0;counter-reset:t}.toc li{counter-increment:t;margin:0}
+.toc a{display:flex;gap:.6rem;padding:.3rem .5rem;border-left:2px solid var(--line);color:#c3cfde;font-size:.95rem}
+.toc a::before{content:counter(t);color:var(--mute);min-width:1.1rem}
+.toc a:hover,.toc a.on{color:#fff;border-left-color:var(--amber)}.toc a.on{background:var(--panel2)}
+.side.hastoc{position:sticky;top:4.5rem;max-height:calc(100vh - 5.5rem);overflow:auto}
+.side .toc h2{font-size:1.2rem}.side .toc{margin-bottom:1.2rem}
+.top-toc{display:none;border:1px solid var(--line);background:var(--panel);padding:.6rem .8rem;margin:0 0 1rem}
+.top-toc summary{cursor:pointer;font:700 1.15rem "Barlow Condensed";color:var(--amber);text-transform:uppercase;letter-spacing:.04em}
+.prose h2{scroll-margin-top:4.5rem}
+.prose details.faq{border:1px solid var(--line);background:var(--panel);margin:.5rem 0;padding:0 .9rem}
+.prose details.faq summary{cursor:pointer;padding:.7rem 0;color:#fff;font-weight:600}
+.prose details.faq[open]{border-color:var(--amber)}
+@media(max-width:860px){.top-toc{display:block}.side-toc{display:none}.side.hastoc{position:static;max-height:none}}

@@ -1,0 +1,21 @@
+---
+// Atlas and Atlas Master picks, each with the passive's own icon.
+import { url } from "../lib/site";
+interface Props { nodes: { art: string; name: string; from: string; effect: string }[] }
+const { nodes } = Astro.props;
+---
+<ul class="nodes">
+  {nodes.map((n) => (
+    <li><img src={url(`/img/atlas/${n.art}.webp`)} alt="" width="52" height="52" loading="lazy" />
+      <div><b>{n.name}</b><small>{n.from}</small><span>{n.effect}</span></div></li>
+  ))}
+</ul>
+<style>
+  .nodes { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .6rem; margin: .8rem 0; }
+  .nodes li { display: flex; gap: .7rem; margin: 0; padding: .7rem; background: var(--panel); border: 1px solid var(--line); }
+  .nodes img { width: 52px; height: 52px; flex: none; margin: 0; border-radius: 50%; }
+  .nodes div { display: grid; align-content: start; min-width: 0; }
+  .nodes b { color: #fff; font: 700 1.15rem "Barlow Condensed", sans-serif; }
+  .nodes small { color: var(--amber); font-size: .78rem; }
+  .nodes span { color: #c3cfde; font-size: .93rem; }
+</style>
