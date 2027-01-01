@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.105.0 (2027-01-01)
+- Castle farming guide: "On this page" list, icons in place of currency and resource words, Hotfix 9 army nerfs (Execratus Poleaxe, Bloodbound Archer), the battle restart button, 1 January prices for Sevira, and amounts that follow the currency toggle (the four-hour run and warlord values are priced live).
+
 ## 0.104.0 (2027-01-01)
 - Irradiated tablet farming guide redesigned: "On this page" list, Atlas and Master picks with their icons, an example of the tablet to buy, cards for where each tablet drops and what to keep, a four-step batch craft and a questions section.
 

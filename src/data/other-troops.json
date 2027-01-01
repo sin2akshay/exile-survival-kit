@@ -1194,7 +1194,7 @@
     "icon": "icons/FeatureIconVampiric.webp"
    },
    {
-    "text": "Not removed from army on death",
+    "text": "80% chance to revive if slain in a battle",
     "icon": "icons/FeatureIconNeverRemoved.webp"
    }
   ],

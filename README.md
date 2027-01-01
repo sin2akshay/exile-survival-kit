@@ -67,4 +67,6 @@ Farming guides with several methods list them in `methods:` frontmatter and use 
 
 A long farming guide can set `contents: true` for an "On this page" list of its sections (sidebar on desktop, a folding list on phones). `NodeList.astro` draws Atlas and Master picks with their icons (`public/img/atlas/`, from poe2db), and `TabletCards.astro` draws one card per tablet type.
 
+Write currency amounts in a guide as `<Worth client:visible d={136} />` (Divines) so they follow the currency toggle; give `items={{ slug: count }}` instead to price a basket live (`Worth.tsx`).
+
 `docs/kb/` holds the facts guides are written from (mod tiers per slot, currency effects, drop sources, creator notes), each with its source and date. Start at `docs/kb/README.md`.

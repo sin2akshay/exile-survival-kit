@@ -156,5 +156,10 @@ for t in others:
     ranks = re.search(r"Veterancy (Regular(?:, Veteran and Elite)?)", card)
     t["ranks"] = ranks.group(1) if ranks else None
 assert len(order) == 30, len(order)
+# Hotfix 1.0.1 #9 (31 Dec 2026): the league page still shows the old line
+for t in others:
+    if t["name"] == "Execratus Poleaxe":
+        for line in t["lines"]:
+            if line["text"] == "Not removed from army on death": line["text"] = "80% chance to revive if slain in a battle"
 (ROOT / "src/data/other-troops.json").write_text(json.dumps(others, ensure_ascii=False, indent=1) + "\n")
 print({g: sum(t["group"] == g for t in others) for g in ("neutral", "sanguar", "twilight")})

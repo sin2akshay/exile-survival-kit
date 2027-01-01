@@ -10,3 +10,4 @@ description: Sevira pinnacle boss: entry cost, drop chances and whether she pays
 - Average return per kill (chance x price, plus vial and about 0.05 vault loot): 8.75 logged rates, 9.26 community rates, against a 9.38 set. Silas' Hunger is 3.9 to 5.3 of it.
 - Video https://youtu.be/OyD3MLsXclY: 50 kills, 342 Divines in, about 200 back (about 100 before identifying 2 diamonds).
 - Unchecked: identified diamond price spread (no trade check run); whether the extra unique Atlas node draws from the world pool.
+- 2027-01-01 prices (Divines): signets 1.4 / 4.72 / 3.97 (set 10.1); Silas' Hunger 199.5; diamond 45; Bane 1.5; Cradle 1; vial 0.2. Return per kill 9.3 (logged rates), about 12 (community 14% diamond).

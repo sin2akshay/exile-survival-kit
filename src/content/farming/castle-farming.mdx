@@ -1,6 +1,6 @@
 ---
 title: Castle farming (Conquerors of Wraeclast)
-summary: Take castles from the Karui, Ezomyte and Maraketh factions for rarity buffs, fast travel, Hunting Grounds and treasury keys. Keep your army at the bare minimum and farm the warlord that pays most. One four-hour run made about 136 Divines. Selling the signets beats spending them on Sevira, on average.
+summary: Take castles from the Karui, Ezomyte and Maraketh factions for rarity buffs, fast travel, Hunting Grounds and treasury keys. Keep your army at the bare minimum and farm the warlord that pays most. Selling the signets is the safer choice over spending them on Sevira.
 tier: B
 investment: medium
 speed: medium
@@ -8,7 +8,8 @@ risk: medium
 build: Any build that can clear a garrison, plus gold to recruit troops
 icon: precursor-tablet
 validFor: "1.0"
-checked: 2026-12-29
+checked: 2027-01-01
+contents: true
 confidence: draft
 drops:
   - { slug: seviras-first-signet, group: "Warlords", note: "Eldra" }
@@ -23,6 +24,7 @@ drops:
   - { slug: sanguar-resin, group: "Quest rewards", priced: false, note: "poe2db quest reward" }
   - { slug: waystone-tier-15, label: "Tier 5 Waystone", group: "Quest rewards", priced: false, note: "reward from The Sovereign of Silas, per poe2db. The icon shows a higher tier waystone" }
 sources:
+  - { title: "poe2db: patch 1.0.1 and its hotfixes", url: "https://poe2db.tw/us/Version_1.0.1", note: "read 1 Jan 2027, up to Hotfix 9" }
   - { title: "Video: Sevira, 50 kills (YouTube)", url: "https://youtu.be/OyD3MLsXclY" }
   - { title: "poe2db: Sevira, Sovereign of Silas", url: "https://poe2db.tw/us/Sevira%2C_Sovereign_of_Silas", note: "drop list and attacks (game data; no drop chances)" }
   - { title: "timesaver.gg: Sevira drop log", url: "https://timesaver.gg/blog/poe2-sevira-drops-signets", note: "185 logged kills, 112 since patch 1.0.1" }
@@ -37,29 +39,31 @@ sources:
 ---
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
+import Worth from "../../components/Worth.tsx";
+import Res from "../../components/Res.astro";
 
 <Callout>Since patch 1.0.1, **warlords can only be beckoned in Tier 15 or higher maps.** Use Tier 15 Waystones for every battle you want a warlord from.</Callout>
 
 ## How it works
-Castles are the army side of the league. The Karui, Ezomyte and Maraketh factions contest 100 or more castles, and Sanguar castles are the top tier. You recruit troops, break the garrison, and defeat the commander. The troops and their gold costs are listed on poe2db, along with two castle missions (Ezomyte and Maraketh) with one of every troop type for that faction.
+Castles are the army side of the league. The Karui, Ezomyte and Maraketh factions contest 100 or more castles, and Sanguar castles are the top tier. You recruit troops, break the garrison, and defeat the commander. The troops and their <Res k="Gold" /> costs are listed on poe2db, along with two castle missions (Ezomyte and Maraketh) with one of every troop type for that faction.
 
 ## Setup
 
 - **Setup:** reach the Last Bastion on the Atlas, your castle hub with a quest chain, and pick a faction. Do this before other league mechanics: you get **1% Item Rarity for each castle your faction holds** (32 castles, 32%). Maraketh is preferred, but that is a social choice.
 - **League boss:** the quest chain has three warlords: Eldra (Rathmire Castle), Rithva (Lazarin Castle) and Laukoto (Morukoa Castle), and each drops a signet. Put all three in the Sanguar Sanctuary device to spawn the league boss, which has very large drops.
 - **Repeating it:** signets are expensive and the quest version cannot be sold. Win other castle battles and use Beckon Warlord at the end to bring a warlord back (Tier 15 or higher). Then redo the castles for the boss, or sell the signets. See the warlord loop and [Farming Sevira](#farming-sevira) below.
-- **Troops:** build unit-production buildings first, then upgrade the trading post (hourly troop income), then upgrade units. One recruit pass reached about 152,000 to 170,000 power. Recruitment outposts give 5,000 to 6,000 power each if you clear the connected map yourself, best with high waystone quality, Tier 16 and three tablets.
-- **Battles scale to your power.** Bringing far more than required makes the next fight harder, so use the fewest, tankiest units (healers, self-resurrecting spear blood vampires). See the low army power farm below. If you are losing, log out to the hideout to reset the fight and your losses, though you still pay the supply and map cost. That is not possible in castle PvP.
-- **Rewards follow the map tier for item level, but not for chest amount.** Tier 1 maps drop Divines too, so use them for battles where you do not need a warlord.
-- **Mark of Silas (an item):** puts a blood moon on a castle and cuts its garrison power by about 80%, needs a connecting tower. None were on the market. One sniped for 400 Divines, and about 350 Divines went into farming them. It rewards pooling currency.
-- **Commanders** unlock as you defeat warlords. Give one troops and a map, and collect the rewards once its timer ends (one nearby map took 32 minutes). Rewards have been weak and troops may be lost. Patch 1.0.1 lowered the power they need and use, and they now restart their queue on their own once they can run the next map.
-- **Sieges want overkill power.** Factions with fewer castles or members defend and siege more easily. Karui castles had millions of power and the others 500,000 to 1 million. 
+- **Troops:** build unit-production buildings first, then upgrade the trading post (hourly troop income), then upgrade units. One recruit pass reached about 152,000 to 170,000 <Res k="Power" />. Recruitment outposts give 5,000 to 6,000 <Res k="Power" /> each if you clear the connected map yourself, best with high waystone quality, Tier 16 and three tablets.
+- **Battles scale to your <Res k="Power" />.** Bringing far more than required makes the next fight harder, so use the fewest, tankiest units (healers, self-resurrecting spear blood vampires). See the low army power farm below. If your army dies, a button restarts the battle with all your troops. While you are losing, logging out to the hideout also resets the fight and your losses, though you still pay the supply and map cost. That is not possible in castle PvP.
+- **Rewards follow the map tier for item level, but not for chest amount.** Tier 1 maps drop <Currency slug="divine" name="" /> too, so use them for battles where you do not need a warlord.
+- **Mark of Silas (an item):** puts a blood moon on a castle and cuts its garrison <Res k="Power" /> by about 80%, needs a connecting tower. None were on the market. One sniped for <Worth client:visible d={400} />, and about <Worth client:visible d={350} /> went into farming them. It rewards pooling currency.
+- **Commanders** unlock as you defeat warlords. Give one troops and a map, and collect the rewards once its timer ends (one nearby map took 32 minutes). Rewards have been weak and troops may be lost. Patch 1.0.1 lowered the <Res k="Power" /> they need and use, and they now restart their queue on their own once they can run the next map.
+- **Sieges want overkill power.** Factions with fewer castles or members defend and siege more easily. Karui castles had millions of <Res k="Power" /> and the others 500,000 to 1 million. 
 
 ## Stock up first
 
-- Build up about **100,000 Supplies** before a long session, plus Gold for troops. A battle costs about 750 Supplies with a Tier 1 Waystone and about 3,500 with a Tier 15.
-- Get Supplies from the chest in ordinary maps: find the chest, take it, move to the next map. Run Tier 15: a chest gave about 200 on Tier 1 and 1,100 to 4,000 on Tier 15. Or bank them while farming something else.
-- War Supplies maps hold three chests. They only appear around your Last Bastion and the story castles, and do not come back once run.
+- Build up about **100,000** <Res k="Supplies" /> before a long session, plus <Res k="Gold" /> for troops. A battle costs about 750 <Res k="Supplies" /> with a Tier 1 Waystone and about 3,500 with a Tier 15.
+- Get <Res k="Supplies" /> from the chest in ordinary maps: find the chest, take it, move to the next map. Run Tier 15: a chest gave about 200 on Tier 1 and 1,100 to 4,000 on Tier 15. Or bank them while farming something else.
+- War <Res k="Supplies" /> maps hold three chests. They only appear around your Last Bastion and the story castles, and do not come back once run.
 - Bookmark your castles on the Atlas (right-click a map next to each) so you can jump between them.
 
 ## The two kinds of battle
@@ -67,13 +71,13 @@ Castles are the army side of the league. The Karui, Ezomyte and Maraketh faction
 - **No siege machine:** kill the enemy army, then open the chests at the far edge.
 - **With a siege machine:** it breaks through a gate or fence into a short map. Kill the end boss, take the key, and open the treasury (you may have to backtrack). Tablets can add content such as Breaches to this map.
 
-In the treasury, **War Provisions** let you pick one item from several (Divine and Chaos Orbs, uniques, Waystones and tablets can show up), ordinary chests drop currency and gear, and **coffers drop only Gold**.
+In the treasury, **War Provisions** let you pick one item from several (<Currency slug="divine" name="" />, <Currency slug="chaos" name="" />, uniques, Waystones and tablets can show up), ordinary chests drop currency and gear, and **coffers drop only** <Res k="Gold" />.
 
 ## Low army power
-Your build does the fighting and the army only meets the minimum. Each battle shows the enemy power and your **required army power**.
+Your build does the fighting and the army only meets the minimum. Each battle shows the enemy <Res k="Power" /> and your **required** <Res k="Power" />.
 
-- Bring **more than the required power but less than the enemy power**, as close to the requirement as you can. The requirement then drops on later battles until it reaches a floor (about 1,200).
-- Bring more than the enemy power and the next enemy gets stronger. Bringing 30,000 or more scales enemies up fast and drains your troops.
+- Bring **more than the required <Res k="Power" /> but less than the enemy <Res k="Power" />**, as close to the requirement as you can. The requirement then drops on later battles until it reaches a floor (about 1,200).
+- Bring more than the enemy <Res k="Power" /> and the next enemy gets stronger. Bringing 30,000 or more scales enemies up fast and drains your troops.
 - **Shift-click** a stack to split it.
 - Keep two armies ready: one trimmed for ordinary battles and one for the higher requirement at the warlord castles.
 
@@ -82,10 +86,10 @@ Your build does the fighting and the army only meets the minimum. Each battle sh
 You have **eight troop slots**, or **seven** in battles with a siege machine and at the warlord castles.
 
 - **Ezomyte:** stack Seraphs of Blind Devotion side by side. Each has 9,000 Life, and the troops next to it are **reborn once** after dying (they also have Endurance, 50% more Life). Seven fill the line and leave the eighth slot for battles that have it.
-- **Maraketh (untested):** no Maraketh troop revives others. Put Chained Chimeras in front (4,912 Life, 31 power, weak to lightning) and fill with Faridun Heavy Infantry (1,163 Life, 22 Gold, takes 75% less damage from enemy ranged troops).
-- **Any faction, from Recruitment Outposts (untested):** Bloodbound Retinue gives the troops next to it Endurance (2,800 Life), and the Execratus Poleaxe is never removed from your army when it dies.
+- **Maraketh (untested):** no Maraketh troop revives others. Put Chained Chimeras in front (4,912 Life, 31 <Res k="Power" />, weak to lightning) and fill with Faridun Heavy Infantry (1,163 Life, 22 <Res k="Gold" />, takes 75% less damage from enemy ranged troops).
+- **Any faction, from Recruitment Outposts (untested):** Bloodbound Retinue gives the troops next to it Endurance (2,800 Life), and the Execratus Poleaxe revives 80% of the time when it dies in a battle. Hotfix 9 (31 December) cut that from 100% and says more changes are coming. A single Bloodbound Archer also no longer marks every enemy with Siphoning Shot.
 
-Run to the weakest end of your line first, then kill the enemy archers and casters while your front line holds. Kill the garrison yourself so you can reuse the same troops. Replace losses at Recruitment Outposts or your Bastion with Gold.
+Run to the weakest end of your line first, then kill the enemy archers and casters while your front line holds. Kill the garrison yourself so you can reuse the same troops. Replace losses at Recruitment Outposts or your Bastion with <Res k="Gold" />.
 
 ## Warlord loop
 
@@ -96,6 +100,8 @@ Run to the weakest end of your line first, then kill the enemy archers and caste
 5. Repeat steps 3 and 4.
 6. When you finish for the day, kill the other two warlords too and take their signets.
 
+Signet and vial together, today: Laukoto <Worth client:visible items={{ "seviras-third-signet": 1, "bloodvial-of-komaki": 1 }} fallback={5} />, Rithva <Worth client:visible items={{ "seviras-second-signet": 1, "bloodvial-of-rithva": 1 }} fallback={4.8} />, Eldra <Worth client:visible items={{ "seviras-first-signet": 1, "bloodvial-of-eldra": 1 }} fallback={2.7} />.
+
 | Warlord | Castle | Signet | Bloodvial |
 |---|---|---|---|
 | Eldra | Rathmire | <Currency slug="seviras-first-signet" price /> | <Currency slug="bloodvial-of-eldra" price /> |
@@ -104,34 +110,34 @@ Run to the weakest end of your line first, then kill the enemy archers and caste
 
 <Callout>Do not die to a warlord: you get no signet, even if you reload. You can still take the key and the Bloodvial.</Callout>
 
-**Waystones and tablets.** Any Tier 15 Waystone will do: modifiers, tablets and Atlas passives made no clear difference to chest or warlord loot. Use two to four modifiers while your build is weak. Irradiated Tablets with gold found help pay for troops. [Trade search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22PwQqDMAyGX2XkLGIVFXyD3XcbUqqNI6CttOnYkL776mS7bKdAvj_5kg08Kw4eug3symQNdOBxDE4NM0LM3jzh6wb8XDFRZTRkMNHM6A5AOrVXj0Hb_CjShGVAJ-0kg0cvHS6KDJlbmryrOeDuWyjJRBFjH7Pv9tEGw7-p-MeIj3WmkTjfT5SibJuibkRRw77uT6ISbS2aqilToo999lGenVOaFKM-XfavGeILgqMNFhcBAAA).
+**Waystones and tablets.** Any Tier 15 Waystone will do: modifiers, tablets and Atlas passives made no clear difference to chest or warlord loot. Use two to four modifiers while your build is weak. Irradiated Tablets with <Res k="Gold" /> found help pay for troops. [Trade search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22PwQqDMAyGX2XkLGIVFXyD3XcbUqqNI6CttOnYkL776mS7bKdAvj_5kg08Kw4eug3symQNdOBxDE4NM0LM3jzh6wb8XDFRZTRkMNHM6A5AOrVXj0Hb_CjShGVAJ-0kg0cvHS6KDJlbmryrOeDuWyjJRBFjH7Pv9tEGw7-p-MeIj3WmkTjfT5SibJuibkRRw77uT6ISbS2aqilToo999lGenVOaFKM-XfavGeILgqMNFhcBAAA).
 
 ## What it makes
 
-**Four hours farming Laukoto** (24 kills) sold for about 3,700 Chaos, or **136 Divines** at that day's rate. The same main drops were worth about the same on 26 Dec.
+**Four hours farming Laukoto** (24 kills) sold for about <Worth client:visible d={136} /> at that day's prices. The same drops are worth about <Worth client:visible items={{ "seviras-third-signet": 23, divine: 14, "auric-gold": 7, "bloodvial-of-komaki": 24, "sanguine-iron": 12, "seviras-second-signet": 4, "incurable-hide": 19 }} d={15} fallback={193} /> at today's prices. Every amount here follows the currency toggle at the top of the page.
 
-| Drop | Chaos |
-|---|---|
-| 23 <Currency slug="seviras-third-signet" name="third signets" /> | 1,403 |
-| 14 raw <Currency slug="divine" /> | 385 |
-| 7 <Currency slug="auric-gold" /> | 364 |
-| 24 <Currency slug="bloodvial-of-komaki" /> | 348 |
-| 12 <Currency slug="sanguine-iron" /> | 300 |
-| 4 <Currency slug="seviras-second-signet" name="second signets" /> | 280 |
-| 19 <Currency slug="incurable-hide" /> | 237 |
-| Everything else (19 <Currency slug="annul" />, lineage gems, orbs, and 55 for the quest signet that cannot be sold) | about 420 |
+| Drop | In the run | Today |
+|---|---|---|
+| 23 <Currency slug="seviras-third-signet" name="third signets" /> | <Worth client:visible d={51.6} /> | <Worth client:visible items={{ "seviras-third-signet": 23 }} fallback={91} /> |
+| 14 raw <Currency slug="divine" name="" /> | <Worth client:visible d={14.2} /> | <Worth client:visible items={{ divine: 14 }} fallback={14} /> |
+| 7 <Currency slug="auric-gold" /> | <Worth client:visible d={13.4} /> | <Worth client:visible items={{ "auric-gold": 7 }} fallback={13} /> |
+| 24 <Currency slug="bloodvial-of-komaki" /> | <Worth client:visible d={12.8} /> | <Worth client:visible items={{ "bloodvial-of-komaki": 24 }} fallback={24} /> |
+| 12 <Currency slug="sanguine-iron" /> | <Worth client:visible d={11.0} /> | <Worth client:visible items={{ "sanguine-iron": 12 }} fallback={11} /> |
+| 4 <Currency slug="seviras-second-signet" name="second signets" /> | <Worth client:visible d={10.3} /> | <Worth client:visible items={{ "seviras-second-signet": 4 }} fallback={19} /> |
+| 19 <Currency slug="incurable-hide" /> | <Worth client:visible d={8.7} /> | <Worth client:visible items={{ "incurable-hide": 19 }} fallback={5} /> |
+| Everything else (19 <Currency slug="annul" />, lineage gems, orbs, and the quest signet that cannot be sold) | <Worth client:visible d={15.4} /> | <Worth client:visible d={15} /> (estimate) |
 
-Tablets and Waystones picked up along the way were worth another 1 to 2 Divines. Instead of selling signets, you can buy the ones you are missing and [farm Sevira](#farming-sevira), though that loses on average.
+Tablets and Waystones picked up along the way were worth another <Worth client:visible d={1} /> to <Worth client:visible d={2} />. Instead of selling signets, you can buy the ones you are missing and [farm Sevira](#farming-sevira), but selling is the safer choice.
 
-That is about 34 Divines an hour of battles and kills. **With gathering Supplies it is nearer 25 to 30 an hour** (estimate: one to two more hours to bank 100,000).
+At today's prices that is about <Worth client:visible items={{ "seviras-third-signet": 23, divine: 14, "auric-gold": 7, "bloodvial-of-komaki": 24, "sanguine-iron": 12, "seviras-second-signet": 4, "incurable-hide": 19 }} d={15} fallback={193} per={4} /> an hour of battles and kills. **With gathering** <Res k="Supplies" /> **it is nearer** <Worth client:visible items={{ "seviras-third-signet": 23, divine: 14, "auric-gold": 7, "bloodvial-of-komaki": 24, "sanguine-iron": 12, "seviras-second-signet": 4, "incurable-hide": 19 }} d={15} fallback={193} per={6} /> to <Worth client:visible items={{ "seviras-third-signet": 23, divine: 14, "auric-gold": 7, "bloodvial-of-komaki": 24, "sanguine-iron": 12, "seviras-second-signet": 4, "incurable-hide": 19 }} d={15} fallback={193} per={5} /> **an hour** (estimate: one to two more hours to bank 100,000).
 
-**A shorter run** of just over an hour on a strong build made about 34 Divines, including a <Currency slug="omen-of-whittling" /> and Precursor Tablets with good rolls.
+**A shorter run** of just over an hour on a strong build made about <Worth client:visible d={34} />, including a <Currency slug="omen-of-whittling" /> and Precursor Tablets with good rolls.
 
 The hides, irons and golds are explained in [Crimson Iron and Forgemarks](../../crafting/crimson-iron-and-forgemarks/).
 
 ## Farming Sevira
 
-**Sell your signets instead, unless you want to gamble on <Currency slug="silas-hunger" price />.** At 29 December prices a full set costs about 9.4 Divines and the average kill returns about 8.8 to 9.3 Divines. More than half of that is Silas' Hunger, at about a 2 to 3% chance. Without it a kill returns only 3 to 6 Divines. One 50-kill run spent 342 Divines on signets and got back about 200, and only about 100 before identifying two diamonds.
+**Selling your signets is the safer choice, unless you want to gamble on <Currency slug="silas-hunger" price />.** At today's prices a full set costs about <Worth client:visible items={{ "seviras-first-signet": 1, "seviras-second-signet": 1, "seviras-third-signet": 1 }} fallback={10.1} />. At 1 January prices the average kill returned about <Worth client:visible d={9.3} /> with the logged drop rates, and about <Worth client:visible d={12} /> if the higher diamond rate that others report is right. Most of either figure is Silas' Hunger, at about a 2 to 3% chance, and the diamond. Without Silas' Hunger a kill returns only about <Worth client:visible d={4} /> to <Worth client:visible d={7} />. One 50-kill run (December) spent <Worth client:visible d={342} /> on signets and got back about 200, and only about 100 before identifying two diamonds.
 
 Use the quest set anyway: it cannot be sold.
 
@@ -139,17 +145,17 @@ Use the quest set anyway: it cannot be sold.
 One of each, used up on every attempt: <Currency slug="seviras-first-signet" price />, <Currency slug="seviras-second-signet" price /> and <Currency slug="seviras-third-signet" price />. Place them in the Sanguar Sanctuary.
 
 ### Drops
-Every kill gives a <Currency slug="bloodvial-of-sevira" price /> and one of seven uniques. Chances are from 112 logged kills since patch 1.0.1, so treat them as rough. Unique prices are the 29 December market figures.
+Every kill gives a <Currency slug="bloodvial-of-sevira" price /> and one of seven uniques. Chances are from 112 logged kills since patch 1.0.1, so treat them as rough. Unique prices are the 1 January market figures.
 
 | Unique | Chance | Price |
 |---|---|---|
-| <Currency slug="pale-sovereigns-demand" /> (Diamond) | 8% (others report 14%) | 32 Divines unidentified |
-| <Currency slug="belmunds-bane" /> | 10% (others report 4%) | 3.5 Divines |
-| <Currency slug="cradle-of-blood" /> | 9% | 1.7 Divines |
-| <Currency slug="sable-edge" /> | 13% | 0.26 Divines |
-| <Currency slug="penance" /> | 10% | under 0.05 Divines |
-| <Currency slug="belmunds-bandolier" /> | 27% | under 0.01 Divines |
-| <Currency slug="reins-of-the-lord" /> | 24% | under 0.01 Divines |
+| <Currency slug="pale-sovereigns-demand" /> (Diamond) | 8% (others report 14%) | <Worth client:visible d={45} /> unidentified |
+| <Currency slug="belmunds-bane" /> | 10% (others report 4%) | <Worth client:visible d={1.5} /> |
+| <Currency slug="cradle-of-blood" /> | 9% | <Worth client:visible d={1} /> |
+| <Currency slug="sable-edge" /> | 13% | <Worth client:visible d={1} /> |
+| <Currency slug="penance" /> | 10% | under <Worth client:visible d={0.05} /> |
+| <Currency slug="belmunds-bandolier" /> | 27% | under <Worth client:visible d={0.01} /> |
+| <Currency slug="reins-of-the-lord" /> | 24% | under <Worth client:visible d={0.01} /> |
 
 | Lineage support (sometimes) | Chance |
 |---|---|
@@ -160,7 +166,7 @@ Every kill gives a <Currency slug="bloodvial-of-sevira" price /> and one of seve
 
 At a 2 to 3% chance, a quarter to a third of 50-kill runs see no Silas' Hunger at all.
 
-**Identifying the diamond is a gamble.** It rolls a lesser affinity, a moderate one and sometimes a greater one. Ones with a good greater affinity were listed around 80 Divines, but plain ones have been listed below the unidentified price. Two good results in one run do not show it pays on average.
+**Identifying the diamond is a gamble.** It rolls a lesser affinity, a moderate one and sometimes a greater one. Ones with a good greater affinity were listed around <Worth client:visible d={80} /> in December, but plain ones have been listed below the unidentified price. Two good results in one run do not show it pays on average.
 
 ### The fight
 - **Take the vault key.** After the kill, walk to the end of the arena and past the door (clicking the door sends you back to the start), then open the Reliquary chest. The <Currency slug="cryptic-key" price /> can drop there, but the chest is usually poor.
@@ -171,19 +177,19 @@ At a 2 to 3% chance, a quarter to a third of 50-kill runs see no Silas' Hunger a
 - **Atlas (unconfirmed):** the pinnacle "extra unique" node seems to add a random unique, not one of hers, and the lineage support node any lineage support.
 
 ## What a castle gives
-- **Treasury keys.** Sanguar castle commanders drop treasury keys. The chests hold gold and Forgemarks (Crimson Iron, Scarlet Hide, Vermilion Gold) for items up to level 64, or Bloodvials for modifier levels 65 and up, and these sell for Divine and Exalted Orbs. See [Crimson Iron and Forgemarks](../../crafting/crimson-iron-and-forgemarks/) for what they do.
+- **Treasury keys.** Sanguar castle commanders drop treasury keys. The chests hold <Res k="Gold" /> and Forgemarks (Crimson Iron, Scarlet Hide, Vermilion Gold) for items up to level 64, or Bloodvials for modifier levels 65 and up, and these sell for <Currency slug="divine" name="" /> and <Currency slug="exalted" name="" />. See [Crimson Iron and Forgemarks](../../crafting/crimson-iron-and-forgemarks/) for what they do.
 - **Item Rarity bonus** and residual buffs while you hold a castle.
 - **Fast travel** from captured castles, and daily **Hunting Grounds** with denser monsters and extra loot.
 - **Quest rewards** that poe2db names: Sanguar Resin, a Bone Wand, Sevira's three Signets, Sovereign Iron, and a Tier 5 Waystone.
 - **Challenges** award the Lordsworn Armour Set and hideout totems.
 
 ## Costs
-Troops cost gold to recruit and upgrade (75 to 1,000 gold each on the Atlas), and the 1.0.0c patch halved army gold costs. Jade is a second upgrade resource from Jade Quarry buildings. For where the gold comes from, see [Gold farming](../gold-farming/).
+Troops cost <Res k="Gold" /> to recruit and upgrade (75 to 1,000 each on the Atlas), and the 1.0.0c patch halved army costs. Jade is a second upgrade resource from Jade Quarry buildings. For where the <Res k="Gold" /> comes from, see [Gold farming](../gold-farming/).
 
 ## References
 - Video: [Sevira, 50 kills](https://youtu.be/OyD3MLsXclY): signet cost, drops, identified diamonds and the final count.
 - [poe2db: Sevira](https://poe2db.tw/us/Sevira%2C_Sovereign_of_Silas), [drop log](https://timesaver.gg/blog/poe2-sevira-drops-signets), [ConquestCapped](https://conquestcapped.com/guides/path-of-exile-2/sevira/).
-- [1.0.1 patch notes](https://poe2db.tw/us/Version_1.0.1): warlord beacons, Commander changes and the Sevira fight.
+- [1.0.1 patch notes](https://poe2db.tw/us/Version_1.0.1): warlord beacons, Commander changes, the Sevira fight, and Hotfix 9 (Poleaxe and Bloodbound Archer).
 - Video: [Castle mechanics](https://youtu.be/F5t722lnsGU) (early-league findings): [0:41](https://youtu.be/F5t722lnsGU?t=41), [1:47](https://youtu.be/F5t722lnsGU?t=107), [2:37](https://youtu.be/F5t722lnsGU?t=157), [10:14](https://youtu.be/F5t722lnsGU?t=614), [11:27](https://youtu.be/F5t722lnsGU?t=687), [13:04](https://youtu.be/F5t722lnsGU?t=784), [15:02](https://youtu.be/F5t722lnsGU?t=902), [7:05](https://youtu.be/F5t722lnsGU?t=425), [16:15](https://youtu.be/F5t722lnsGU?t=975).
 - Video: [Warlord farm](https://youtu.be/auWZKPIM_PQ): Tier 15 rule [5:58](https://youtu.be/auWZKPIM_PQ?t=358), Supplies [15:21](https://youtu.be/auWZKPIM_PQ?t=921), required power [15:42](https://youtu.be/auWZKPIM_PQ?t=942), troops [19:10](https://youtu.be/auWZKPIM_PQ?t=1150), warlord loop [22:37](https://youtu.be/auWZKPIM_PQ?t=1357), loot and total [33:10](https://youtu.be/auWZKPIM_PQ?t=1990).
 - Troop stats: the [Factions page](../../factions/).

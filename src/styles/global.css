@@ -324,3 +324,4 @@ dialog#spal::backdrop{background:#000a;backdrop-filter:blur(3px)}
 .prose details.faq summary{cursor:pointer;padding:.7rem 0;color:#fff;font-weight:600}
 .prose details.faq[open]{border-color:var(--amber)}
 @media(max-width:860px){.top-toc{display:block}.side-toc{display:none}.side.hastoc{position:static;max-height:none}}
+.worth{white-space:nowrap}
