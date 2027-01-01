@@ -105,15 +105,7 @@ The Conquerors of Wraeclast war on a rendered 3D map: frontlines, castles under 
 
 A static site with no server and no database. GitHub Actions does the fetching and GitHub Pages does the hosting.
 
-```mermaid
-flowchart LR
-    NINJA[poe.ninja] --> HELPER[poe-market-helper<br/>price JSON]
-    GGG[GGG castle endpoint] -->|Actions snapshot| DATA[castle-data branch]
-    GUIDES[MDX guides<br/>+ game data] -->|Astro + Pagefind| PAGES[GitHub Pages]
-    HELPER -->|loaded in the browser| YOU((You))
-    DATA -->|loaded in the browser| YOU
-    PAGES --> YOU
-```
+<img src="docs/screenshots/flow.webp" alt="Data flow: poe.ninja prices go through poe-market-helper, GGG castle data through an Actions snapshot to the castle-data branch, and guides are built into GitHub Pages. The browser loads all three." width="100%">
 
 - **Prices** come from [poe-market-helper](https://github.com/sin2akshay/poe-market-helper). If they fail to load, a page shows the guide's own price or a dash.
 - **Castles** are snapshotted by a workflow, so fresh ownership never needs a site rebuild.
