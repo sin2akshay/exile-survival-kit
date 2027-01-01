@@ -37,6 +37,10 @@ sources:
   - { title: "dving.net: Conquerors of Wraeclast castles guide", url: "https://dving.net/guides/poe-2-conquerors-of-wraeclast-league-castles-guide", note: "castle rewards and treasury keys; 9 to 11 Dec 2026; the site sells boosting services" }
   - { title: "ConquestCapped: PoE 2 1.0 farming tier list", url: "https://conquestcapped.com/guides/path-of-exile-2/farming-tier-list/", note: "castles left unrated (13 Dec 2026)" }
 ---
+import Cards from "../../components/Cards.astro";
+import Card from "../../components/Card.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import Worth from "../../components/Worth.astro";
@@ -54,11 +58,8 @@ Castles are the army side of the league. The Karui, Ezomyte and Maraketh faction
 - **League boss:** the quest chain has three warlords: Eldra (Rathmire Castle), Rithva (Lazarin Castle) and Laukoto (Morukoa Castle), and each drops a signet. Put all three in the Sanguar Sanctuary device to spawn the league boss, which has very large drops.
 - **Repeating it:** signets are expensive and the quest version cannot be sold. Win other castle battles and use Beckon Warlord at the end to bring a warlord back (Tier 15 or higher). Then redo the castles for the boss, or sell the signets. See the warlord loop and [Farming Sevira](#farming-sevira) below.
 - **Troops:** build unit-production buildings first, then upgrade the trading post (hourly troop income), then upgrade units. One recruit pass reached about 152,000 to 170,000 <Res k="Power" />. Recruitment outposts give 5,000 to 6,000 <Res k="Power" /> each if you clear the connected map yourself, best with high waystone quality, Tier 16 and three tablets.
-- **Battles scale to your <Res k="Power" />.** Bringing far more than required makes the next fight harder, so use the fewest, tankiest units (healers, self-resurrecting spear blood vampires). See the low army power farm below. If your army dies, a button restarts the battle with all your troops. While you are losing, logging out to the hideout also resets the fight and your losses, though you still pay the supply and map cost. That is not possible in castle PvP.
+- **Battles scale to your <Res k="Power" />.** Bringing far more than required makes the next fight harder, so use the fewest, tankiest units (healers, self-resurrecting spear blood vampires). See the low army power farm below.
 - **Rewards follow the map tier for item level, but not for chest amount.** Tier 1 maps drop <Currency slug="divine" name="" /> too, so use them for battles where you do not need a warlord.
-- **Mark of Silas (an item):** puts a blood moon on a castle and cuts its garrison <Res k="Power" /> by about 80%, needs a connecting tower. It is rare and expensive, far more than one castle pays back, so it rewards pooling currency.
-- **Commanders** unlock as you defeat warlords. Give one troops and a map, and collect the rewards once its timer ends (one nearby map took 32 minutes). Rewards have been weak and troops may be lost. Patch 1.0.1 lowered the <Res k="Power" /> they need and use, and they now restart their queue on their own once they can run the next map.
-- **Sieges want overkill power.** Factions with fewer castles or members defend and siege more easily. Karui castles had millions of <Res k="Power" /> and the others 500,000 to 1 million. 
 
 ## Stock up first
 
@@ -69,8 +70,18 @@ Castles are the army side of the league. The Karui, Ezomyte and Maraketh faction
 
 ## The two kinds of battle
 
-- **No siege machine:** kill the enemy army, then open the chests at the far edge.
-- **With a siege machine:** it breaks through a gate or fence into a short map. Kill the end boss, take the key, and open the treasury (you may have to backtrack). Tablets can add content such as Breaches to this map.
+<Cards>
+<Card title="No siege machine" tag="Open battle">
+
+Kill the enemy army, then open the chests at the far edge.
+
+</Card>
+<Card title="With a siege machine" tag="Gate and treasury">
+
+It breaks through a gate or fence into a short map. Kill the end boss, take the key, and open the treasury (you may have to backtrack). Tablets can add content such as Breaches to this map.
+
+</Card>
+</Cards>
 
 In the treasury, **War Provisions** let you pick one item from several (<Currency slug="divine" name="" />, <Currency slug="chaos" name="" />, uniques, Waystones and tablets can show up), ordinary chests drop currency and gear, and **coffers drop only** <Res k="Gold" />.
 
@@ -86,20 +97,67 @@ Your build does the fighting and the army only meets the minimum. Each battle sh
 
 You have **eight troop slots**, or **seven** in battles with a siege machine and at the warlord castles.
 
-- **Ezomyte:** stack Seraphs of Blind Devotion side by side. Each has 9,000 Life, and the troops next to it are **reborn once** after dying (they also have Endurance, 50% more Life). Seven fill the line and leave the eighth slot for battles that have it.
-- **Maraketh (untested):** no Maraketh troop revives others. Put Chained Chimeras in front (4,912 Life, 31 <Res k="Power" />, weak to lightning) and fill with Faridun Heavy Infantry (1,163 Life, 22 <Res k="Gold" />, takes 75% less damage from enemy ranged troops).
-- **Any faction, from Recruitment Outposts (untested):** Bloodbound Retinue gives the troops next to it Endurance (2,800 Life), and the Execratus Poleaxe revives 80% of the time when it dies in a battle. Hotfix 9 (31 December) cut that from 100% and says more changes are coming. A single Bloodbound Archer also no longer marks every enemy with Siphoning Shot.
+<Cards>
+<Card img="factions/troops/SmallPortraitAngel.webp" title="Seraph of Blind Devotion" tag="Ezomyte">
+
+Stack them side by side. Each has 9,000 Life, and the troops next to it are **reborn once** after dying (they also have Endurance, 50% more Life). Seven fill the line and leave the eighth slot for battles that have it.
+
+</Card>
+<Card img="factions/troops/SmallPortraitChainedChimera.webp" title="Chained Chimera" tag="Maraketh front line, untested">
+
+4,912 Life, 31 <Res k="Power" />, weak to lightning. No Maraketh troop revives others.
+
+</Card>
+<Card img="factions/troops/SmallPortraitFaridunHeavyInfantry.webp" title="Faridun Heavy Infantry" tag="Maraketh fill, untested">
+
+1,163 Life, 22 <Res k="Gold" />, takes 75% less damage from enemy ranged troops.
+
+</Card>
+<Card img="factions/troops/SmallPortraitKnightUpgrade.webp" title="Bloodbound Retinue" tag="Any faction, from outposts, untested">
+
+Gives the troops next to it Endurance. 2,800 Life.
+
+</Card>
+<Card img="factions/troops/SmallPortraitSpearwoman.webp" title="Execratus Poleaxe" tag="Any faction, from outposts, untested">
+
+Revives 80% of the time when it dies in a battle. Hotfix 9 (31 December) cut that from 100% and says more changes are coming.
+
+</Card>
+</Cards>
+
+A single Bloodbound Archer no longer marks every enemy with Siphoning Shot.
 
 Run to the weakest end of your line first, then kill the enemy archers and casters while your front line holds. Kill the garrison yourself so you can reuse the same troops. Replace losses at Recruitment Outposts or your Bastion with <Res k="Gold" />.
 
 ## Warlord loop
 
-1. Beckon warlords until all three story castles have one (blue map with a crown).
-2. Price each signet plus its Bloodvial (below) and pick the warlord worth the most. **Leave the other two alive**: your next beckon then has to refill the one you farm.
-3. Kill that warlord on a Tier 15 Waystone. Loot the treasury and War Provisions chests, and use the statue for the Bloodvial.
-4. Win a battle on the Atlas and beckon. Burning crossed swords always offer Beckon Warlord; ordinary ones only sometimes (about half). Check the end boss room and the treasury before leaving.
-5. Repeat steps 3 and 4.
-6. When you finish for the day, kill the other two warlords too and take their signets.
+<CraftFlow>
+<Step title="Fill all three story castles" icon="seviras-first-signet">
+
+Beckon warlords until all three have one (blue map with a crown).
+
+</Step>
+<Step title="Pick the one to farm" icon="seviras-third-signet">
+
+Price each signet plus its Bloodvial (below) and pick the warlord worth the most. **Leave the other two alive**: your next beckon then has to refill the one you farm.
+
+</Step>
+<Step title="Kill it on Tier 15" icon="waystone-tier-15">
+
+Loot the treasury and War Provisions chests, and use the statue for the Bloodvial.
+
+</Step>
+<Step title="Beckon it back" icon="bloodvial-of-komaki">
+
+Win a battle on the Atlas and beckon. Burning crossed swords always offer Beckon Warlord; ordinary ones only sometimes (about half). Check the end boss room and the treasury before leaving. Then kill it again, and repeat.
+
+</Step>
+<Step title="Cash out at the end" icon="seviras-second-signet">
+
+When you finish for the day, kill the other two warlords too and take their signets.
+
+</Step>
+</CraftFlow>
 
 Signet and vial together, today: Laukoto <Worth items={{ "seviras-third-signet": 1, "bloodvial-of-komaki": 1 }} fallback={5} />, Rithva <Worth items={{ "seviras-second-signet": 1, "bloodvial-of-rithva": 1 }} fallback={4.8} />, Eldra <Worth items={{ "seviras-first-signet": 1, "bloodvial-of-eldra": 1 }} fallback={2.7} />.
 
@@ -186,6 +244,32 @@ At a 2 to 3% chance, a quarter to a third of 50-kill runs see no Silas' Hunger a
 
 ## Costs
 Troops cost <Res k="Gold" /> to recruit and upgrade (75 to 1,000 each on the Atlas), and the 1.0.0c patch halved army costs. Jade is a second upgrade resource from Jade Quarry buildings. For where the <Res k="Gold" /> comes from, see [Gold farming](../gold-farming/).
+
+## Questions
+<details class="faq">
+<summary>My army is losing. What can I do?</summary>
+
+If your army dies, a button restarts the battle with all your troops. While you are losing, logging out to the hideout also resets the fight and your losses, though you still pay the supply and map cost. That is not possible in castle PvP.
+
+</details>
+<details class="faq">
+<summary>What is a Mark of Silas?</summary>
+
+An item that puts a blood moon on a castle and cuts its garrison <Res k="Power" /> by about 80%, needs a connecting tower. It is rare and expensive, far more than one castle pays back, so it rewards pooling currency.
+
+</details>
+<details class="faq">
+<summary>Are Commanders worth using?</summary>
+
+Commanders unlock as you defeat warlords. Give one troops and a map, and collect the rewards once its timer ends (one nearby map took 32 minutes). Rewards have been weak and troops may be lost. Patch 1.0.1 lowered the <Res k="Power" /> they need and use, and they now restart their queue on their own once they can run the next map.
+
+</details>
+<details class="faq">
+<summary>How much do I need for a siege?</summary>
+
+Overkill. Factions with fewer castles or members defend and siege more easily. Karui castles had millions of <Res k="Power" /> and the others 500,000 to 1 million.
+
+</details>
 
 ## References
 - Video: [Sevira, 50 kills](https://youtu.be/OyD3MLsXclY): signet cost, drops, identified diamonds and the final count.

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.108.0 (2027-01-01)
+- Castle farming, Ritual and Grand Expedition guides get the card and step layout: troop cards with portraits, the warlord loop and map order as steps, tablet setups and chase items as cards, and a questions section.
+
 ## 0.107.0 (2027-01-01)
 - Old prices removed where a live one exists (castle farming, ritual, pinnacle rush, Crimson Iron, abyss, physical bow). The castle run, Sevira costs, returns and unique prices are live, with the time prices were updated.
 

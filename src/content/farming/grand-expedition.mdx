@@ -39,6 +39,8 @@ sources:
   - { title: "ConquestCapped: PoE 2 Expedition rewards (1.0)", url: "https://conquestcapped.com/guides/path-of-exile-2/expedition-rewards/", note: "boons, currency, alloys, uniques" }
   - { title: "ConquestCapped: PoE 2 Expedition guide (1.0)", url: "https://conquestcapped.com/guides/path-of-exile-2/expedition-league-guide/", note: "Grand Expedition mechanics" }
 ---
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
 import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Method from "../../components/Method.astro";
@@ -51,11 +53,33 @@ Expedition tops the launch-week lists because it asks for almost nothing up fron
 
 ## Setup
 
-1. Roll your waystones to **Tier 15** with an <Currency slug="alch" />. If you want more rarity on the map, use an <Currency slug="exalted" /> instead.
-2. Run them **without tablets**.
-3. Put your rarity on the **waystones**, not on your gear. The chests use the area's rarity, so the map is where it counts.
-4. On the Atlas tree, take the generic item rarity nodes and the biome nodes. Skip the wisp, Strongbox, Essence and Rogue Exile nodes, since they do not help this plan.
-5. Take the Doryani node if you can, for an extra revive.
+<CraftFlow>
+<Step title="Roll Tier 15 waystones" icon="waystone-tier-15">
+
+Roll your waystones to **Tier 15** with an <Currency slug="alch" />. If you want more rarity on the map, use an <Currency slug="exalted" /> instead.
+
+</Step>
+<Step title="Use no tablets" icon="precursor-tablet">
+
+Run them **without tablets**.
+
+</Step>
+<Step title="Put rarity on the waystones" icon="exalted">
+
+Put your rarity on the **waystones**, not on your gear. The chests use the area's rarity, so the map is where it counts.
+
+</Step>
+<Step title="Set the Atlas tree" icon="alch">
+
+On the Atlas tree, take the generic item rarity nodes and the biome nodes. Skip the wisp, Strongbox, Essence and Rogue Exile nodes, since they do not help this plan.
+
+</Step>
+<Step title="Take Doryani" icon="divine">
+
+Take the Doryani node if you can, for an extra revive.
+
+</Step>
+</CraftFlow>
 
 ## The run
 

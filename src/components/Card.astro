@@ -1,0 +1,11 @@
+---
+// One card inside <Cards>: game art, a title, an optional small line, and any markdown as its text.
+// `img` is a path under public/img without the leading slash, such as "tablets/ritual.webp".
+import { url } from "../lib/site";
+interface Props { img?: string; title: string; tag?: string }
+const { img, title, tag } = Astro.props;
+---
+<div class="card">
+  <div class="card-h">{img && <img src={url(`/img/${img}`)} alt="" width="48" height="48" loading="lazy" />}<div><b>{title}</b>{tag && <small>{tag}</small>}</div></div>
+  <div class="card-b"><slot /></div>
+</div>

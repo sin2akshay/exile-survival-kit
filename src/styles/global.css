@@ -326,3 +326,7 @@ dialog#spal::backdrop{background:#000a;backdrop-filter:blur(3px)}
 @media(max-width:860px){.top-toc{display:block}.side-toc{display:none}.side.hastoc{position:static;max-height:none}}
 .worth{white-space:nowrap}
 .res[data-tip]{cursor:help}
+/* numbered lists inside cards stay compact */
+.prose .card ol{list-style:decimal;display:block;padding-left:1.2rem;margin:.4rem 0}
+.prose .card ol>li{background:none;border:0;padding:0;margin:.35rem 0}
+.prose .card ol>li::before{content:none}

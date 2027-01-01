@@ -33,6 +33,10 @@ sources:
   - { title: "ConquestCapped: PoE 2 Ritual rewards (1.0)", url: "https://conquestcapped.com/guides/path-of-exile-2/ritual-rewards/" }
   - { title: "Musabots: PoE2 currency farming at 1.0 launch", url: "https://musabots.com/blog/poe2-currency-farming", note: "currency-seller blog; income claims are player reports" }
 ---
+import Cards from "../../components/Cards.astro";
+import Card from "../../components/Card.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
 import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import RegexList from "../../components/RegexList.astro";
@@ -53,14 +57,35 @@ Ritual pays out omens and sometimes unique items. Omens are bought with Tribute.
 
 ## Chase items
 
-- **Headhunter:** a belt, most likely from Tainted Rituals with the Spreading Darkness Atlas node. Its Strength and Dexterity bonus is 10 to 20 in 1.0.
-- **Mageblood:** a rare offer from the Rite of the Nameless with Hour of the Nameless, and also possible from Tainted Rituals. Keep at least 2,000 Tribute spare so you can defer it.
-- Random uniques can also appear in your Favours. With Spreading Darkness, half match the Ritual's item type.
+<Cards>
+<Card img="currency/headhunter.png" title="Headhunter" tag="Belt">
+
+Most likely from Tainted Rituals with the Spreading Darkness Atlas node. Its Strength and Dexterity bonus is 10 to 20 in 1.0.
+
+</Card>
+<Card img="currency/mageblood.png" title="Mageblood" tag="Rare offer">
+
+From the Rite of the Nameless with Hour of the Nameless, and also possible from Tainted Rituals. Keep at least 2,000 Tribute spare so you can defer it.
+
+</Card>
+</Cards>
+
+Random uniques can also appear in your Favours. With Spreading Darkness, half match the Ritual's item type.
 
 ## Bosses
 
-- **The King in the Mists** always drops a Head of the King (it starts the Rite of the Nameless) and at least one Ritual omen.
-- **The Bodach** always drops a unique from its pool, with Vestige of Darkness the most common (about 56%). Each kill gives 3 Ritual Atlas points.
+<Cards>
+<Card img="currency/head-of-the-king.png" title="The King in the Mists">
+
+Always drops a Head of the King (it starts the Rite of the Nameless) and at least one Ritual omen.
+
+</Card>
+<Card title="The Bodach">
+
+Always drops a unique from its pool, with Vestige of Darkness the most common (about 56%). Each kill gives 3 Ritual Atlas points.
+
+</Card>
+</Cards>
 
 ## Prices
 
@@ -87,29 +112,36 @@ The poe2db Ritual page lists the King's uniques: Pragmatism (body armour), The B
 
 Every setup uses **Freedom of Faith**. It has only 5 uses, so buy two to cover a six-map chain. Buy the others with 10 uses.
 
-**Cheap** (three tablets):
+<Cards>
+<Card img="tablets/ritual.webp" title="Cheap" tag="Three tablets">
 
 1. Freedom of Faith.
 2. **Increased omen chance.** About <Worth n={10} u="chaos" />, or <Worth n={10} m={20} u="chaos" /> with a useful second modifier.
 3. Any two of **rerolling costs reduced Tribute**, **deferring costs reduced Tribute** and **increased Tribute from sacrificed monsters**. About <Worth n={2} m={15} u="chaos" />, usually 6 to 7.
 
-**Mid budget** (three tablets):
+</Card>
+<Card img="tablets/ritual.webp" title="Mid budget" tag="Three tablets">
 
 1. Freedom of Faith.
 2. **Omen chance** with **increased Tribute**.
 3. **Omen chance** with **rerolling costs reduced Tribute**.
 
-**Expensive, three tablets:**
+</Card>
+<Card img="tablets/ritual.webp" title="Expensive" tag="Three tablets">
 
 1. Freedom of Faith.
 2. **Reroll Favours 3 additional times.** The roll is 1 to 3, so buy a low one and use <Currency slug="divine" name="" /> on it if that is cheaper. The cheapest was about <Worth n={7} />, and up to <Worth n={17} /> with omen chance.
 3. **Omen chance** 50% or more with **rerolling costs reduced Tribute** 26% or more.
 
-**Expensive, four tablets** (the biggest rewards, and the biggest risk of a loss):
+</Card>
+<Card img="tablets/ritual.webp" title="Biggest rewards" tag="Four tablets, biggest risk of a loss">
 
 - Change your Precursor Citadel history to the choice that allows an additional Tablet, and run city maps.
 - Use Freedom of Faith, one extra-reroll tablet (ideally with increased Tribute), and two tablets with omen chance and increased Tribute.
 - To go further, use three extra-reroll tablets with reduced reroll cost, at least one or two of them with omen chance too.
+
+</Card>
+</Cards>
 
 Tablet prices are from 20 December and have not been rechecked. Omens have risen since, so check before you buy.
 
@@ -141,14 +173,31 @@ It is not mandatory, but strongly recommended: its guaranteed rewards usually re
 - Some chains end at a locked map that you cannot finish until you unlock it.
 - Run your Ritual maps on the maps in the chain.
 - The Rite brings back bosses you killed in earlier maps of the chain, so later Rituals are harder. Make sure your build can take it.
-- City maps: one source says they give better rewards, another that cities are weaker on the atlas in 1.0 and a normal atlas is fine. Only the four-tablet setup needs them.
 
 ## In the map
 
-1. Rush to the boss and do no Rituals on the way.
-2. Kill the boss, then do the boss's Ritual first. With the Head of the King the boss returns inside it and gives a lot of bonus Tribute.
-3. If a Ritual has a Summoning Circle, do it second: its boss also comes back for more Tribute.
-4. Do the other Rituals.
+<CraftFlow>
+<Step title="Rush to the boss" icon="waystone-tier-15">
+
+Do no Rituals on the way.
+
+</Step>
+<Step title="Do the boss's Ritual first" icon="head-of-the-king">
+
+With the Head of the King the boss returns inside it and gives a lot of bonus Tribute.
+
+</Step>
+<Step title="Then any Summoning Circle" icon="omen-of-chance">
+
+Its boss also comes back for more Tribute.
+
+</Step>
+<Step title="Finish the other Rituals" icon="precursor-tablet">
+
+Then spend the Tribute.
+
+</Step>
+</CraftFlow>
 
 ## What to buy and defer
 
@@ -172,6 +221,14 @@ Reroll often. Take every valuable omen: <Currency slug="omen-of-whittling" />, b
 
 - **Ritual tree:** Tainted. For the next choice sources differ. A strong build can take "altar skills deal 50% increased damage, 10% more Favours", or tougher revived monsters for a smaller Tribute penalty. A weaker build should take the plain smaller Tribute penalty.
 - **Base tree:** Summoning Circles (extra monster packs), magic and overall pack size, and more rare monsters. In random content choices pick the Summoning Circle. One Summoning Circle node gives its bosses a chance to drop a <Currency slug="fracturing-orb" />.
+
+## Questions
+<details class="faq">
+<summary>Do I need city maps?</summary>
+
+One source says they give better rewards, another that cities are weaker on the atlas in 1.0 and a normal atlas is fine. Only the four-tablet setup needs them.
+
+</details>
 
 ## References
 - Video: [Ritual farming by budget](https://youtu.be/mj7NNNy13Y8): [0:35](https://youtu.be/mj7NNNy13Y8?t=35), [2:28](https://youtu.be/mj7NNNy13Y8?t=148), [8:05](https://youtu.be/mj7NNNy13Y8?t=485), [8:39](https://youtu.be/mj7NNNy13Y8?t=519), [9:48](https://youtu.be/mj7NNNy13Y8?t=588).

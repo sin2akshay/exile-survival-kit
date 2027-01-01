@@ -63,4 +63,6 @@ A long farming guide can set `contents: true` for an "On this page" list of its 
 
 Write currency amounts in a guide as `<Worth client:visible d={136} />` (Divines) so they follow the currency toggle; give `items={{ slug: count }}` instead to price a basket live (`Worth.tsx`).
 
+`<Cards>` with `<Card img title tag>` lays choices out side by side; `<CraftFlow>` and `<Step>` lay out an ordered run.
+
 `docs/kb/` holds the facts guides are written from (mod tiers per slot, currency effects, drop sources, creator notes), each with its source and date. Start at `docs/kb/README.md`.

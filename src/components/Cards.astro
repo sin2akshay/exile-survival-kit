@@ -1,0 +1,14 @@
+---
+// A grid of <Card>s, for choices and lists that read better side by side than as bullets.
+---
+<div class="cards"><slot /></div>
+<style is:global>
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: .6rem; margin: .8rem 0; }
+  .card { background: var(--panel); border: 1px solid var(--line); padding: .75rem .85rem; min-width: 0; overflow-wrap: anywhere; }
+  .card-h { display: flex; align-items: center; gap: .65rem; }
+  .card-h > img { width: 48px; height: 48px; flex: none; margin: 0; object-fit: contain; }
+  .card-h b { display: block; color: #fff; font: 700 1.18rem "Barlow Condensed", sans-serif; letter-spacing: .02em; }
+  .card-h small { display: block; color: var(--amber); font-size: .8rem; }
+  .card-b p, .card-b ul, .prose .card-b p, .prose .card-b ul { margin: .45rem 0 0; font-size: .93rem; }
+  .card-b ul { padding-left: 1.1rem; }
+</style>
