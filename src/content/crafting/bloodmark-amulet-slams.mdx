@@ -25,19 +25,20 @@ materials:
   base: "Magic gold amulets"
   use: [bloodvial-of-komaki]
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
 import Step from "../../components/Step.astro";
 import Branch from "../../components/Branch.astro";
 
-**Target:** a Magic amulet with **Gain 1 Darkness on Hit with Chaos Skills**, which chaos builds pay about 30 Divines for.
+**Target:** a Magic amulet with **Gain 1 Darkness on Hit with Chaos Skills**, which chaos builds pay about <Worth n={30} /> for.
 
 <Callout kind="warn" title="Check the price first">
 Margins drop fast once people copy this. Search the mod on the trade site before you buy a single vial.
 </Callout>
 
-**Use the Bloodvial of Sevira.** The cheaper Bloodvial of Rithva is also for amulets but cannot roll this mod. Learning that has cost about 50 Divines.
+**Use the Bloodvial of Sevira.** The cheaper Bloodvial of Rithva is also for amulets but cannot roll this mod. Learning that has cost about <Worth n={50} />.
 
 <Callout kind="note" title="Test one amulet first">
 This method reforges Magic amulets. Some guides say the bench only takes Rare items, so try a single one before you buy a stack.
@@ -62,7 +63,7 @@ Put three dead amulets into one at the bench and try again with the result. It s
 
 ## A reported run
 - 60 amulets, recycled into 88 tries, gave **3 hits**.
-- Listings for the mod started at 28 Divines at the time. Not all had sold.
+- Listings for the mod started at <Worth n={28} /> at the time. Not all had sold.
 - Daggers have a matching chaos suffix, and belts have far bigger prizes, but only the amulet run has been shown.
 
 ## References

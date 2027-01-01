@@ -24,6 +24,7 @@ materials:
   use: [greater-essence-of-abrasion, omen-of-sinistral-necromancy, preserved-jawbone, astrids-creativity, greater-exalted-orb, omen-of-greater-exaltation, perfect-essence-of-battle]
   maybe: [thruds-might, omen-of-dextral-crystallisation, sanguine-iron, bloodvial-of-komaki, omen-of-light]
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
@@ -32,10 +33,10 @@ import Branch from "../../components/Branch.astro";
 import ItemCard from "../../components/ItemCard.astro";
 
 <Callout kind="note" title="Cost">
-About 20 Divines to craft. It sells for 30 to 120 depending on the final lines.
+About <Worth n={20} /> to craft. It sells for 30 to 120 depending on the final lines.
 </Callout>
 
-**Base:** a great sword, item level 81 or higher, with Tier 1 or 2 percent physical damage (about 10 to 17 Divines to buy) and no fractures. A budget route uses any two-hand sword base (about 3 Divines) and rolls the physical damage with Perfect Orbs of Transmutation and Augmentation. Tier 1 physical bases resell for 15 to 18 Chaos.
+**Base:** a great sword, item level 81 or higher, with Tier 1 or 2 percent physical damage (about <Worth n={10} m={17} /> to buy) and no fractures. A budget route uses any two-hand sword base (about <Worth n={3} />) and rolls the physical damage with Perfect Orbs of Transmutation and Augmentation. Tier 1 physical bases resell for <Worth n={15} m={18} u="chaos" />.
 
 <Callout kind="note" title="Warping rune option">
 <Currency slug="thruds-might" /> (Weapon) lets Destruction mods roll: physical, elemental, chaos and mana modifier effect. See <a href="../warping-runes/">Warping runes</a>.
@@ -50,7 +51,7 @@ Use a <Currency slug="greater-essence-of-abrasion" /> for the flat physical pref
 ]} note="after Greater Essence of Abrasion" />
 </Step>
 <Step title="Desecrate a prefix" icon="omen-of-sinistral-necromancy">
-Use <Currency slug="omen-of-sinistral-necromancy" /> (limits the next desecration to prefixes) with a Preserved Jawbone, and aim for the physical plus accuracy hybrid. An Ancient Jawbone costs about 40 Divines, which is too much here.
+Use <Currency slug="omen-of-sinistral-necromancy" /> (limits the next desecration to prefixes) with a Preserved Jawbone, and aim for the physical plus accuracy hybrid. An Ancient Jawbone costs about <Worth n={40} />, which is too much here.
 <ItemCard rarity="rare" base="Claymore" ilvl={82} mods={[
  { t: "174% increased Physical Damage", k: "prefix", range: "(170–179)" },
  { t: "Adds 26 to 45 Physical Damage", k: "prefix", range: "(21–32) to (36–54)" },
@@ -58,7 +59,7 @@ Use <Currency slug="omen-of-sinistral-necromancy" /> (limits the next desecratio
 ]} note="the revealed prefix is the hybrid physical and accuracy mod" />
 </Step>
 <Step title="Socket Astrid's Creativity, then add suffixes" icon="astrids-creativity">
-Socket <Currency slug="astrids-creativity" /> (about 2 Divines). Fill the suffixes with a <Currency slug="greater-exalted-orb" /> and <Currency slug="omen-of-greater-exaltation" />.
+Socket <Currency slug="astrids-creativity" /> (about <Worth n={2} />). Fill the suffixes with a <Currency slug="greater-exalted-orb" /> and <Currency slug="omen-of-greater-exaltation" />.
 <ItemCard rarity="rare" base="Claymore" ilvl={82} mods={[
  { t: "174% increased Physical Damage", k: "prefix", range: "(170–179)" },
  { t: "Adds 26 to 45 Physical Damage", k: "prefix", range: "(21–32) to (36–54)" },
@@ -76,8 +77,8 @@ Use a <Currency slug="perfect-essence-of-battle" /> to add +3 on a two-hand weap
 ]} note="example roll" />
 </Step>
 <Step title="Finish with Sanguine Iron or a Bloodvial" icon="vaal">
-Use Sanguine Iron to change a bad suffix (aim for attack speed or maximum rage), or a Bloodvial of Komaki (the weapon vial) for a Bloodmark suffix such as vampiric sandstorms. About 30 Divines with vampiric, or 80 to 120 with attack speed and 849 pDPS. Either one only adds a mark, so reforge at the Reforging Bench afterwards.
-<Branch when="The desecration was bad">Take any usable option (such as channeling damage), use Sanguine Iron on the bad prefix, or use <Currency slug="omen-of-light" /> (about 11 Divines, only if attack speed already rolled). Some guides say the bench won't mark a Desecrated mod, so check that before you buy the Iron.</Branch>
+Use Sanguine Iron to change a bad suffix (aim for attack speed or maximum rage), or a Bloodvial of Komaki (the weapon vial) for a Bloodmark suffix such as vampiric sandstorms. About <Worth n={30} /> with vampiric, or 80 to 120 with attack speed and 849 pDPS. Either one only adds a mark, so reforge at the Reforging Bench afterwards.
+<Branch when="The desecration was bad">Take any usable option (such as channeling damage), use Sanguine Iron on the bad prefix, or use <Currency slug="omen-of-light" /> (about <Worth n={11} />, only if attack speed already rolled). Some guides say the bench won't mark a Desecrated mod, so check that before you buy the Iron.</Branch>
 </Step>
 </CraftFlow>
 

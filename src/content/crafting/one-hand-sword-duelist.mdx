@@ -20,6 +20,7 @@ materials:
   use: [chaos, exalted, omen-of-whittling, ancient-jawbone, omen-of-sinistral-necromancy, omen-of-abyssal-echoes, omen-of-dextral-erasure, greater-chaos-orb, perfect-essence-of-haste, divine, greater-iron-rune, farruls-rune-of-the-hunt]
   maybe: [omen-of-sinistral-erasure, omen-of-dextral-crystallisation, omen-of-light, omen-of-dextral-annulment, annul, essence-of-the-abyss, vaal-blacksmiths-infuser]
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
@@ -29,7 +30,7 @@ import ItemCard from "../../components/ItemCard.astro";
 
 **Target:** a one-hand sword around **750 physical DPS** with +3 to Level of all Melee Skills, Critical Hit Chance and Onslaught.
 
-**Budget:** about 200 Divines. Comparable swords on the market cost about twice as much, and this one added about 23% to the build's damage.
+**Budget:** about <Worth n={200} />. Comparable swords on the market cost about twice as much, and this one added about 23% to the build's damage.
 
 **Base:** a **Kalguuran Shortsword, item level 82**, with a **fractured +Level of all Melee Skills**, ideally with three sockets. Item level 82 matters: at 81 the increased Physical Damage mod stops at tier 2.
 
@@ -49,7 +50,7 @@ Exalt once, then use <Currency slug="omen-of-whittling" /> with a <Currency slug
 </Step>
 <Step title="Desecrate the prefix" icon="preserved-jawbone">
 Use an <Currency slug="ancient-jawbone" /> with <Currency slug="omen-of-sinistral-necromancy" /> and reveal at the Well of Souls with <Currency slug="omen-of-abyssal-echoes" /> on. You want increased Physical Damage.
-<Branch when="The reveal is junk">take the worst-rolled option and Whittle it off, then desecrate again. If Whittling would take something else, use <Currency slug="omen-of-light" /> with an <Currency slug="annul" /> (about 13 Divines).</Branch>
+<Branch when="The reveal is junk">take the worst-rolled option and Whittle it off, then desecrate again. If Whittling would take something else, use <Currency slug="omen-of-light" /> with an <Currency slug="annul" /> (about <Worth n={13} />).</Branch>
 <Branch when="Junk suffixes keep getting in the way">clear them with <Currency slug="omen-of-dextral-annulment" /> and an <Currency slug="annul" />, then work on the prefix alone.</Branch>
 <ItemCard rarity="rare" base="Kalguuran Shortsword" ilvl={82} mods={[
  { t: "+3 to Level of all Melee Skills", k: "fractured", range: "(3)" },
@@ -59,7 +60,7 @@ Use an <Currency slug="ancient-jawbone" /> with <Currency slug="omen-of-sinistra
 ]} note="the prefixes are done" />
 </Step>
 <Step title="Roll the suffixes" icon="greater-chaos-orb">
-Switch on <Currency slug="omen-of-dextral-erasure" /> (about 5 Divines each) and use a <Currency slug="greater-chaos-orb" />, so only suffixes change. Look for Attack Speed or Critical Hit Chance. <Currency slug="omen-of-whittling" /> helps when the junk suffix is the lowest mod. Turn it off when the lowest mod is a prefix.
+Switch on <Currency slug="omen-of-dextral-erasure" /> (about <Worth n={5} /> each) and use a <Currency slug="greater-chaos-orb" />, so only suffixes change. Look for Attack Speed or Critical Hit Chance. <Currency slug="omen-of-whittling" /> helps when the junk suffix is the lowest mod. Turn it off when the lowest mod is a prefix.
 <Branch when="Critical Hit Chance lands">consider keeping it and taking Onslaught for speed instead of Attack Speed.</Branch>
 </Step>
 <Step title="Add Onslaught" icon="perfect-essence-of-haste">

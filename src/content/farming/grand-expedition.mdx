@@ -39,6 +39,7 @@ sources:
   - { title: "ConquestCapped: PoE 2 Expedition rewards (1.0)", url: "https://conquestcapped.com/guides/path-of-exile-2/expedition-rewards/", note: "boons, currency, alloys, uniques" }
   - { title: "ConquestCapped: PoE 2 Expedition guide (1.0)", url: "https://conquestcapped.com/guides/path-of-exile-2/expedition-league-guide/", note: "Grand Expedition mechanics" }
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Method from "../../components/Method.astro";
 import MethodPicker from "../../components/MethodPicker.astro";
@@ -90,19 +91,19 @@ The no-tablet version yields about 20 raw Divines in 3 to 4 hours.
 - Master: Doryani for the extra revive. No tablets, no waystone juicing.
 - Atlas: generic rarity nodes plus a biome. Water gives +20% currency from chests, and mountain rarity is also good. Wisp, Strongbox, Essence and Rogue nodes do nothing here.
 - Unlock: Act 6, the Ziggurat Refuge, then the expedition NPC. Kill five bosses in total for expedition points.
-- Remnants: take one point of remnant and two for less monster life, no rune modifiers, and one or two remnants per map at most. Skip remnant runes worth about 2 Chaos and take ones worth a Divine or about 10 to 20 times.
+- Remnants: take one point of remnant and two for less monster life, no rune modifiers, and one or two remnants per map at most. Skip remnant runes worth about <Worth n={2} u="chaos" /> and take ones worth a Divine or about 10 to 20 times.
 
 </Method>
 
 <Method id="high-end" title="High-end juicing" investment="high" speed="medium" risk="medium">
 
-This reaches 1,000 or more Divines, from hard content and many rare gear sales of 1 to 5 Divines each.
-- Tablets: three, with a +1 random modifier (3-mod tablets only) plus monster effectiveness and rarity. A budget version drops the +1 modifier and effectiveness. Aim for 1 to 3 Divines each, never more than about 10.
+This reaches 1,000 or more Divines, from hard content and many rare gear sales of <Worth n={1} m={5} /> each.
+- Tablets: three, with a +1 random modifier (3-mod tablets only) plus monster effectiveness and rarity. A budget version drops the +1 modifier and effectiveness. Aim for <Worth n={1} m={3} /> each, never more than about 10.
 - Trade searches: [+1 random modifier, plus effectiveness or rarity](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WQ0Y6DIBBF_2WejUEUS_srm4ZQnTYkCkSGZhvDvy_UPth0y8vA3OGem1khkKYY4LSC82SchRMEHOKiLxNCqp56ln9WoIfHrGo7QgVXMxEum2DG3PYB4-jqrSgb5wsuyl1VDBjUgrM21thb_nnXU8TCm02GNSyl6mWBv34yg6G6MJWQUjS8kwdI5zLywg8uWvq0Sf9EevfjrBeCMd4c4Quxazrei1a2_NsEb1mfLeThWEKdd8wtn9q9d9dBE97c8njb8qx9TWXLBKmcP-xztSaLAQAA), or for the budget version [rarity only](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22Q3QqDMAyF3yXXIv7Nub3KkFI1SkHb0qZjIn33tROGY_amTU9yvnA2sMTJWbhvoDQJJeEOFntneDcj-OSjB_mxAa0ag8rlAAmMYiY0uyCG8K0tukGl-8WkWzo0TI3MWbTM4MKFFHIKk08-O4y8RQRYnnnf-uTr3isn6b_LnxDxpWfRC0rjiqzKq6K-lE1ZQLQ76SjKrM6yorneICDbg-NOZ4f68Ow54aTM-hPRwnVKMSICH88bqFDe9UgBAAA) (instant buyout, 10 or more uses, cheapest first).
 - Waystone: eight modifiers, high monster effectiveness and rarity, no pack size, best with Doryani.
 - Doryani: 2% effectiveness per explicit modifier, an extra revive, and Improved Calibrations. An easier set uses Jado with Partial Translations.
-- Logbooks: cheap (1 to 5 Divines). Use ones with three or more rumors and avoid boss-only logbooks.
-- Unique maps worth running: Fallen Skies (a guaranteed Perfect Flux, about 8 Divines) and the Star Drinker chain to Utrid, worth around 100.
+- Logbooks: cheap (<Worth n={1} m={5} />). Use ones with three or more rumors and avoid boss-only logbooks.
+- Unique maps worth running: Fallen Skies (a guaranteed Perfect Flux, about <Worth n={8} />) and the Star Drinker chain to Utrid, worth around 100.
 - Runes: reroll with Liquid Verum from the Pharaoh, aiming for 10 or more runes that proliferate to 7 or more by the end.
 
 </Method>

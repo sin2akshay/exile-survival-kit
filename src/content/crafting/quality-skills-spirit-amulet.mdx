@@ -21,6 +21,7 @@ materials:
   use: [annul, chaos, flesh-catalyst, carapace-catalyst, omen-of-catalysing-exaltation, omen-of-sinistral-exaltation, exalted, omen-of-the-blackblooded, omen-of-dextral-necromancy, preserved-collarbone, divine]
   maybe: [omen-of-dextral-annulment, adaptive-catalyst, xophs-catalyst, tuls-catalyst, eshs-catalyst, potent-liquid-ferocity, concentrated-liquid-isolation, liquid-despair, omen-of-sanctification]
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
@@ -30,10 +31,10 @@ import ItemCard from "../../components/ItemCard.astro";
 
 **Target:** +3 to Level of all Projectile Skills, Spirit and **+5% to Quality of all Skills**, with two other prefixes and one other suffix of your choice.
 
-**Cost:** about **102 to 128 Divines** at 25 December 2026 prices: 65 to 70 for the base, and 37 to 58 for the craft and the Paragon anoint.
+**Cost:** about **<Worth n={102} m={128} />** at 25 December 2026 prices: 65 to 70 for the base, and 37 to 58 for the craft and the Paragon anoint.
 
 <Callout kind="warn" title="The base is very expensive">
-Gold Amulets with a fractured +3 to Level of all Projectile Skills were asking **65 to 70 Divines** on 25 December 2026. Check the current price before you plan around this craft.
+Gold Amulets with a fractured +3 to Level of all Projectile Skills were asking **<Worth n={65} m={70} />** on 25 December 2026. Check the current price before you plan around this craft.
 </Callout>
 
 <Callout kind="warn" title="Not tried in game yet">
@@ -85,7 +86,7 @@ Switch on <Currency slug="omen-of-the-blackblooded" /> (guarantees a Kurgal opti
  { t: "7% increased maximum Life", k: "prefix", range: "(7–8)" },
  { t: "37% increased Armour", k: "prefix", range: "(33–38)" },
 ]} note="quality landed, one suffix still open" />
-<Branch when="No Quality of all Skills">switch on <Currency slug="omen-of-dextral-annulment" /> and use an <Currency slug="annul" />. The only suffix it can remove is the desecrated one, because +3 is fractured. Then desecrate again. A miss costs about 5 Divines.</Branch>
+<Branch when="No Quality of all Skills">switch on <Currency slug="omen-of-dextral-annulment" /> and use an <Currency slug="annul" />. The only suffix it can remove is the desecrated one, because +3 is fractured. Then desecrate again. A miss costs about <Worth n={5} />.</Branch>
 </Step>
 <Step title="Slam the last suffix" icon="exalted">
 Pick one target and add its quality: <Currency slug="adaptive-catalyst" /> for Attributes, or <Currency slug="xophs-catalyst" />, <Currency slug="tuls-catalyst" /> or <Currency slug="eshs-catalyst" /> for all Elemental Resistances (use the cheapest). Switch on <Currency slug="omen-of-catalysing-exaltation" /> and use one <Currency slug="exalted" />. The prefixes are full, so it adds a suffix.
@@ -111,16 +112,16 @@ Use <Currency slug="divine" /> until Quality shows **5%** (it rolls 3 to 5). Eac
 ## Where the money goes
 | Part | About |
 |---|---|
-| Fractured +3 base (asking price, 25 December 2026) | 65 to 70 Divines |
-| Chaos Orbs for Spirit | 16 Divines |
-| Desecrating until Quality lands | 8 to 29 Divines |
-| Catalysts, Exalts and Divines | 4 Divines |
-| Paragon anoint | 9 Divines |
+| Fractured +3 base (asking price, 25 December 2026) | <Worth n={65} m={70} /> |
+| Chaos Orbs for Spirit | <Worth n={16} /> |
+| Desecrating until Quality lands | <Worth n={8} m={29} /> |
+| Catalysts, Exalts and Divines | <Worth n={4} /> |
+| Paragon anoint | <Worth n={9} /> |
 
 The quality step is luck: one of eight Kurgal suffixes is the one you want, and the omen only promises one Kurgal option among the three.
 
 ## Cheaper alternative: skip the desecrated quality
-[Spirit cycling on +3 level amulets](../amulet-spirit-cycling-profit/) gets +3 and Spirit by desecration instead. With the Paragon anoint it gives one +5% to Quality of all Skills, for about 44 Divines with the base. That figure uses a melee base price, so check what a +3 Projectile amulet costs first. It cannot also take the desecrated quality mod.
+[Spirit cycling on +3 level amulets](../amulet-spirit-cycling-profit/) gets +3 and Spirit by desecration instead. With the Paragon anoint it gives one +5% to Quality of all Skills, for about <Worth n={44} /> with the base. That figure uses a melee base price, so check what a +3 Projectile amulet costs first. It cannot also take the desecrated quality mod.
 
 ## References
 - poe2db: [Amulet modifiers](https://poe2db.tw/us/Amulets), [Omen of the Blackblooded](https://poe2db.tw/us/Omen_of_the_Blackblooded), [Omen of Catalysing Exaltation](https://poe2db.tw/us/Omen_of_Catalysing_Exaltation), [Paragon](https://poe2db.tw/us/Paragon).

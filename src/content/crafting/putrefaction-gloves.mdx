@@ -27,13 +27,14 @@ materials:
   use: [omen-of-putrefaction, preserved-rib]
   maybe: [omen-of-abyssal-echoes]
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
 import Step from "../../components/Step.astro";
 import Branch from "../../components/Branch.astro";
 
-**Target:** a few pairs out of a large batch with high armour, resistances and Rarity, sold for 20 to 50 Divines each.
+**Target:** a few pairs out of a large batch with high armour, resistances and Rarity, sold for <Worth n={20} m={50} /> each.
 
 <Callout kind="warn" title="Do everything else first">
 Putrefaction corrupts the item. Add quality and sockets before the Rib.
@@ -61,7 +62,7 @@ Put runes in before you price check, because trade filters count them. List high
 </CraftFlow>
 
 <Callout kind="info" title="Cheaper: skip the Echoes on weak pairs">
-An <Currency slug="omen-of-abyssal-echoes" /> costs about as much as the omen and Rib for **35 to 40 fresh pairs** (about 2.3 Divines against 0.06 a pair, 25 December). Use one only when a single better mod would add several Divines to that pair.
+An <Currency slug="omen-of-abyssal-echoes" /> costs about as much as the omen and Rib for **35 to 40 fresh pairs** (about <Worth n={2.3} /> against 0.06 a pair, 25 December). Use one only when a single better mod would add several Divines to that pair.
 </Callout>
 
 ## References

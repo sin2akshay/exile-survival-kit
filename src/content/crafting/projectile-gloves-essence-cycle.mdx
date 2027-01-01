@@ -26,6 +26,7 @@ materials:
   use: [kolrs-hunt, perfect-orb-of-transmutation, perfect-orb-of-augmentation, essence-of-opulence, omen-of-dextral-exaltation, perfect-exalted-orb, fracturing-orb, ancient-rib, omen-of-abyssal-echoes]
   maybe: [omen-of-sinistral-annulment, annul]
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
@@ -38,7 +39,7 @@ import ItemCard from "../../components/ItemCard.astro";
 **Base:** an item level 81 or higher glove base with **Kolr's Hunt** socketed (it cannot be removed) and 20% quality. The rune lets the projectile mods roll.
 
 <Callout kind="warn" title="Expensive and random">
-The average is 150 to 200 Divines for a pair this good, and the fracture alone misses three times in four. Check what finished pairs are listed at before you start.
+The average is <Worth n={150} m={200} /> for a pair this good, and the fracture alone misses three times in four. Check what finished pairs are listed at before you start.
 </Callout>
 
 ## The craft (high budget version)

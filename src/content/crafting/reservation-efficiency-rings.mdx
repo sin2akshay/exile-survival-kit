@@ -25,6 +25,7 @@ materials:
   base: "Rare ring, item level 65+, not corrupted"
   use: [bloodvial-of-rithva]
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
@@ -66,9 +67,9 @@ Reforge at Varric's Reforging Bench. The mark turns into one of **5 fractured mo
 ## What it sells for
 | Ring on 31 December | Listed | Asked |
 |---|---|---|
-| Any Rare with the mod | 2,025 | 1 to 7 Chaos Orbs |
-| With Life 80+ and Strength 25+ | 44 | 5 to 10 Divines |
+| Any Rare with the mod | 2,025 | <Worth n={1} m={7} u="chaos" /> |
+| With Life 80+ and Strength 25+ | 44 | <Worth n={5} m={10} /> |
 
-The money is in the **Life and Strength** already on the base. One corrupted ring asked 16 Chaos Orbs.
+The money is in the **Life and Strength** already on the base. One corrupted ring asked <Worth n={16} u="chaos" />.
 
 The odds assume all 5 mods are equally likely.

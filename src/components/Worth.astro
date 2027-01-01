@@ -1,0 +1,45 @@
+---
+// An amount of currency written in a guide, shown in the unit picked at the top of the site.
+// `n` (and `m` for a range) with `u`, the unit the guide's source used: that unit shows the written
+// number, the others convert it at live rates. Or `items` (slug -> how many) to price a basket live.
+import { formatPrice } from "../lib/prices";
+import { moneyHtml } from "../lib/money";
+interface Props { n?: number; m?: number; u?: "divine" | "chaos" | "exalted"; items?: Record<string, number>; d?: number; fallback?: number; per?: number }
+const { n, m, u = "divine", items, d = 0, fallback, per = 1 } = Astro.props;
+const rates = { exPerDiv: 346, chaosPerDiv: 19.4 };
+const div = (x: number) => (u === "chaos" ? x / rates.chaosPerDiv : u === "exalted" ? x / rates.exPerDiv : x);
+const show = (x: number) => formatPrice(x, rates, "divine");
+const text = items ? show((fallback ?? d) / per) : m === undefined ? show(div(n!)) : `${show(div(n!)).replace(/ (div|ex)$/, "")} to ${show(div(m))}`;
+---
+<span class="worth" data-n={n} data-m={m} data-u={u} data-items={items && JSON.stringify(items)} data-d={d || undefined} data-fallback={fallback} data-per={per === 1 ? undefined : per} set:html={moneyHtml(text)} />
+<script>
+  import { formatPrice, getUnit, loadPrices, type Prices } from "../lib/prices";
+  import { moneyHtml } from "../lib/money";
+  const SHORT = { divine: "div", chaos: "c", exalted: "ex" } as const;
+  let live: Prices | null = null;
+  const paint = () => {
+    const unit = getUnit();
+    const rates = live ?? { exPerDiv: 346, chaosPerDiv: 19.4 };
+    for (const el of document.querySelectorAll<HTMLElement>(".worth")) {
+      const { n, m, u = "divine", items, d, fallback, per = "1" } = el.dataset;
+      const toDiv = (x: number) => (u === "chaos" ? x / rates.chaosPerDiv! : u === "exalted" ? x / rates.exPerDiv! : x);
+      let text: string;
+      if (items) {
+        const parts = Object.entries(JSON.parse(items) as Record<string, number>).map(([slug, q]) => { const v = slug === "divine" ? 1 : live?.divine[slug]; return v === undefined ? NaN : v * q; });
+        const sum = parts.reduce((a, b) => a + b, Number(d ?? 0));
+        text = formatPrice((Number.isNaN(sum) ? Number(fallback ?? d ?? 0) : sum) / Number(per), rates, unit);
+      } else {
+        const one = (x: string) => (unit === u ? `${Number(x).toLocaleString("en")} ${SHORT[unit]}` : formatPrice(toDiv(Number(x)), rates, unit));
+        text = one(n!);
+        if (m !== undefined) {
+          const hi = one(m), tail = hi.slice(hi.lastIndexOf(" "));
+          text = `${text.endsWith(tail) ? text.slice(0, -tail.length) : text} to ${hi}`;
+        }
+      }
+      el.innerHTML = moneyHtml(text);
+    }
+  };
+  paint();
+  addEventListener("esk-unit", paint);
+  loadPrices().then((p) => { live = p; paint(); });
+</script>

@@ -31,6 +31,7 @@ materials:
   use: [auric-gold, omen-of-sinistral-necromancy, preserved-collarbone, perfect-essence-of-enhancement, divine]
   maybe: [runic-alloy, sovereign-alloy, greater-essence-of-the-body, omen-of-catalysing-exaltation, omen-of-greater-exaltation, omen-of-dextral-exaltation, greater-exalted-orb]
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
@@ -40,12 +41,12 @@ import ItemCard from "../../components/ItemCard.astro";
 
 **Target:** a **+3 level** amulet (Projectile, Melee, Minion, Trap or Spell) with **45 or more Spirit**, two good suffixes and two fractured prefixes. The loop does not work for +4 amulets, because the alloy or essence you cycle with adds a crafted mod that blocks the +4 step.
 
-**Capital:** about 35 Divines per amulet on a gold base, less on a budget one. The cycling cost moves with the omen price, so check the panel above before you start.
+**Capital:** about <Worth n={35} /> per amulet on a gold base, less on a budget one. The cycling cost moves with the omen price, so check the panel above before you start.
 
-**Why it pays:** Spirit is the prefix buyers want, and the Omen of Light you would normally need (17 Divines) is replaced by a cheap alloy cycle.
+**Why it pays:** Spirit is the prefix buyers want, and the Omen of Light you would normally need (<Worth n={17} />) is replaced by a cheap alloy cycle.
 
 ## Pick the base
-Buy a ready base on trade (about 1 Divine) with filters set to **no fracture, no corruption, no crafted mod**. The suffixes must not be crafted or desecrated.
+Buy a ready base on trade (about <Worth n={1} />) with filters set to **no fracture, no corruption, no crafted mod**. The suffixes must not be crafted or desecrated.
 
 | Suffixes to want | Suffixes to avoid |
 |---|---|
@@ -64,13 +65,13 @@ A **Mana prefix is the best one to have on the base**. It is a dead stat, and wh
 ]} note="a base worth buying: levels, two good suffixes, Mana on a prefix" />
 
 ## Make your own base
-If ready bases get dear, buy a **magic amulet** for under 3 Divines. Pick an implicit that helps (attributes, Life or Energy Shield), never mana or life regeneration.
+If ready bases get dear, buy a **magic amulet** for under <Worth n={3} />. Pick an implicit that helps (attributes, Life or Energy Shield), never mana or life regeneration.
 <CraftFlow>
 <Step title="Add a prefix" icon="greater-essence-of-the-body">
 Use a <Currency slug="greater-essence-of-the-body" /> for a guaranteed Life prefix.
 </Step>
 <Step title="Add two suffixes" icon="exalted">
-Put an attribute catalyst on the amulet first (about 5 Chaos). Then use <Currency slug="omen-of-catalysing-exaltation" />, <Currency slug="omen-of-greater-exaltation" /> and <Currency slug="omen-of-dextral-exaltation" /> with a <Currency slug="greater-exalted-orb" />. That adds two suffixes in one slam, biased toward attributes. A Perfect Exalted Orb is not worth the price here.
+Put an attribute catalyst on the amulet first (about <Worth n={5} u="chaos" />). Then use <Currency slug="omen-of-catalysing-exaltation" />, <Currency slug="omen-of-greater-exaltation" /> and <Currency slug="omen-of-dextral-exaltation" /> with a <Currency slug="greater-exalted-orb" />. That adds two suffixes in one slam, biased toward attributes. A Perfect Exalted Orb is not worth the price here.
 <ItemCard rarity="rare" base="Lunar Amulet" ilvl={75} mods={[
  { t: "+3 to Level of all Projectile Skills", k: "suffix", range: "(3)" },
  { t: "+17% to all Elemental Resistances", k: "suffix", tier: 4 },
@@ -84,7 +85,7 @@ Then use the loop below on it exactly like a bought base. If the base has two op
 ## The craft
 <CraftFlow>
 <Step title="Fracture two prefixes" icon="gnawed-collarbone">
-Use **two Auric Gold** (about 1.7 Divines each) on two prefixes you want gone, for example Life and Energy Shield. Each one swaps the chosen mod for a Greater Forgemark. Then reforge at the bench. Each mark turns into a random **fractured** prefix.
+Use **two Auric Gold** (about <Worth n={1.7} /> each) on two prefixes you want gone, for example Life and Energy Shield. Each one swaps the chosen mod for a Greater Forgemark. Then reforge at the bench. Each mark turns into a random **fractured** prefix.
 With Mana already on the amulet, neither fractured prefix can be Mana. Good outcomes are Rarity, Energy Shield, Life and Armour. Evasion and Mana are the worst.
 <Branch when="No Mana on the base">expect to land Mana sometimes. It still sells, because Spirit carries the price.</Branch>
 </Step>
@@ -122,15 +123,15 @@ The Sinistral Necromancy omen is the only reason the desecration lands on a pref
 ## Pricing it
 Check the price with only your suffixes and Spirit selected, and add the pseudo attribute total if you have attributes. Ignore Mana, Accuracy and other dead prefixes, or the search returns nothing.
 - Compare listings that sold recently. A listing with no sale in 14 hours is overpriced.
-- Quick-sell by undercutting a little (for example 40 for a 45 Divine item), but don't undercut by much.
+- Quick-sell by undercutting a little (for example <Worth n={40} /> for a <Worth n={45} /> item), but don't undercut by much.
 - List high and lower the price every few hours, as many players undervalue by half.
 
 | Amulet | Price |
 |---|---|
-| +3 Projectile, tier 2 Spirit 45, good suffixes, a decent fractured prefix | about 30 to 45 Divines |
-| Spirit 50, +levels, plain suffixes | about 25 Divines |
-| T1 Spirit, +levels, All Attributes | about 50 Divines |
-| T2 with double Rarity, T1 Energy Shield and Dexterity | about 120 Divines (near 200 as T1) |
+| +3 Projectile, tier 2 Spirit 45, good suffixes, a decent fractured prefix | about <Worth n={30} m={45} /> |
+| Spirit 50, +levels, plain suffixes | about <Worth n={25} /> |
+| T1 Spirit, +levels, All Attributes | about <Worth n={50} /> |
+| T2 with double Rarity, T1 Energy Shield and Dexterity | about <Worth n={120} /> (near 200 as T1) |
 
 ## Related
 - [+3 Spirit amulet with +5% quality of all skills](../quality-skills-spirit-amulet/) if you want the desecrated quality mod instead of a desecrated Spirit.

@@ -18,6 +18,7 @@ materials:
   use: [regal, exalted, omen-of-sinistral-exaltation, omen-of-dextral-exaltation, ancient-collarbone, artificers]
   maybe: [omen-of-greater-exaltation, omen-of-light, annul]
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
@@ -80,9 +81,9 @@ Quality, then sockets with <Currency slug="artificers" /> and runes where the sl
 
 ## A worked belt craft
 A day-one craft. Prices have moved since.
-- **Base:** an item level 71 belt (Tier 2 resistance suffixes) or level 60, cheap at about 4 Chaos.
+- **Base:** an item level 71 belt (Tier 2 resistance suffixes) or level 60, cheap at about <Worth n={4} u="chaos" />.
 - **Prefixes:** fill them with <Currency slug="omen-of-sinistral-exaltation" /> and an <Currency slug="exalted" />.
-- **Desecrate:** a Collarbone (about 20 Exalts) plus a faction omen (the cheapest was Kurgal) for a guaranteed resistance suffix. The example cost about 50 Exalts and sold for 2 Divines. Targets: 90 or more total resistance, two charm slots, Tier 1 life.
+- **Desecrate:** a Collarbone (about <Worth n={20} u="exalted" />) plus a faction omen (the cheapest was Kurgal) for a guaranteed resistance suffix. The example cost about <Worth n={50} u="exalted" /> and sold for <Worth n={2} />. Targets: 90 or more total resistance, two charm slots, Tier 1 life.
 - **Essences:** a lesser Essence of Ice or Lightning works on a Magic belt. Avoid essences on a Rare.
 
 ## References

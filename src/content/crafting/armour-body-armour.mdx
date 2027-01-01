@@ -25,6 +25,7 @@ materials:
   use: [vaal-armourers-infuser, perfect-orb-of-transmutation, regal, annul, chaos, omen-of-sinistral-exaltation, omen-of-greater-exaltation, perfect-exalted-orb, fracturing-orb, omen-of-dextral-exaltation, greater-exalted-orb, omen-of-whittling, greater-chaos-orb, ancient-rib, perfect-iron-rune]
   maybe: [omen-of-abyssal-echoes, omen-of-light, divine, preserved-rib]
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
@@ -34,7 +35,7 @@ import ItemCard from "../../components/ItemCard.astro";
 
 **Target:** around **3000 armour** with Armour also applies to Elemental Damage and two high resistances, for Strength characters.
 
-**Budget:** 80 to 150 Divines a chest, depending on luck. Start with **four or more bases**, because only about one in four takes the fracture you want.
+**Budget:** <Worth n={80} m={150} /> a chest, depending on luck. Start with **four or more bases**, because only about one in four takes the fracture you want.
 
 **Base:** an **Abyssal Cuirass** or **Warlord Cuirass**, **item level 82**. Exceptional bases give the best result; normal ones are far cheaper.
 
@@ -49,7 +50,7 @@ import ItemCard from "../../components/ItemCard.astro";
 Take quality to 20%, then use <Currency slug="vaal-armourers-infuser" />s up to about **24 or 25%**. Each one can corrupt the chest. Sell the corrupted ones and craft the rest.
 </Step>
 <Step title="Chaos for the key suffix" icon="chaos">
-Use a <Currency slug="perfect-orb-of-transmutation" />, then a <Currency slug="regal" />. <Currency slug="annul" /> down to one mod, then spam <Currency slug="chaos" /> until **Armour also applies to Elemental Damage** shows at tier 1 (44 to 50%). Expect about 700 Chaos for four bases. Then <Currency slug="divine" /> it close to 50%.
+Use a <Currency slug="perfect-orb-of-transmutation" />, then a <Currency slug="regal" />. <Currency slug="annul" /> down to one mod, then spam <Currency slug="chaos" /> until **Armour also applies to Elemental Damage** shows at tier 1 (44 to 50%). Expect about <Worth n={700} u="chaos" /> for four bases. Then <Currency slug="divine" /> it close to 50%.
 </Step>
 <Step title="Fill the prefixes" icon="omen-of-greater-exaltation">
 Use <Currency slug="omen-of-sinistral-exaltation" /> and <Currency slug="omen-of-greater-exaltation" /> with a <Currency slug="perfect-exalted-orb" />, then one more <Currency slug="omen-of-sinistral-exaltation" /> Exalt. You now have four mods.
@@ -93,12 +94,12 @@ Socket <Currency slug="perfect-iron-rune" />s, then <Currency slug="divine" /> i
 </CraftFlow>
 
 ## Chests that missed the fracture
-Spend little on these. Keep a fractured Life or percent Armour, add one or two cheap suffixes with a <Currency slug="greater-exalted-orb" />, and fill or replace a weak prefix with a <Currency slug="preserved-rib" /> or <Currency slug="ancient-rib" />. <Currency slug="omen-of-sinistral-necromancy" /> keeps the bone on the prefixes. The two in the run below were listed at 50 and about 10 Divines.
+Spend little on these. Keep a fractured Life or percent Armour, add one or two cheap suffixes with a <Currency slug="greater-exalted-orb" />, and fill or replace a weak prefix with a <Currency slug="preserved-rib" /> or <Currency slug="ancient-rib" />. <Currency slug="omen-of-sinistral-necromancy" /> keeps the bone on the prefixes. The two in the run below were listed at 50 and about <Worth n={10} />.
 
 ## What it paid
-- Four bases gave two finished chests, listed at 300 and 260 Divines, plus two salvaged ones.
-- The whole run cost a little under 200 Divines.
-- An earlier chest with tier 1 flat Armour, percent Armour and Life sold for about 210 Divines.
+- Four bases gave two finished chests, listed at 300 and <Worth n={260} />, plus two salvaged ones.
+- The whole run cost a little under <Worth n={200} />.
+- An earlier chest with tier 1 flat Armour, percent Armour and Life sold for about <Worth n={210} />.
 
 ## Related
 - [Batch body armours for profit](../batch-body-armour-profit/) for a much cheaper route.

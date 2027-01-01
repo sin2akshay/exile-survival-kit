@@ -33,9 +33,11 @@ sources:
   - { title: "ConquestCapped: PoE 2 Ritual rewards (1.0)", url: "https://conquestcapped.com/guides/path-of-exile-2/ritual-rewards/" }
   - { title: "Musabots: PoE2 currency farming at 1.0 launch", url: "https://musabots.com/blog/poe2-currency-farming", note: "currency-seller blog; income claims are player reports" }
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import RegexList from "../../components/RegexList.astro";
 import Currency from "../../components/Currency.astro";
+import NodeList from "../../components/NodeList.astro";
 
 ## What it is
 
@@ -46,7 +48,7 @@ Ritual pays out omens and sometimes unique items. Omens are bought with Tribute.
 - **It is random.** Expect dry streaks. Plan for variance, not an hourly average.
 - **Pack size helps.** More monsters and respawns mean more Tribute. It is the main map stat that matters here.
 - **Item rarity is optional.** The main loot is the Favours window, which rarity does not change. Rarity only helps with normal drops.
-- **One omen covers the setup.** Expect at least one in about six maps and several in ten, and the good ones sold for about 7 to 10 <Currency slug="divine" name="" /> each on 31 December.
+- **One omen covers the setup.** Expect at least one in about six maps and several in ten, and the good ones sold for about <Worth n={7} m={10} /> each on 31 December.
 
 ## Chase items
 
@@ -65,11 +67,11 @@ Live prices appear on the right. Omens and the Head of the King rose between 27 
 
 | Item | 27 December | 31 December |
 | --- | --- | --- |
-| <Currency slug="omen-of-sinistral-erasure" /> | 6 <Currency slug="divine" name="" /> | 8 <Currency slug="divine" name="" /> |
-| <Currency slug="omen-of-dextral-erasure" /> | 5 <Currency slug="divine" name="" /> | 8 <Currency slug="divine" name="" /> |
-| <Currency slug="omen-of-whittling" /> | 4.5 <Currency slug="divine" name="" /> | 7 <Currency slug="divine" name="" /> |
-| <Currency slug="omen-of-chance" /> | 9 <Currency slug="divine" name="" /> | 9.5 <Currency slug="divine" name="" /> |
-| <Currency slug="head-of-the-king" /> | 2.5 <Currency slug="divine" name="" /> | 4 <Currency slug="divine" name="" /> |
+| <Currency slug="omen-of-sinistral-erasure" /> | <Worth n={6} /> | <Worth n={8} /> |
+| <Currency slug="omen-of-dextral-erasure" /> | <Worth n={5} /> | <Worth n={8} /> |
+| <Currency slug="omen-of-whittling" /> | <Worth n={4.5} /> | <Worth n={7} /> |
+| <Currency slug="omen-of-chance" /> | <Worth n={9} /> | <Worth n={9.5} /> |
+| <Currency slug="head-of-the-king" /> | <Worth n={2.5} /> | <Worth n={4} /> |
 
 ## Full drop list
 
@@ -87,8 +89,8 @@ Every setup uses **Freedom of Faith**. It has only 5 uses, so buy two to cover a
 **Cheap** (three tablets):
 
 1. Freedom of Faith.
-2. **Increased omen chance.** About 10 <Currency slug="chaos" name="" />, or 10 to 20 <Currency slug="chaos" name="" /> with a useful second modifier.
-3. Any two of **rerolling costs reduced Tribute**, **deferring costs reduced Tribute** and **increased Tribute from sacrificed monsters**. About 2 to 15 <Currency slug="chaos" name="" />, usually 6 to 7.
+2. **Increased omen chance.** About <Worth n={10} u="chaos" />, or <Worth n={10} m={20} u="chaos" /> with a useful second modifier.
+3. Any two of **rerolling costs reduced Tribute**, **deferring costs reduced Tribute** and **increased Tribute from sacrificed monsters**. About <Worth n={2} m={15} u="chaos" />, usually 6 to 7.
 
 **Mid budget** (three tablets):
 
@@ -99,7 +101,7 @@ Every setup uses **Freedom of Faith**. It has only 5 uses, so buy two to cover a
 **Expensive, three tablets:**
 
 1. Freedom of Faith.
-2. **Reroll Favours 3 additional times.** The roll is 1 to 3, so buy a low one and use <Currency slug="divine" name="" /> on it if that is cheaper. The cheapest was about 7 <Currency slug="divine" name="" />, and up to 17 <Currency slug="divine" name="" /> with omen chance.
+2. **Reroll Favours 3 additional times.** The roll is 1 to 3, so buy a low one and use <Currency slug="divine" name="" /> on it if that is cheaper. The cheapest was about <Worth n={7} />, and up to <Worth n={17} /> with omen chance.
 3. **Omen chance** 50% or more with **rerolling costs reduced Tribute** 26% or more.
 
 **Expensive, four tablets** (the biggest rewards, and the biggest risk of a loss):
@@ -125,7 +127,7 @@ Tablet prices are from 20 December and have not been rechecked. Omens have risen
 
 - Run **tier 15 with six modifiers**, reported as needed to use three tablets, and **20% pack size or more**.
 - Roll them in bulk: <Currency slug="alch" />, then <Currency slug="exalted" />.
-- Vendor tier 14s. Sell tier 16s: they can sell for 1 <Currency slug="divine" name="" />, but check each one's rolls.
+- Vendor tier 14s. Sell tier 16s: they can sell for <Worth n={1} />, but check each one's rolls.
 - Keep tier 15s without the pack size for another strategy, such as Expedition.
 
 ### Head of the King
@@ -149,20 +151,24 @@ It is not mandatory, but strongly recommended: its guaranteed rewards usually re
 
 ## What to buy and defer
 
-Reroll often. Take every valuable omen: <Currency slug="omen-of-whittling" />, both Erasures and both Annulments. Crystallisation omens were worth very little on 31 December. Only defer items worth at least 0.5 <Currency slug="divine" name="" />, with these limits:
+Reroll often. Take every valuable omen: <Currency slug="omen-of-whittling" />, both Erasures and both Annulments. Crystallisation omens were worth very little on 31 December. Only defer items worth at least <Worth n={0.5} />, with these limits:
 
 | Favour cost | Worth deferring if |
 | --- | --- |
-| Under 10k | worth 0.5 <Currency slug="divine" name="" /> or more |
-| 10k to 20k | worth 2 <Currency slug="divine" name="" /> or more |
-| Over 20k | worth 5 to 10 <Currency slug="divine" name="" /> or more |
+| Under 10k | worth <Worth n={0.5} /> or more |
+| 10k to 20k | worth <Worth n={2} /> or more |
+| Over 20k | worth <Worth n={5} m={10} /> or more |
 
 - A deferred item stays away for at least one map, sometimes several, and gets cheaper each time you defer it.
 - A **red outline** means the item will be gone next time unless you defer it.
 
 ## Atlas
 
-- **Master:** Jado. Partial Translations (0 to 40% increased effect of tablet modifiers) is the only node that matters for Ritual. Long Days (20% more chance of random extra content) is worth taking because it can add Summoning Circles.
+<NodeList nodes={[
+ { art: "partial", name: "Partial Translations", from: "Jado, the one node that matters", effect: "0 to 40% increased effect of tablet modifiers, rolled at random." },
+ { art: "longdays", name: "Long Days", from: "Jado, worth taking", effect: "20% more chance of random extra content, which can add Summoning Circles." },
+]} />
+
 - **Ritual tree:** Tainted. For the next choice sources differ. A strong build can take "altar skills deal 50% increased damage, 10% more Favours", or tougher revived monsters for a smaller Tribute penalty. A weaker build should take the plain smaller Tribute penalty.
 - **Base tree:** Summoning Circles (extra monster packs), magic and overall pack size, and more rare monsters. In random content choices pick the Summoning Circle. One Summoning Circle node gives its bosses a chance to drop a <Currency slug="fracturing-orb" />.
 

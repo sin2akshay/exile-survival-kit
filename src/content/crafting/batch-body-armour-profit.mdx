@@ -24,6 +24,7 @@ materials:
   use: [perfect-orb-of-transmutation, perfect-orb-of-augmentation, greater-essence-of-insulation, omen-of-greater-exaltation, greater-exalted-orb, preserved-rib, iron-rune]
   maybe: [omen-of-sinistral-necromancy, regal, omen-of-putrefaction]
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
@@ -64,7 +65,7 @@ Socket <Currency slug="iron-rune" />s. Search by defence value and total element
 </CraftFlow>
 
 ## Another method: a second chance for dead chests
-A chest you would bin can get one more roll for Spirit, at about 0.06 Divines plus its socket.
+A chest you would bin can get one more roll for Spirit, at about <Worth n={0.06} /> plus its socket.
 
 <CraftFlow>
 <Step title="Make it Rare, then add quality and a socket" icon="scrap">
@@ -83,9 +84,9 @@ The odds are estimated from poe2db mod weights and not tried in game. We have no
 </Callout>
 
 ## What it paid
-- About 15 Divines per batch of 24 at 19 December prices, bases included. The orbs have moved since, so price them before you start.
-- Across three reported batches, 30 to 40 Divines went in and about 80 was expected back. The best single sale so far was 60.
-- Evasion chests did worst in that run: most were worth 1 to 4 Divines.
+- About <Worth n={15} /> per batch of 24 at 19 December prices, bases included. The orbs have moved since, so price them before you start.
+- Across three reported batches, <Worth n={30} m={40} /> went in and about 80 was expected back. The best single sale so far was 60.
+- Evasion chests did worst in that run: most were worth <Worth n={1} m={4} />.
 
 ## References
 - Video: [Cheap body armour batch craft](https://youtu.be/WFF_LFMm-yg): bases, orbs, Energy Shield batch, then armour and evasion, then totals.

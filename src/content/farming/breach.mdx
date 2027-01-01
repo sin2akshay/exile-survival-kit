@@ -29,6 +29,7 @@ sources:
   - { title: "MagicFinder: PoE2 1.0 currency farming guide", url: "https://magicfinder.io/poe2-currency-farming-guide" }
   - { title: "Musabots: PoE2 currency farming at 1.0 launch", url: "https://musabots.com/blog/poe2-currency-farming", note: "currency-seller blog; income claims are player reports" }
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import Method from "../../components/Method.astro";
@@ -39,7 +40,7 @@ import TreeDiagram from "../../components/TreeDiagram.astro";
 - **Cost:** low. The investment is Hiveblood tablets.
 - **Pace and risk:** slow and low risk. It is steadier than Ritual, with no dry-streak warning.
 - **Needs:** a build that clears open maps fast.
-- **Drops:** a Breachlord Sac is the valuable one (about 3 Divine at launch). Catalysts are worth little (about 0.02 to 0.16 each). It also pays Genesis Tree jewellery and Xesht uniques.
+- **Drops:** a Breachlord Sac is the valuable one (about <Worth n={3} /> at launch). Catalysts are worth little (about 0.02 to 0.16 each). It also pays Genesis Tree jewellery and Xesht uniques.
 
 ## Full drop list
 
@@ -92,8 +93,8 @@ Absent amulets are about 10x rarer than last league, roughly 500,000 to 800,000 
 - Farm Hive blood. Do not take the node that spawns a Hive near the map. A patch lets the Breach hive spawn with bridges, giving 8,000 to 10,000 blood per city map and 12,000 to 15,000 with bridges.
 - Tablets: only "increased quantity of Hive blood". Use Tier 15 or 16 six-modifier maps and four tablets in cities, with Jado (three points) or Doryani as master.
 - Gift item levels: amulet gifts at item level 75 (so amulets can roll +3 levels), belts and rings at 65 to 70, which is cheaper. An item level 65 lavish gift costs about 157 blood, and level 79 about 550.
-- Previous-league numbers: about 16 to 17 level 65 gifts per splash minion belt, and 500 to 750 gifts for a +level-of-all-minion belt. Those belts sold for 85 to 90 Divines and 5 to 25 Divines.
-- Selling raw gifts is weak: lavish gifts sell for about 3 to 4 Chaos each.
+- Previous-league numbers: about 16 to 17 level 65 gifts per splash minion belt, and 500 to 750 gifts for a +level-of-all-minion belt. Those belts sold for <Worth n={85} m={90} /> and <Worth n={5} m={25} />.
+- Selling raw gifts is weak: lavish gifts sell for about <Worth n={3} m={4} u="chaos" /> each.
 
 </Method>
 
@@ -103,7 +104,7 @@ Absent amulets are about 10x rarer than last league, roughly 500,000 to 800,000 
 - **Tablets:** four Breach tablets with % Hiveblood. Their other modifiers do not matter.
 - **Trade search:** [Breach tablets with Hiveblood](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_zWOQQrCMBBFryKzDkVLpaVLz-BOSkjbqQ6kSUgmooTc3dTqauA__n-TILDiGKBPYB2TNdBDwCl6NWqELL684FsCfjssVJkZBCykGf0OaC6xCxhnW-1HmriO6KVdZAwYpMdVkSFzL82n0hE330pFdjrmLH4T-HKaJuJqc8q6bbu6O9dNC3nIg_j7Lx7V9DhctwcZ8geGpSR3wgAAAA) (instant buyout, 10 or more uses, cheapest first).
 - **Run:** clear fast and do every Breach hand. On travel maps, skip most of them.
-- **Gifts:** buy level 79 <Currency slug="signet-wombgift" />s in bulk (about 1 Chaos each). Each takes about 1,000 Hiveblood to open, and about 12 maps fills your Hiveblood.
+- **Gifts:** buy level 79 <Currency slug="signet-wombgift" />s in bulk (about <Worth n={1} u="chaos" /> each). Each takes about 1,000 Hiveblood to open, and about 12 maps fills your Hiveblood.
 - **Genesis Tree, ring branch:** take the path to Mnemonic Rings, then the caster path to two guaranteed caster modifiers, taking lucky rolls and minimum level 35 on the way. Opening gifts earns the points.
 
 <TreeDiagram src="/img/trees/genesis-mana-rings.svg" alt="Genesis Tree ring branch with the picked nodes numbered"></TreeDiagram>

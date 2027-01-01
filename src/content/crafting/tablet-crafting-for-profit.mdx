@@ -33,6 +33,7 @@ materials:
   use: [transmute, aug, regal, exalted, alch]
   maybe: [scroll-of-wisdom, divine, vaal]
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
@@ -57,38 +58,38 @@ All tablet types in one list, ranked by the cheapest listings on 31 December (in
 
 | # | Tablet | Modifiers | Cheapest listings | Check |
 |---|---|---|---|---|
-| 1 | Ritual | Rerolling Favours 3 additional times | 13 Divines | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2WO3QrCMAxGX0VyPcZ-hOEeQ7wTKd2WSaBrS5uKMvruZk6vJBeBk5zkWyGy5hShX8F5Jmehh4hjCnowCLkAfnkUdiZO2hwuG2YoPppY1_W3oO0keCbDGPYBTYJ9xDS5cm_KpmXAoNysUsSoAi6aLNm7mA9tEm4xFpIMdZVz8T2BT29oJC63n6puqq7tTsfmz2lzvkm9AQbyXuzTAAAA) |
-| 2 | Abyss | Additional random Modifier | 3 Divines | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_zWO0QrCMAxFf0XyPIYTh2Nv_oNvIqXbMgl0bWlacYz-u6lT8hA4l5PcDTjqmBj6DZyP5Cz0wDimoAeDkCuIq0dh12FlPtwKjVB9LZHu2z_XdhI8k4kY9oAmwZ4xTa7el7JpGTAoN6vEyCrgosmSfYr50iZhabGQVGiOOVe_E_j2hkaKdfmp2q5rm9O5u0B-yHwAzjWWe8AAAAA) |
-| 3 | Irradiated | Additional random Modifier | 24 Chaos | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_zWO0QrCMAxFf0XyPIYTh2N_4LtvMkq2ZhLo2tKmooz-u51T8hC4Nyf3rhAFJUXoV3Be2FnoIdKUAo6GIFcgb09Fu4aAmlFIH26bJVB90ULe1_8RWl3kmY1Q2A3WRfaRknb1vpRNy0hBuVmlSFEFWpAt20chn2gSbVUWLj2aY87V7wW9vOGJpd4yVdt1bXM6dxfIQ5kPZhHLwcUAAAA) |
-| 4 | Expedition | Extra Verisium Remnant chance | About 20 Chaos | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_zWOzQrCMBCEX0X2XIpaq9i7b9CbSEibrSykSciPVEre3Y1V9rDwzczurBCijClAt4J1kayBDgKOyctBI-QK4tshs9viUFEx7PoiRai-UU7e179JGsV4Ih3RbwIpxi5gUrbeljBpHtALO4kUMAiPsyRD5snJl9QJS5WZuMdhn3P1O4GL0zRSrMtP0Zzb5nI9HdsW8oPnA8kCjBrGAAAA) |
-| 5 | Temple | Chance of an additional Crystal | About 12 Chaos | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_zWO3QqDMAxGX2XkWkRB0Pkc3o1RqsYR6B9tOjak7744N3IROMlJvh0Sa84Jxh18YPIORki45Khng1Aq4HdAYRPaYPAyHZih-mpi3fb_gnar4I0MYzwHtAoOCfPq67Mpl-2MUflN5YRJRbSaHLmHmE9tMh4xLEmGtiml-p3AVzC0ENfHT9Veu6bvu2FoodylPk0SA5jCAAAA) |
-| 6 | Ritual | Favours more likely to be Omens | About 8 Chaos | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_zWO3QrCMAxGX0VyPcbmD8w9hngnUro1k0DXljYRZfTd7ZySi8BJTvItkFizJOgX8IHJO-gh4ShRDxYhV8DvgIVdiEXb3XXFDNVXK9Zt-S9oZwqeyDLGbUCm4JBQjK-3ppzMA0blJyUJk4o4a3LkHsV8aiu4xpipZGibnKvfCXwFSyNxvf5Ux3177k6Htmsg30t9AFHPfefCAAAA) |
-| 7 | Overseer | Additional Azmeri Spirits (suffix) | About 6 Chaos | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_zWO0QrCMAxFf0XyPMZERnU_4YtvIqXbMgl0bWnaoYz-u9lU8hA4997krsDJpMzQreBDIu-gA8YhR9NbhFJBegcUdl0wMmI83DYhQbUHJXdf_xbjRsET2STWXaBRcGDMo6-_S7s89xi1n3RmZB1xNuTIPSW5GJtxKzKTtDg2pVS_E_gKlgZK9fZTK9W2F9WcT1AeMh_CUprJwwAAAA) |
-| 8 | Breach | 2 additional rare monsters when stabilised | About 4 Chaos | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2WO2wrCMAyGX0VyPcYOqLhLn8E7kdJtmQa6trSpKKPvbubhSnIR-JIv-ReIrDlF6BZwnslZ6CDikILuDUIugJ8ehR0D6uG2Oa2YoXhrYp2X34K2o-CJDGP4DGgU7COm0ZWfpmyaewzKTSpFjCrgrMmSvYp51ybhGmMmyVBXORffE_jwhgbicv2p2v2uOdRt1W7_pCbni9QLwiozbtQAAAA) |
-| 9 | Delirium | More likely to spawn Unique Bosses | 2 to 3 Chaos | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_zWOzQrCQAyEX0VyLmVVKNazj-BNZNm2qQT2j92sKGXf3dQqOQRm8mVmgcyGS4bzAiEyBQ9nyDiWZAaLUBvgd0TRLmgpUXG762owNF9QuNvyPzF-Enkmy5g2gyaRY8YyhXZb2hc3YNJh1iVj1gmdIU_-IeTT2IJrEUfSYq9qbX4v8BUtjcTtmqmPfXfoO6XUCepd5gOXc-C8xAAAAA) |
+| 1 | Ritual | Rerolling Favours 3 additional times | <Worth n={13} /> | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2WO3QrCMAxGX0VyPcZ-hOEeQ7wTKd2WSaBrS5uKMvruZk6vJBeBk5zkWyGy5hShX8F5Jmehh4hjCnowCLkAfnkUdiZO2hwuG2YoPppY1_W3oO0keCbDGPYBTYJ9xDS5cm_KpmXAoNysUsSoAi6aLNm7mA9tEm4xFpIMdZVz8T2BT29oJC63n6puqq7tTsfmz2lzvkm9AQbyXuzTAAAA) |
+| 2 | Abyss | Additional random Modifier | <Worth n={3} /> | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_zWO0QrCMAxFf0XyPIYTh2Nv_oNvIqXbMgl0bWlacYz-u6lT8hA4l5PcDTjqmBj6DZyP5Cz0wDimoAeDkCuIq0dh12FlPtwKjVB9LZHu2z_XdhI8k4kY9oAmwZ4xTa7el7JpGTAoN6vEyCrgosmSfYr50iZhabGQVGiOOVe_E_j2hkaKdfmp2q5rm9O5u0B-yHwAzjWWe8AAAAA) |
+| 3 | Irradiated | Additional random Modifier | <Worth n={24} u="chaos" /> | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_zWO0QrCMAxFf0XyPIYTh2N_4LtvMkq2ZhLo2tKmooz-u51T8hC4Nyf3rhAFJUXoV3Be2FnoIdKUAo6GIFcgb09Fu4aAmlFIH26bJVB90ULe1_8RWl3kmY1Q2A3WRfaRknb1vpRNy0hBuVmlSFEFWpAt20chn2gSbVUWLj2aY87V7wW9vOGJpd4yVdt1bXM6dxfIQ5kPZhHLwcUAAAA) |
+| 4 | Expedition | Extra Verisium Remnant chance | About <Worth n={20} u="chaos" /> | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_zWOzQrCMBCEX0X2XIpaq9i7b9CbSEibrSykSciPVEre3Y1V9rDwzczurBCijClAt4J1kayBDgKOyctBI-QK4tshs9viUFEx7PoiRai-UU7e179JGsV4Ih3RbwIpxi5gUrbeljBpHtALO4kUMAiPsyRD5snJl9QJS5WZuMdhn3P1O4GL0zRSrMtP0Zzb5nI9HdsW8oPnA8kCjBrGAAAA) |
+| 5 | Temple | Chance of an additional Crystal | About <Worth n={12} u="chaos" /> | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_zWO3QqDMAxGX2XkWkRB0Pkc3o1RqsYR6B9tOjak7744N3IROMlJvh0Sa84Jxh18YPIORki45Khng1Aq4HdAYRPaYPAyHZih-mpi3fb_gnar4I0MYzwHtAoOCfPq67Mpl-2MUflN5YRJRbSaHLmHmE9tMh4xLEmGtiml-p3AVzC0ENfHT9Veu6bvu2FoodylPk0SA5jCAAAA) |
+| 6 | Ritual | Favours more likely to be Omens | About <Worth n={8} u="chaos" /> | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_zWO3QrCMAxGX0VyPcbmD8w9hngnUro1k0DXljYRZfTd7ZySi8BJTvItkFizJOgX8IHJO-gh4ShRDxYhV8DvgIVdiEXb3XXFDNVXK9Zt-S9oZwqeyDLGbUCm4JBQjK-3ppzMA0blJyUJk4o4a3LkHsV8aiu4xpipZGibnKvfCXwFSyNxvf5Ux3177k6Htmsg30t9AFHPfefCAAAA) |
+| 7 | Overseer | Additional Azmeri Spirits (suffix) | About <Worth n={6} u="chaos" /> | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_zWO0QrCMAxFf0XyPMZERnU_4YtvIqXbMgl0bWnaoYz-u9lU8hA4997krsDJpMzQreBDIu-gA8YhR9NbhFJBegcUdl0wMmI83DYhQbUHJXdf_xbjRsET2STWXaBRcGDMo6-_S7s89xi1n3RmZB1xNuTIPSW5GJtxKzKTtDg2pVS_E_gKlgZK9fZTK9W2F9WcT1AeMh_CUprJwwAAAA) |
+| 8 | Breach | 2 additional rare monsters when stabilised | About <Worth n={4} u="chaos" /> | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2WO2wrCMAyGX0VyPcYOqLhLn8E7kdJtmQa6trSpKKPvbubhSnIR-JIv-ReIrDlF6BZwnslZ6CDikILuDUIugJ8ehR0D6uG2Oa2YoXhrYp2X34K2o-CJDGP4DGgU7COm0ZWfpmyaewzKTSpFjCrgrMmSvYp51ybhGmMmyVBXORffE_jwhgbicv2p2v2uOdRt1W7_pCbni9QLwiozbtQAAAA) |
+| 9 | Delirium | More likely to spawn Unique Bosses | <Worth n={2} m={3} u="chaos" /> | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_zWOzQrCQAyEX0VyLmVVKNazj-BNZNm2qQT2j92sKGXf3dQqOQRm8mVmgcyGS4bzAiEyBQ9nyDiWZAaLUBvgd0TRLmgpUXG762owNF9QuNvyPzF-Enkmy5g2gyaRY8YyhXZb2hc3YNJh1iVj1gmdIU_-IeTT2IJrEUfSYq9qbX4v8BUtjcTtmqmPfXfoO6XUCepd5gOXc-C8xAAAAA) |
 
 </div>
 <div>
 
 | # | Tablet | Modifiers | Cheapest listings | Check |
 |---|---|---|---|---|
-| 1 | Expedition | Verisium Remnant chance + additional random Modifier | 30 Divines | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WOzQrCMBCEX0X2XIr9ia29-wbeRELabGUhTUOTSKXk3U2sHmUPC9_M7M4G1gnnLXQbzMbRrKEDi4NfRK8QQgbuZTCyy2pQUjIcrklykH2iMXnbfiahZcQjKYfLLpCM2Fj0cs73xbWfelz4PHJv0fIFJ0Ga9CMmn0J5TFUmij2KYwjZ9wSuRtFALk8_eXViVXOuS8bgj4O1LSvKum0g3OO8AVEDcEPnAAAA) |
-| 2 | Ritual | 3 rerolls + Omen chance | 27 Divines | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WO2wrCMAyGX0VyPca6TXZ4DPFOpHRbJoGuLT2IMvrudk6vRHIR-JIv-VdwXvjgoF9BG09aQQ8Ox2DFIBFiBv5pMLET-SDk4bxhD9lbS9Zl_S4INSU8k_Ro9wFNCRuHYdL53rgKy4CW65kHh45bXAQpUrdk3oUMuMVYKGVgRYzZ5wQ-jKSRfL795Kwsmqrp6vLHqf4pdcm69lixtoB4TfUCH44-4_UAAAA) |
-| 3 | Expedition | Remnant chance + additional Runic Modifier | 24 Divines | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIACiZNmsC_3WOzQrCMBCEX0X2XIr9s7Z338CbSEibrSy0SciPVEre3cTqUfaw8M3M7mxgHXfeQr-B0o6UhB4sjt7wYUYIGbiXxsguq0ZByXC4JslB9onG5G37mbgUEU80OzS7QCJibdELle-LSb8MaJiamLdomcGFkyT5iMknnz2mKgvFHsUxhOx7Alc900guTz9ZdWqqtqvLpoF_jnNblF1X1xWEe5w3OqGUHOgAAAA) |
-| 4 | Overseer | Additional Azmeri Spirit (prefix) + additional Azmeri Spirits (suffix) | 20 to 25 Divines | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WOzQqDQAyEX6XkLOJWxJ-X6KW3UpZVYwmsu7I_0iL77o22PZYcAt_MJLOBDypED90GdglkDXTgcYhO9RohZRBeCzK7rOg8ojtddyFAdgQ5d9t-FmVGxhPpwNZDoJHx4jGONv8saeLco5N2ktGjlw5nRYbMg5Or0hH3IjNxC1GklH1P4HPRNFDI95-yrquqrYumhD-GsmrEuRWFgHTneQMHcznE5AAAAA) |
-| 5 | Irradiated | Additional random Modifier + monster Effectiveness | 7 to 8 Divines | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WOzQrCMBCEX0X2XEpajNa-gXdvIiFttrKQJiE_opS8u6nVo-xh4ZuZ3VkgRBlTgH4B6yJZAz0EHJOXg0bIFcSXw8LO3ktFMqLaXVYpQvWJluR1-ZmkUQVPpCP6TSBVsAuYlK23JUyaB_TCTiIFDMLjLMmQuZfkQ-qEa5WZSo-G5Vx9T-DTaRop1utPwbuON-2-O8IfQ8sOnDPWNifItzJv-8OlJecAAAA) |
-| 6 | Abyss | Additional random Modifier + more Rare Monsters | 4 to 5 Divines | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WOzQqDMBCEX6XsWURrg6m3vkNvpYSoa1mISchPqUjevbG2x7KHhW92dmYFH2SIHroVjA1kNHTgcYhO9gohFRAWi5ld-sX7w3WjAYqPK5tu60-Xesx4IhXQ7QKNGVuPcTTlvoSOc49OmElEj144nCVp0o_sfEoVcWsxU65QVykV3xf4sooGCuWWKRjnrD6eeAt_Dpr23NSMVfwI6Z7nDTSx0ibiAAAA) |
-| 7 | Expedition | Verisium Remnant chance + Monster Rarity | From 30 Chaos | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WOywrCMBBFf0VmXYp9-ejeP3AnEtJmKgNpEvKQSsm_m1hdyiwG7j135q7gPPfBQb-CNp60gh4cjsHyQSLEAvzLYNIui0FBGdhds-Wh-ERT8rb-IK5EkieSHu1mkEiycRiELrfFVJgHtExPLDh0zOLMSZF6pOSTy4C5ykypR7WPsfiewMVIGsmX-SdrDl1zPLd118Efoq3aOkGnpoZ4T_MG_c8MAugAAAA) |
+| 1 | Expedition | Verisium Remnant chance + additional random Modifier | <Worth n={30} /> | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WOzQrCMBCEX0X2XIr9ia29-wbeRELabGUhTUOTSKXk3U2sHmUPC9_M7M4G1gnnLXQbzMbRrKEDi4NfRK8QQgbuZTCyy2pQUjIcrklykH2iMXnbfiahZcQjKYfLLpCM2Fj0cs73xbWfelz4PHJv0fIFJ0Ga9CMmn0J5TFUmij2KYwjZ9wSuRtFALk8_eXViVXOuS8bgj4O1LSvKum0g3OO8AVEDcEPnAAAA) |
+| 2 | Ritual | 3 rerolls + Omen chance | <Worth n={27} /> | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WO2wrCMAyGX0VyPca6TXZ4DPFOpHRbJoGuLT2IMvrudk6vRHIR-JIv-VdwXvjgoF9BG09aQQ8Ox2DFIBFiBv5pMLET-SDk4bxhD9lbS9Zl_S4INSU8k_Ro9wFNCRuHYdL53rgKy4CW65kHh45bXAQpUrdk3oUMuMVYKGVgRYzZ5wQ-jKSRfL795Kwsmqrp6vLHqf4pdcm69lixtoB4TfUCH44-4_UAAAA) |
+| 3 | Expedition | Remnant chance + additional Runic Modifier | <Worth n={24} /> | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIACiZNmsC_3WOzQrCMBCEX0X2XIr9s7Z338CbSEibrSy0SciPVEre3cTqUfaw8M3M7mxgHXfeQr-B0o6UhB4sjt7wYUYIGbiXxsguq0ZByXC4JslB9onG5G37mbgUEU80OzS7QCJibdELle-LSb8MaJiamLdomcGFkyT5iMknnz2mKgvFHsUxhOx7Alc900guTz9ZdWqqtqvLpoF_jnNblF1X1xWEe5w3OqGUHOgAAAA) |
+| 4 | Overseer | Additional Azmeri Spirit (prefix) + additional Azmeri Spirits (suffix) | <Worth n={20} m={25} /> | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WOzQqDQAyEX6XkLOJWxJ-X6KW3UpZVYwmsu7I_0iL77o22PZYcAt_MJLOBDypED90GdglkDXTgcYhO9RohZRBeCzK7rOg8ojtddyFAdgQ5d9t-FmVGxhPpwNZDoJHx4jGONv8saeLco5N2ktGjlw5nRYbMg5Or0hH3IjNxC1GklH1P4HPRNFDI95-yrquqrYumhD-GsmrEuRWFgHTneQMHcznE5AAAAA) |
+| 5 | Irradiated | Additional random Modifier + monster Effectiveness | <Worth n={7} m={8} /> | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WOzQrCMBCEX0X2XEpajNa-gXdvIiFttrKQJiE_opS8u6nVo-xh4ZuZ3VkgRBlTgH4B6yJZAz0EHJOXg0bIFcSXw8LO3ktFMqLaXVYpQvWJluR1-ZmkUQVPpCP6TSBVsAuYlK23JUyaB_TCTiIFDMLjLMmQuZfkQ-qEa5WZSo-G5Vx9T-DTaRop1utPwbuON-2-O8IfQ8sOnDPWNifItzJv-8OlJecAAAA) |
+| 6 | Abyss | Additional random Modifier + more Rare Monsters | <Worth n={4} m={5} /> | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WOzQqDMBCEX6XsWURrg6m3vkNvpYSoa1mISchPqUjevbG2x7KHhW92dmYFH2SIHroVjA1kNHTgcYhO9gohFRAWi5ld-sX7w3WjAYqPK5tu60-Xesx4IhXQ7QKNGVuPcTTlvoSOc49OmElEj144nCVp0o_sfEoVcWsxU65QVykV3xf4sooGCuWWKRjnrD6eeAt_Dpr23NSMVfwI6Z7nDTSx0ibiAAAA) |
+| 7 | Expedition | Verisium Remnant chance + Monster Rarity | From <Worth n={30} u="chaos" /> | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WOywrCMBBFf0VmXYp9-ejeP3AnEtJmKgNpEvKQSsm_m1hdyiwG7j135q7gPPfBQb-CNp60gh4cjsHyQSLEAvzLYNIui0FBGdhds-Wh-ERT8rb-IK5EkieSHu1mkEiycRiELrfFVJgHtExPLDh0zOLMSZF6pOSTy4C5ykypR7WPsfiewMVIGsmX-SdrDl1zPLd118Efoq3aOkGnpoZ4T_MG_c8MAugAAAA) |
 
 </div>
 <div>
 
 | # | Tablet | Modifiers | Cheapest listings | Check |
 |---|---|---|---|---|
-| 1 | Overseer | Both Spirit modifiers + Monster Rarity | About 98 Divines, only 10 listed | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WOzQqDMBCEX6XsWcQYU7Uv0UtvpYSoawloEvIjLZJ3b7TtUfawMPPN7qzgvPDBwWUFbbzUCi7gsA9WdBNCzMC_DSbtuqB1iPZ02wwP2R5Mufv6R4QakjzKySd0N-SQZOMwDDr_Lq7C3KHleuTBoeMWZyGVVM-UXMQUcCsyy9SCFDFmvxP4MpPspc-3n7yuGWvroqFwAFDWkLIlBTkCKlKVZ0YbWkJ8pPkAiLAi8wYBAAA) |
-| 2 | Expedition | Remnant chance + additional Runic Modifier + Monster Rarity | 27 Divines (a similar one sold at 29) | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIACiZNmsC_3WOzQqDMBCEX6XsWaSaWH_ufYPeSglR17KgSTBJsUjevbG2R9nDwsw3u7OCddJ5C80K2jjSChqw2PlZtiNCSMC9DUbtuhjsaQNOt81ykHyjMXlf_5BUfZQHGh3Ou0F9lI1F3-t0X0L5qcVZ6EF4i1bMOElSpJ4x-ZKjx63KRLFHdg4h-Z3AxYzUkUu3n4JdClbWPC8KOCKqMsvrmnN2RPCM5_FMxXIIjzgfKSFJ8goBAAA) |
-| 3 | Ritual | 3 rerolls + Omen chance + Effectiveness | From 27 Divines, no more than the pair without it | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WO3QqDMAxGX2XkWqT1Z-oeY-xujFI1jkBtxbZjQ_ruq3O7GpKLwMl3kixgnXTewmkBMzkyGk5gsfOzbBVCSMC9JozsTM5Ldbis2EHy0aJ1XX4BqfuIB1IO521AfcSTRd-bdGtC-7HFWZhBeItWzDhK0qTv0XxI5XF9Y6T4A2chJN8V-JwUdeTS9abgGavyqimyPyffU4qMN3WZ85rBTiJjx7JkLOYg3GK9AaaODmkXAQAA) |
-| 4 | Expedition | Remnant chance + Effectiveness + Monster Rarity | 18 Divines (one sold at 18) | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WOwQqDMBBEf6XsWSRGY6v3_kFvpYRo1rKgMZikWMR_b6ztUfawMPNmdxZwXvngoF5gtJ5GAzU4bMOkmh5hTcC_LUbtOlvUtAGn22Z5SL7RmLwvf0gZHeWOeo_TbpCOsnUY9JjuS5owNDjJsZPBoZMTDooMmWdMvlQfcKsyUOyRsXVNfidwtj215NPtp8xLkZ-rggsBBwRnpRCM8aw6Ioqs4PHMJeewPuJ8AG7ErQgKAQAA) |
+| 1 | Overseer | Both Spirit modifiers + Monster Rarity | About <Worth n={98} />, only 10 listed | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WOzQqDMBCEX6XsWcQYU7Uv0UtvpYSoawloEvIjLZJ3b7TtUfawMPPN7qzgvPDBwWUFbbzUCi7gsA9WdBNCzMC_DSbtuqB1iPZ02wwP2R5Mufv6R4QakjzKySd0N-SQZOMwDDr_Lq7C3KHleuTBoeMWZyGVVM-UXMQUcCsyy9SCFDFmvxP4MpPspc-3n7yuGWvroqFwAFDWkLIlBTkCKlKVZ0YbWkJ8pPkAiLAi8wYBAAA) |
+| 2 | Expedition | Remnant chance + additional Runic Modifier + Monster Rarity | <Worth n={27} /> (a similar one sold at 29) | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIACiZNmsC_3WOzQqDMBCEX6XsWaSaWH_ufYPeSglR17KgSTBJsUjevbG2R9nDwsw3u7OCddJ5C80K2jjSChqw2PlZtiNCSMC9DUbtuhjsaQNOt81ykHyjMXlf_5BUfZQHGh3Ou0F9lI1F3-t0X0L5qcVZ6EF4i1bMOElSpJ4x-ZKjx63KRLFHdg4h-Z3AxYzUkUu3n4JdClbWPC8KOCKqMsvrmnN2RPCM5_FMxXIIjzgfKSFJ8goBAAA) |
+| 3 | Ritual | 3 rerolls + Omen chance + Effectiveness | From <Worth n={27} />, no more than the pair without it | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WO3QqDMAxGX2XkWqT1Z-oeY-xujFI1jkBtxbZjQ_ruq3O7GpKLwMl3kixgnXTewmkBMzkyGk5gsfOzbBVCSMC9JozsTM5Ldbis2EHy0aJ1XX4BqfuIB1IO521AfcSTRd-bdGtC-7HFWZhBeItWzDhK0qTv0XxI5XF9Y6T4A2chJN8V-JwUdeTS9abgGavyqimyPyffU4qMN3WZ85rBTiJjx7JkLOYg3GK9AaaODmkXAQAA) |
+| 4 | Expedition | Remnant chance + Effectiveness + Monster Rarity | <Worth n={18} /> (one sold at 18) | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WOwQqDMBBEf6XsWSRGY6v3_kFvpYRo1rKgMZikWMR_b6ztUfawMPNmdxZwXvngoF5gtJ5GAzU4bMOkmh5hTcC_LUbtOlvUtAGn22Z5SL7RmLwvf0gZHeWOeo_TbpCOsnUY9JjuS5owNDjJsZPBoZMTDooMmWdMvlQfcKsyUOyRsXVNfidwtj215NPtp8xLkZ-rggsBBwRnpRCM8aw6Ioqs4PHMJeewPuJ8AG7ErQgKAQAA) |
 
 </div>
 <div>
@@ -97,11 +98,11 @@ Four exact modifiers are rare, so price each one with its own search. Priced so 
 
 | Tablet | Modifiers | Price | Check |
 |---|---|---|---|
-| Overseer | Both Spirit modifiers + Monster Rarity + Waystones dropped by Map Bosses | 130 to 200 Divines, only 3 listed, not a firm price | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAIkjNmsC_3WOzQqDMBCEX6XsWcREbbQv0UtvpYSoawloIvmRFvHdu9r2KHtYmPlmdxbwQYXo4bKAnYK2Bi7gsY1ONQPCmkB4T0jadUbnEd3pthkBkj1IufvyR5TpSO71EAjdDd2RPHmMnU2_S5o4Nuik7WX06KXDUWmjzZOSsxoibkVGTS1Ytq7J7wS-pkG3OqTbTylEWdYiq3I4APKyYrxmGTsCClbwc5lXOT8iuBCC86LidONB8wE0r6okKAEAAA) |
-| Overseer | Both Spirit modifiers + Monster Rarity + Items dropped by Map Bosses | 98 to 130 Divines, only 2 listed, not a firm price | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAIkjNmsC_3VOSwqDMBC9Spm1iPGvl-imu1JC1LEEYgz5SIt49462XcosBt5_BeeFDw7aFWbj5ayhBYd9sKJTCFsE_m2QsOuC1iHay20nPESHkXz39S8ReiB4lMqT9CDkQLBxGIY5_j6uw9Sh5fPIg0PHLU5Caqmf5FyECrgPmSStYMm2Rb8IfBkle-njvZNXVVE0VVJncCLIipqlDUvYmSBneVoWWZ2lpxGMNaxKk5JKHnQfbx7GCSgBAAA) |
-| Expedition | Remnant chance + Expedition Monster Rarity + Effectiveness + more Rare Monsters | From 77 Divines (one sold at 74) | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WOzQrCMBCEX0X2XEqamGq9-wbeREK0qyy0SWgSqZS-u1t_jmUPCzPf7OwEMdmUIxwm8CGRd3CAiLc82GuHMBeQXgFZO44BW1qAzWmxEhSfKCfP0x-yrmX5Tl3C4WtQy3KImFtffpdxub_iYPzd5IjRDNhbcuQenHzaLuPySk_8RyXmufidwDF0dKNULp1G1Vrtmq3UGlYI2QgtmloqtUqIWmshZNWsEVyhKmb2EuYLzxt4-LsRLAEAAA) |
-| Expedition | Remnant chance + additional random Modifier + item Rarity + Monster Rarity | 58 to 80 Divines, 14 listed | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAGsjNmsC_3WOwQqDMBBEf6XsWUSj0ei9f9BbKSHqWhY0BpMUi_jvjbU9yh4WZt7s7ArWKect1CtMxtGkoQaLrZ9VMyBsEbi3waBdF4Md7cDltlsOom80JO_rH1K6C3JPg8P5MKgLsrHouyk-ltR-bHCWUy-9RStnHBVp0s-QfKnB4_7KSOGPNNm26HcCFzNQSy7eO2VW8KyscsY5nBBcCJ6yXJRnAMuSIkmYKKszIk9zFnpExmB7hPkAUTwmlisBAAA) |
-| Expedition | Remnant chance + Verisium Sentries + Effectiveness + more Rare Monsters | 47 to 61 Divines, 18 listed | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAGsjNmsC_3WOwQ6CMBBEf8XsmZAWLIp3_8CbMU2B1WwCbUNboyH8u4vokexhk5k3OztBiCamAKcJnI_kLJwgYJtG0_QIcwbx7ZG188tjRwuwuyxWhOwb5eR1-kPGdizfqY84rgZ1LPuAqXP5urRNQ4OjdnedAgY94mDIkn1w8mn6hMsrA_EfUsxz9juBL99TSzFfOnVZqfJQ7wulYIOQUtT7SlT1YYsoRKWUEIWstwiuKCUzxwLmG88H7dTa6iwBAAA) |
+| Overseer | Both Spirit modifiers + Monster Rarity + Waystones dropped by Map Bosses | <Worth n={130} m={200} />, only 3 listed, not a firm price | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAIkjNmsC_3WOzQqDMBCEX6XsWcREbbQv0UtvpYSoawloIvmRFvHdu9r2KHtYmPlmdxbwQYXo4bKAnYK2Bi7gsY1ONQPCmkB4T0jadUbnEd3pthkBkj1IufvyR5TpSO71EAjdDd2RPHmMnU2_S5o4Nuik7WX06KXDUWmjzZOSsxoibkVGTS1Ytq7J7wS-pkG3OqTbTylEWdYiq3I4APKyYrxmGTsCClbwc5lXOT8iuBCC86LidONB8wE0r6okKAEAAA) |
+| Overseer | Both Spirit modifiers + Monster Rarity + Items dropped by Map Bosses | <Worth n={98} m={130} />, only 2 listed, not a firm price | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAIkjNmsC_3VOSwqDMBC9Spm1iPGvl-imu1JC1LEEYgz5SIt49462XcosBt5_BeeFDw7aFWbj5ayhBYd9sKJTCFsE_m2QsOuC1iHay20nPESHkXz39S8ReiB4lMqT9CDkQLBxGIY5_j6uw9Sh5fPIg0PHLU5Caqmf5FyECrgPmSStYMm2Rb8IfBkle-njvZNXVVE0VVJncCLIipqlDUvYmSBneVoWWZ2lpxGMNaxKk5JKHnQfbx7GCSgBAAA) |
+| Expedition | Remnant chance + Expedition Monster Rarity + Effectiveness + more Rare Monsters | From <Worth n={77} /> (one sold at 74) | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WOzQrCMBCEX0X2XEqamGq9-wbeREK0qyy0SWgSqZS-u1t_jmUPCzPf7OwEMdmUIxwm8CGRd3CAiLc82GuHMBeQXgFZO44BW1qAzWmxEhSfKCfP0x-yrmX5Tl3C4WtQy3KImFtffpdxub_iYPzd5IjRDNhbcuQenHzaLuPySk_8RyXmufidwDF0dKNULp1G1Vrtmq3UGlYI2QgtmloqtUqIWmshZNWsEVyhKmb2EuYLzxt4-LsRLAEAAA) |
+| Expedition | Remnant chance + additional random Modifier + item Rarity + Monster Rarity | <Worth n={58} m={80} />, 14 listed | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAGsjNmsC_3WOwQqDMBBEf6XsWUSj0ei9f9BbKSHqWhY0BpMUi_jvjbU9yh4WZt7s7ArWKect1CtMxtGkoQaLrZ9VMyBsEbi3waBdF4Md7cDltlsOom80JO_rH1K6C3JPg8P5MKgLsrHouyk-ltR-bHCWUy-9RStnHBVp0s-QfKnB4_7KSOGPNNm26HcCFzNQSy7eO2VW8KyscsY5nBBcCJ6yXJRnAMuSIkmYKKszIk9zFnpExmB7hPkAUTwmlisBAAA) |
+| Expedition | Remnant chance + Verisium Sentries + Effectiveness + more Rare Monsters | <Worth n={47} m={61} />, 18 listed | [Search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAGsjNmsC_3WOwQ6CMBBEf8XsmZAWLIp3_8CbMU2B1WwCbUNboyH8u4vokexhk5k3OztBiCamAKcJnI_kLJwgYJtG0_QIcwbx7ZG188tjRwuwuyxWhOwb5eR1-kPGdizfqY84rgZ1LPuAqXP5urRNQ4OjdnedAgY94mDIkn1w8mn6hMsrA_EfUsxz9juBL99TSzFfOnVZqfJQ7wulYIOQUtT7SlT1YYsoRKWUEIWstwiuKCUzxwLmG88H7dTa6iwBAAA) |
 
 </div>
 </Switcher>
@@ -120,14 +121,14 @@ Only Ritual's 3 rerolls sells for much on one modifier alone. Buy normal tablets
 
 The chances assume every modifier is equally likely, as [poe2db](https://poe2db.tw/us/Tablet) lists them.
 
-Cheapest normal tablets on 31 December (at least 10 uses): Breach and Expedition about 2 <Currency slug="chance" />, Irradiated about 3, Ritual about 10, Abyss about 100 Exalted Orbs, Overseer 2 Divines or more (very few listed).
+Cheapest normal tablets on 31 December (at least 10 uses): Breach and Expedition about 2 <Currency slug="chance" />, Irradiated about 3, Ritual about 10, Abyss about <Worth n={100} u="exalted" />, Overseer <Worth n={2} /> or more (very few listed).
 
 **Buy normal bases:** [Ritual](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1WPSwrDQAiGr1Jch9Juc4zSXQmD6ZgizCM4Wghh7t5JQyF1o376-1ihKKoV6FfIs3JO0EOhpwmOgaB2oMtMjd1YDcPpvmGF7itrqsf6a8DkG544KMleYN_wXMh8Pu_OJYsjicuTs0LFCUXkxOnVlG8MRtsZkdsN10utQx0OA_dF7pAfQkFhXf6eSFkiBqibfQAFE2nq5gAAAA) · [Abyss](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1WPTQrDQAiFr1Jch9Jus-sduithMB1ThPkJ6hRCmLt30lBI3aifPH2uoIZWFPoV8mycE_Sg9CyCYyCoHdgyU2O3cVE93Tdq0H1VTfRYf3NMvuGJg5HsA_YNz0rF5_OeXCpxJHF5ckVJnVBETpxeTfnGUGhzEblZuF5qHepwWLgfcof-UAoK2_L3Q8oSMUDd4gO43S_t5QAAAA) · [Overseer](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1VPywrDQAj8leI5lPaan-iltxIW05gi7COoGwhh_72bhELqRZ1xdFxBDS0rtCukyThFaEHpnQV7T1AasGWiij1mEiWSy3MjDJpdWHWv9TeCcajwyN7q6E7wUOFJKQ_peiQXc-hJXBpdVlInFJAjx09VzugzbUYCVxf3Wyld6U4Lj0Pu1J9KQWFb_t6ISQJ6KFt8Af0_YzvoAAAA) · [Expedition](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1VPywoCMQz8Fcl5Eb169w-8yVKyNiuBvkhTcVn677YuwppLkplMMlkhK2rJcFkhJuUY4AKZHkVwcgR1AF0SNez6TmS5DxxunVIYvtKmvK-_IQy2wTM7JdkItg1OmYqNxy2ZUPxEYuJsSqZshDxy4PBsyhe6Qt2K5-bjfKp1rONu4XbI7PpdKSisy98jIYpHB7XHBzroNIPqAAAA) · [Irradiated](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1VPTQvCMAz9K5LzEL3uH3j3JqNkNpNAP0aaCmP0v9tZhJpLkvfykpcdkqLmBOMOcVWOAUZI9MyCsyMoA-i2UsVuImgZlezpflAKw1dalY_9N4TBVnhhpySNYFvhNVG28dySCdnPJCYuJidKRsgjBw6vqnyjy3RY8Vx9XC-lTGXqFrZDpuu7UlBYt79HQhSPDsoRH9DADXvqAAAA) · [Breach](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1WPzQrCMAzHX0VyHqLXHX0GbzJKtmUa6MdIU2GUvrudQ6i5JPkl_3xkiIqaIvQZwqocPPQQaUqCoyUoHei2UmU3IZxep_uOFbqvrKoe-deAfq54YaskR4HnitdIaQ7nwxmf3EhiwmJSpGiEHLJn_6zKN9pE-xmO6w3XSylDGZqBxyLT5E0oKKzb3xM-iEMLZbcPS0FZy-YAAAA)
 
 ## Before you start
 1. Kill the Arbiter of the Trinity. The Atlas passive at the top of the tree that lets tablets become Rare with four modifiers is locked behind it.
 2. Take the second Atlas passive, a little further down the tree, that adds one more tablet modifier.
-3. Bring starting currency. Tablets cost 5 to 14 Chaos each, and the gold cost is under 1,000 per normal tablet. You also need <Currency slug="transmute" />, <Currency slug="aug" />, <Currency slug="alch" />, <Currency slug="regal" /> and <Currency slug="exalted" /> from the currency exchange.
+3. Bring starting currency. Tablets cost <Worth n={5} m={14} u="chaos" /> each, and the gold cost is under 1,000 per normal tablet. You also need <Currency slug="transmute" />, <Currency slug="aug" />, <Currency slug="alch" />, <Currency slug="regal" /> and <Currency slug="exalted" /> from the currency exchange.
 4. Use a trade price-check overlay such as Exiled Exchange 2. It makes pricing each tablet much faster.
 
 Tablets come from [Tablet farming with Irradiated Tablets](../../farming/tablet-farming-irradiated/) or from the trade site.
@@ -178,11 +179,11 @@ The first two searches find the extra Verisium Remnant chance, 1 additional rand
 ### What sells
 | Tablet | Asking price |
 |---|---|
-| Verisium Remnant chance and the additional Runic Modifier chance | 24 Divines (31 December) |
-| Verisium Remnant chance and two juicing modifiers | 10 to 20 Divines |
-| Verisium Remnant chance and one juicing modifier | 1 to 3 Divines (many sell for 40 to 65 Chaos) |
-| Verisium Remnant chance alone | about 28 Chaos to 1 Divine |
-| Boss encased in ice and unique monsters with an extra Rare modifier | 7 to 10 Divines |
+| Verisium Remnant chance and the additional Runic Modifier chance | <Worth n={24} /> (31 December) |
+| Verisium Remnant chance and two juicing modifiers | <Worth n={10} m={20} /> |
+| Verisium Remnant chance and one juicing modifier | <Worth n={1} m={3} /> (many sell for <Worth n={40} m={65} u="chaos" />) |
+| Verisium Remnant chance alone | about <Worth n={28} u="chaos" /> to <Worth n={1} /> |
+| Boss encased in ice and unique monsters with an extra Rare modifier | <Worth n={7} m={10} /> |
 
 **Juicing modifiers** are Monster Rarity and monster Effectiveness. Duplicated Runic Monsters and an extra Runic Modifier also count, and 1 additional random Modifier with another Expedition modifier is solid. A high roll matters. Rarity of Items found adds only a few <Currency slug="chaos" />, so do not pay or roll for it. When price checking, leave out filler such as explosive area or buried Strongboxes.
 
@@ -198,33 +199,33 @@ The boss encased in ice is worth nothing without the unique monsters modifier, a
 ### The tablets that hit nothing
 | Option | What you get |
 |---|---|
-| List them | Start at 1 Chaos each, then lower to 5, 3 and 1 Exalted Orbs over a day or two |
-| Reforge 3 into 1 at the Reforging Bench | About 6 to 7 Divines of hits from 300 junk tablets, for a lot of clicking |
+| List them | Start at <Worth n={1} u="chaos" /> each, then lower to 5, 3 and <Worth n={1} u="exalted" /> over a day or two |
+| Reforge 3 into 1 at the Reforging Bench | About <Worth n={6} m={7} /> of hits from 300 junk tablets, for a lot of clicking |
 | Run them yourself | Extra Expeditions while you travel the Atlas |
 
 <Callout kind="tip" title="Sell before you reforge">
-300 junk tablets sold at 1 Chaos each are about 12 Divines, more than reforging them returns. Reforge only the ones that do not sell.
+300 junk tablets sold at <Worth n={1} u="chaos" /> each are about <Worth n={12} />, more than reforging them returns. Reforge only the ones that do not sell.
 </Callout>
 
 ### Profit
-A batch of 339 sold for about 57 Divines with 3 more listed, against about 15 Divines for the tablets at 1 Chaos each plus orbs. One tablet brought 19 Divines, so expect less from a small batch.
+A batch of 339 sold for about <Worth n={57} /> with 3 more listed, against about <Worth n={15} /> for the tablets at <Worth n={1} u="chaos" /> each plus orbs. One tablet brought <Worth n={19} />, so expect less from a small batch.
 
 ## Delirium tablets
 Price an uncrafted one before you craft. They are rare and can be worth close to a Divine as they are.
 
-Normal and Magic tablets cost about 14 Chaos. A Rare with no good modifiers resells for about 13 Chaos.
+Normal and Magic tablets cost about <Worth n={14} u="chaos" />. A Rare with no good modifiers resells for about <Worth n={13} u="chaos" />.
 
 [Open the Delirium tablet trade search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACq2Sy2rDMBBFf6XMWoTRyCNLWvcTuivBOLFSBH5hSSUl-N-Lm6SbYJxFVlqM7rlnhC4QU51yBHeBYUxh6MFB9Mc81YfWwywg_YweHLz7Nkwhd28fyyCB-AtGcJ-X-5W6b0DAKbTJT9dBaMDBGH1uht31qPrcHfxUDacqRx-ryXd16EP_BQK-6zb7RaQLPTiJ8yxuCH8e23AMabd0VooZpTZkLAhoQlyEGnBpyn4lQaiZEUk-Jh5rBXT1GZzk1f7SKsmMhjZpxDeaWqWRQo1Iptx2M3c1WlWzmqxGRLO96L_a6kMzSyyQbPEKmDJKM0tpy1fQLKJViuUTMLrBSK-qqVKiYV3KZz8UG8OSCvNYP-_n_fwLZJwICVYDAAA)
 
 | Modifier | Sells for |
 |---|---|
-| Extra Rogue Exiles | 30 Chaos |
-| More unique bosses (Delirium Encounters more likely to spawn Unique Bosses) | 24 to 30 Chaos |
-| Increased Mirror Shards | 20 to 38 Chaos |
-| 1 additional random Modifier | 24 Chaos |
-| Effectiveness and rare monsters (prefix pair) | 30 to 50 Chaos |
-| Effectiveness and item Rarity (prefix pair) | 20 to 25 Chaos |
-| Any pair of unique bosses, Fracturing Mirrors, Simulacrum Splinters and Mirror Shards (suffix pair) | up to about 7 Divines |
+| Extra Rogue Exiles | <Worth n={30} u="chaos" /> |
+| More unique bosses (Delirium Encounters more likely to spawn Unique Bosses) | <Worth n={24} m={30} u="chaos" /> |
+| Increased Mirror Shards | <Worth n={20} m={38} u="chaos" /> |
+| 1 additional random Modifier | <Worth n={24} u="chaos" /> |
+| Effectiveness and rare monsters (prefix pair) | <Worth n={30} m={50} u="chaos" /> |
+| Effectiveness and item Rarity (prefix pair) | <Worth n={20} m={25} u="chaos" /> |
+| Any pair of unique bosses, Fracturing Mirrors, Simulacrum Splinters and Mirror Shards (suffix pair) | up to about <Worth n={7} /> |
 
 Extra Delirium duration adds no value.
 
@@ -249,19 +250,19 @@ Extra Delirium duration adds no value.
 **Pricing the rest:** list the tablets that hit nothing at about 50% over the buying price, then lower them in two steps toward the Rare resale price. High rolls can be worth more, but checking every one on the trade site takes a lot of time.
 
 ## Ritual tablets (riskier, biggest jackpots)
-A normal Ritual tablet costs about 6 Chaos and a Magic one about 5. A Rare with nothing sells for about 3. Only suffixes set the price, so a Magic tablet with just a prefix is worth the same as a normal one and is usually cheaper.
+A normal Ritual tablet costs about <Worth n={6} u="chaos" /> and a Magic one about 5. A Rare with nothing sells for about 3. Only suffixes set the price, so a Magic tablet with just a prefix is worth the same as a normal one and is usually cheaper.
 
 [Open the Ritual tablet trade search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACq2U32rDIBTGX2Wc67ToMUeNjzF2N0qwjduE_CPq6Ah595G12QolpBfzRlHP73yfRx0hRBtTADNC10fftWAguFMa7LF2MGUQv3oHBp59TLZ-epmnI2Q_YQHM67hssG0FGbz5OrrhsuArMNAHl6puf-nKNjVHN5TdW5mCC-XgGutb375DBp-2Tm6W0fgWDGfTlF0R7tzX_uTjfs5ZCiLGpUZdQAaVD7OgCkwckluJQCaJGEN-H3GfNoPGnsFwWs2vCsGJmMZNGtKVJlZpKJhkDLXa1qYXabgqTSjONEnFHz0a0po45lo9GsCRKaGKfNs8X7yvqeUiJy2oKPQmayeWuuxw9WKgRqalpMfLkq-yOBUKpZRq2-ZSFrEubFZGqHL5P0Zz5IUmwTXb5InFqmLTdJgONw90hDjYypU3EzfDfvCnP0yb6voKugx_v4rTh-0CTHP7Bm_GQG1LBAAA)
 
 | Modifier | Sells for |
 |---|---|
-| Rerolling Favours an additional time (up to 3 times) | 7 to 10 Divines |
-| Increased chance for Favours to be Omens | 8 to 18 Chaos |
-| Deferring costs reduced Tribute and Monsters grant increased Tribute | 11 to 18 Chaos |
-| Deferring costs reduced Tribute and Rerolling costs reduced Tribute | 17 to 26 Chaos |
-| Monsters grant increased Tribute and Rerolling costs reduced Tribute | 9 to 15 Chaos |
+| Rerolling Favours an additional time (up to 3 times) | <Worth n={7} m={10} /> |
+| Increased chance for Favours to be Omens | <Worth n={8} m={18} u="chaos" /> |
+| Deferring costs reduced Tribute and Monsters grant increased Tribute | <Worth n={11} m={18} u="chaos" /> |
+| Deferring costs reduced Tribute and Rerolling costs reduced Tribute | <Worth n={17} m={26} u="chaos" /> |
+| Monsters grant increased Tribute and Rerolling costs reduced Tribute | <Worth n={9} m={15} u="chaos" /> |
 
-A tablet with additional rerolls and a good second Ritual suffix sells for much more. If a tablet has rerolls but not the full 3, a <Currency slug="divine" /> can raise it. A full 3 is worth about 3 Divines more.
+A tablet with additional rerolls and a good second Ritual suffix sells for much more. If a tablet has rerolls but not the full 3, a <Currency slug="divine" /> can raise it. A full 3 is worth about <Worth n={3} /> more.
 
 <ItemCard rarity="magic" name="Ritual Precursor Tablet" base="Ritual Precursor Tablet" mods={[
  { t: "Ritual Altars in Map allow rerolling Favours 3 additional times", k: "suffix", range: "(1–3)" },
@@ -289,24 +290,24 @@ A tablet with additional rerolls and a good second Ritual suffix sells for much 
 **Pricing the rest:** list a bit over what you paid, then drop to the minimum with any modifiers after about an hour.
 
 ## Abyss tablets
-A normal Abyss tablet costs about 6 Chaos and a Magic one about 5. A Rare with nothing sells for about 5, so it is hard to lose money.
+A normal Abyss tablet costs about <Worth n={6} u="chaos" /> and a Magic one about 5. A Rare with nothing sells for about 5, so it is hard to lose money.
 
 [Open the Abyss tablet trade search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACq2Sz4qDQAzGX2XJWUom8y_Obd9hb0sRW6fLgFVxxqWl-O6LWz0V0UNPAxPyy_d9yQNiKtMQwT2g7VJoG3AQ_Xnoy1PtYcwg3TsPDj5P9xg_vqbfBNl_VwT3_VjqZVNBBpdQJ98_C6ECB130Q9Uenk_RDNeT74v2UgzRx6L31zI0ofmBDH7LevCTimtowAkcx2xG-FtXh3NIh2lmIbVGYZg4hwyqECdBFbjUD36lg9BojUjiteN1bAbX8gZO6NX5NpdCa2TapJGeaXKVRhINIrHd1saLNFqVJq1A1saKvdFoZi1Isd2dpZKSUWm1bX7xvqZWWIGEaOUO1rIWuXoWZDknxUq9haZIGy0FI-8Nxhhl0ChWb9gjWSKWQiJuH2w-02jVS66UkSiEfEvMnKPU2uRmkybtTFM4jsfxOP4BXAoRuGsEAAA)
 
 | Modifier | Sells for |
 |---|---|
-| Extra Rogue Exiles | 35 Chaos |
-| Abysses more likely to lead to an Abyssal Depths | 14 to 23 Chaos |
-| 1 additional random Modifier | 15 Chaos |
-| Effectiveness and rare monsters (prefix pair) | 23 to 28 Chaos |
-| Effectiveness and item Rarity (prefix pair) | 20 to 25 Chaos |
-| Rare monsters and Abyssal Depths | 17 to 30 Chaos |
-| Effectiveness and Effectiveness per closed Pit | 9 to 14 Chaos |
-| Additional random Modifier and four-Abyss chance (suffix pair) | about 5 Divines |
-| Additional random Modifier and Effectiveness per closed Pit | about 8 Divines |
-| Four-Abyss chance and Effectiveness per closed Pit | 18 to 40 Chaos |
-| Four-Abyss chance and rare monsters from Abysses | 8 to 19 Chaos |
-| Four-Abyss chance and Abyssal Depths | 16 to 35 Chaos |
+| Extra Rogue Exiles | <Worth n={35} u="chaos" /> |
+| Abysses more likely to lead to an Abyssal Depths | <Worth n={14} m={23} u="chaos" /> |
+| 1 additional random Modifier | <Worth n={15} u="chaos" /> |
+| Effectiveness and rare monsters (prefix pair) | <Worth n={23} m={28} u="chaos" /> |
+| Effectiveness and item Rarity (prefix pair) | <Worth n={20} m={25} u="chaos" /> |
+| Rare monsters and Abyssal Depths | <Worth n={17} m={30} u="chaos" /> |
+| Effectiveness and Effectiveness per closed Pit | <Worth n={9} m={14} u="chaos" /> |
+| Additional random Modifier and four-Abyss chance (suffix pair) | about <Worth n={5} /> |
+| Additional random Modifier and Effectiveness per closed Pit | about <Worth n={8} /> |
+| Four-Abyss chance and Effectiveness per closed Pit | <Worth n={18} m={40} u="chaos" /> |
+| Four-Abyss chance and rare monsters from Abysses | <Worth n={8} m={19} u="chaos" /> |
+| Four-Abyss chance and Abyssal Depths | <Worth n={16} m={35} u="chaos" /> |
 
 <ItemCard rarity="rare" name="Abyss Precursor Tablet" base="Abyss Precursor Tablet" mods={[
  { t: "Monsters have 13% increased Effectiveness", k: "prefix", range: "(10–15)" },
@@ -339,7 +340,7 @@ The key modifier is unstable Breaches spawning 2 additional rare monsters when s
 ]} />
 
 ## Irradiated tablets
-The jackpot is 1 additional random Modifier on the suffix, which Expedition players use. With effectiveness it sells for 10 to 15 Divines. Double rarity and effectiveness rolls are cheap on their own. The prices here are from 18 December; the ranking at the top is newer.
+The jackpot is 1 additional random Modifier on the suffix, which Expedition players use. With effectiveness it sells for <Worth n={10} m={15} />. Double rarity and effectiveness rolls are cheap on their own. The prices here are from 18 December; the ranking at the top is newer.
 
 **Searches:** 1 additional random Modifier. Use the magic search after <Currency slug="transmute" /> and <Currency slug="aug" />, and the rare search after the tablets are Rare.
 <RegexList items={[
@@ -349,7 +350,7 @@ The jackpot is 1 additional random Modifier on the suffix, which Expedition play
 ]} />
 
 ## Overseer tablets
-Additional Azmeri Spirits on both a prefix and a suffix is worth about 12 Divines, and about 18 with Strongboxes added. Strongboxes alone sell for nothing. The prices here are from 18 December; the ranking at the top is newer.
+Additional Azmeri Spirits on both a prefix and a suffix is worth about <Worth n={12} />, and about 18 with Strongboxes added. Strongboxes alone sell for nothing. The prices here are from 18 December; the ranking at the top is newer.
 
 **Searches:** additional Azmeri Spirits. Use the magic search after <Currency slug="transmute" /> and <Currency slug="aug" />, and the rare search after the tablets are Rare.
 <RegexList items={[
@@ -374,14 +375,14 @@ Only the 5 to 10% chance to gain an additional Crystal from Vaal Beacons matters
 - **Sanctify** Ritual tablets that have three rerolls to try for a fourth.
 
 ## Worked example: 100 Ritual tablets
-1. Buy 100 Ritual tablets for 600 to 700 Chaos, mostly normal ones and Magic ones with only a prefix.
+1. Buy 100 Ritual tablets for <Worth n={600} m={700} u="chaos" />, mostly normal ones and Magic ones with only a prefix.
 2. Make all of them Magic with two mods using <Currency slug="transmute" /> and <Currency slug="aug" />.
 3. Search for Omen chance and additional rerolls over 50%. This found 11 tablets with Omen chance and no rerolls.
-4. Use an <Currency slug="alch" /> on the rest. One of them rolled additional rerolls with another good stat, worth 12 Divines.
-5. Search for Omens and additional rerolls again, then the three suffix-pair searches. Price the hits. A tablet with one reroll alone sold for over 7 Divines, and an Omen tablet with another Ritual suffix sold for over 3 Divines. The best, a Magic tablet that took an <Currency slug="exalted" /> and got additional rerolls, was worth 16 Divines.
-6. List the rest at 8 Chaos, relist unsold ones at 5 to 6, then 3 Chaos.
+4. Use an <Currency slug="alch" /> on the rest. One of them rolled additional rerolls with another good stat, worth <Worth n={12} />.
+5. Search for Omens and additional rerolls again, then the three suffix-pair searches. Price the hits. A tablet with one reroll alone sold for over <Worth n={7} />, and an Omen tablet with another Ritual suffix sold for over <Worth n={3} />. The best, a Magic tablet that took an <Currency slug="exalted" /> and got additional rerolls, was worth <Worth n={16} />.
+6. List the rest at <Worth n={8} u="chaos" />, relist unsold ones at 5 to 6, then <Worth n={3} u="chaos" />.
 
-Result: about 70 Divines of listings plus about 13 Divines for the leftovers, close to 50 Divines of profit after the tablet cost. Hitting additional rerolls twice in 100 tablets was lucky. Expect about one per 150.
+Result: about <Worth n={70} /> of listings plus about <Worth n={13} /> for the leftovers, close to <Worth n={50} /> of profit after the tablet cost. Hitting additional rerolls twice in 100 tablets was lucky. Expect about one per 150.
 
 ## References
 - Video: [Crafting leftover Expedition tablets](https://youtu.be/oeQmOsWNpFM) (YouTube), Expedition section: steps [0:40](https://youtu.be/oeQmOsWNpFM?t=40), Alchemy on the misses [1:39](https://youtu.be/oeQmOsWNpFM?t=99), Remnant prices [2:37](https://youtu.be/oeQmOsWNpFM?t=157), ice boss pair [5:23](https://youtu.be/oeQmOsWNpFM?t=323), junk tablets [6:09](https://youtu.be/oeQmOsWNpFM?t=369), batch result [8:05](https://youtu.be/oeQmOsWNpFM?t=485). Search strings from the video's comments.

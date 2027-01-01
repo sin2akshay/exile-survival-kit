@@ -4,6 +4,8 @@ import Base from "../../layouts/Base.astro";
 import ProfitBoard from "../../components/ProfitBoard.tsx";
 import PriceChip from "../../components/PriceChip.tsx";
 import Tile from "../../components/Tile.astro";
+import Contents from "../../components/Contents.astro";
+import { contentsOf } from "../../lib/contents";
 import { url, guideBaseIcon, currencyName, hasIcon } from "../../lib/site";
 const baseIcon = guideBaseIcon(Astro.props.entry.id);
 export async function getStaticPaths() {
@@ -15,6 +17,7 @@ const { Content, headings } = await render(entry);
 // Guides normally end with their own References; list the frontmatter sources for any that don't.
 const hasReferences = headings.some((h) => h.slug === "references");
 const m = d.materials;
+const toc = contentsOf(entry.body ?? "", hasReferences ? headings : [...headings, { depth: 2, slug: "references", text: "References" }], d.contents);
 const groups = m ? [{ g: "NEEDED", items: m.use }, { g: "SOMETIMES NEEDED", items: m.maybe }].filter((x) => x.items.length) : [];
 const unknown = groups.flatMap((x) => x.items).filter((s) => !hasIcon(s));
 if (unknown.length) throw new Error(`${entry.id}: materials without an icon: ${unknown.join(", ")}`);
@@ -33,13 +36,15 @@ const conf = { verified: "Verified in game.", consensus: "Community consensus. N
   {d.profit && <section><h2 class="s2">Cost against sale price</h2><ProfitBoard client:load rows={[{ title: d.title, profit: d.profit }]} /></section>}
   <div class="cols">
     <div class="prose">
+      {toc.length > 0 && <Contents items={toc} where="top" />}
       <Content />
       {!hasReferences && <>
         <h2 id="references">References</h2>
         <ul class="src">{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}</ul>
       </>}
     </div>
-    <aside class="side">
+    <aside class={`side ${toc.length ? "hastoc" : ""}`}>
+      {toc.length > 0 && <Contents items={toc} where="side" />}
       <div class={`conf ${d.confidence === "verified" ? "verified" : ""}`} style="margin-top:0">◐ {conf}</div>
       {m && <>
         <h2 class="s2">Materials <small>live prices</small></h2>

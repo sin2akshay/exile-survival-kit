@@ -28,6 +28,7 @@ materials:
   use: [bloodvial-of-sevira]
   maybe: [essence-of-insanity, vaal, kamasas-orb-of-sacrifice]
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
@@ -37,12 +38,12 @@ import ItemCard from "../../components/ItemCard.astro";
 
 **Target:** a belt with **Legacy of** a Mageblood flask, plus Life, Strength and Resistance.
 
-**Base:** a Rare belt with two mods you want and **one suffix you can lose** ([trade search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAC_5VR246DIBD9F55Ng0Cl9lc2xlAcNyR4CQzNNoZ_X7RNo7Fmsz7hOXMuMBPxqDB4cp3IMKIZenIlHnRw6maBxGzhE_01EXyMkFjVNyQjrbEI7kmYJsHwM1qjDZ5mQc1ZWXIhqeBp9q5sgDmhM8k-pzTG7KNK0AsV-aUQYqdi5xirWfZqoYfQ4947_t2MS3Zmggm5U_PisBhjlDJZMvEPUV7InMuCHyRVsVqVfV6sXv2vjlohfA_usdmS0hq8T-jpBhbnVTnlDG6HErRs0di7facX6S0T1hmvjwIH58KI0GzMWmX94tY6pTE4aGqD0H2amb9fkiWLd1wCAAA): Life 100+, Strength 25+, one Resistance 36+, asked 1 to 2 Exalted Orbs on 31 December). Item level **65 or higher**, not corrupted, nothing fractured and no crafted mod.
+**Base:** a Rare belt with two mods you want and **one suffix you can lose** ([trade search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAC_5VR246DIBD9F55Ng0Cl9lc2xlAcNyR4CQzNNoZ_X7RNo7Fmsz7hOXMuMBPxqDB4cp3IMKIZenIlHnRw6maBxGzhE_01EXyMkFjVNyQjrbEI7kmYJsHwM1qjDZ5mQc1ZWXIhqeBp9q5sgDmhM8k-pzTG7KNK0AsV-aUQYqdi5xirWfZqoYfQ4947_t2MS3Zmggm5U_PisBhjlDJZMvEPUV7InMuCHyRVsVqVfV6sXv2vjlohfA_usdmS0hq8T-jpBhbnVTnlDG6HErRs0di7facX6S0T1hmvjwIH58KI0GzMWmX94tY6pTE4aGqD0H2amb9fkiWLd1wCAAA): Life 100+, Strength 25+, one Resistance 36+, asked <Worth n={1} m={2} u="exalted" /> on 31 December). Item level **65 or higher**, not corrupted, nothing fractured and no crafted mod.
 
 **Check prices:** [Legacy of Quicksilver, Bismuth, Diamond, Ruby or Sapphire belts](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAC_42QQQqDMBBF7zJrEbVWWq9SRMY4lkCqkkwKkubuTVoocVPMKpn3-GG-A8PI1kDrYFlZLjO0YEhYjYMi8NmHB3xzwNtKgeI8QgaTVEw6gs5nPyYWO3OgT1SWYuZDhsDSp74DOQZ10ijYahrz-ENfNXXVVMW5fl0gBv53Tgec-oBzPeCUBfjOd8kK33X75J1cBTLdF73tGkUhyJgwzQdSHGvVqCXvpTAKjcfzBh57Ul2WAQAA).
 
 <Callout kind="warn" title="Most hits are small">
-On 31 December the eight cheapest of these belts were all **Sapphire**, mostly at **1 Divine**, far under the video's 23 Divines. The money is in the better flasks.
+On 31 December the eight cheapest of these belts were all **Sapphire**, mostly at **<Worth n={1} />**, far under the video's <Worth n={23} />. The money is in the better flasks.
 </Callout>
 
 ## Roll the Legacy
@@ -59,7 +60,7 @@ Use a <Currency slug="bloodvial-of-sevira" /> and pick the suffix to replace.
 <Step title="Reforge" icon="bloodvial-of-sevira">
 Reforge at Varric's Reforging Bench. The mark turns into one of **8 fractured mods**. Nothing changes until you reforge.
 <Branch when="Legacy (about 1 in 8)">sell it, or carry on to the corruption.</Branch>
-<Branch when="A Purity skill (about 3 in 8)">sell it cheaply or use it. They asked 10 Exalted Orbs to 1 Chaos Orb.</Branch>
+<Branch when="A Purity skill (about 3 in 8)">sell it cheaply or use it. They asked <Worth n={10} u="exalted" /> to <Worth n={1} u="chaos" />.</Branch>
 <Branch when="Ring bonus, charm slot or Blood Nova">not priced. List it cheaply.</Branch>
 </Step>
 </CraftFlow>
@@ -67,7 +68,7 @@ Reforge at Varric's Reforging Bench. The mark turns into one of **8 fractured mo
 The odds assume all 8 mods are equally likely. The video got **3 Legacy mods from 22 belts**. A Legacy mod is one of 14 flasks.
 
 ### Is it worth it?
-Each try costs one vial, so a Legacy hit costs about 8 vials (under 1.5 Divines). Cheap flasks do not quite cover that. One good flask does: the video quotes **Quicksilver 110+**, **Bismuth about 48** and **Ruby about 13** Divines. Those were not checked here.
+Each try costs one vial, so a Legacy hit costs about 8 vials (under <Worth n={1.5} />). Cheap flasks do not quite cover that. One good flask does: the video quotes **Quicksilver 110+**, **Bismuth about 48** and **Ruby about 13** Divines. Those were not checked here.
 
 ## Optional: corrupt it for big rolls
 Do this only on a belt worth improving. It can destroy the good mods.
@@ -95,4 +96,4 @@ Fractured mods are normally safe from removal, but we have not confirmed it for 
 </Callout>
 
 ## Only want a Purity belt?
-Buy it. Belts with Life 100+, Strength 25+ and [Purity of Lightning](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAC_3VQ2wqDMAz9lzzLqFo39VeGSK1xFDqVNo6J9N8X5wbKWJ6ScwknWcCToslDucAwkhl6KMGjnpxqLEKI3jzT1wVoHpFZ1bcQQWcsodsI0zLcOaVpctieVkedJnGWSSFFxks-EnyO1mhDX0VRpPIiZMrrHspOuIa4G04QCxH-uKTIhYzzs5Q_riQLoQrVLtuWud7Nu1Yrwtvg5sPpSmv0ntFTg5bW-51yho4ihvg1a70AjeUMNT8BAAA) asked 10 Exalted Orbs to 1 Chaos Orb on 31 December, less than rolling one.
+Buy it. Belts with Life 100+, Strength 25+ and [Purity of Lightning](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAC_3VQ2wqDMAz9lzzLqFo39VeGSK1xFDqVNo6J9N8X5wbKWJ6ScwknWcCToslDucAwkhl6KMGjnpxqLEKI3jzT1wVoHpFZ1bcQQWcsodsI0zLcOaVpctieVkedJnGWSSFFxks-EnyO1mhDX0VRpPIiZMrrHspOuIa4G04QCxH-uKTIhYzzs5Q_riQLoQrVLtuWud7Nu1Yrwtvg5sPpSmv0ntFTg5bW-51yho4ihvg1a70AjeUMNT8BAAA) asked <Worth n={10} u="exalted" /> to <Worth n={1} u="chaos" /> on 31 December, less than rolling one.

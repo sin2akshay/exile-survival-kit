@@ -62,6 +62,7 @@ const base = {
   ...patch.shape,
   confidence: z.enum(["verified", "consensus", "draft"]).default("consensus"),
   sources: z.array(source).min(1),
+  contents: z.boolean().optional(), // "On this page" list; long guides get it without asking
 };
 
 export const collections = {
@@ -80,7 +81,6 @@ export const collections = {
       drops: z.array(drop).default([]),
       status: z.enum(["complete", "incomplete"]).default("complete"), // incomplete = no setup steps written yet; shown as a marker on cards
       methods: z.array(method).default([]),
-      contents: z.boolean().default(false), // "On this page" list, for long guides
       boons: z.array(z.object({ title: z.string(), from: z.string() })).default([]),
     }),
   }),

@@ -13,6 +13,7 @@ sources:
   - { title: "PoE 2 wiki (Fextralife): Katla's Gloom", url: "https://pathofexile2.wiki.fextralife.com/Katla's_Gloom", note: "checked: drop level 65, found randomly, can't go in Corrupted or Sanctified items" }
   - { title: "RePoE fork: base_items.json and mods.json", url: "https://repoe-fork.github.io/poe2/mods.json", note: "rune slots, drop levels and the mod pools. Effect text of runes other than Katla's Gloom was not read" }
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 
@@ -32,7 +33,7 @@ A **Warping rune** goes into an empty **Augment Socket**. Most of them name one 
 | <Currency slug="astrids-creativity" /> | Any equipment | An additional crafted mod. Unlike the others, it can be replaced by other Augment items |
 | <Currency slug="aldurs-legacy" /> | A Kalguuran or Ezomyte unique | Destroys the unique to create a new Rune |
 
-Drop level is 65 for all of these in RePoE. Katla's Gloom was about 1 Divine on poe2db on 17 December, and it can be found randomly throughout the world.
+Drop level is 65 for all of these in RePoE. Katla's Gloom was about <Worth n={1} /> on poe2db on 17 December, and it can be found randomly throughout the world.
 
 ## Using them in a craft
 1. Pick a base with an empty Augment Socket and check it isn't Corrupted or Sanctified (Katla's Gloom cannot go into those).

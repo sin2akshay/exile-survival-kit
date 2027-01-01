@@ -1,6 +1,7 @@
 // The in-game style tooltip shown when a currency icon (or the name beside it) is hovered or tapped.
 // One listener on the page covers every icon, including ones drawn later by islands and search.
 // Text: src/data/item-tips.json (scripts/kb/build_tips.py), loaded on first use.
+// Resource icons with no written name (Gold, Supplies, Power) show just their name the same way.
 
 type Tip = { n: string; b?: string; r: string; g: [string, string][][] };
 
@@ -18,11 +19,14 @@ let titles: [Element, string][] = [];
 
 function find(from: EventTarget | null) {
   if (!(from instanceof Element) || from.closest(".itip,.brand")) return null;
+  // the Factions page draws its own labels for these
+  const res = from.closest(".res[data-tip]");
+  if (res && !res.closest(".fx")) return { el: res, slug: "", label: res.getAttribute("data-tip")! };
   const el = from.closest(HOLDER) ?? (from.matches("img") ? from : null);
   if (!el) return null;
   const img = el.matches("img") ? (el as HTMLImageElement) : el.querySelector("img");
   const slug = img && ICON.exec(img.getAttribute("src") ?? "")?.[1];
-  return slug ? { el, slug } : null;
+  return slug ? { el, slug, label: "" } : null;
 }
 
 const node = (cls: string, text = "") => {
@@ -59,7 +63,7 @@ function draw(t: Tip) {
     }
     body.append(block);
   }
-  box!.replaceChildren(head, body);
+  box!.replaceChildren(head, ...(t.g.length ? [body] : []));
 }
 
 function place(el: Element) {
@@ -79,10 +83,10 @@ function hide() {
   box?.remove();
 }
 
-async function show(el: Element, slug: string) {
+async function show(el: Element, slug: string, label = "") {
   hide();
   anchor = el;
-  const t = (await load().catch(() => undefined))?.[slug];
+  const t: Tip | undefined = label ? { n: label, r: "currency", g: [] } : (await load().catch(() => undefined))?.[slug];
   if (!t || anchor !== el || !el.isConnected) return;
   // the browser's own title bubble would cover the tooltip
   for (let p: Element | null = el; p; p = p.parentElement) {
@@ -104,14 +108,14 @@ export function itemTips() {
     const hit = find(e.target);
     if (hit?.el === anchor) return;
     if (anchor) hide();
-    if (hit) { anchor = hit.el; wait = window.setTimeout(show, 80, hit.el, hit.slug); }
+    if (hit) { anchor = hit.el; wait = window.setTimeout(show, 80, hit.el, hit.slug, hit.label); }
   });
   // a tap opens it on phones; inside a link or a control the tap keeps doing what it did before
   addEventListener("click", (e) => {
     if ((e as PointerEvent).pointerType !== "touch") return;
     const hit = find(e.target);
     if (!hit || hit.el === anchor || hit.el.closest("a,button,summary,label,[role=option]")) return hide();
-    show(hit.el, hit.slug);
+    show(hit.el, hit.slug, hit.label);
   });
   addEventListener("scroll", hide, { capture: true, passive: true });
   addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });

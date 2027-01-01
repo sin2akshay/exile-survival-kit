@@ -22,6 +22,7 @@ materials:
   use: [omen-of-sinistral-crystallisation, perfect-essence-of-command, preserved-jawbone, omen-of-abyssal-echoes, arcanists-etcher]
   maybe: [perfect-flux, exalted, omen-of-dextral-annulment, annul, omen-of-dextral-crystallisation, ancient-jawbone, perfect-exalted-orb, omen-of-whittling, greater-chaos-orb, omen-of-light, divine]
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
@@ -32,7 +33,7 @@ import ItemCard from "../../components/ItemCard.astro";
 **Target:** a **Shrine Sceptre** with **Purity**, stronger **Aura Skills**, ally **attack speed**, **minion life** and ally **damage** or **Spirit**.
 
 <Callout kind="warn" title="Only one version is asked high">
-The finished sceptre with **both** ally attack speed and minion life, plus ally damage, was listed from **20 Divines** on 31 December. Without minion life the same sceptre started at 1 to 4 Divines, and with only the aura modifier and damage at 1 Chaos. These are asking prices, not sales, and only 34 of the best kind were listed, so make one or two before buying a batch.
+The finished sceptre with **both** ally attack speed and minion life, plus ally damage, was listed from **<Worth n={20} />** on 31 December. Without minion life the same sceptre started at <Worth n={1} m={4} />, and with only the aura modifier and damage at <Worth n={1} u="chaos" />. These are asking prices, not sales, and only 34 of the best kind were listed, so make one or two before buying a batch.
 </Callout>
 
 ## What you need
@@ -45,7 +46,7 @@ The finished sceptre with **both** ally attack speed and minion life, plus ally 
 | <Currency slug="arcanists-etcher" /> | quality |
 | <Currency slug="perfect-flux" /> (later) | Purity level 20 |
 
-Without the reroll omen each try is under 1 Divine before the flux. Ally damage shows about **3 times in 10** that way, or about half the time with the omen, so skipping the omen is the cheaper way to get there.
+Without the reroll omen each try is under <Worth n={1} /> before the flux. Ally damage shows about **3 times in 10** that way, or about half the time with the omen, so skipping the omen is the cheaper way to get there.
 
 **Pick the Purity first.** The base comes with Fire, Ice or Lightning. Take a different one from the Purity on your belt, and check the granted skill on each listing: the search shows all three.
 
@@ -82,7 +83,7 @@ With <Currency slug="omen-of-abyssal-echoes" /> switched on you can reroll the t
 <Branch when="Neither damage nor Spirit shows">added fire, cold or lightning damage for allies also works.</Branch>
 </Step>
 <Step title="Add quality" icon="arcanists-etcher">
-Use <Currency slug="arcanists-etcher" /> up to **20%** quality, which the build guide says raises the Purity's resistance. Fill the two empty prefixes with <Currency slug="exalted" />: the cheapest 20 Divine listings all had something there.
+Use <Currency slug="arcanists-etcher" /> up to **20%** quality, which the build guide says raises the Purity's resistance. Fill the two empty prefixes with <Currency slug="exalted" />: the cheapest <Worth n={20} /> listings all had something there.
 </Step>
 <Step title="Later: level the Purity" icon="perfect-flux">
 A <Currency slug="perfect-flux" /> raises the granted skill to **level 20**. It costs dozens of Divines, so leave it until the rest of your gear is done.
@@ -100,10 +101,10 @@ It needs level 58 and 102 Intelligence. Buy the [base](https://www.pathofexile.c
 A far more expensive craft for when the simple one is no longer enough. **Target:** three ally **flat damage** prefixes, **Aura Skill Magnitudes**, and two good suffixes such as **Strength** with ally **attack speed** or **critical hit chance**. Presence area is a fair suffix too.
 
 <Callout kind="warn" title="Budget for many retries">
-Bases cost about **50 Divines** each, and finding good ones can take a few days. One retry with <Currency slug="omen-of-light" /> can cost more than 20 Divines. These figures come from one written guide and are not tested.
+Bases cost about **<Worth n={50} />** each, and finding good ones can take a few days. One retry with <Currency slug="omen-of-light" /> can cost more than <Worth n={20} />. These figures come from one written guide and are not tested.
 </Callout>
 
-**Base:** a rare sceptre with **three top-tier flat damage rolls** (or two top-tier and one high second-tier) adding up to **90 or more** on the trade site's weighted sum ([trade search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_5WS22rDMBBE_2WfQ_BFvsi_UkxQlU0qUC0hrZoGo3-vnASq0JjiN4k9M8wsO4MnQcHDMIOxpMwEA3iUwYl3jRB3t3kav81AV4tpKk2YCHbwJXTARfepkqhO6ElpQneH1TGh-G21kor2i8mhbDrW8KJlPPm-JHrGed-xql0Dqpp1Rd22fbVK9A3rmpIXDOK4MI_UF1Tnj7-xebEpdyZ_GA5l_LfMFlXWcJPst_Zr2RjHrOh9LYfsnz2lIDwbd326iQsKa6a9l2jJpcNIQdIGvVzzMM4FS3h8MjkJ7W_aGH8ATpaMpXkCAAA)). A Chronal Sceptre is a good choice, and Shrine works if you want the Purity. Expect about **10 to 50 Divines**.
+**Base:** a rare sceptre with **three top-tier flat damage rolls** (or two top-tier and one high second-tier) adding up to **90 or more** on the trade site's weighted sum ([trade search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_5WS22rDMBBE_2WfQ_BFvsi_UkxQlU0qUC0hrZoGo3-vnASq0JjiN4k9M8wsO4MnQcHDMIOxpMwEA3iUwYl3jRB3t3kav81AV4tpKk2YCHbwJXTARfepkqhO6ElpQneH1TGh-G21kor2i8mhbDrW8KJlPPm-JHrGed-xql0Dqpp1Rd22fbVK9A3rmpIXDOK4MI_UF1Tnj7-xebEpdyZ_GA5l_LfMFlXWcJPst_Zr2RjHrOh9LYfsnz2lIDwbd326iQsKa6a9l2jJpcNIQdIGvVzzMM4FS3h8MjkJ7W_aGH8ATpaMpXkCAAA)). A Chronal Sceptre is a good choice, and Shrine works if you want the Purity. Expect about **<Worth n={10} m={50} />**.
 
 Skip a sceptre that is **corrupted**, **sanctified**, **fractured** on a bad modifier, **already desecrated**, or whose socket is filled with a bound rune. The search can't rule all of these out.
 
@@ -146,12 +147,12 @@ Cheapest asking prices on 31 December 2026:
 
 | Finished sceptre has | Cheapest asks | Listed |
 |---|---|---|
-| Shrine: aura, ally damage | 1 Chaos | 947 |
-| Shrine: aura, damage, attack speed | 1 to 4 Divines | 333 |
-| Shrine: aura, attack speed, minion life, desecrated damage | 20 to 35 Divines | 34 |
-| Chronal: aura, damage, attack speed | 3 to 12 Chaos | 1114 |
-| Three flat damage rolls (any tier), aura | 1 to 10 Chaos | 300 |
-| Three flat damage rolls (any tier), aura, Strength | 15 Chaos, then 1 to 10 Divines | 31 |
+| Shrine: aura, ally damage | <Worth n={1} u="chaos" /> | 947 |
+| Shrine: aura, damage, attack speed | <Worth n={1} m={4} /> | 333 |
+| Shrine: aura, attack speed, minion life, desecrated damage | <Worth n={20} m={35} /> | 34 |
+| Chronal: aura, damage, attack speed | <Worth n={3} m={12} u="chaos" /> | 1114 |
+| Three flat damage rolls (any tier), aura | <Worth n={1} m={10} u="chaos" /> | 300 |
+| Three flat damage rolls (any tier), aura, Strength | <Worth n={15} u="chaos" />, then <Worth n={1} m={10} /> | 31 |
 
 The flat damage rows include low rolls, so a sceptre with top rolls should ask more. That was not checked.
 

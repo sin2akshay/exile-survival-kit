@@ -22,6 +22,7 @@ sources:
   - { title: "Video: Tablet farming strategy and strongest mods (YouTube, German)", url: "https://youtu.be/S7SbzomemL0", note: "low-budget setups, biome and Atlas picks, batch crafting" }
   - { title: "Video: Tablet crafting guide (YouTube)", url: "https://youtu.be/tclJRwqDLHM", note: "crafting for sale" }
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import NodeList from "../../components/NodeList.astro";
@@ -33,7 +34,7 @@ import Step from "../../components/Step.astro";
 export const craft = "../../crafting/tablet-crafting-for-profit/";
 
 <Callout kind="note" title="Swingy income">
-Tablet drops are random. One map can give 12 tablets and the next none. Judge the farm over 20 or more maps. A 100-map mid-budget run made 2 to 3 <Currency slug="divine" name="" /> of profit per map, a low-budget run made 140 to 170 <Currency slug="divine" name="" /> a day, and a 50-map cheap run comes to about 3.7 <Currency slug="divine" name="" /> per map at the prices of 31 December. Most of it came from selling tablets.
+Tablet drops are random. One map can give 12 tablets and the next none. Judge the farm over 20 or more maps. A 100-map mid-budget run made <Worth n={2} m={3} /> of profit per map, a low-budget run made <Worth n={140} m={170} /> a day, and a 50-map cheap run comes to about <Worth n={3.7} /> per map at the prices of 31 December. Most of it came from selling tablets.
 </Callout>
 
 ## How it works
@@ -59,7 +60,7 @@ Complete the Atlas tree first. The farm uses every mechanic, so each mechanic tr
 - Temple: the 20% chance that each Vaal Beacon adds a unique monster. Abyss: omens, the abyssal depths nodes, and 10% increased effectiveness for each closed pit. Delirium: simulacrum splinters and the Grand Mirror nodes. Expedition: the whole tree is quick to finish. Breach: the left side and the 30% rare Breach monster effectiveness node. Ritual needs no points.
 
 ## Tablets
-Run three Irradiated Tablets. They cost about 2 to 3 <Currency slug="chaos" name="" /> each. The first two lines below are required.
+Run three Irradiated Tablets. They cost about <Worth n={2} m={3} u="chaos" /> each. The first two lines below are required.
 
 <ItemCard rarity="rare" name="Tablet to buy" base="Irradiated Precursor Tablet" mods={[
  { t: "35% increased Quantity of Waystones found in Map", range: "(30–40)" },
@@ -82,7 +83,7 @@ To find them in your stash, search `"(rra)" "(3\d|40)\(.*es f" "^monsters h.*1[0
 Run Mountain biomes, for the 50% from Mountain Mastery.
 
 - **Ocean route:** take Cultivate the Sea. The bottom right of the Atlas is almost all Ocean, so nearly every map gets the bonus. Skip Grand Expedition maps there, because they spawn no league mechanics.
-- **City route:** take the passive that makes cities count as Mountain and travel from citadel to citadel. The citadel fragments sell for 1 to 3 <Currency slug="divine" name="" />.
+- **City route:** take the passive that makes cities count as Mountain and travel from citadel to citadel. The citadel fragments sell for <Worth n={1} m={3} />.
 - **Alternatives:** Breach strongholds, Abyssal ravines, or any start area that guarantees Delirium, Ritual, Breach or Abyss. A mechanic placed by the Atlas does not lower its own tablet drops. A Head of the King guarantees Ritual altars, but you must finish the Rituals to complete the map.
 
 ## Where each tablet drops
@@ -133,8 +134,8 @@ The full guide with stash searches is [Tablet crafting for profit](../../craftin
 The same farm with the cheapest inputs and no tablet crafting. Where it differs from the setup above:
 
 - **Master:** Doryani with Evolutionary Pressure (more monster effectiveness for each map modifier) and Improved Calibration (25% more effect of waystone prefixes or suffixes). The third point matters little. Jado is only worth it if your tablets have high rolls.
-- **Tablets:** three Irradiated with Quantity of Waystones and 14 to 15% Effectiveness, two or three modifiers. The run used 15 for 50 maps, at 3 <Currency slug="chaos" name="" /> each or 5 <Currency slug="chaos" name="" /> bought instantly.
-- **Waystones:** six modifiers with high waystone drop chance, about 1 <Currency slug="chaos" name="" /> each.
+- **Tablets:** three Irradiated with Quantity of Waystones and 14 to 15% Effectiveness, two or three modifiers. The run used 15 for 50 maps, at <Worth n={3} u="chaos" /> each or <Worth n={5} u="chaos" /> bought instantly.
+- **Waystones:** six modifiers with high waystone drop chance, about <Worth n={1} u="chaos" /> each.
 - **Maps:** Ocean areas with Cultivate the Sea. The Expedition on them is close to guaranteed.
 - **Expedition:** do not cover the runes. Blow up as many runic monsters and chests as you can and leave. Stop for a rune only when it offers something like a <Currency slug="divine" name="" />.
 - **Ritual:** kill the monsters on the altars and leave the rituals unfinished.
@@ -145,17 +146,17 @@ About 4 hours of play, on a character with 100% rarity on gear. The video counte
 
 | Part | In the video | On 31 December |
 |---|---|---|
-| Raw <Currency slug="chaos" name="" /> drops | 105 <Currency slug="divine" name="" /> | about 75 <Currency slug="divine" name="" /> |
-| Two <Currency slug="omen-of-light" name="" /> and other sales | 44 <Currency slug="divine" name="" /> | about 45 <Currency slug="divine" name="" /> |
-| Womb gifts | 2 <Currency slug="divine" name="" /> | 2 <Currency slug="divine" name="" /> |
-| 497 unrolled tablets | 126 <Currency slug="divine" name="" /> | about 65 <Currency slug="divine" name="" /> |
-| Cost of waystones and tablets | minus 7 <Currency slug="divine" name="" /> | minus 5 <Currency slug="divine" name="" /> |
-| **Profit** | **270 <Currency slug="divine" name="" />** | **about 180 <Currency slug="divine" name="" />** |
-| **Per hour** | 67 <Currency slug="divine" name="" /> | about 45 <Currency slug="divine" name="" /> |
+| Raw <Currency slug="chaos" name="" /> drops | <Worth n={105} /> | about <Worth n={75} /> |
+| Two <Currency slug="omen-of-light" name="" /> and other sales | <Worth n={44} /> | about <Worth n={45} /> |
+| Womb gifts | <Worth n={2} /> | <Worth n={2} /> |
+| 497 unrolled tablets | <Worth n={126} /> | about <Worth n={65} /> |
+| Cost of waystones and tablets | minus <Worth n={7} /> | minus <Worth n={5} /> |
+| **Profit** | **<Worth n={270} />** | **about <Worth n={180} />** |
+| **Per hour** | <Worth n={67} /> | about <Worth n={45} /> |
 
-- Without the two <Currency slug="omen-of-light" name="" />, which were luck, it is about 135 <Currency slug="divine" name="" />, or 34 <Currency slug="divine" name="" /> an hour.
+- Without the two <Currency slug="omen-of-light" name="" />, which were luck, it is about <Worth n={135} />, or <Worth n={34} /> an hour.
 - Expedition tablets are most of the pile: 360 of the 497, about 7 per map.
-- Cheapest normal tablets on 31 December: Expedition and Breach 2 <Currency slug="chance" name="" />, Irradiated 3 <Currency slug="chance" name="" />, Ritual about 10 <Currency slug="chance" name="" />, Abyss about 100 <Currency slug="exalted" name="" />. Delirium, Temple and Overseer are counted at the video's figures.
+- Cheapest normal tablets on 31 December: Expedition and Breach 2 <Currency slug="chance" name="" />, Irradiated 3 <Currency slug="chance" name="" />, Ritual about 10 <Currency slug="chance" name="" />, Abyss about <Worth n={100} u="exalted" />. Delirium, Temple and Overseer are counted at the video's figures.
 - These are cheapest asking prices, not sales, and 500 tablets take a long time to sell. Selling time is not in the hourly figure.
 
 <Callout kind="tip" title="Pricing tablets on the trade site">
@@ -163,7 +164,7 @@ A very broad search can hide the cheapest listings. Set a maximum price, or add 
 </Callout>
 
 ## Selling the tablets
-- A white tablet of a valuable type, such as Ritual, sells instantly for 8 to 9 <Currency slug="chaos" name="" />, so price check before you list a normal tablet cheaply.
+- A white tablet of a valuable type, such as Ritual, sells instantly for <Worth n={8} m={9} u="chaos" />, so price check before you list a normal tablet cheaply.
 - Crafted tablets sell for about double the uncrafted price. The exception is Delirium, which is better sold uncrafted.
 
 ## Questions

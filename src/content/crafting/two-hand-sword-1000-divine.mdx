@@ -23,6 +23,7 @@ materials:
   use: [fracturing-orb, chaos, omen-of-whittling, omen-of-light, hinekoras-lock]
   maybe: [greater-chaos-orb, sovereign-alloy]
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
@@ -31,7 +32,7 @@ import Branch from "../../components/Branch.astro";
 import ItemCard from "../../components/ItemCard.astro";
 
 <Callout kind="warn" title="High end">
-A very high-end sword, not a budget craft. A Hinekora's Lock (about 240 to 250 Divines) previews outcomes, and the finished sword sells for about 200 Divines. Most of the cost is luck and capital. For a cheaper route see the Great sword budget craft.
+A very high-end sword, not a budget craft. A Hinekora's Lock (about <Worth n={240} m={250} />) previews outcomes, and the finished sword sells for about <Worth n={200} />. Most of the cost is luck and capital. For a cheaper route see the Great sword budget craft.
 </Callout>
 
 **Target:** triple Tier 1 physical damage (flat, percent and hybrid), Tier 1 attack speed, +5 levels of melee skills, and an explicit physical magnitude line.
@@ -66,7 +67,7 @@ With three of four mods fractured, a bad fracture is a 25% risk. For the final s
  { t: "27% increased Attack Speed", k: "fractured", range: "(26–28)" },
 ]} note="example roll of the target, about 1,400 pDPS" />
 
-The finished item was listed at about 200 Divines and sold.
+The finished item was listed at about <Worth n={200} /> and sold.
 
 ## References
 - Video: [1000 Divine two-hand sword craft](https://youtu.be/XC23zLvR8jc): target [0:10](https://youtu.be/XC23zLvR8jc?t=10), plan [0:24](https://youtu.be/XC23zLvR8jc?t=24), attack speed odds [2:40](https://youtu.be/XC23zLvR8jc?t=160), item level control [3:27](https://youtu.be/XC23zLvR8jc?t=207) and [5:07](https://youtu.be/XC23zLvR8jc?t=307), Forgemark and Whittling [8:05](https://youtu.be/XC23zLvR8jc?t=485), final steps [10:56](https://youtu.be/XC23zLvR8jc?t=656), Hinekora's Lock tests [14:20](https://youtu.be/XC23zLvR8jc?t=860), sale [20:25](https://youtu.be/XC23zLvR8jc?t=1225).

@@ -28,6 +28,7 @@ materials:
   base: "Three of the same soul core"
   maybe: [core-destabiliser]
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
@@ -63,7 +64,7 @@ Sell what the table marks "Sell". Stack the rest by kind and reforge every three
 Start with about 100 reforges and write down what comes out. A small run can easily lose: <Currency slug="soul-core-of-azcapa" /> is about 1 result in 25.
 
 ## Why it will not make 50 Divines an hour
-At the prices of 27 Dec 2026 one reforge gains about 0.07 Divines on average, so 50 Divines takes about 700 reforges and well over 1,000 cheap cores. The cheap cores trade a few hundred a day each, and prices move once you buy that many. The 50 Divine figure is a reported claim.
+At the prices of 27 Dec 2026 one reforge gains about <Worth n={0.07} /> on average, so <Worth n={50} /> takes about 700 reforges and well over 1,000 cheap cores. The cheap cores trade a few hundred a day each, and prices move once you buy that many. The <Worth n={50} /> figure is a reported claim.
 
 ## Same method: catalysts
 Three of one catalyst also reforge into a random catalyst. No source here covers it and nobody has published odds we could find, so try 100 reforges first.
@@ -71,7 +72,7 @@ Three of one catalyst also reforge into a random catalyst. No source here covers
 <ReforgeCalc client:load pool="catalysts" />
 
 ## Not yet known
-- **The newer named cores** (for example Jiquani's Soul Core of Severing, about 10 Divines). We don't know whether reforging can give them, so they are left out of the figures. Three of a cheap one such as <Currency slug="cholotls-soul-core-of-war" /> costs very little to test.
+- **The newer named cores** (for example Jiquani's Soul Core of Severing, about <Worth n={10} />). We don't know whether reforging can give them, so they are left out of the figures. Three of a cheap one such as <Currency slug="cholotls-soul-core-of-war" /> costs very little to test.
 - **1.0 odds.** A newer table exists but is not public.
 
 ## Core Destabiliser: the big gamble
@@ -98,7 +99,7 @@ Split the stack and use one Destabiliser on each. A core can change in place, so
 </Step>
 </CraftFlow>
 
-At 2 in 100, a run of 100 tries (about 90 Divines) still gets no ancient core 13% of the time. At 1 in 100 that is 37%.
+At 2 in 100, a run of 100 tries (about <Worth n={90} />) still gets no ancient core 13% of the time. At 1 in 100 that is 37%.
 
 ## Liquid emotions have a fixed result
 Three of one liquid emotion give the next tier, so there is no gamble. On 27 Dec 2026 the best step gained about 6%, too little to cover the spread. Check again after large price swings.

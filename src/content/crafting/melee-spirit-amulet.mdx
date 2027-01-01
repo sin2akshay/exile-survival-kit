@@ -22,6 +22,7 @@ sources:
   - { title: "poe2db: Essence of the Breach", url: "https://poe2db.tw/us/Essence_of_the_Breach", note: "checked: adds a Fractured Crafted +20% Maximum Quality prefix" }
   - { title: "poe2db: Omen of Dextral Crystallisation", url: "https://poe2db.tw/us/Omen_of_Dextral_Crystallisation", note: "checked" }
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
@@ -34,7 +35,7 @@ import ItemCard from "../../components/ItemCard.astro";
 | Route | What you get | What it costs |
 |---|---|---|
 | [Cheaper: Auric Gold](#cheaper-route-auric-gold-and-desecration) | +4, Spirit, and whatever the bench fractures | No Fracturing Orb or Chaos spam |
-| [Premium: Fracturing Orb](#premium-route-fracture-the-skill-level) | +4, 50 Spirit, high Life, all Attributes and a desecrated suffix | About 80 to 100 Divines |
+| [Premium: Fracturing Orb](#premium-route-fracture-the-skill-level) | +4, 50 Spirit, high Life, all Attributes and a desecrated suffix | About <Worth n={80} m={100} /> |
 
 ## Cheaper route: Auric Gold and desecration
 <Callout kind="warn" title="Keep the order, and test it first">
@@ -76,9 +77,9 @@ Reforge at the bench. Each mark becomes a random fractured mod. An item can be r
 </Step>
 <Step title="Missed Spirit? Reroll the prefix" icon="chaos">
 Switch on <Currency slug="omen-of-sinistral-erasure" /> and use a <Currency slug="chaos" />. The other prefixes are fractured, so it can only remove the desecrated one. Then desecrate again. Repeat until Spirit lands.
-<Branch when="You are working out the budget">each reroll costs about 6 to 9 Divines (the omens, the Chaos and the Collarbone, at 25 December prices). Spirit of any tier shows in about 1 reveal in 6, and 46 or more in about 1 in 8 with an Ancient Collarbone, so expect to spend **40 to 70 Divines** here.</Branch>
+<Branch when="You are working out the budget">each reroll costs about <Worth n={6} m={9} /> (the omens, the Chaos and the Collarbone, at 25 December prices). Spirit of any tier shows in about 1 reveal in 6, and 46 or more in about 1 in 8 with an Ancient Collarbone, so expect to spend **<Worth n={40} m={70} />** here.</Branch>
 <Branch when="You reveal global Armour, Evasion and Energy Shield">don't keep it. Reroll it the same way.</Branch>
-<Branch when="You want to use an Omen of Light or an essence">the omen costs about 14 Divines against about 5 for Sinistral Erasure. An essence or alloy does not work, because the amulet already has its crafted mod.</Branch>
+<Branch when="You want to use an Omen of Light or an essence">the omen costs about <Worth n={14} /> against about 5 for Sinistral Erasure. An essence or alloy does not work, because the amulet already has its crafted mod.</Branch>
 <Branch when="You think about Omen of Whittling">it removes the lowest-level mod, which may not be the desecrated one. Only use it when no other unfractured mod is lower.</Branch>
 </Step>
 <Step title="Turn +3 into +4" icon="reaver-catalyst">
@@ -88,7 +89,7 @@ Apply Reaver Catalysts to **34% quality**. Finish with a <Currency slug="divine"
 
 ## Premium route: fracture the skill level
 
-**Cost:** about 80 to 100 Divines. The finished amulet was listed around 250 to 295 Divines.
+**Cost:** about <Worth n={80} m={100} />. The finished amulet was listed around <Worth n={250} m={295} />.
 
 **Base:** a **Solar Amulet**, item level 75 or higher, with **+3 to Level of all Melee Skills**. Item level 82 also opens the top all Attributes tier, which warriors value. The Solar implicit adds Spirit, so implicit plus prefix only needs to reach 50.
 
@@ -96,7 +97,7 @@ Check what your target build wears before you start. Almost every melee amulet w
 
 <CraftFlow>
 <Step title="Fracture +3 Melee Skills" icon="fracturing-orb">
-Buy unfractured bases with +3 Melee Skills, magic or rare, and add mods with <Currency slug="exalted" /> until there are four. Then use a <Currency slug="fracturing-orb" />. About one base in four locks the right mod. Expect to spend around 40 Divines here.
+Buy unfractured bases with +3 Melee Skills, magic or rare, and add mods with <Currency slug="exalted" /> until there are four. Then use a <Currency slug="fracturing-orb" />. About one base in four locks the right mod. Expect to spend around <Worth n={40} /> here.
 <ItemCard rarity="rare" base="Solar Amulet" ilvl={75} implicit={["+13 to Spirit"]} mods={[
  { t: "+3 to Level of all Melee Skills", k: "fractured", range: "(3)" },
  { t: "+22 to maximum Mana", k: "prefix" },
@@ -107,7 +108,7 @@ Buy unfractured bases with +3 Melee Skills, magic or rare, and add mods with <Cu
 <Branch when="The wrong mod fractured">start on another base. You can reveal and sell the failed one later.</Branch>
 </Step>
 <Step title="Clear it and roll Spirit" icon="chaos">
-Use <Currency slug="annul" /> until only the fractured mod and one other are left. Then spam <Currency slug="chaos" /> until Spirit appears. Budget about 400 Chaos for tier 1.
+Use <Currency slug="annul" /> until only the fractured mod and one other are left. Then spam <Currency slug="chaos" /> until Spirit appears. Budget about <Worth n={400} u="chaos" /> for tier 1.
 <ItemCard rarity="rare" base="Solar Amulet" ilvl={75} implicit={["+13 to Spirit"]} mods={[
  { t: "+3 to Level of all Melee Skills", k: "fractured", range: "(3)" },
  { t: "+49 to Spirit", k: "prefix", range: "(47–50)", tier: 1 },
@@ -146,8 +147,8 @@ Fill quality to 40% again with Adaptive Catalysts, which boost attribute mods. W
 Apply Reaver Catalysts, which boost Attack mods. Melee skill levels count as an attack mod, and at **34% quality or more** +3 becomes +4. Go to 40%.
 </Step>
 <Step title="Desecrate the last suffix" icon="ancient-collarbone">
-Use an <Currency slug="ancient-collarbone" /> (about 2.5 Divines) and reveal at the Well of Souls. Take Strength, all Elemental Resistances or Rarity. A high resistance roll is also good.
-<Branch when="The reveal is weak">use <Currency slug="omen-of-light" /> with an <Currency slug="annul" /> (about 13 Divines) and desecrate again. The premium mods are a large share of the pool, so one or two retries usually find one.</Branch>
+Use an <Currency slug="ancient-collarbone" /> (about <Worth n={2.5} />) and reveal at the Well of Souls. Take Strength, all Elemental Resistances or Rarity. A high resistance roll is also good.
+<Branch when="The reveal is weak">use <Currency slug="omen-of-light" /> with an <Currency slug="annul" /> (about <Worth n={13} />) and desecrate again. The premium mods are a large share of the pool, so one or two retries usually find one.</Branch>
 </Step>
 </CraftFlow>
 
@@ -167,7 +168,7 @@ The order above leaves the desecration for a suffix, where all Resistances, all 
 ## Pricing it
 - Search with only the premium mods. Leave out a junk mod or a bricked suffix, or nothing matches.
 - Remove the maximum quality line from the search, and the fractured filter if the in-game shop adds it.
-- Compare the Life and attribute tiers of each listing and undercut a clearly better one by about 50 Divines. A quick sale needs a lower price.
+- Compare the Life and attribute tiers of each listing and undercut a clearly better one by about <Worth n={50} />. A quick sale needs a lower price.
 
 <Callout kind="note" title="Spell amulets">
 A +4 spell skills amulet is made the same way, with caster catalysts for the last quality step. See [4-spell-level Spirit amulet](../spirit-spell-amulet/).

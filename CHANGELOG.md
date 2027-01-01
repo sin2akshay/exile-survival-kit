@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.106.0 (2027-01-01)
+- "On this page" lists on all long farming and crafting guides, Ritual Atlas picks with icons, written currency amounts now follow the currency toggle, and resource icons (Gold, Supplies, Power) say what they are on hover or tap.
+
 ## 0.105.0 (2027-01-01)
 - Castle farming guide: "On this page" list, icons in place of currency and resource words, Hotfix 9 army nerfs (Execratus Poleaxe, Bloodbound Archer), the battle restart button, 1 January prices for Sevira, and amounts that follow the currency toggle (the four-hour run and warlord values are priced live).
 

@@ -24,6 +24,7 @@ materials:
   use: [greater-essence-of-abrasion, omen-of-greater-exaltation, omen-of-dextral-exaltation, greater-exalted-orb, astrids-creativity, perfect-essence-of-battle, omen-of-dextral-necromancy, preserved-jawbone, omen-of-light, divine]
   maybe: [thruds-might, perfect-exalted-orb]
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
@@ -32,12 +33,12 @@ import Branch from "../../components/Branch.astro";
 import ItemCard from "../../components/ItemCard.astro";
 
 <Callout kind="note" title="Cost">
-About 10 to 12 Divines to craft. It sells for 40 or more.
+About <Worth n={10} m={12} /> to craft. It sells for 40 or more.
 </Callout>
 
-**Target:** a bow with Tier 2 percent physical damage (about 155 percent or more), a flat physical prefix, +2 to attack skills and attack speed. A 570 pDPS bow with +2 sells for about 40 to 45 Divines, or about 17 to 20 before the last Divine.
+**Target:** a bow with Tier 2 percent physical damage (about 155 percent or more), a flat physical prefix, +2 to attack skills and attack speed. A 570 pDPS bow with +2 sells for about <Worth n={40} m={45} />, or about 17 to 20 before the last Divine.
 
-**Base:** a Guardian Bow, item level 81, with Tier 2 percent physical damage, about 5 Divines. Obliterator and War bows are alternatives (they trade range for +20% maximum quality).
+**Base:** a Guardian Bow, item level 81, with Tier 2 percent physical damage, about <Worth n={5} />. Obliterator and War bows are alternatives (they trade range for +20% maximum quality).
 
 <Callout kind="note" title="Warping rune option">
 <Currency slug="thruds-might" /> (Weapon) lets Destruction mods roll: physical, elemental, chaos and mana modifier effect. See <a href="../warping-runes/">Warping runes</a>.
@@ -52,7 +53,7 @@ Use a <Currency slug="greater-essence-of-abrasion" /> on the Magic bow for a fla
 ]} />
 </Step>
 <Step title="Add two suffixes" icon="omen-of-greater-exaltation">
-Use <Currency slug="omen-of-greater-exaltation" /> and <Currency slug="omen-of-dextral-exaltation" /> with a <Currency slug="greater-exalted-orb" />. A Perfect Exalted Orb isn't worth about 2 Divines here.
+Use <Currency slug="omen-of-greater-exaltation" /> and <Currency slug="omen-of-dextral-exaltation" /> with a <Currency slug="greater-exalted-orb" />. A Perfect Exalted Orb isn't worth about <Worth n={2} /> here.
 <Branch when="The suffixes are bad">Exalt the open prefix instead, with a <Currency slug="perfect-exalted-orb" /> (item level 50 minimum). Only Accuracy is a bad result, about 1 in 9. If it lands, mark it with Sanguine Iron at the end and reforge.</Branch>
 </Step>
 <Step title="Add sockets, then Astrid's Creativity" icon="astrids-creativity">

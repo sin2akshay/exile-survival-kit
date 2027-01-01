@@ -18,6 +18,7 @@ materials:
   use: [greater-essence-of-abrasion, astrids-creativity, omen-of-dextral-crystallisation, perfect-essence-of-battle, omen-of-sinistral-necromancy, preserved-jawbone, omen-of-greater-exaltation, omen-of-dextral-exaltation, greater-exalted-orb, bloodvial-of-komaki, divine, greater-iron-rune]
   maybe: [thruds-might, sanguine-iron, omen-of-light, crimson-iron]
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
@@ -31,7 +32,7 @@ Attack speed and the third socket often miss, so expect to repeat steps.
 
 **Target:** a great sword with flat and percent physical damage, +levels of all melee skills, and attack speed.
 
-**Base:** a magic great sword with a Tier 4 percent physical roll, about 50 Chaos to 3 Divines. A low roll can be improved with a Divine later. A 3 Divine base or a 1 Divine hybrid Tier 1 base also works.
+**Base:** a magic great sword with a Tier 4 percent physical roll, about <Worth n={50} u="chaos" /> to <Worth n={3} />. A low roll can be improved with a Divine later. A <Worth n={3} /> base or a <Worth n={1} /> hybrid Tier 1 base also works.
 
 <Callout kind="note" title="Warping rune option">
 <Currency slug="thruds-might" /> (Weapon) lets Destruction mods roll: physical, elemental, chaos and mana modifier effect. See <a href="../warping-runes/">Warping runes</a>.
@@ -46,7 +47,7 @@ Use a <Currency slug="greater-essence-of-abrasion" /> to make it Rare with a fla
 ]} note="example roll. The base roll is the buyer's" />
 </Step>
 <Step title="Astrid's Creativity, then +levels" icon="astrids-creativity">
-<Currency slug="astrids-creativity" /> (about 20 Chaos on the Expedition tab) adds a second crafted mod. Then <Currency slug="omen-of-dextral-crystallisation" /> with a <Currency slug="perfect-essence-of-battle" />: the omen makes the essence remove only a suffix, so a bad suffix goes and you gain +3 levels of all attack skills.
+<Currency slug="astrids-creativity" /> (about <Worth n={20} u="chaos" /> on the Expedition tab) adds a second crafted mod. Then <Currency slug="omen-of-dextral-crystallisation" /> with a <Currency slug="perfect-essence-of-battle" />: the omen makes the essence remove only a suffix, so a bad suffix goes and you gain +3 levels of all attack skills.
 </Step>
 <Step title="Desecrate a prefix" icon="omen-of-sinistral-necromancy">
 <Currency slug="omen-of-sinistral-necromancy" /> with a <Currency slug="preserved-jawbone" />, aiming for the hybrid physical and accuracy prefix.

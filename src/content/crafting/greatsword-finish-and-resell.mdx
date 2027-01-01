@@ -29,6 +29,7 @@ materials:
   use: [greater-essence-of-haste, omen-of-dextral-exaltation, perfect-exalted-orb, ancient-jawbone, omen-of-abyssal-echoes, greater-iron-rune]
   maybe: [sovereign-iron]
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
@@ -49,14 +50,14 @@ The item cards follow one sword through the craft. The rolls are examples.
 **Target:** a great sword with physical damage, +skill levels, attack speed and critical damage.
 
 <Callout kind="warn" title="The base decides everything">
-The money is in the Magic base: a high +level roll and **Tier 2 or better** percent physical damage (27 to 40 Divines for the cheapest on 28 Dec). With a lower physical tier you just lose the money. Check what finished swords sell for before you buy.
+The money is in the Magic base: a high +level roll and **Tier 2 or better** percent physical damage (<Worth n={27} m={40} /> for the cheapest on 28 Dec). With a lower physical tier you just lose the money. Check what finished swords sell for before you buy.
 </Callout>
 
 <CraftFlow>
 <Step title="Buy the base" icon="divine">
 A Magic great sword with the +level roll (+4 in the worked example) and Tier 2 physical damage.
 
-[Open the trade search for this base](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WP0Q6CMAxF_6XPxAhCBH7FGFNHIUsGW7YiGtJ_d8gLRH1re3t6b2cIjDwGqGewjrUdoIZAavR4NwSSfPQoX2bgl6Oo4tBAAq02TH4VdBPH9HRGK82HBbilxbFKT3mWlXH3gWakxaHX8XxaFCLJT6pKy3NeZV9ILnKV68Z0DXPb9JtSIVNn_Wv300To7HDgyYbJ-mb5zKPXvN_qsdMKJOaLxkH9M7Dej46p2bEtmkALK_IGfKlg3VYBAAA): Magic two-hand swords with +4 melee skill levels and at least 155% physical damage. On 28 Dec the cheapest asked 27 Divines.
+[Open the trade search for this base](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WP0Q6CMAxF_6XPxAhCBH7FGFNHIUsGW7YiGtJ_d8gLRH1re3t6b2cIjDwGqGewjrUdoIZAavR4NwSSfPQoX2bgl6Oo4tBAAq02TH4VdBPH9HRGK82HBbilxbFKT3mWlXH3gWakxaHX8XxaFCLJT6pKy3NeZV9ILnKV68Z0DXPb9JtSIVNn_Wv300To7HDgyYbJ-mb5zKPXvN_qsdMKJOaLxkH9M7Dej46p2bEtmkALK_IGfKlg3VYBAAA): Magic two-hand swords with +4 melee skill levels and at least 155% physical damage. On 28 Dec the cheapest asked <Worth n={27} />.
 <ItemCard rarity="magic" base="Claymore" ilvl={81} mods={[phys, levels]} note="the Magic base as bought" />
 </Step>
 <Step title="Add attack speed" icon="greater-essence-of-haste">
@@ -90,11 +91,11 @@ Quality to 20%, add sockets and two <Currency slug="greater-iron-rune" />s, then
 
 Asking prices on 28 Dec, not sales. Every row has +4 melee skill levels, at least 155% physical damage and at least 23% attack speed.
 
-| Finished sword | Listed | Cheapest asks | Against about 56 Divines spent |
+| Finished sword | Listed | Cheapest asks | Against about <Worth n={56} /> spent |
 | --- | --- | --- | --- |
-| Any other mods | 612 | 12 to 33 Divines | Loss |
-| [650+ physical DPS](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WQ3Y7CIBCF32WuG1NoqdZXMcZgGTckWBAGq2l4d6luNm3ccjXMme_MzwiBJMUA-xGsI2172EPALnp5NgipeOtZPoxAT4dZlb2CAi7aEPqPoFVO48MZ3WnaTMCJibJlVc35LtfepYk4dbjqbM-ESKn4l2rZblu3_Aup1wDOyrLZNpX4QniV0jEdZ4N-FjjN_rOwk4Q_1j8XdxhQOttvaLBhsF5N1_DSa1pW5VQ-VJ4wNw7dmr_1PjpCtUAv0oRfFm9Ruyv2tGLglAt_yzWiTNN7Ae_Iy-e-AQAA) | 494 | 60 to 99 Divines | About break even at the low end |
-| [650+ physical DPS and 20%+ critical damage](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WQ0W7DIAxF_4XnqAoEaNJfmaqKBXdCSgMDs6yK-Pc56zQlasMT-Ppccz2zhAZzYqeZ-YDOj-zEEvQ5mvcBWKl-dZLfZob3AKSa0bKKXd2AEB-Cs1SG7zC43uFhAS5c1R1vpBAt9X6ZIcMy4ebInitVSvWS6nh7lJ14QuQeIHhd66Nu1BMiml1Gd1K2QqsXUF3KuZxX6R6pL6v36tobhA8f75vlTWCCHw84-TT5aJcVRhMdbruoRNulL9Lg1O_5-xhzQLAb9GqG9MfCZ3bhBiPuGAQb0n84rSgdnR-EZFO_8wEAAA) | 14 | 110 to 170 Divines | Profit |
+| Any other mods | 612 | <Worth n={12} m={33} /> | Loss |
+| [650+ physical DPS](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WQ3Y7CIBCF32WuG1NoqdZXMcZgGTckWBAGq2l4d6luNm3ccjXMme_MzwiBJMUA-xGsI2172EPALnp5NgipeOtZPoxAT4dZlb2CAi7aEPqPoFVO48MZ3WnaTMCJibJlVc35LtfepYk4dbjqbM-ESKn4l2rZblu3_Aup1wDOyrLZNpX4QniV0jEdZ4N-FjjN_rOwk4Q_1j8XdxhQOttvaLBhsF5N1_DSa1pW5VQ-VJ4wNw7dmr_1PjpCtUAv0oRfFm9Ruyv2tGLglAt_yzWiTNN7Ae_Iy-e-AQAA) | 494 | <Worth n={60} m={99} /> | About break even at the low end |
+| [650+ physical DPS and 20%+ critical damage](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WQ0W7DIAxF_4XnqAoEaNJfmaqKBXdCSgMDs6yK-Pc56zQlasMT-Ppccz2zhAZzYqeZ-YDOj-zEEvQ5mvcBWKl-dZLfZob3AKSa0bKKXd2AEB-Cs1SG7zC43uFhAS5c1R1vpBAt9X6ZIcMy4ebInitVSvWS6nh7lJ14QuQeIHhd66Nu1BMiml1Gd1K2QqsXUF3KuZxX6R6pL6v36tobhA8f75vlTWCCHw84-TT5aJcVRhMdbruoRNulL9Lg1O_5-xhzQLAb9GqG9MfCZ3bhBiPuGAQb0n84rSgdnR-EZFO_8wEAAA) | 14 | <Worth n={110} m={170} /> | Profit |
 
 So the sword needs both. The Jawbone and the Exalts have to bring physical damage, and the suffix Exalt has to hit critical damage. We have no trustworthy odds for either, so treat this as a gamble and not as steady income.
 

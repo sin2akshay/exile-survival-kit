@@ -21,6 +21,7 @@ materials:
   use: [greater-essence-of-ruin, omen-of-sinistral-crystallisation, essence-of-hysteria, sanguar-thread, gnawed-rib]
   maybe: [chaos, armourers-scrap, vaal]
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
@@ -47,7 +48,7 @@ Apply a <Currency slug="greater-essence-of-ruin" /> (Chaos resistance in this ex
 ]} />
 </Step>
 <Step title="Add Movement Speed with Essence of Hysteria" icon="essence-of-hysteria">
-Use <Currency slug="omen-of-sinistral-crystallisation" />, then apply <Currency slug="essence-of-hysteria" /> (about 30 Chaos Orbs at the time). The omen makes it remove a prefix, so Life goes and the resistance stays. It adds an increased Movement Speed prefix.
+Use <Currency slug="omen-of-sinistral-crystallisation" />, then apply <Currency slug="essence-of-hysteria" /> (about <Worth n={30} u="chaos" /> at the time). The omen makes it remove a prefix, so Life goes and the resistance stays. It adds an increased Movement Speed prefix.
 <Branch when="You skip the omen">Hysteria can remove the resistance instead. Do not skip it.</Branch>
 <ItemCard rarity="rare" base="Rawhide Boots" ilvl={34} mods={[
  { t: "30% increased Movement Speed", k: "prefix" },

@@ -14,6 +14,7 @@ materials:
   base: "Items with no socket added yet"
   use: [vaal]
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
@@ -32,12 +33,12 @@ A Vaal Orb adds a socket 1 time in 4. Margins crash within hours once many playe
 
 ## When it pays
 - The corrupted-with-socket price must be at least 4 times the base, ideally 6 to 8 times.
-- Examples: a 1,000 Chaos item to 6 to 9 Divines, a 10 Divine exceptional 3-socket body armour to about 50 Divines with a fourth socket, and a 3 Divine unique to 19 Divines.
+- Examples: a <Worth n={1000} u="chaos" /> item to <Worth n={6} m={9} />, a <Worth n={10} /> exceptional 3-socket body armour to about <Worth n={50} /> with a fourth socket, and a <Worth n={3} /> unique to <Worth n={19} />.
 - Exceptional bases, sceptres, shields and boots work. Helmets were not profitable.
-- Divine-gambling a Strength jewel (Against the Darkness) is also 1 in 4 to land a 3% and 3% roll. One example used 2 Divines to flip an 8 Divine buy into 18.
+- Divine-gambling a Strength jewel (Against the Darkness) is also 1 in 4 to land a 3% and 3% roll. One example used <Worth n={2} /> to flip an <Worth n={8} /> buy into 18.
 
 ## Warnings
-- A failed socket roll can still pay: a 1 Chaos shield that got +10 block chance sold for 2 Divines on day 2.
+- A failed socket roll can still pay: a <Worth n={1} u="chaos" /> shield that got +10 block chance sold for <Worth n={2} /> on day 2.
 - Avoid Divine-ing rares you want, since it can change the rolls, and check that a rare is not Sanctified before buying.
 - Look for items for popular classes: Infiltrator, Assassin, Master at Arms and Knight.
 - Copying a published item list crashes margins within hours.

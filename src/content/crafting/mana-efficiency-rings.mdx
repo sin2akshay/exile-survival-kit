@@ -40,6 +40,7 @@ materials:
   use: [fracturing-orb, annul, chaos, neural-catalyst, omen-of-sinistral-exaltation, omen-of-catalysing-exaltation, perfect-exalted-orb, omen-of-dextral-exaltation, preserved-collarbone]
   maybe: [perfect-essence-of-the-mind, omen-of-sinistral-crystallisation, omen-of-sinistral-annulment, xophs-catalyst, eshs-catalyst, omen-of-dextral-necromancy, omen-of-abyssal-echoes]
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
@@ -56,7 +57,7 @@ import ItemCard from "../../components/ItemCard.astro";
 - Keep Breach and Mnemonic Rings with high mana cost efficiency (the top tier is 23 to 26%), or with high maximum Mana or spell damage.
 - On other bases, mana cost efficiency is worth much less.
 
-<Callout>A good unfinished ring can be sold as it is. On 29 December, rings with 23% or more efficiency had a middle asking price of about 30 Divines, but a quarter were listed at 5 Divines or less. Price yours before spending on it.</Callout>
+<Callout>A good unfinished ring can be sold as it is. On 29 December, rings with 23% or more efficiency had a middle asking price of about <Worth n={30} />, but a quarter were listed at <Worth n={5} /> or less. Price yours before spending on it.</Callout>
 
 ## Craft
 **Check prices:** [finished Breach Rings with 23% efficiency, 165 maximum Mana and 17% cast speed](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_63Sz46CMBAG8FcxcybGtqDgcR9hr4aYbhnWJgikTI2G9N23-OeAhLVm99DTzG_SfPl66EiS7WDbQ9OSbmrYQofKGvlVIbjoOvfjXQ90adFPVWNrgghOsrI4uKP2iPnVUleE5rasC7-K57bSStNyOLLn60RwwTIuJpoL56I7Ko1UZA0Wb6kC_a-NpDeZJ2WoyQf11xDYKln5F4t4qtfJbAqh7DmGUDfK4RX6lyB4mjGWxjxLp3oz34YwNWlDGBu34XeTuzx6hPBhUKrD4lPX3-B-AHx-0nJTAwAA).
@@ -95,7 +96,7 @@ The missed prefix is the only one the essence can remove. Turn on <Currency slug
 </Step>
 <Step title="Slam maximum Mana again" icon="perfect-exalted-orb">
 Fill the Neural quality again and repeat the slam with both omens.
-<Branch when="It misses again">turn on <Currency slug="omen-of-sinistral-annulment" /> and use an <Currency slug="annul" />. It takes the miss or % maximum Mana, and never cast speed. If % maximum Mana went, use the essence step again on the miss. Each extra miss costs about 8 Divines, so price the ring as it is before going on.</Branch>
+<Branch when="It misses again">turn on <Currency slug="omen-of-sinistral-annulment" /> and use an <Currency slug="annul" />. It takes the miss or % maximum Mana, and never cast speed. If % maximum Mana went, use the essence step again on the miss. Each extra miss costs about <Worth n={8} />, so price the ring as it is before going on.</Branch>
 <ItemCard rarity="rare" base="Breach Ring" ilvl={79} mods={[
  { t: "26% increased Mana Cost Efficiency of Spells", k: "fractured", range: "(23–26)" },
  { t: "+170 to maximum Mana", k: "prefix", range: "(165–179)" },
@@ -133,8 +134,8 @@ Fill the ring back to its full quality (about 35 catalysts from empty) with <Cur
 ## Before you start
 - Cast speed comes first because Chaos can spam it with nothing to lose. A slam for it costs several Divines a try and a miss is risky to remove.
 - Never use a plain Annul once two good lines are on the ring.
-- On 29 December, finished rings with efficiency, mana and cast speed were mostly asked at 50 to 110 Divines.
-- The best rolls list higher. On 28 December two rings with 35% or more efficiency, high Mana, cast speed, Mana Regeneration and a single resistance (all with quality) were asked at 155 and 390 Divines.
+- On 29 December, finished rings with efficiency, mana and cast speed were mostly asked at <Worth n={50} m={110} />.
+- The best rolls list higher. On 28 December two rings with 35% or more efficiency, high Mana, cast speed, Mana Regeneration and a single resistance (all with quality) were asked at 155 and <Worth n={390} />.
 
 ## References
 - Sorting, fracture, essence, catalyst and desecration steps: [Video: mana cost efficiency rings](https://youtu.be/EwC4gIzq0-E?t=586), [13:30](https://youtu.be/EwC4gIzq0-E?t=810), [17:24](https://youtu.be/EwC4gIzq0-E?t=1044), [28:58](https://youtu.be/EwC4gIzq0-E?t=1738).

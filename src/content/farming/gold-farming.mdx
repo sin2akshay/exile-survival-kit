@@ -25,6 +25,7 @@ sources:
   - { title: "poe2db: Gold", url: "https://poe2db.tw/Gold", note: "gold pickup, vendors, respec costs (stored copy from October)" }
   - { title: "Grindout: PoE 2 gold farming guide", url: "https://grindout.com/poe-2/guides/gold-farming", note: "methods and income claims. Refers to patches 0.4 and 0.5, so none are confirmed for 1.0" }
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import Method from "../../components/Method.astro";
@@ -42,7 +43,7 @@ Gold is picked up automatically near you. You spend it at vendors, on gambling (
 
 <Method id="castaway-rotation" title="Castaway rotation" investment="low" speed="medium" risk="low">
 
-Six players each bring a Castaway map and share the slots. Each slot sells for about 0.3 to 1 Divine.
+Six players each bring a Castaway map and share the slots. Each slot sells for about <Worth n={0.3} m={1} />.
 
 </Method>
 

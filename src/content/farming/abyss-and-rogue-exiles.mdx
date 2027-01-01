@@ -29,6 +29,7 @@ sources:
   - { title: "ConquestCapped: PoE 2 1.0 farming tier list", url: "https://conquestcapped.com/guides/path-of-exile-2/farming-tier-list/", note: "tier, investment and drop values" }
   - { title: "MagicFinder: PoE2 1.0 currency farming guide", url: "https://magicfinder.io/poe2-currency-farming-guide" }
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import MasterGrid from "../../components/MasterGrid.astro";
@@ -49,7 +50,7 @@ import MethodPicker from "../../components/MethodPicker.astro";
 
 ## What it drops
 
-Live prices are below. The fallback figures in this guide are about 3.2 Divine for an <Currency slug="omen-of-light" />, about 1.6 for an <Currency slug="omen-of-abyssal-echoes" /> and about 1.2 for an <Currency slug="ancient-jawbone" />. Preserved bones are worth much less, roughly 0.05 to 0.2.
+Live prices are below. The fallback figures in this guide are about <Worth n={3.2} /> for an <Currency slug="omen-of-light" />, about 1.6 for an <Currency slug="omen-of-abyssal-echoes" /> and about 1.2 for an <Currency slug="ancient-jawbone" />. Preserved bones are worth much less, roughly 0.05 to 0.2.
 
 Bones also feed Desecration crafting. See [Rare crafting basics](../../crafting/rare-crafting-basics/) for how they work.
 
@@ -67,7 +68,7 @@ All three methods share the run habits at the bottom. Pick the master upgrades s
 
 <Method id="high-budget" title="High budget: Exile jewel and diamond farm" investment="high" speed="fast" risk="low">
 
-Expected per map: 1 jewel per 2 maps, 2 raw Divines (double with 200% Delirium), and 1 Echo or Light omen per 11 to 13 maps (Light is 5x rarer). A 21 Dec note: only worth it with 200% Delirium from a Grand Mirror (see [200% Delirium setup](../grand-mirror-delirium-setup/)). Tests: 5 Divines of loot per map for 1.5 Divines of cost, and with a Grand Mirror (18 Dec) 7 Divines per map for 2.3 Divines.
+Expected per map: 1 jewel per 2 maps, 2 raw Divines (double with 200% Delirium), and 1 Echo or Light omen per 11 to 13 maps (Light is 5x rarer). A 21 Dec note: only worth it with 200% Delirium from a Grand Mirror (see [200% Delirium setup](../grand-mirror-delirium-setup/)). Tests: <Worth n={5} /> of loot per map for <Worth n={1.5} /> of cost, and with a Grand Mirror (18 Dec) <Worth n={7} /> per map for <Worth n={2.3} />.
 - **Tablets:** 1 Unforeseen Abyss and 3 tablets of different types (Hilda gives 8% per tablet type).
 - **Mandatory mod:** +1 Rogue Exile. **Extra:** rarity, effectiveness, monster rarity, number of rare monsters, pack size, one extra map mod.
 - **Trade searches:** [Unforeseen Consequences](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_x3KMQqAMBBE0auEqXMCO_EKWolFlBEE3ai7KURydxPb__4LtWBJ0byIp21R0EC5pDvMO5H974XHycOek4Xb-VF1fR0MHhKOWgdZ400lxXVRlFeiLFTkD8vEaHVjAAAA) and [other tablets with +1 Rogue Exile and at least one extra](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WR3Y6DIBCF32WujeFHlPZVNg2hOm1IFIzAZhvDuxdqL2y2csPPOZyPYVbwQYfo4byCm4NxFs7gsY-Lvo4IqXrpWf5ZITxmzKq2A1RwM2PAZRPMkI9nj3Fw9TYpG6crLsrdVPTo1YKTNtbYe775q8eIhTeZDKMkpeodgX_zaHoT6sJUXAhCW8nkCdKleN783kUb_uekL2_6DGSctIQw2eXA70hG2gwljB46GtqwVnDJ2ZGDdydOc4pkxxTa5boEo0cOIaWgrJFdqfyyK2z7BLXb75a9Dnh3y-Ojl5Oe61B6GSCV8QSQJ3Lv8QEAAA) (instant buyout, 10 or more uses, cheapest first).
@@ -80,7 +81,7 @@ Expected per map: 1 jewel per 2 maps, 2 raw Divines (double with 200% Delirium),
 
 <Method id="mid-budget" title="Mid budget: omen and Fracturing Orb farm" investment="medium" speed="fast" risk="low">
 
-Expected: 1 Fracturing Orb per 2 to 3 maps, 1 raw Divine per map, 1 Echo or Light omen per 9 to 11 maps. Test: 3 Divines of loot per map for 0.5 Divine of cost.
+Expected: 1 Fracturing Orb per 2 to 3 maps, 1 raw Divine per map, 1 Echo or Light omen per 9 to 11 maps. Test: <Worth n={3} /> of loot per map for <Worth n={0.5} /> of cost.
 - **Tablets:** 3 Abyss tablets. [Stash searches for Abyss tablets](../../crafting/tablet-crafting-for-profit/#abyss-tablets).
 - **Mandatory mods:** increased rare monster % and monster rarity %. **Extra:** increased abyss depths %, abyssal modifiers, four-abyss chance, additional exile, extra rare monsters in abyss, one random map mod, one additional abyss.
 - **Trade search:** [Abyss tablets with both mandatory mods and at least one extra](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WRzWrEIBRGX6XcdRj8jTezm3forgxiEqcIiYaopUPIu9d0povSuhL8jvd8XDeIyaQc4bxBWJILHs4Q7ZBX008W9uY7L_HbBum-2JIaP0IDNzcluz4CN5brJdo8htPj0D7PvV11uOkcbdSrnY3zzr-Xlx9myvbwza7IKNn35jnCfi6TG1w6HU7NVceplAQZVAhBBWslR16I68E8Gw4h-_TXtP_T-vdAphhDTjkhNSVT2DGBQogqgR3hUrZdWyNKSmiLBazOEJwjEbIqkYiSlh6qBlCiCNJWUXqs5tr8rObS32N8eT0-N8H-BdqAINT-AQAA) (instant buyout, 10 or more uses, cheapest first).
@@ -114,8 +115,8 @@ Expected: 1 raw Divine per 3 maps and 1 Echo or Light omen per 7 to 9 maps.
 - Ulaman beats Amanamu, because rare monsters duplicate one to three times and each drops separately.
 
 ### Counter-test
-- The 20 to 30 Divines an hour figure depends on jewels expected to fall in price.
-- Amanamu test: 20 maps with six cheap tablets (about 42 Chaos). Twelve maps reached the depths, dropping one Light, four Echoes, six Kulemak invitations and a Heart of the Well, for about 777 Chaos net, or roughly 22 to 23 Divines an hour. The conclusion: Abyss is "not competitive" against other farms.
+- The <Worth n={20} m={30} /> an hour figure depends on jewels expected to fall in price.
+- Amanamu test: 20 maps with six cheap tablets (about <Worth n={42} u="chaos" />). Twelve maps reached the depths, dropping one Light, four Echoes, six Kulemak invitations and a Heart of the Well, for about <Worth n={777} u="chaos" /> net, or roughly <Worth n={22} m={23} /> an hour. The conclusion: Abyss is "not competitive" against other farms.
 - 1.0 made Amanamu's Void omens a chance, not a guarantee. Omens mostly drop in the abyssal depths, and tablet mods do not affect the depths, only the number of abyss tablets.
 - Early gear: do Abyss first for desecrated currency, and take the abyssal-depth nodes.
 

@@ -30,6 +30,7 @@ materials:
   use: [essence-of-the-infinite, omen-of-dextral-exaltation, greater-exalted-orb, incurable-hide, fracturing-orb, chaos, exalted, omen-of-dextral-necromancy, preserved-rib]
   maybe: [cyclonic-alloy, perfect-essence-of-opulence]
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
@@ -46,8 +47,8 @@ The Fracturing Orb has been shown working on marked gloves, followed by the refo
 ## What it sells for
 | Price | What it was |
 |---|---|
-| 60 to 65 Divines | Asking prices on trade, 25 December: +2 Projectile, projectile speed, flat physical damage and a weak or defensive third prefix |
-| 98 Divines | One reported sale |
+| <Worth n={60} m={65} /> | Asking prices on trade, 25 December: +2 Projectile, projectile speed, flat physical damage and a weak or defensive third prefix |
+| <Worth n={98} /> | One reported sale |
 
 **Two good prefixes are enough** at these prices, so don't keep spending on the third one. The listings had projectile speed and flat physical damage.
 

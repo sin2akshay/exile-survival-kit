@@ -25,6 +25,7 @@ materials:
   use: [kolrs-hunt, transmute, regal, chaos, omen-of-sinistral-exaltation, omen-of-greater-exaltation, perfect-exalted-orb, omen-of-sinistral-necromancy, ancient-rib, incurable-hide]
   maybe: [annul, essence-of-hysteria, omen-of-sinistral-crystallisation, omen-of-abyssal-echoes]
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
@@ -34,13 +35,13 @@ import Branch from "../../components/Branch.astro";
 **Target:** gloves with **+2 to Level of all Projectile Skills** and damage prefixes. No Fracturing Orb.
 
 <Callout kind="info" title="Bankroll">
-Bring **250 to 300 Divines** and craft several pairs. The rolls decide the price, and one pair can miss.
+Bring **<Worth n={250} m={300} />** and craft several pairs. The rolls decide the price, and one pair can miss.
 </Callout>
 
 ## The craft
 <CraftFlow>
 <Step title="Buy cheap bases" icon="transmute">
-About 1 Divine each. Item level **79** is best and 75 is enough.
+About <Worth n={1} /> each. Item level **79** is best and 75 is enough.
 </Step>
 <Step title="One mod on a Rare" icon="regal">
 Socket Kolr's Hunt. Use a <Currency slug="transmute" /> and then a <Currency slug="regal" />. Without +2 Projectile Skills, use <Currency slug="annul" /> until **one mod** is left.
@@ -73,10 +74,10 @@ Reforge at Varric's bench. Every marked mod is replaced at the same time, and yo
 ## What it sells for
 | Price | What it was |
 |---|---|
-| 60 to 65 Divines | Asking prices on trade, 25 December: two good prefixes |
-| 70 to 100 Divines | Reported sales, with good resistances or Dexterity |
-| 80 to 90 Divines | Price check on two crafted pairs |
-| 150 to 200 Divines | Estimate for much better prefixes and suffixes |
+| <Worth n={60} m={65} /> | Asking prices on trade, 25 December: two good prefixes |
+| <Worth n={70} m={100} /> | Reported sales, with good resistances or Dexterity |
+| <Worth n={80} m={90} /> | Price check on two crafted pairs |
+| <Worth n={150} m={200} /> | Estimate for much better prefixes and suffixes |
 
 ## Related
 - [+2 Projectile gloves (budget)](../projectile-gloves-budget/)

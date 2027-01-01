@@ -32,6 +32,7 @@ materials:
   use: [medveds-tending, perfect-orb-of-transmutation, regal, omen-of-dextral-exaltation, omen-of-greater-exaltation, greater-exalted-orb, fracturing-orb, omen-of-sinistral-exaltation, perfect-exalted-orb, preserved-rib, omen-of-abyssal-echoes]
   maybe: [omen-of-whittling, chaos, omen-of-sinistral-annulment, annul, omen-of-light, divine, omen-of-the-blessed]
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
@@ -42,7 +43,7 @@ import ItemCard from "../../components/ItemCard.astro";
 **Target:** a body armour for Spirit-hungry minion builds: **+57 to 61 Spirit**, **percent increased Spirit**, a second Spirit line, two good suffixes and **Spirit Reservation Efficiency**.
 
 <Callout kind="warn" title="Only with a large bank">
-Plan on **150 to 300 Divines**. The fracture is a 1 in 4 chance and a miss usually loses the base and the Spirit roll.
+Plan on **<Worth n={150} m={300} />**. The fracture is a 1 in 4 chance and a miss usually loses the base and the Spirit roll.
 </Callout>
 
 **Base:** a **Corvus Mantle**, item level 82. It gives +1 to 2 to the limit of temporary minions ([trade search for white bases](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WPuwrDMAxFf6VoztSpZO3cLyihqI4DAr-Q5UAI_vfILQVnqCbp6F49dsiCUjKMO8QkFAOMkK0pjG9noQ4gW7LK7pHXki8PDKJ8-NjU9dx_Agyz4oWcWG6NqU5d-ZW9urpLGZlkO50QInt0bT-51bWWJ-W3a63KPGXzZ5aJzCWJnU_jFnRZv2lxAG3ESK7yAAAA)).
@@ -89,7 +90,7 @@ Use <Currency slug="divine" /> until the Spirit lines are high. <Currency slug="
 </CraftFlow>
 
 ## Why it pays
-Three Spirit prefixes on one chest is rare. Armour and evasion chests with top Spirit and reservation efficiency alone ask anywhere from about 5 Divines to several hundred, depending on the rest.
+Three Spirit prefixes on one chest is rare. Armour and evasion chests with top Spirit and reservation efficiency alone ask anywhere from about <Worth n={5} /> to several hundred, depending on the rest.
 
 ## References
 - Base, rune, fracture, prefixes, desecration and finished item: Video, [27:00](https://youtu.be/w15sQ8yRsRQ?t=1620) to [35:30](https://youtu.be/w15sQ8yRsRQ?t=2130), read from the captions and the screen.

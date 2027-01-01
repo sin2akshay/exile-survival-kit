@@ -19,6 +19,7 @@ materials:
   use: [katlas-gloom, perfect-orb-of-transmutation, perfect-orb-of-augmentation, omen-of-sinistral-necromancy, preserved-rib]
   maybe: [artificers, omen-of-putrefaction, omen-of-light]
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
@@ -32,7 +33,7 @@ import ItemCard from "../../components/ItemCard.astro";
 
 <CraftFlow>
 <Step title="Socket Katla's Gloom first" icon="katlas-gloom">
-Put <Currency slug="katlas-gloom" /> in an empty Augment Socket. Its text is "Gloves: Can roll Decay modifiers". It can't be removed or replaced, and it cannot go into a Corrupted or Sanctified item. It costs about 1 Divine (poe2db, 17 Dec) and drops at level 65.
+Put <Currency slug="katlas-gloom" /> in an empty Augment Socket. Its text is "Gloves: Can roll Decay modifiers". It can't be removed or replaced, and it cannot go into a Corrupted or Sanctified item. It costs about <Worth n={1} /> (poe2db, 17 Dec) and drops at level 65.
 <ItemCard rarity="normal" base="Riveted Mitts" ilvl={78} mods={[]} note="a base with Katla's Gloom socketed. The rune isn't drawn" />
 <Branch when="You corrupted or Sanctified the base">it can't take the rune. Buy a clean base.</Branch>
 </Step>

@@ -17,6 +17,7 @@ materials:
   use: [essence-of-the-breach, annul, chaos, skittering-catalyst, omen-of-dextral-exaltation, omen-of-catalysing-exaltation, omen-of-greater-exaltation, perfect-exalted-orb, ancient-collarbone, sibilant-catalyst]
   maybe: [fracturing-orb, exalted, omen-of-abyssal-echoes, omen-of-light]
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
@@ -44,7 +45,7 @@ Buy one, or fracture it yourself with a <Currency slug="fracturing-orb" />. With
 <Branch when="No removable mod to annul">add one with an <Currency slug="exalted" /> first.</Branch>
 </Step>
 <Step title="Roll Spirit" icon="chaos">
-Spam <Currency slug="chaos" /> until Spirit lands on your tier. Expect about 200 Chaos for tier 2 or better.
+Spam <Currency slug="chaos" /> until Spirit lands on your tier. Expect about <Worth n={200} u="chaos" /> for tier 2 or better.
 <ItemCard rarity="rare" base="Lunar Amulet" ilvl={75} quality={20} mods={[
  { t: "+3 to Level of all Spell Skills", k: "fractured" },
  { t: "+49 to Spirit", k: "prefix", range: "(47–50)", tier: 1 },

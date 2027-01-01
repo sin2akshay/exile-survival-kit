@@ -18,6 +18,7 @@ materials:
   use: [regal, perfect-exalted-orb, omen-of-greater-exaltation, omen-of-sinistral-exaltation, omen-of-dextral-exaltation, divine, artificers]
   maybe: [thruds-might, perfect-chaos-orb, vaal]
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
@@ -78,11 +79,11 @@ Use <Currency slug="perfect-exalted-orb" /> with <Currency slug="omen-of-greater
 </CraftFlow>
 
 <Callout kind="note" title="When to stop">
-Rule of thumb: if the bow is under about 500 physical DPS, or worth less than about 30 Exalted Orbs, sell it instead of spending more. Reforge before you fracture.
+Rule of thumb: if the bow is under about 500 physical DPS, or worth less than about <Worth n={30} u="exalted" />, sell it instead of spending more. Reforge before you fracture.
 </Callout>
 
 <Callout kind="warn" title="Costs">
-A 13 Dec snapshot put this route at about 1.44 Divines. Use the live prices on this page instead.
+A 13 Dec snapshot put this route at about <Worth n={1.44} />. Use the live prices on this page instead.
 </Callout>
 
 ## References

@@ -18,6 +18,7 @@ materials:
   use: [transmute, greater-essence-of-abrasion, omen-of-the-blackblooded, omen-of-sinistral-necromancy, preserved-jawbone, omen-of-greater-exaltation, greater-exalted-orb, astrids-creativity, perfect-essence-of-battle, masterwork-rune, divine]
   maybe: [thruds-might, annul]
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
@@ -26,10 +27,10 @@ import Branch from "../../components/Branch.astro";
 import ItemCard from "../../components/ItemCard.astro";
 
 <Callout kind="note" title="Cost">
-A 780 physical DPS result sells for about 70 Divines against a base worth about 30. Astrid's Creativity gets pricier as more players use it.
+A 780 physical DPS result sells for about <Worth n={70} /> against a base worth about 30. Astrid's Creativity gets pricier as more players use it.
 </Callout>
 
-**Base:** a Massive Greathammer, normal rarity, item level 82, with three augmentable sockets, uncorrupted, about 3 Divines. The craft is deterministic once you hold the base.
+**Base:** a Massive Greathammer, normal rarity, item level 82, with three augmentable sockets, uncorrupted, about <Worth n={3} />. The craft is deterministic once you hold the base.
 
 <Callout kind="note" title="Warping rune option">
 <Currency slug="thruds-might" /> (Weapon) lets Destruction mods roll: physical, elemental, chaos and mana modifier effect. See <a href="../warping-runes/">Warping runes</a>.
@@ -86,7 +87,7 @@ Two <Currency slug="masterwork-rune" /> items and quality to 20, a <Currency slu
 </CraftFlow>
 
 ## A higher-DPS variant
-Skip the sacrificed socket by starting from a base that already has +levels of all melee skills. A normal base with no augmentable sockets costs about 2 Chaos, and each fracture attempt is a risk. Hitting +levels means the roll has succeeded. An exceptional base with levels plus fractured physical damage costs about 250 Divines. Finish it with three Greater Iron and three Masterwork runes, and a Divine for percent physical. Sanguine Iron can't be used here, because the base already has a fractured mod. The Temple of Corruption gives the fourth socket.
+Skip the sacrificed socket by starting from a base that already has +levels of all melee skills. A normal base with no augmentable sockets costs about <Worth n={2} u="chaos" />, and each fracture attempt is a risk. Hitting +levels means the roll has succeeded. An exceptional base with levels plus fractured physical damage costs about <Worth n={250} />. Finish it with three Greater Iron and three Masterwork runes, and a Divine for percent physical. Sanguine Iron can't be used here, because the base already has a fractured mod. The Temple of Corruption gives the fourth socket.
 
 ## Pricing it
 Shift+Alt on a weapon opens the market panel. Compare by physical DPS, not total DPS, and filter for +levels and four sockets. Accuracy and light radius mods lower the value. Buying these needs a lot of gold.

@@ -24,11 +24,12 @@ sources:
   - { title: "MagicFinder: PoE2 1.0 currency farming guide", url: "https://magicfinder.io/poe2-currency-farming-guide" }
   - { title: "Musabots: PoE2 currency farming at 1.0 launch", url: "https://musabots.com/blog/poe2-currency-farming", note: "currency-seller blog; income claims are player reports" }
 ---
+import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 
 - **What it pays:** Liquid Emotions and Simulacrum Splinters. Delirium is the only source of both. Rare monsters drive most of the currency drops.
-- **Simulacrum value:** a single <Currency slug="simulacrum-splinter" /> is worth about 0.026 Divine, so a full 300-splinter Simulacrum comes to roughly 8 Divine.
+- **Simulacrum value:** a single <Currency slug="simulacrum-splinter" /> is worth about <Worth n={0.026} />, so a full 300-splinter Simulacrum comes to roughly <Worth n={8} />.
 - **1.0 change:** splinters no longer wait for the end of the encounter to drop.
 - **Risk:** medium. Clearing fast in deep fog is the hard part.
 
