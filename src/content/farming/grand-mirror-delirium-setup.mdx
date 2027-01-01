@@ -16,6 +16,8 @@ drops:
 sources:
   - { title: "Community strategy sheet: PoE2 1.0 league strategies (published Google Sheet, Dec 2026)", url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml#gid=490903713", note: "the PoE2 1.0 tab" }
 ---
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import MasterGrid from "../../components/MasterGrid.astro";
@@ -30,9 +32,23 @@ import MasterGrid from "../../components/MasterGrid.astro";
 - **Biome:** any biome that a Grand Mirror affects.
 
 ## Steps
-1. Roll the map and the three tablets as above.
-2. Use an <Currency slug="alch" /> and an <Currency slug="exalted" /> on the Buried Strongboxes.
-3. Run the map and stack the Delirium on it.
+<CraftFlow>
+<Step title="Roll the map and tablets" icon="alch">
+
+Roll the map and the three tablets as above.
+
+</Step>
+<Step title="Buried Strongboxes" icon="exalted">
+
+Use an <Currency slug="alch" /> and an <Currency slug="exalted" /> on the Buried Strongboxes.
+
+</Step>
+<Step title="Run it" icon="simulacrum-splinter">
+
+Run the map and stack the Delirium on it.
+
+</Step>
+</CraftFlow>
 
 See [Abyss and Rogue Exiles](../abyss-and-rogue-exiles/): the high-budget Abyss setup only pays with 200% Delirium.
 

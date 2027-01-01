@@ -13,15 +13,28 @@ sources:
   - { title: "allthings.how: PoE 2 crafting guide (1.0)", url: "https://allthings.how/path-of-exile-2-crafting-guide/" }
   - { title: "pathofexile2wiki.wiki: crafting flowchart", url: "https://www.pathofexile2wiki.wiki/guide/poe2-crafting" }
 ---
+import Cards from "../../components/Cards.astro";
+import Card from "../../components/Card.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import EssenceTable from "../../components/EssenceTable.astro";
 
 ## How they work
 
-- **Lesser, normal and Greater essences** go on a **Magic** item. The item becomes Rare and gains one guaranteed mod.
-- **Perfect essences** go on a **Rare** item. They remove one random mod and add their guaranteed one.
-- An item can hold only one Crafted mod, so if you plan a Perfect essence later, make the item Rare with a Regal Orb first rather than an essence.
+<Cards>
+<Card img="currency/essence-of-insulation.png" title="Lesser to Greater" tag="on a Magic item">
+
+The item becomes Rare and gains one guaranteed mod.
+
+</Card>
+<Card img="currency/perfect-essence-of-enhancement.png" title="Perfect" tag="on a Rare item">
+
+Removes one random mod and adds its guaranteed one.
+
+</Card>
+</Cards>
+
+An item can hold only one Crafted mod, so if you plan a Perfect essence later, make the item Rare with a Regal Orb first rather than an essence.
 
 ## Values by essence
 

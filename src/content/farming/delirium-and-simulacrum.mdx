@@ -24,6 +24,8 @@ sources:
   - { title: "MagicFinder: PoE2 1.0 currency farming guide", url: "https://magicfinder.io/poe2-currency-farming-guide" }
   - { title: "Musabots: PoE2 currency farming at 1.0 launch", url: "https://musabots.com/blog/poe2-currency-farming", note: "currency-seller blog; income claims are player reports" }
 ---
+import Cards from "../../components/Cards.astro";
+import Card from "../../components/Card.astro";
 import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
@@ -35,9 +37,25 @@ import Currency from "../../components/Currency.astro";
 
 ## Full drop list
 
-- **Liquid Emotions:** diluted (Ire, Guilt, Greed), regular (Paranoia, Envy, Disgust, Despair), concentrated (Fear, Suffering, Isolation) and potent (Melancholy, Ferocity, Contempt). Unique monsters in the fog can drop the potent ones at 5% per monster type, and a passive gives found emotions a 20% chance to be Ancient.
-- **Uniques:** Assailum, Melting Maelstrom and Perfidy, Collapsing Horizon at Difficulty 2 and up, and Strugglescream and Megalomaniac at Difficulty 4.
-- **Also:** Simulacrum and Simulacrum Splinters as unique rewards, and a Delirium Precursor Tablet.
+<Cards>
+<Card img="currency/liquid-despair.png" title="Liquid Emotions">
+
+Diluted (Ire, Guilt, Greed), regular (Paranoia, Envy, Disgust, Despair), concentrated (Fear, Suffering, Isolation) and potent (Melancholy, Ferocity, Contempt). Unique monsters in the fog can drop the potent ones at 5% per monster type, and a passive gives found emotions a 20% chance to be Ancient.
+
+</Card>
+<Card img="currency/assailum.png" title="Uniques">
+
+- Assailum, Melting Maelstrom and Perfidy
+- Collapsing Horizon at Difficulty 2 and up
+- Strugglescream and Megalomaniac at Difficulty 4
+
+</Card>
+<Card img="currency/simulacrum.png" title="Also">
+
+Simulacrum and Simulacrum Splinters as unique rewards, and a Delirium Precursor Tablet.
+
+</Card>
+</Cards>
 
 ## References
 - ConquestCapped rewards guide, Musabots tier list, [poe2db Delirium](https://poe2db.tw/us/Delirium).

@@ -22,6 +22,8 @@ sources:
   - { title: "ConquestCapped: PoE 2 1.0 farming tier list", url: "https://conquestcapped.com/guides/path-of-exile-2/farming-tier-list/", note: "tier, investment, drop values (13 Dec 2026)" }
   - { title: "MagicFinder: PoE2 1.0 currency farming guide", url: "https://magicfinder.io/poe2-currency-farming-guide" }
 ---
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
 import Worth from "../../components/Worth.astro";
 
 ## 1.0 changes that matter
@@ -38,11 +40,23 @@ Boss fragments and boss uniques, which are in high demand early. Live prices are
 
 ## Setup
 The boss-fragment rush needs almost no Atlas tree. 
-- Push as far from the Atlas start as you can, kill only the target boss, and keep each map under a minute.
-- Finish the Ritual and Breach quests first. Carry the Audience with the King and the Breachstone in your inventory (not the stash) so the Atlas icons show, and click an icon to reveal the boss.
-- The Audience with the King drops a Head of the King, a belt, and a chance at Whittling or Sinister omens. The Breachstone drops a Breachlord item.
-- Citadel and Matriarch hall fragments also sell.
-- Take towers for Atlas visibility. Easy waystones are fine. Fragment prices are expected to rise.
+<CraftFlow>
+<Step title="Prepare" icon="an-audience-with-the-king">
+
+Finish the Ritual and Breach quests first. Carry the Audience with the King and the Breachstone in your inventory (not the stash) so the Atlas icons show, and click an icon to reveal the boss.
+
+</Step>
+<Step title="Rush the boss" icon="weathered-crisis-fragment">
+
+Push as far from the Atlas start as you can, kill only the target boss, and keep each map under a minute. Take towers for Atlas visibility. Easy waystones are fine.
+
+</Step>
+<Step title="Sell what drops" icon="divine">
+
+The Audience with the King drops a Head of the King, a belt, and a chance at Whittling or Sinister omens. The Breachstone drops a Breachlord item. Citadel and Matriarch hall fragments also sell, and fragment prices are expected to rise.
+
+</Step>
+</CraftFlow>
 
 ## References
 - Video: [Boss-fragment rush](https://youtu.be/fyya0-rJvsE): [0:40](https://youtu.be/fyya0-rJvsE?t=40), [8:24](https://youtu.be/fyya0-rJvsE?t=504), [1:26](https://youtu.be/fyya0-rJvsE?t=86), [1:53](https://youtu.be/fyya0-rJvsE?t=113), [5:38](https://youtu.be/fyya0-rJvsE?t=338), [4:56](https://youtu.be/fyya0-rJvsE?t=296), [7:56](https://youtu.be/fyya0-rJvsE?t=476).

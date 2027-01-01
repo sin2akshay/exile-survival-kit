@@ -12,14 +12,51 @@ sources:
   - { title: "ConquestCapped: PoE 2 crafting guide (1.0)", url: "https://conquestcapped.com/guides/path-of-exile-2/crafting/" }
   - { title: "pathofexile2wiki.wiki: crafting flowchart", url: "https://www.pathofexile2wiki.wiki/guide/poe2-crafting" }
 ---
+import Cards from "../../components/Cards.astro";
+import Card from "../../components/Card.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
 import Callout from "../../components/Callout.astro";
 
 ## Steps
 
-1. Pick the right bone: **Jawbones** for weapons and quivers, **Ribs** for armour, **Collarbones** for amulets, rings and belts, and **Cranium** bones for jewels.
-2. Use it on a **Rare** item. This adds a hidden Desecrated mod.
-3. **Reveal** it at the Well of Souls and choose one of three options. An Omen of Abyssal Echoes gives one reroll.
-4. If the item has all six mods, the bone first **removes a random mod**. Make room or protect what you want.
+First pick the bone that fits the item.
+
+<Cards>
+<Card img="currency/preserved-jawbone.png" title="Jawbone">
+
+Weapons and quivers
+
+</Card>
+<Card img="currency/preserved-rib.png" title="Rib">
+
+Armour
+
+</Card>
+<Card img="currency/preserved-collarbone.png" title="Collarbone">
+
+Amulets, rings and belts
+
+</Card>
+<Card img="currency/preserved-cranium.png" title="Cranium">
+
+Jewels
+
+</Card>
+</Cards>
+
+<CraftFlow>
+<Step title="Use the bone on a Rare item" icon="preserved-rib">
+
+This adds a hidden Desecrated mod. If the item has all six mods, the bone first **removes a random mod**, so make room or protect what you want.
+
+</Step>
+<Step title="Reveal at the Well of Souls" icon="omen-of-abyssal-echoes">
+
+Choose one of three options. An Omen of Abyssal Echoes gives one reroll.
+
+</Step>
+</CraftFlow>
 
 ## Bone grades
 
@@ -29,9 +66,23 @@ import Callout from "../../components/Callout.astro";
 
 ## Omens that help
 
-- **Light:** the next Annulment removes only a Desecrated mod, so you can redo it.
-- **Putrefaction:** the next Desecration replaces every mod and can corrupt the item. This is a high-risk move for spare bases only.
-- **Sinistral / Dextral Necromancy:** pick prefix or suffix for the new mod.
+<Cards>
+<Card img="currency/omen-of-light.png" title="Light">
+
+The next Annulment removes only a Desecrated mod, so you can redo it.
+
+</Card>
+<Card img="currency/omen-of-putrefaction.png" title="Putrefaction" tag="high risk">
+
+The next Desecration replaces every mod and can corrupt the item. For spare bases only.
+
+</Card>
+<Card img="currency/omen-of-sinistral-necromancy.png" title="Necromancy" tag="Sinistral or Dextral">
+
+Pick prefix or suffix for the new mod.
+
+</Card>
+</Cards>
 
 <Callout kind="tip" title="Where bones come from">
 Ancient Jawbones drop from [Abyss and Rogue Exiles](../../farming/abyss-and-rogue-exiles/). Check the current Divine price on the Currency Exchange against what the mod is worth to you.

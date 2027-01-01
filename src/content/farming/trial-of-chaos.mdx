@@ -25,6 +25,8 @@ sources:
   - { title: "ConquestCapped: PoE 2 1.0 farming tier list", url: "https://conquestcapped.com/guides/path-of-exile-2/farming-tier-list/", note: "tier, investment, risk" }
   - { title: "9SKY: PoE2 Trial of Chaos guide (1.0)", url: "https://ninthskygames.com/en/poe2/guides/poe2-trial-of-chaos", note: "keys, rooms, wagers, rewards, Trialmaster drops" }
 ---
+import Cards from "../../components/Cards.astro";
+import Card from "../../components/Card.astro";
 import Callout from "../../components/Callout.astro";
 
 ## The key
@@ -44,11 +46,33 @@ The key's hint (Cowardly, Deadly or Victorious) names the room 10 boss. Carry on
 
 The Trialmaster always drops one of five uniques, listed on poe2db:
 
-- **Glimpse of Chaos**, a Tribal Mask helmet: +50 to 150 Life and Mana, plus or minus 30% to each elemental resistance, zero chaos resistance. The most common drop, about 45%.
-- **Zerphi's Genesis**, a Heavy Belt with 1 to 3 charm slots and shared charge effects between charms and life flasks.
-- **Mahuxotl's Machination**, an Omen Crest Shield that grants Raise Shield and boosts socketed Soul Cores.
-- **Hateforge**, Moulded Mitts with 300 to 400% increased Armour and Rage mechanics. About 2%.
-- **The Adorned**, a corrupted Diamond jewel that boosts Jewel Socket passives holding corrupted magic jewels. About 2%.
+<Cards>
+<Card img="currency/glimpse-of-chaos.png" title="Glimpse of Chaos" tag="Tribal Mask helmet, about 45%">
+
++50 to 150 Life and Mana, plus or minus 30% to each elemental resistance, zero chaos resistance. The most common drop.
+
+</Card>
+<Card img="currency/zerphis-genesis.png" title="Zerphi's Genesis" tag="Heavy Belt">
+
+1 to 3 charm slots and shared charge effects between charms and life flasks.
+
+</Card>
+<Card img="currency/mahuxotls-machination.png" title="Mahuxotl's Machination" tag="Omen Crest Shield">
+
+Grants Raise Shield and boosts socketed Soul Cores.
+
+</Card>
+<Card img="currency/hateforge.png" title="Hateforge" tag="Moulded Mitts, about 2%">
+
+300 to 400% increased Armour and Rage mechanics.
+
+</Card>
+<Card img="currency/the-adorned.png" title="The Adorned" tag="corrupted Diamond, about 2%">
+
+Boosts Jewel Socket passives holding corrupted magic jewels.
+
+</Card>
+</Cards>
 
 His Reliquary Key can also drop.
 

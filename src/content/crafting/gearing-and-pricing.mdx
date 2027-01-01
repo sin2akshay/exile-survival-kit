@@ -11,6 +11,8 @@ confidence: draft
 sources:
   - { title: "Mobalytics: pro guide to gearing, pricing and making mirrors", url: "https://mobalytics.gg/poe-2/guides/pro-guide-to-gearing-pricing-and-making-mirrors", note: "updated 10 Dec 2026; names no patch or league" }
 ---
+import Cards from "../../components/Cards.astro";
+import Card from "../../components/Card.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 
@@ -27,7 +29,27 @@ Check mods with Alt and value mods that reinforce each other. A mod's tier and r
 - Sell misses and finished items promptly. Liquidity beats perfection.
 
 ## Three ways to make currency
-Currency comes from services, flipping and crafting. Each needs a different amount of starting capital and time. Flipping relies on studying roll ranges, breakpoints, exceptional bases and currency spreads. See the <a href="../../farming/">farming strategies</a> for non-trading routes.
+Each needs a different amount of starting capital and time.
+
+<Cards>
+<Card title="Services">
+
+Being paid to do something for other players.
+
+</Card>
+<Card img="currency/divine.png" title="Flipping">
+
+Relies on studying roll ranges, breakpoints, exceptional bases and currency spreads.
+
+</Card>
+<Card img="currency/exalted.png" title="Crafting">
+
+Make items and sell them.
+
+</Card>
+</Cards>
+
+See the <a href="../../farming/">farming strategies</a> for non-trading routes.
 
 ## Capital rules
 Keep a reserve, do not go all in on one craft, and take high-risk gambles only when you can afford to lose them.

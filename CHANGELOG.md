@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.109.0 (2027-01-02)
+
+- Short guides now use the same design as the long ones: item cards with game art in place of lists and tables, and step flows for methods.
+
 ## 0.108.0 (2027-01-01)
 - Castle farming, Ritual and Grand Expedition guides get the card and step layout: troop cards with portraits, the warlord loop and map order as steps, tablet setups and chase items as cards, and a questions section.
 

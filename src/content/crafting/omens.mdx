@@ -12,6 +12,9 @@ sources:
   - { title: "allthings.how: PoE 2 crafting guide (1.0)", url: "https://allthings.how/path-of-exile-2-crafting-guide/" }
   - { title: "pathofexile2wiki.wiki: crafting flowchart", url: "https://www.pathofexile2wiki.wiki/guide/poe2-crafting" }
 ---
+import Cards from "../../components/Cards.astro";
+import Card from "../../components/Card.astro";
+import Currency from "../../components/Currency.astro";
 import Callout from "../../components/Callout.astro";
 
 <Callout kind="warn" title="Risky omens">
@@ -22,20 +25,40 @@ An omen is right-clicked to arm it. It changes the **next** use of its matching 
 
 ## Common omens
 
-| Omen | What the next orb or bone does |
-|---|---|
-| Sinistral / Dextral Exaltation | An Exalted Orb adds only a prefix or only a suffix |
-| Greater Exaltation | An Exalted Orb adds two random mods |
-| Sinistral / Dextral Annulment | An Annulment removes only a prefix or only a suffix |
-| Sinistral / Dextral Erasure | Limits a Chaos Orb's removal to that side |
-| Sinistral / Dextral Coronation | Limits a Regal Orb to that side |
-| Whittling | A Chaos Orb removes the lowest-level mod |
-| Corruption | A Vaal Orb always changes the item |
-| Abyssal Echoes | One reroll of a Desecration reveal |
-| Light | An Annulment removes only a Desecrated mod |
-| Putrefaction | The next Desecration replaces every mod |
-| Sinistral / Dextral Necromancy | Forces the prefix or suffix side for a bone |
-| Sanctification | Used with a Divine Orb on a Rare item |
+<Cards>
+<Card img="currency/exalted.png" title="Before an Exalted Orb">
+
+- <Currency slug="omen-of-sinistral-exaltation" name="Sinistral" /> / <Currency slug="omen-of-dextral-exaltation" name="Dextral" /> Exaltation: adds only a prefix or only a suffix
+- <Currency slug="omen-of-greater-exaltation" name="Greater Exaltation" />: adds two random mods
+
+</Card>
+<Card img="currency/annul.png" title="Before an Annulment">
+
+- <Currency slug="omen-of-sinistral-annulment" name="Sinistral" /> / <Currency slug="omen-of-dextral-annulment" name="Dextral" /> Annulment: removes only a prefix or only a suffix
+- <Currency slug="omen-of-light" name="Light" />: removes only a Desecrated mod
+
+</Card>
+<Card img="currency/chaos.png" title="Before a Chaos Orb">
+
+- <Currency slug="omen-of-sinistral-erasure" name="Sinistral" /> / <Currency slug="omen-of-dextral-erasure" name="Dextral" /> Erasure: limits the removal to that side
+- <Currency slug="omen-of-whittling" name="Whittling" />: removes the lowest-level mod
+
+</Card>
+<Card img="currency/preserved-rib.png" title="Before a bone">
+
+- <Currency slug="omen-of-sinistral-necromancy" name="Sinistral" /> / <Currency slug="omen-of-dextral-necromancy" name="Dextral" /> Necromancy: forces the prefix or suffix side
+- <Currency slug="omen-of-putrefaction" name="Putrefaction" />: the next Desecration replaces every mod
+- <Currency slug="omen-of-abyssal-echoes" name="Abyssal Echoes" />: one reroll of a reveal
+
+</Card>
+<Card img="currency/regal.png" title="Other orbs">
+
+- Sinistral / Dextral Coronation: limits a Regal Orb to that side
+- <Currency slug="omen-of-corruption" name="Corruption" />: a Vaal Orb always changes the item
+- <Currency slug="omen-of-sanctification" name="Sanctification" />: used with a Divine Orb on a Rare item
+
+</Card>
+</Cards>
 
 ## Changes in 1.0
 

@@ -11,10 +11,35 @@ confidence: draft
 sources:
   - { title: "Mobalytics: pro guide to gearing, pricing and making mirrors", url: "https://mobalytics.gg/poe-2/guides/pro-guide-to-gearing-pricing-and-making-mirrors", note: "updated 10 Dec 2026; no patch named" }
 ---
+import Cards from "../../components/Cards.astro";
+import Card from "../../components/Card.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 
-Crafting has four levels: bulk crafting, item finishing with omens and desecration, "settling" (fracture, chaos spam, a double Exalt slam, desecrate), and mirror-tier. At the top level:
+<Cards>
+<Card img="currency/transmute.png" title="Bulk crafting" tag="level 1">
+
+Many cheap items at once.
+
+</Card>
+<Card img="currency/omen-of-greater-exaltation.png" title="Finishing" tag="level 2">
+
+Omens and desecration on a good item.
+
+</Card>
+<Card img="currency/fracturing-orb.png" title="Settling" tag="level 3">
+
+Fracture, chaos spam, a double Exalt slam, desecrate.
+
+</Card>
+<Card img="currency/mirror-of-kalandra.png" title="Mirror-tier" tag="level 4">
+
+Six top-tier mods.
+
+</Card>
+</Cards>
+
+At the top level:
 
 - **Start from a high-quality base**, about 30 percent quality.
 - **Do not settle.** Aim for six top-tier mods.

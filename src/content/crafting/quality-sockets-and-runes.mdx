@@ -13,15 +13,38 @@ sources:
 materials:
   use: [artificers]
 ---
+import Cards from "../../components/Cards.astro";
+import Card from "../../components/Card.astro";
+
 ## Quality currency
 
-| Currency | Improves quality on |
-|---|---|
-| Blacksmith's Whetstone | Martial weapons |
-| Arcanist's Etcher | Wands, staves and sceptres |
-| Armourer's Scrap | Armour |
-| Glassblower's Bauble | Flasks |
-| Gemcutter's Prism | Skill gems |
+<Cards>
+<Card img="currency/whetstone.png" title="Blacksmith's Whetstone">
+
+Martial weapons
+
+</Card>
+<Card img="currency/arcanists-etcher.png" title="Arcanist's Etcher">
+
+Wands, staves and sceptres
+
+</Card>
+<Card img="currency/scrap.png" title="Armourer's Scrap">
+
+Armour
+
+</Card>
+<Card img="currency/glassblowers-bauble.png" title="Glassblower's Bauble">
+
+Flasks
+
+</Card>
+<Card img="currency/gemcutters-prism.png" title="Gemcutter's Prism">
+
+Skill gems
+
+</Card>
+</Cards>
 
 **1.0 raised the item quality cap to 50%.** The older limit was 40%.
 

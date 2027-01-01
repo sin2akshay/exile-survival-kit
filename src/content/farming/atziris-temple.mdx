@@ -30,6 +30,9 @@ sources:
   - { title: "poe2db: Atziri's Temple (Fate of the Vaal)", url: "https://poe2db.tw/Atziris_Temple", note: "uniques, temple currency, room rewards (game data)" }
   - { title: "ConquestCapped: PoE 2 1.0 farming tier list", url: "https://conquestcapped.com/guides/path-of-exile-2/farming-tier-list/", note: "tier, investment, drop values (13 Dec 2026)" }
 ---
+import Cards from "../../components/Cards.astro";
+import Card from "../../components/Card.astro";
+
 - **Cost:** medium. Temple crystals and tablets.
 - **Setup:** slow, then low risk once running.
 - The 1.0 patch adds The Covenant, Hateforge, Rathpith Globe, Shackles of the Wretched and The Vertex to the Temple's unique pool.
@@ -38,11 +41,36 @@ Do not take the Secrets of the Ancients Atlas passive for an extra Restricted Ro
 
 ## What the Temple can give
 
-- **Uniques:** Drillneck, Atziri's Rule, Atziri's Splendour, Atziri's Step, Atziri's Contempt and Flesh Crucible, plus the five 1.0 additions above.
-- **Temple items:** Temple Tablets, four Thesis items (Quipolatl's, Jiquani's, Guatelitzi's and Citaqualotl's), Vaal Siphoner and Sacrificial Regalia.
-- **Currency and crafting:** Core Destabiliser, the Vaal Infusers (Armourer's, Blacksmith's, Arcanist's and Catalysing), the four Orbs of Sacrifice, Architect's Orb, Ancient Infuser, Orb of Extraction, Crystallised Corruption and Vaal Cultivation Orb.
-- **Medallions:** nine of them, each tied to rooms that can drop it.
-- **By room:** runes (Jiquani's Vault), lineage support gems (Vault of Reverence), currency from rare treasury chests (Kishara's Vault), a unique (Ancient Reliquary Vault and Sacrificial Chambers), Soul Cores (Phylactory rooms), equipment (Depot, Arsenal, Gallery, Royal Reserves) and waystone modifiers (Zantipi's Medallion).
+<Cards>
+<Card img="currency/atziris-splendour.png" title="Uniques">
+
+Drillneck, Atziri's Rule, Atziri's Splendour, Atziri's Step, Atziri's Contempt and Flesh Crucible, plus the five 1.0 additions above.
+
+</Card>
+<Card img="currency/quipolatls-thesis.png" title="Temple items">
+
+Temple Tablets, four Thesis items (Quipolatl's, Jiquani's, Guatelitzi's and Citaqualotl's), Vaal Siphoner and Sacrificial Regalia.
+
+</Card>
+<Card img="currency/architects-orb.png" title="Currency and crafting">
+
+Core Destabiliser, the Vaal Infusers (Armourer's, Blacksmith's, Arcanist's and Catalysing), the four Orbs of Sacrifice, Architect's Orb, Ancient Infuser, Orb of Extraction, Crystallised Corruption and Vaal Cultivation Orb.
+
+</Card>
+<Card img="currency/soul-core-of-azcapa.png" title="By room">
+
+- Jiquani's Vault: runes
+- Vault of Reverence: lineage support gems
+- Kishara's Vault: currency from rare treasury chests
+- Ancient Reliquary Vault and Sacrificial Chambers: a unique
+- Phylactory rooms: Soul Cores
+- Depot, Arsenal, Gallery, Royal Reserves: equipment
+- Zantipi's Medallion: waystone modifiers
+
+</Card>
+</Cards>
+
+There are also nine Medallions, each tied to rooms that can drop it.
 
 ## References
 - ConquestCapped farming guide, [poe2db Atzirí's Temple](https://poe2db.tw/us/Temple_of_Atzoatl), 1.0 patch notes, [1.0.1 hotfixes](https://poe2db.tw/us/Version_1.0.1).
