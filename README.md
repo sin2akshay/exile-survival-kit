@@ -146,6 +146,10 @@ Add an `.mdx` file to `src/content/farming/` or `src/content/crafting/`. The fro
 | [Icons](docs/icons.md) | Icon pipeline and fan-content note |
 | [Changelog](CHANGELOG.md) | What changed and when |
 
+## ⚖️ Copyright
+
+© Akshay Kumar. All rights reserved. The code and writing here are public to read, not to copy or reuse without permission. Game art and data, fonts and libraries belong to their own owners. See [LICENSE](LICENSE).
+
 ---
 
 <div align="center">
