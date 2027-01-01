@@ -33,6 +33,8 @@ materials:
   use: [transmute, aug, regal, exalted, alch]
   maybe: [scroll-of-wisdom, divine, vaal]
 ---
+import Cards from "../../components/Cards.astro";
+import Card from "../../components/Card.astro";
 import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
@@ -121,15 +123,42 @@ Only Ritual's 3 rerolls sells for much on one modifier alone. Buy normal tablets
 
 The chances assume every modifier is equally likely, as [poe2db](https://poe2db.tw/us/Tablet) lists them.
 
-Cheapest normal tablets on 31 December (at least 10 uses): Breach and Expedition about 2 <Currency slug="chance" />, Irradiated about 3, Ritual about 10, Abyss about <Worth n={100} u="exalted" />, Overseer <Worth n={2} /> or more (very few listed).
+**Cheapest normal tablets,** 31 December, at least 10 uses:
+
+| Tablet | Price |
+|---|---|
+| Breach, Expedition | about 2 <Currency slug="chance" /> |
+| Irradiated | about 3 <Currency slug="chance" /> |
+| Ritual | about 10 <Currency slug="chance" /> |
+| Abyss | about <Worth n={100} u="exalted" /> |
+| Overseer | <Worth n={2} /> or more (very few listed) |
 
 **Buy normal bases:** [Ritual](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1WPSwrDQAiGr1Jch9Juc4zSXQmD6ZgizCM4Wghh7t5JQyF1o376-1ihKKoV6FfIs3JO0EOhpwmOgaB2oMtMjd1YDcPpvmGF7itrqsf6a8DkG544KMleYN_wXMh8Pu_OJYsjicuTs0LFCUXkxOnVlG8MRtsZkdsN10utQx0OA_dF7pAfQkFhXf6eSFkiBqibfQAFE2nq5gAAAA) · [Abyss](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1WPTQrDQAiFr1Jch9Jus-sduithMB1ThPkJ6hRCmLt30lBI3aifPH2uoIZWFPoV8mycE_Sg9CyCYyCoHdgyU2O3cVE93Tdq0H1VTfRYf3NMvuGJg5HsA_YNz0rF5_OeXCpxJHF5ckVJnVBETpxeTfnGUGhzEblZuF5qHepwWLgfcof-UAoK2_L3Q8oSMUDd4gO43S_t5QAAAA) · [Overseer](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1VPywrDQAj8leI5lPaan-iltxIW05gi7COoGwhh_72bhELqRZ1xdFxBDS0rtCukyThFaEHpnQV7T1AasGWiij1mEiWSy3MjDJpdWHWv9TeCcajwyN7q6E7wUOFJKQ_peiQXc-hJXBpdVlInFJAjx09VzugzbUYCVxf3Wyld6U4Lj0Pu1J9KQWFb_t6ISQJ6KFt8Af0_YzvoAAAA) · [Expedition](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1VPywoCMQz8Fcl5Eb169w-8yVKyNiuBvkhTcVn677YuwppLkplMMlkhK2rJcFkhJuUY4AKZHkVwcgR1AF0SNez6TmS5DxxunVIYvtKmvK-_IQy2wTM7JdkItg1OmYqNxy2ZUPxEYuJsSqZshDxy4PBsyhe6Qt2K5-bjfKp1rONu4XbI7PpdKSisy98jIYpHB7XHBzroNIPqAAAA) · [Irradiated](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1VPTQvCMAz9K5LzEL3uH3j3JqNkNpNAP0aaCmP0v9tZhJpLkvfykpcdkqLmBOMOcVWOAUZI9MyCsyMoA-i2UsVuImgZlezpflAKw1dalY_9N4TBVnhhpySNYFvhNVG28dySCdnPJCYuJidKRsgjBw6vqnyjy3RY8Vx9XC-lTGXqFrZDpuu7UlBYt79HQhSPDsoRH9DADXvqAAAA) · [Breach](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1WPzQrCMAzHX0VyHqLXHX0GbzJKtmUa6MdIU2GUvrudQ6i5JPkl_3xkiIqaIvQZwqocPPQQaUqCoyUoHei2UmU3IZxep_uOFbqvrKoe-deAfq54YaskR4HnitdIaQ7nwxmf3EhiwmJSpGiEHLJn_6zKN9pE-xmO6w3XSylDGZqBxyLT5E0oKKzb3xM-iEMLZbcPS0FZy-YAAAA)
 
 ## Before you start
-1. Kill the Arbiter of the Trinity. The Atlas passive at the top of the tree that lets tablets become Rare with four modifiers is locked behind it.
-2. Take the second Atlas passive, a little further down the tree, that adds one more tablet modifier.
-3. Bring starting currency. Tablets cost <Worth n={5} m={14} u="chaos" /> each, and the gold cost is under 1,000 per normal tablet. You also need <Currency slug="transmute" />, <Currency slug="aug" />, <Currency slug="alch" />, <Currency slug="regal" /> and <Currency slug="exalted" /> from the currency exchange.
-4. Use a trade price-check overlay such as Exiled Exchange 2. It makes pricing each tablet much faster.
+<Cards>
+<Card img="currency/alch.png" title="Unlock Rare tablets">
+
+Kill the Arbiter of the Trinity. The Atlas passive at the top of the tree, which lets tablets be Rare with four modifiers, is locked behind it.
+
+</Card>
+<Card img="currency/exalted.png" title="Take the extra modifier">
+
+The second Atlas passive, a little further down, adds one more tablet modifier.
+
+</Card>
+<Card img="currency/transmute.png" title="Bring starting currency">
+
+- Tablets: <Worth n={5} m={14} u="chaos" /> each, under 1,000 gold per normal one.
+- <Currency slug="transmute" />, <Currency slug="aug" />, <Currency slug="alch" />, <Currency slug="regal" />, <Currency slug="exalted" /> from the currency exchange.
+
+</Card>
+<Card img="currency/divine.png" title="Get a price checker">
+
+A trade overlay such as Exiled Exchange 2 makes pricing much faster.
+
+</Card>
+</Cards>
 
 Tablets come from [Tablet farming with Irradiated Tablets](../../farming/tablet-farming-irradiated/) or from the trade site.
 
@@ -166,7 +195,7 @@ Use the stash search with the strings below. Copy each one exactly, quotation ma
 **Build your own:** [poe2.re/tablet](https://poe2.re/tablet) makes these strings for you. Tick the tablet type, click the modifiers you want, type a minimum roll if you care, choose **Match any** or **Match all**, then press Copy.
 
 ## Expedition tablets (your Grand Expedition leftovers)
-These pile up while you farm [Grand Expedition](../../farming/grand-expedition/). Identify them all, then run the loop above: <Currency slug="transmute" /> and <Currency slug="aug" />, search, <Currency slug="regal" /> and <Currency slug="exalted" /> the hits, <Currency slug="alch" /> the misses, search again.
+These pile up while you farm [Grand Expedition](../../farming/grand-expedition/). Identify them all, then run the loop above.
 
 <RegexList items={[
  { label: "Magic tablets (step 2)", text: '"(xped)" "nca|ndo|^uniq|ant$"' },
@@ -185,9 +214,17 @@ The first two searches find the extra Verisium Remnant chance, 1 additional rand
 | Verisium Remnant chance alone | about <Worth n={28} u="chaos" /> to <Worth n={1} /> |
 | Boss encased in ice and unique monsters with an extra Rare modifier | <Worth n={7} m={10} /> |
 
-**Juicing modifiers** are Monster Rarity and monster Effectiveness. Duplicated Runic Monsters and an extra Runic Modifier also count, and 1 additional random Modifier with another Expedition modifier is solid. A high roll matters. Rarity of Items found adds only a few <Currency slug="chaos" />, so do not pay or roll for it. When price checking, leave out filler such as explosive area or buried Strongboxes.
+**Juicing modifiers** (a high roll matters):
 
-The boss encased in ice is worth nothing without the unique monsters modifier, and the other way round.
+- Monster Rarity and monster Effectiveness.
+- Duplicated Runic Monsters, and an extra Runic Modifier.
+- 1 additional random Modifier with another Expedition modifier is solid.
+
+**Do not pay or roll for:**
+
+- Rarity of Items found: it adds only a few <Currency slug="chaos" />.
+- Filler such as explosive area or buried Strongboxes. Leave it out when price checking.
+- The boss encased in ice without the unique monsters modifier, or the other way round.
 
 <ItemCard rarity="rare" name="Expedition Precursor Tablet" base="Expedition Precursor Tablet" mods={[
  { t: "Map has 19% increased Monster Rarity", k: "prefix", range: "(15–20)" },
@@ -213,7 +250,10 @@ A batch of 339 sold for about <Worth n={57} /> with 3 more listed, against about
 ## Delirium tablets
 Price an uncrafted one before you craft. They are rare and can be worth close to a Divine as they are.
 
-Normal and Magic tablets cost about <Worth n={14} u="chaos" />. A Rare with no good modifiers resells for about <Worth n={13} u="chaos" />.
+| Delirium tablet | Price |
+|---|---|
+| Normal or Magic, to buy | about <Worth n={14} u="chaos" /> |
+| Rare with nothing good, to resell | about <Worth n={13} u="chaos" /> |
 
 [Open the Delirium tablet trade search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACq2Sy2rDMBBFf6XMWoTRyCNLWvcTuivBOLFSBH5hSSUl-N-Lm6SbYJxFVlqM7rlnhC4QU51yBHeBYUxh6MFB9Mc81YfWwywg_YweHLz7Nkwhd28fyyCB-AtGcJ-X-5W6b0DAKbTJT9dBaMDBGH1uht31qPrcHfxUDacqRx-ryXd16EP_BQK-6zb7RaQLPTiJ8yxuCH8e23AMabd0VooZpTZkLAhoQlyEGnBpyn4lQaiZEUk-Jh5rBXT1GZzk1f7SKsmMhjZpxDeaWqWRQo1Iptx2M3c1WlWzmqxGRLO96L_a6kMzSyyQbPEKmDJKM0tpy1fQLKJViuUTMLrBSK-qqVKiYV3KZz8UG8OSCvNYP-_n_fwLZJwICVYDAAA)
 
@@ -250,7 +290,13 @@ Extra Delirium duration adds no value.
 **Pricing the rest:** list the tablets that hit nothing at about 50% over the buying price, then lower them in two steps toward the Rare resale price. High rolls can be worth more, but checking every one on the trade site takes a lot of time.
 
 ## Ritual tablets (riskier, biggest jackpots)
-A normal Ritual tablet costs about <Worth n={6} u="chaos" /> and a Magic one about 5. A Rare with nothing sells for about 3. Only suffixes set the price, so a Magic tablet with just a prefix is worth the same as a normal one and is usually cheaper.
+Only suffixes set the price, so a Magic tablet with just a prefix is worth the same as a normal one and is usually cheaper.
+
+| Ritual tablet | About |
+|---|---|
+| Normal | <Worth n={6} u="chaos" /> |
+| Magic | <Worth n={5} u="chaos" /> |
+| Rare with nothing | <Worth n={3} u="chaos" /> |
 
 [Open the Ritual tablet trade search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACq2U32rDIBTGX2Wc67ToMUeNjzF2N0qwjduE_CPq6Ah595G12QolpBfzRlHP73yfRx0hRBtTADNC10fftWAguFMa7LF2MGUQv3oHBp59TLZ-epmnI2Q_YQHM67hssG0FGbz5OrrhsuArMNAHl6puf-nKNjVHN5TdW5mCC-XgGutb375DBp-2Tm6W0fgWDGfTlF0R7tzX_uTjfs5ZCiLGpUZdQAaVD7OgCkwckluJQCaJGEN-H3GfNoPGnsFwWs2vCsGJmMZNGtKVJlZpKJhkDLXa1qYXabgqTSjONEnFHz0a0po45lo9GsCRKaGKfNs8X7yvqeUiJy2oKPQmayeWuuxw9WKgRqalpMfLkq-yOBUKpZRq2-ZSFrEubFZGqHL5P0Zz5IUmwTXb5InFqmLTdJgONw90hDjYypU3EzfDfvCnP0yb6voKugx_v4rTh-0CTHP7Bm_GQG1LBAAA)
 
@@ -290,7 +336,13 @@ A tablet with additional rerolls and a good second Ritual suffix sells for much 
 **Pricing the rest:** list a bit over what you paid, then drop to the minimum with any modifiers after about an hour.
 
 ## Abyss tablets
-A normal Abyss tablet costs about <Worth n={6} u="chaos" /> and a Magic one about 5. A Rare with nothing sells for about 5, so it is hard to lose money.
+So it is hard to lose money.
+
+| Abyss tablet | About |
+|---|---|
+| Normal | <Worth n={6} u="chaos" /> |
+| Magic | <Worth n={5} u="chaos" /> |
+| Rare with nothing | <Worth n={5} u="chaos" /> |
 
 [Open the Abyss tablet trade search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACq2Sz4qDQAzGX2XJWUom8y_Obd9hb0sRW6fLgFVxxqWl-O6LWz0V0UNPAxPyy_d9yQNiKtMQwT2g7VJoG3AQ_Xnoy1PtYcwg3TsPDj5P9xg_vqbfBNl_VwT3_VjqZVNBBpdQJ98_C6ECB130Q9Uenk_RDNeT74v2UgzRx6L31zI0ofmBDH7LevCTimtowAkcx2xG-FtXh3NIh2lmIbVGYZg4hwyqECdBFbjUD36lg9BojUjiteN1bAbX8gZO6NX5NpdCa2TapJGeaXKVRhINIrHd1saLNFqVJq1A1saKvdFoZi1Isd2dpZKSUWm1bX7xvqZWWIGEaOUO1rIWuXoWZDknxUq9haZIGy0FI-8Nxhhl0ChWb9gjWSKWQiJuH2w-02jVS66UkSiEfEvMnKPU2uRmkybtTFM4jsfxOP4BXAoRuGsEAAA)
 
@@ -331,7 +383,10 @@ A normal Abyss tablet costs about <Worth n={6} u="chaos" /> and a Magic one abou
 **Pricing the rest:** list the leftovers at about 50% over the buying price to cover high rolls, then go down over time.
 
 ## Breach tablets
-The key modifier is unstable Breaches spawning 2 additional rare monsters when stabilised. It needs a roll of 2, and each effectiveness modifier added to it roughly doubles the price. Quantity of Hiveblood and Wombgifts are only worth it at 50% or more, and are worth more together. Prefix pairs from effectiveness, rarity, monster rarity and number of rare monsters all sell.
+- **Key modifier:** unstable Breaches spawning 2 additional rare monsters when stabilised. It needs a roll of 2.
+- Each effectiveness modifier added to it roughly doubles the price.
+- **Hiveblood and Wombgifts:** only worth it at 50% or more, and worth more together.
+- **Prefix pairs** from effectiveness, rarity, monster rarity and number of rare monsters all sell.
 
 **Searches:** 2 additional rare monsters, Hiveblood or Wombgifts. The rare search wants the 2 rare monsters, or Hiveblood and Wombgifts together. Use the magic search after <Currency slug="transmute" /> and <Currency slug="aug" />, and the rare search after the tablets are Rare.
 <RegexList items={[
@@ -340,7 +395,9 @@ The key modifier is unstable Breaches spawning 2 additional rare monsters when s
 ]} />
 
 ## Irradiated tablets
-The jackpot is 1 additional random Modifier on the suffix, which Expedition players use. With effectiveness it sells for <Worth n={10} m={15} />. Double rarity and effectiveness rolls are cheap on their own. The prices here are from 18 December; the ranking at the top is newer.
+- **Jackpot:** 1 additional random Modifier (suffix), which Expedition players use. With effectiveness it sells for <Worth n={10} m={15} />.
+- Double rarity and effectiveness rolls are cheap on their own.
+- Prices here are from 18 December. The ranking at the top is newer.
 
 **Searches:** 1 additional random Modifier. Use the magic search after <Currency slug="transmute" /> and <Currency slug="aug" />, and the rare search after the tablets are Rare.
 <RegexList items={[
@@ -350,7 +407,13 @@ The jackpot is 1 additional random Modifier on the suffix, which Expedition play
 ]} />
 
 ## Overseer tablets
-Additional Azmeri Spirits on both a prefix and a suffix is worth about <Worth n={12} />, and about 18 with Strongboxes added. Strongboxes alone sell for nothing. The prices here are from 18 December; the ranking at the top is newer.
+| Overseer tablet with | Price |
+|---|---|
+| Additional Azmeri Spirits on a prefix and a suffix | about <Worth n={12} /> |
+| The same, plus Strongboxes | about <Worth n={18} /> |
+| Strongboxes alone | nothing |
+
+Prices here are from 18 December. The ranking at the top is newer.
 
 **Searches:** additional Azmeri Spirits. Use the magic search after <Currency slug="transmute" /> and <Currency slug="aug" />, and the rare search after the tablets are Rare.
 <RegexList items={[
@@ -375,14 +438,50 @@ Only the 5 to 10% chance to gain an additional Crystal from Vaal Beacons matters
 - **Sanctify** Ritual tablets that have three rerolls to try for a fourth.
 
 ## Worked example: 100 Ritual tablets
-1. Buy 100 Ritual tablets for <Worth n={600} m={700} u="chaos" />, mostly normal ones and Magic ones with only a prefix.
-2. Make all of them Magic with two mods using <Currency slug="transmute" /> and <Currency slug="aug" />.
-3. Search for Omen chance and additional rerolls over 50%. This found 11 tablets with Omen chance and no rerolls.
-4. Use an <Currency slug="alch" /> on the rest. One of them rolled additional rerolls with another good stat, worth <Worth n={12} />.
-5. Search for Omens and additional rerolls again, then the three suffix-pair searches. Price the hits. A tablet with one reroll alone sold for over <Worth n={7} />, and an Omen tablet with another Ritual suffix sold for over <Worth n={3} />. The best, a Magic tablet that took an <Currency slug="exalted" /> and got additional rerolls, was worth <Worth n={16} />.
-6. List the rest at <Worth n={8} u="chaos" />, relist unsold ones at 5 to 6, then <Worth n={3} u="chaos" />.
+<CraftFlow>
+<Step title="Buy 100 Ritual tablets" icon="precursor-tablet">
 
-Result: about <Worth n={70} /> of listings plus about <Worth n={13} /> for the leftovers, close to <Worth n={50} /> of profit after the tablet cost. Hitting additional rerolls twice in 100 tablets was lucky. Expect about one per 150.
+<Worth n={600} m={700} u="chaos" />, mostly normal ones and Magic ones with only a prefix.
+
+</Step>
+<Step title="Make them all Magic" icon="transmute">
+
+Two mods each, with <Currency slug="transmute" /> and <Currency slug="aug" />.
+
+</Step>
+<Step title="Search" icon="divine">
+
+For Omen chance and additional rerolls over 50%. This found 11 tablets with Omen chance and no rerolls.
+
+</Step>
+<Step title="Alchemy the rest" icon="alch">
+
+One rolled additional rerolls with another good stat, worth <Worth n={12} />.
+
+</Step>
+<Step title="Search again and price" icon="divine">
+
+Omens and additional rerolls, then the three suffix-pair searches.
+
+- One reroll alone sold for over <Worth n={7} />.
+- An Omen tablet with another Ritual suffix sold for over <Worth n={3} />.
+- The best, a Magic tablet that took an <Currency slug="exalted" /> and got additional rerolls, was worth <Worth n={16} />.
+
+</Step>
+<Step title="List the rest" icon="exalted">
+
+At <Worth n={8} u="chaos" />, relist unsold ones at 5 to 6, then <Worth n={3} u="chaos" />.
+
+</Step>
+</CraftFlow>
+
+| Result | About |
+|---|---|
+| Listings | <Worth n={70} /> |
+| Leftovers | <Worth n={13} /> |
+| Profit after the tablet cost | close to <Worth n={50} /> |
+
+Hitting additional rerolls twice in 100 tablets was lucky. Expect about one per 150.
 
 ## References
 - Video: [Crafting leftover Expedition tablets](https://youtu.be/oeQmOsWNpFM) (YouTube), Expedition section: steps [0:40](https://youtu.be/oeQmOsWNpFM?t=40), Alchemy on the misses [1:39](https://youtu.be/oeQmOsWNpFM?t=99), Remnant prices [2:37](https://youtu.be/oeQmOsWNpFM?t=157), ice boss pair [5:23](https://youtu.be/oeQmOsWNpFM?t=323), junk tablets [6:09](https://youtu.be/oeQmOsWNpFM?t=369), batch result [8:05](https://youtu.be/oeQmOsWNpFM?t=485). Search strings from the video's comments.

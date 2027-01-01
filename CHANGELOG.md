@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.112.0 (2027-01-02)
+
+- Long text broken into cards, steps and small tables in the tablet crafting, Crimson Iron and Forgemarks, rare crafting basics, Spirit cycling, melee Spirit amulet and gem flip guides.
+
 ## 0.111.0 (2027-01-02)
 
 - More long text broken up: the Sevira fight and castle rewards (castle farming), Abyss run habits, Ritual waystones and Head of the King, and Trial of Chaos keys and wager prizes.

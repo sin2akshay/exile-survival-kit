@@ -16,6 +16,8 @@ materials:
   use: [transmute, aug, regal, exalted]
   maybe: [alch, chaos, annul, divine, vaal]
 ---
+import Cards from "../../components/Cards.astro";
+import Card from "../../components/Card.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
 import CraftFlow from "../../components/CraftFlow.astro";
@@ -113,17 +115,53 @@ Unlock the Reforging Bench with the Act 1 quest Forged in Blood, mark the mods o
 
 ## Essences, omens and bones
 
-- **Lesser, normal and Greater Essences** turn a Magic item into a Rare and add one guaranteed mod.
-- **Perfect Essences** work on Rares: they remove a random mod and add the guaranteed one.
-- **Omens** are right-clicked to arm them, apply to the next use of their orb, and are then used up. Sinistral means prefix and Dextral means suffix.
-- **Abyssal bones** add a hidden Desecrated mod to a Rare. You reveal it at the Well of Souls and pick one of three options. On a full item the bone removes a random mod first. Jawbones are for weapons and quivers, ribs for armour, and collarbones for amulets, rings and belts.
+<Cards>
+<Card img="currency/essence-of-insulation.png" tag="Lesser to Greater" title="Essences">
+
+Turn a Magic item into a Rare and add one guaranteed mod.
+
+</Card>
+<Card img="currency/perfect-essence-of-enhancement.png" tag="on Rares" title="Perfect Essences">
+
+Remove a random mod and add the guaranteed one.
+
+</Card>
+<Card img="currency/omen-of-sinistral-exaltation.png" tag="Sinistral prefix, Dextral suffix" title="Omens">
+
+Right-click to arm. They apply to the next use of their orb, then are used up.
+
+</Card>
+<Card img="currency/preserved-rib.png" tag="hidden Desecrated mod" title="Abyssal bones">
+
+Use on a Rare, then reveal at the Well of Souls and pick one of three. On a full item a random mod is removed first.
+
+- **Jawbones:** weapons and quivers.
+- **Ribs:** armour.
+- **Collarbones:** amulets, rings and belts.
+
+</Card>
+</Cards>
 
 ## When to stop
 
 
-1. If the Transmutation or Augmentation misses, vendor the base and do not chase it.
-2. Work out your total planned spend on Exalted Orbs, Chaos Orbs, essences and omens before you start. If fixing the rare would cost more than about **60%** of buying a finished one, buy it.
-3. Don't risk the weapon you're wearing. Practise risky steps (Vaal, unprotected Chaos, Putrefaction) on spare bases.
+<Cards>
+<Card img="currency/transmute.png" title="Bad Magic roll">
+
+If the Transmutation or Augmentation misses, vendor the base. Do not chase it.
+
+</Card>
+<Card img="currency/divine.png" tag="set it before you start" title="Over budget">
+
+Add up the Exalted Orbs, Chaos Orbs, essences and omens. If fixing the rare would cost more than about **60%** of a finished one, buy it.
+
+</Card>
+<Card img="currency/vaal.png" title="Risky steps">
+
+Do not risk the weapon you are wearing. Practise Vaal, unprotected Chaos and Putrefaction on spare bases.
+
+</Card>
+</Cards>
 
 ## References
 - [ConquestCapped: PoE 2 crafting guide (1.0)](https://conquestcapped.com/guides/path-of-exile-2/crafting/), [allthings.how: PoE 2 crafting guide](https://allthings.how/path-of-exile-2-crafting-guide/), [pathofexile2wiki.wiki: crafting flowchart](https://www.pathofexile2wiki.wiki/guide/poe2-crafting).

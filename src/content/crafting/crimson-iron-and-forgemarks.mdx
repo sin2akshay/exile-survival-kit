@@ -18,6 +18,10 @@ sources:
   - { title: "ConquestCapped: fractured reforging", url: "https://conquestcapped.com/guides/path-of-exile-2/fractured-reforging/", note: "prices, vials, restrictions" }
   - { title: "outputlag: PoE2 1.0 crafting guide", url: "https://outputlag.com/guides/path-of-exile-2-how-to-craft-1-0-crafting-guide/", note: "essence numbers, omens, desecration, Crimson Iron, quality" }
 ---
+import Cards from "../../components/Cards.astro";
+import Card from "../../components/Card.astro";
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
 import Worth from "../../components/Worth.astro";
 import Callout from "../../components/Callout.astro";
 import Currency from "../../components/Currency.astro";
@@ -26,7 +30,25 @@ Forgemarks let you pick a mod you don't want and swap it for a random new one th
 
 ## Unlock the bench
 
-Finish the Act 1 quest **Forged in Blood**: open the switch on the pillar by the Blood Basin in the Mausoleum of the Praetor, kill the Sanguar Acolyte, and bring the Reforging Hammer to Varric in Clearfell Encampment. You reforge at Varric's Reforging Bench. The Forgemaster's Bench is a different bench and does not reveal marks.
+<CraftFlow>
+<Step title="Open the way" icon="scroll-of-wisdom">
+
+In the Act 1 quest **Forged in Blood**, open the switch on the pillar by the Blood Basin in the Mausoleum of the Praetor.
+
+</Step>
+<Step title="Kill the acolyte" icon="vaal">
+
+Kill the Sanguar Acolyte.
+
+</Step>
+<Step title="Return the hammer" icon="artificers">
+
+Bring the Reforging Hammer to Varric in Clearfell Encampment.
+
+</Step>
+</CraftFlow>
+
+You reforge at Varric's Reforging Bench. The Forgemaster's Bench is a different bench and does not reveal marks.
 
 ## Pick the material
 
@@ -37,10 +59,28 @@ Finish the Act 1 quest **Forged in Blood**: open the switch on the pillar by the
 | Amulet or ring | Vermilion Gold | Auric Gold | Eternal Gold | Sanguar Oil |
 | Rare jewel | Raw Bloodstone | none | none | none |
 
-- **Forgemark, Greater and Perfect** replace a mod of your choice with a random fractured mod from the item's normal pool, on the same side (prefix or suffix).
-- The plain Forgemark only works on items of **item level 64 or lower**. Greater and Perfect have no item level limit, but the new mod can only be level 35 or higher (Greater) or 50 or higher (Perfect), which removes the low-tier results without changing which mods are likely.
-- **Upgrading Forgemarks** keep the mod and raise it one tier, then fracture it. They only work on items of level 35 or lower and only drop in Acts 1 and 2.
-- Raw Bloodstone only works on Rare jewels and has no item level limit.
+<Cards>
+<Card img="currency/crimson-iron.png" tag="item level 64 or lower" title="Forgemark">
+
+Replaces a mod of your choice with a random fractured mod from the item's normal pool, on the same side (prefix or suffix).
+
+</Card>
+<Card img="currency/sovereign-iron.png" tag="no item level limit" title="Greater and Perfect">
+
+The same, but the new mod is level 35 or higher (Greater) or 50 or higher (Perfect). That removes low-tier results without changing which mods are likely.
+
+</Card>
+<Card img="currency/sanguar-resin.png" tag="items of level 35 or lower" title="Upgrading">
+
+Keeps the mod, raises it one tier, then fractures it. Only drops in Acts 1 and 2.
+
+</Card>
+<Card img="currency/raw-bloodstone.png" tag="Rare jewels only" title="Raw Bloodstone">
+
+No item level limit.
+
+</Card>
+</Cards>
 
 ## Check the item first
 
@@ -64,13 +104,32 @@ Finish the Act 1 quest **Forged in Blood**: open the switch on the pillar by the
 
 ## Do it
 
-1. Unequip the item.
-2. Right-click the material, then left-click the item and choose the mod. Repeat for every mod you want marked. This only places marks.
-3. Reforge once at Varric's bench. Every mark takes effect at the same time.
+<CraftFlow>
+<Step title="Unequip the item" icon="scroll-of-wisdom">
 
-Once revealed, the new mods are fractured, so a <Currency slug="fracturing-orb" /> can no longer be used. To have both, go **mark, fracture, then reforge**. A video shows that order working on [+2 Projectile gloves](../projectile-gloves-budget/); it is not tested by us.
+It cannot be marked while worn.
 
-4. Finish the rest of the item. The fractured mods stay.
+</Step>
+<Step title="Place every mark" icon="crimson-iron">
+
+Right-click the material, then left-click the item and choose the mod. Repeat for every mod you want marked. This only places marks.
+
+</Step>
+<Step title="Reforge once" icon="artificers">
+
+At Varric's bench. Every mark takes effect at the same time.
+
+</Step>
+<Step title="Finish the item" icon="exalted">
+
+The fractured mods stay.
+
+</Step>
+</CraftFlow>
+
+<Callout kind="warn" title="Want a Fracturing Orb too? Mark, fracture, then reforge">
+Once revealed, the new mods are fractured, so a <Currency slug="fracturing-orb" /> can no longer be used. A video shows that order working on [+2 Projectile gloves](../projectile-gloves-budget/). It is not tested by us.
+</Callout>
 
 - Mark your worst or dead mods. A mark never improves the mod it replaces, except Upgrading marks.
 - Save Greater and Perfect materials for gear you plan to keep. A bad roll is locked in.
@@ -87,20 +146,55 @@ A Bloodvial replaces one **suffix** with a Bloodmark. At the bench it becomes a 
 | Bloodvial of Rithva | Amulet or ring |
 | Bloodvial of Sevira | Amulet or belt |
 
-Each item type has its own short list of Bloodforged mods, all equally likely: boots, helmets, crossbows, staves, wands and one-hand swords have 3, bows, daggers, gloves, maces, spears and two-hand swords have 4, rings have 5, belts have 8 and amulets have 9. Short lists make Bloodvials the most reliable way to land a specific result. Many of the mods grant skills or effects you can't roll anywhere else.
+Each item type has its own short list of Bloodforged mods, all equally likely. Short lists make Bloodvials the most reliable way to land a specific result.
 
-Examples: vampiric sandstorms on a sword, poison on hit or repeated attacks on a bow, moonbeams on spears and staves, an extra charm slot on a belt, Spellslinger on an amulet.
+| Item | Possible mods |
+|---|---|
+| Boots, helmets, crossbows, staves, wands, one-hand swords | 3 |
+| Bows, daggers, gloves, maces, spears, two-hand swords | 4 |
+| Rings | 5 |
+| Belts | 8 |
+| Amulets | 9 |
+
+Many grant skills or effects you can't roll anywhere else:
+
+- **Sword:** vampiric sandstorms.
+- **Bow:** poison on hit, or repeated attacks.
+- **Spear or staff:** moonbeams.
+- **Belt:** an extra charm slot.
+- **Amulet:** Spellslinger.
 
 ## Where they come from
 
-The Iron, Hide, Gold and Bloodvial materials drop from the treasury rooms of castles in Conquerors of Wraeclast, and sell on the Currency Exchange. Greater, Perfect and Bloodvial materials are much rarer. Raw Bloodstone comes from league encounters. Prices now: <Currency slug="crimson-iron" price />, <Currency slug="auric-gold" price />, <Currency slug="bloodvial-of-sevira" price />.
+- **Iron, Hide, Gold and Bloodvials:** castle treasury rooms in Conquerors of Wraeclast. They sell on the Currency Exchange.
+- **Greater, Perfect and Bloodvial materials** are much rarer.
+- **Raw Bloodstone:** league encounters.
+- **Prices now:** <Currency slug="crimson-iron" price />, <Currency slug="auric-gold" price />, <Currency slug="bloodvial-of-sevira" price />.
 
 ## Which one to use
 
-- **Budget crafts on items up to level 64:** Crimson Iron, Scarlet Hide or Vermilion Gold on the worst mod, then Chaos and an essence. Two fractured mods plus a desecrated mod give you five good mods without chasing perfection.
-- **Dead prefixes on an amulet:** two Auric Gold clear two prefixes before you cycle desecrated mods. See [Spirit cycling on +3 level amulets](../amulet-spirit-cycling-profit/).
-- **A weapon with a suffix slot to spare:** a Bloodvial of Komaki for a mod nobody else has.
-- **Mirror-tier items:** these add nothing at the very top.
+<Cards>
+<Card img="currency/crimson-iron.png" tag="items up to level 64" title="Budget craft">
+
+Crimson Iron, Scarlet Hide or Vermilion Gold on the worst mod, then Chaos and an essence. Two fractured mods plus a desecrated mod give you five good mods without chasing perfection.
+
+</Card>
+<Card img="currency/auric-gold.png" title="Dead prefixes on an amulet">
+
+Two Auric Gold clear two prefixes before you cycle desecrated mods. See [Spirit cycling on +3 level amulets](../amulet-spirit-cycling-profit/).
+
+</Card>
+<Card img="currency/bloodvial-of-komaki.png" title="Spare weapon suffix">
+
+A Bloodvial of Komaki adds a mod nobody else has.
+
+</Card>
+<Card img="currency/mirror-of-kalandra.png" title="Mirror-tier items">
+
+These add nothing at the very top.
+
+</Card>
+</Cards>
 
 ## References
 - [1.0.1 patch notes](https://poe2db.tw/us/Version_1.0.1) and [poe2db: Bloodvial of Eldra](https://poe2db.tw/us/Bloodvial_of_Eldra): Eldra on shields, bucklers and foci.
