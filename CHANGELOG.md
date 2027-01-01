@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.106.1 (2027-01-01)
+- Patch hotfixes: Atziri's Temple no longer claims the Secrets of the Ancients passive gives an extra Restricted Room (switched off by Hotfix 5), and the Sevira section says she is one level higher after the first kill (Hotfix 8).
+
 ## 0.106.0 (2027-01-01)
 - "On this page" lists on all long farming and crafting guides, Ritual Atlas picks with icons, written currency amounts now follow the currency toggle, and resource icons (Gold, Supplies, Power) say what they are on hover or tap.
 
