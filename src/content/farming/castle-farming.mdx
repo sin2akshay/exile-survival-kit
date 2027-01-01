@@ -50,23 +50,77 @@ import Res from "../../components/Res.astro";
 <Callout>Since patch 1.0.1, **warlords can only be beckoned in Tier 15 or higher maps.** Use Tier 15 Waystones for every battle you want a warlord from.</Callout>
 
 ## How it works
-Castles are the army side of the league. The Karui, Ezomyte and Maraketh factions contest 100 or more castles, and Sanguar castles are the top tier. You recruit troops, break the garrison, and defeat the commander. The troops and their <Res k="Gold" /> costs are listed on poe2db, along with two castle missions (Ezomyte and Maraketh) with one of every troop type for that faction.
+
+Castles are the army side of the league. The Karui, Ezomyte and Maraketh factions contest 100 or more castles, and Sanguar castles are the top tier.
+
+<Cards>
+<Card title="1. Recruit troops">
+
+Pay <Res k="Gold" /> per troop. Costs are listed on poe2db, and two castle missions (Ezomyte and Maraketh) give one of every troop type for that faction.
+
+</Card>
+<Card title="2. Break the garrison">
+
+Your build does the fighting. The army only has to meet the <Res k="Power" /> requirement.
+
+</Card>
+<Card title="3. Defeat the commander">
+
+The castle becomes your faction's, and each one held adds **1% Item Rarity** (32 castles, 32%).
+
+</Card>
+</Cards>
 
 ## Setup
 
-- **Setup:** reach the Last Bastion on the Atlas, your castle hub with a quest chain, and pick a faction. Do this before other league mechanics: you get **1% Item Rarity for each castle your faction holds** (32 castles, 32%). Maraketh is preferred, but that is a social choice.
-- **League boss:** the quest chain has three warlords: Eldra (Rathmire Castle), Rithva (Lazarin Castle) and Laukoto (Morukoa Castle), and each drops a signet. Put all three in the Sanguar Sanctuary device to spawn the league boss, which has very large drops.
-- **Repeating it:** signets are expensive and the quest version cannot be sold. Win other castle battles and use Beckon Warlord at the end to bring a warlord back (Tier 15 or higher). Then redo the castles for the boss, or sell the signets. See the warlord loop and [Farming Sevira](#farming-sevira) below.
-- **Troops:** build unit-production buildings first, then upgrade the trading post (hourly troop income), then upgrade units. One recruit pass reached about 152,000 to 170,000 <Res k="Power" />. Recruitment outposts give 5,000 to 6,000 <Res k="Power" /> each if you clear the connected map yourself, best with high waystone quality, Tier 16 and three tablets.
-- **Battles scale to your <Res k="Power" />.** Bringing far more than required makes the next fight harder, so use the fewest, tankiest units (healers, self-resurrecting spear blood vampires). See the low army power farm below.
-- **Rewards follow the map tier for item level, but not for chest amount.** Tier 1 maps drop <Currency slug="divine" name="" /> too, so use them for battles where you do not need a warlord.
+<CraftFlow>
+<Step title="Reach the Last Bastion" icon="waystone-tier-15">
+
+Your castle hub on the Atlas, with a quest chain. Pick a faction here, **before other league mechanics**. Maraketh is preferred, but that is a social choice.
+
+</Step>
+<Step title="Build up your Bastion" icon="sovereign-iron">
+
+Unit-production buildings first, then the trading post (hourly troop income), then unit upgrades.
+
+</Step>
+<Step title="Beat the three warlords" icon="seviras-first-signet">
+
+The quest chain gives Eldra, Rithva and Laukoto. Each drops a signet.
+
+</Step>
+<Step title="Spawn the league boss" icon="seviras-devotion">
+
+Put all three signets in the Sanguar Sanctuary device. The boss has very large drops. The quest signets cannot be sold.
+
+</Step>
+<Step title="Repeat or sell" icon="seviras-second-signet">
+
+Win other castle battles and use Beckon Warlord (Tier 15 or higher) to bring a warlord back. Then fight the boss again, or sell the signets, which are expensive. See the [warlord loop](#warlord-loop) and [Farming Sevira](#farming-sevira).
+
+</Step>
+</CraftFlow>
 
 ## Stock up first
 
-- Build up about **100,000** <Res k="Supplies" /> before a long session, plus <Res k="Gold" /> for troops. A battle costs about 750 <Res k="Supplies" /> with a Tier 1 Waystone and about 3,500 with a Tier 15.
-- Get <Res k="Supplies" /> from the chest in ordinary maps: find the chest, take it, move to the next map. Run Tier 15: a chest gave about 200 on Tier 1 and 1,100 to 4,000 on Tier 15. Or bank them while farming something else.
-- War <Res k="Supplies" /> maps hold three chests. They only appear around your Last Bastion and the story castles, and do not come back once run.
-- Bookmark your castles on the Atlas (right-click a map next to each) so you can jump between them.
+Bank about **100,000** <Res k="Supplies" /> before a long session, plus <Res k="Gold" /> for troops.
+
+| <Res k="Supplies" /> per map | Tier 1 | Tier 15 |
+|---|---|---|
+| A battle costs | about 750 | about 3,500 |
+| A chest gives | about 200 | 1,100 to 4,000 |
+
+| <Res k="Power" /> from recruiting | Amount |
+|---|---|
+| One recruit pass | about 152,000 to 170,000 |
+| Each recruitment outpost, clearing the connected map yourself | 5,000 to 6,000 |
+
+- **Where <Res k="Supplies" /> come from:** the chest in ordinary maps. Take it and move to the next map, or bank them while farming something else.
+- **War <Res k="Supplies" /> maps:** three chests. They only appear around your Last Bastion and the story castles, and do not come back once run.
+- **Best outposts:** high Waystone quality, Tier 16 and three tablets.
+- **Bookmark your castles** on the Atlas (right-click a map next to each) to jump between them.
+
+<Callout>Rewards follow the map tier for item level, but not for chest amount. Tier 1 maps drop <Currency slug="divine" name="" /> too, so use them for battles where you do not need a warlord.</Callout>
 
 ## The two kinds of battle
 
@@ -86,12 +140,17 @@ It breaks through a gate or fence into a short map. Kill the end boss, take the 
 In the treasury, **War Provisions** let you pick one item from several (<Currency slug="divine" name="" />, <Currency slug="chaos" name="" />, uniques, Waystones and tablets can show up), ordinary chests drop currency and gear, and **coffers drop only** <Res k="Gold" />.
 
 ## Low army power
-Your build does the fighting and the army only meets the minimum. Each battle shows the enemy <Res k="Power" /> and your **required** <Res k="Power" />.
 
-- Bring **more than the required <Res k="Power" /> but less than the enemy <Res k="Power" />**, as close to the requirement as you can. The requirement then drops on later battles until it reaches a floor (about 1,200).
-- Bring more than the enemy <Res k="Power" /> and the next enemy gets stronger. Bringing 30,000 or more scales enemies up fast and drains your troops.
+Each battle shows the enemy <Res k="Power" /> and your **required** <Res k="Power" />. Use the fewest, tankiest units: healers and self-resurrecting spear blood vampires.
+
+| You bring | What happens |
+|---|---|
+| More than required, less than the enemy | **Best.** Stay close to the requirement: it drops on later battles, down to about 1,200 <Res k="Power" /> |
+| More than the enemy | The next enemy gets stronger |
+| 30,000 <Res k="Power" /> or more | Enemies scale up fast and drain your troops |
+
 - **Shift-click** a stack to split it.
-- Keep two armies ready: one trimmed for ordinary battles and one for the higher requirement at the warlord castles.
+- Keep two armies ready: one trimmed for ordinary battles, one for the higher requirement at warlord castles.
 
 ## Which troops
 

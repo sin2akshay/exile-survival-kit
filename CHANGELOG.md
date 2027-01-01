@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.110.0 (2027-01-02)
+
+- Castle farming: How it works, Setup, Stock up first and Low army power are now cards, steps and small tables instead of long text.
+
 ## 0.109.0 (2027-01-02)
 
 - Short guides now use the same design as the long ones: item cards with game art in place of lists and tables, and step flows for methods.
