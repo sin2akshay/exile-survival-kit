@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.115.0 (2027-01-02)
+
+- Ritual guide: how to farm your own Head of the King with An Audience with the King, with live cost, value and margin, Atlas spots and the maze warning.
+
 ## 0.114.1 (2027-01-02)
 
 - Castle farming: the Execratus Poleaxe nerf is now stated in the low-army step itself, and Hotfix 10 (weaker enemy Veteran and Elite troops) is added.

@@ -7,7 +7,7 @@ speed: medium
 risk: medium
 build: Fast boss killing
 validFor: "1.0"
-checked: 2026-12-31
+checked: 2027-01-02
 confidence: consensus
 icon: omen-of-chance
 drops:
@@ -24,6 +24,7 @@ drops:
   - { slug: fracturing-orb, group: Boss, fallbackDivine: 3.5, note: "a chance from Summoning Circle bosses with the right Atlas node" }
   - { slug: pragmatism, group: King uniques, priced: false, note: "also Ingenuity, From Nothing and The Burden of Shadows" }
 sources:
+  - { title: "Video: farming Head of the King (YouTube, 31 Dec 2026)", url: "https://youtu.be/HfG5nWY85ME", note: "Audience spots on the Atlas, the fight, buy and sell prices" }
   - { title: "poe2.re: tablet regex builder", url: "https://poe2.re/tablet", note: "stash search strings by tablet type, modifier and minimum roll" }
   - { title: "Video: Ritual farming, mid budget (YouTube, 26 Dec 2026)", url: "https://youtu.be/YeWhDxU3HnU", note: "mid-budget tablets, Rite paths, map order, what to defer; prices and roll targets" }
   - { title: "Video: Ritual farming by budget (YouTube, 20 Dec 2026)", url: "https://youtu.be/mj7NNNy13Y8", note: "tablets by budget, master, atlas, in-map rerolling; some item names garbled" }
@@ -98,6 +99,7 @@ Always drops a unique from its pool, with Vestige of Darkness the most common (a
 | <Currency slug="omen-of-whittling" /> | <Currency slug="omen-of-whittling" name="" price /> |
 | <Currency slug="omen-of-chance" /> | <Currency slug="omen-of-chance" name="" price /> |
 | <Currency slug="head-of-the-king" /> | <Currency slug="head-of-the-king" name="" price /> |
+| <Currency slug="an-audience-with-the-king" /> | <Currency slug="an-audience-with-the-king" name="" price /> |
 
 ## Full drop list
 
@@ -205,6 +207,49 @@ The Rite brings back bosses you killed earlier in the chain. Make sure your buil
 </Step>
 </CraftFlow>
 
+### Farm your own Head of the King
+
+A Head of the King sells for several times what the fight costs to open, and you can use it or sell it. You need a widely revealed Atlas, no Ritual tablets.
+
+| | Price now |
+| --- | --- |
+| <Currency slug="an-audience-with-the-king" /> (you pay) | <Currency slug="an-audience-with-the-king" name="" price /> |
+| <Currency slug="head-of-the-king" /> (always drops) | <Currency slug="head-of-the-king" name="" price /> |
+| **Left over per kill**, before other loot | <Worth items={{"head-of-the-king": 1, "an-audience-with-the-king": -1}} fallback={2.8} /> |
+
+<PriceAge />
+
+<CraftFlow>
+<Step title="Buy the Audience" icon="an-audience-with-the-king">
+
+Keep it in your inventory.
+
+</Step>
+<Step title="Find a spot on the Atlas" icon="waystone-tier-15">
+
+Look for the King's symbol in areas you have already revealed, such as around points of interest and castles. If none show, close the map and open it again.
+
+</Step>
+<Step title="Kill the King in the Mists" icon="head-of-the-king">
+
+Put in a Waystone and do the fight. Loot the Head of the King, any omens and the uniques.
+
+</Step>
+<Step title="Repeat, then sell" icon="divine">
+
+With a lot of Atlas open there are many spots, sometimes side by side.
+
+</Step>
+</CraftFlow>
+
+<Callout kind="warn" title="The maze">
+
+At about 25% health the boss sends you into a maze. Follow the small blue lights to the exit. If you are too slow the maze kills you and you have to fight again. Heavy skill effects can hide the lights.
+
+</Callout>
+
+The price gap can close as more people do this, so check both prices before buying several. The [Bossing page](../../bosses/) adds the boss's uniques at logged drop chances.
+
 ## In the map
 
 <CraftFlow>
@@ -264,4 +309,5 @@ One source says they give better rewards, another that cities are weaker on the 
 ## References
 - Video: [Ritual farming by budget](https://youtu.be/mj7NNNy13Y8): [0:35](https://youtu.be/mj7NNNy13Y8?t=35), [2:28](https://youtu.be/mj7NNNy13Y8?t=148), [8:05](https://youtu.be/mj7NNNy13Y8?t=485), [8:39](https://youtu.be/mj7NNNy13Y8?t=519), [9:48](https://youtu.be/mj7NNNy13Y8?t=588).
 - Video: [Ritual farming, mid budget](https://youtu.be/YeWhDxU3HnU): [2:05](https://youtu.be/YeWhDxU3HnU?t=125) tablets, [3:38](https://youtu.be/YeWhDxU3HnU?t=218) waystones, [5:06](https://youtu.be/YeWhDxU3HnU?t=306) Head of the King, [8:09](https://youtu.be/YeWhDxU3HnU?t=489) map order, [8:42](https://youtu.be/YeWhDxU3HnU?t=522) deferring, [9:58](https://youtu.be/YeWhDxU3HnU?t=598) atlas.
+- Video: [Farming Head of the King](https://youtu.be/HfG5nWY85ME): [1:23](https://youtu.be/HfG5nWY85ME?t=83) Audience, [1:46](https://youtu.be/HfG5nWY85ME?t=106) Atlas spots, [2:52](https://youtu.be/HfG5nWY85ME?t=172) the fight and maze.
 - ConquestCapped rewards guide, [poe2db Ritual](https://poe2db.tw/us/Ritual), Musabots tier list.
