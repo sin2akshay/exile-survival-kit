@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.114.1 (2027-01-02)
+
+- Castle farming: the Execratus Poleaxe nerf is now stated in the low-army step itself, and Hotfix 10 (weaker enemy Veteran and Elite troops) is added.
+
 ## 0.114.0 (2027-01-02)
 
 - Castle farming: a low-army setup (lock the army at 1,800 Power, farm one story castle) with Jado picks, optional tablets and reader warnings, and The Fallen Formation listed as Eldra's rare drop with a live price.
