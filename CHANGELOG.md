@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.116.0 (2027-01-02)
+
+- New farming guide: King in the Mists, with live cost and value, Atlas spots, the fight and its maze. Linked from the Bossing page and the Ritual guide, which now only points to it.
+
 ## 0.115.0 (2027-01-02)
 
 - Ritual guide: how to farm your own Head of the King with An Audience with the King, with live cost, value and margin, Atlas spots and the maze warning.

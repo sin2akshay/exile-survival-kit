@@ -1,0 +1,102 @@
+---
+title: King in the Mists farming
+summary: Buy An Audience with the King, kill the boss on your own Atlas and sell the Head of the King it always drops.
+tier: B
+investment: low
+speed: medium
+risk: low
+build: A boss killer that can get through the maze quickly
+icon: head-of-the-king
+validFor: "1.0"
+checked: 2027-01-02
+confidence: draft
+drops:
+  - { slug: head-of-the-king, group: Always, fallbackDivine: 3.3 }
+  - { slug: omen-of-sinistral-erasure, group: Omens, fallbackDivine: 8 }
+  - { slug: omen-of-dextral-erasure, group: Omens, fallbackDivine: 7.6 }
+  - { slug: omen-of-sinistral-annulment, group: Omens, fallbackDivine: 8.8 }
+  - { slug: omen-of-dextral-annulment, group: Omens, fallbackDivine: 8.3 }
+  - { slug: omen-of-whittling, group: Omens, fallbackDivine: 6 }
+  - { slug: omen-of-chance, group: Omens, fallbackDivine: 11 }
+  - { slug: pragmatism, group: King uniques, priced: false, note: "also Ingenuity, From Nothing and The Burden of Shadows" }
+sources:
+  - { title: "Video: farming Head of the King (YouTube, 31 Dec 2026)", url: "https://youtu.be/HfG5nWY85ME", note: "Audience spots on the Atlas, the fight, buy and sell prices" }
+  - { title: "poe2db: An Audience with the King", url: "https://poe2db.tw/us/An_Audience_with_the_King" }
+  - { title: "Drop log", url: "https://www.poe2wiki.net/wiki/The_King_in_the_Mists", note: "unique drop chances, logged on an earlier game version" }
+---
+import CraftFlow from "../../components/CraftFlow.astro";
+import Step from "../../components/Step.astro";
+import Worth from "../../components/Worth.astro";
+import Callout from "../../components/Callout.astro";
+import PriceAge from "../../components/PriceAge.astro";
+import Currency from "../../components/Currency.astro";
+
+## Is it worth it?
+
+| | Price now |
+| --- | --- |
+| <Currency slug="an-audience-with-the-king" /> (you pay) | <Currency slug="an-audience-with-the-king" name="" price /> |
+| <Currency slug="head-of-the-king" /> (always drops) | <Currency slug="head-of-the-king" name="" price /> |
+| **Left over per kill** from the Head alone | <Worth items={{"head-of-the-king": 1, "an-audience-with-the-king": -1}} fallback={2.8} /> |
+| **Average drops per kill**, Head and uniques | <Worth boss="king-in-the-mists:back" /> |
+
+<PriceAge />
+
+The average is the same figure as on the [Bossing page](../../bosses/#king-in-the-mists). The Head is almost all of it, as the uniques rarely sell for much. Omens are left out and add to it. The gap can close as more people do this, so check both prices before buying several.
+
+## How to farm it
+
+You need a widely revealed Atlas. No Ritual tablets.
+
+<CraftFlow>
+<Step title="Buy the Audience" icon="an-audience-with-the-king">
+
+Keep it in your inventory.
+
+</Step>
+<Step title="Find a spot on the Atlas" icon="waystone-tier-15">
+
+Look for the King's symbol in areas you have already revealed, such as around points of interest and castles. If none show, close the map and open it again. You can place it in the dark if that area is revealed around it.
+
+</Step>
+<Step title="Open the map" icon="waystone-tier-15">
+
+Put in a Waystone and go to the fight, in the Crux of Nothingness.
+
+</Step>
+<Step title="Loot and sell" icon="head-of-the-king">
+
+Take the Head of the King, the omens and the uniques. Sell the Head, or use it in your own [Ritual farm](../ritual/). With a lot of Atlas open there are many spots, sometimes side by side.
+
+</Step>
+</CraftFlow>
+
+## The fight
+
+<CraftFlow>
+<Step title="First phase" icon="head-of-the-king">
+
+The King attacks all over the arena.
+
+</Step>
+<Step title="The maze, at about 25% health" icon="omen-of-chance">
+
+Follow the small blue lights to the exit.
+
+</Step>
+<Step title="Second form" icon="head-of-the-king">
+
+The King comes back transformed. Kill it to finish.
+
+</Step>
+</CraftFlow>
+
+<Callout kind="warn" title="Do not linger in the maze">
+
+If you are too slow the maze kills you and you have to fight again. Heavy skill effects can hide the lights.
+
+</Callout>
+
+## References
+- Video: [Farming Head of the King](https://youtu.be/HfG5nWY85ME): [1:23](https://youtu.be/HfG5nWY85ME?t=83) Audience, [1:46](https://youtu.be/HfG5nWY85ME?t=106) Atlas spots, [2:52](https://youtu.be/HfG5nWY85ME?t=172) the fight and maze.
+- [poe2db An Audience with the King](https://poe2db.tw/us/An_Audience_with_the_King).
