@@ -1,5 +1,7 @@
 ---
 import Tile from "./Tile.astro";
-const { title, icon } = Astro.props as { title: string; icon?: string };
+import { url } from "../lib/site";
+// `icon` is a currency slug; `art` is any other picture, as a path under public/img.
+const { title, icon, art } = Astro.props as { title: string; icon?: string; art?: string };
 ---
-<div class="fstep"><Tile slug={icon} /><div class="fbody"><h4>{title}</h4><slot /></div></div>
+<div class="fstep"><Tile slug={icon} src={art && url(`/img/${art}`)} /><div class="fbody"><h4>{title}</h4><slot /></div></div>

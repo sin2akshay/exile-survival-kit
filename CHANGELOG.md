@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.114.0 (2027-01-02)
+
+- Castle farming: a low-army setup (lock the army at 1,800 Power, farm one story castle) with Jado picks, optional tablets and reader warnings, and The Fallen Formation listed as Eldra's rare drop with a live price.
+
 ## 0.113.0 (2027-01-02)
 
 - Notice asking AI tools not to copy or train on the site: a footer line, page tags, `llms.txt` and `AGENTS.md`.

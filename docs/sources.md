@@ -70,3 +70,6 @@ https://www.poebuilds.cc/poe2/crafting links 69 YouTube crafting guides for 1.0,
 
 ## Grand Spectrum jewels (2026-12-31)
 - Video la6m9SHhaz4 (transcript from the project owner; Mattjestic channel): flipping and Vaal method. Enchants from poe2db (Grand Spectrum), outcomes from poe2wiki (Corrupted); asking prices from the trade site, 31 December (partial: rate limited, plain corrupted copies not priced). Guide: grand-spectrum-vaal.
+
+## Low-army castle farm (2027-01-02)
+- Mobalytics, Lazy Exile, Lazy's Endgame Farm Strategy, https://mobalytics.gg/poe-2/profile/lazy-exile/guides/lazy-s-endgame-farm-strategy (31 December 2026, from the project owner). Castle tab and comments read; the Atlas tree and Travelling tab were not. Guide: castle-farming.

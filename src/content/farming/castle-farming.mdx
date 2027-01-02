@@ -8,10 +8,11 @@ risk: medium
 build: Any build that can clear a garrison, plus gold to recruit troops
 icon: precursor-tablet
 validFor: "1.0"
-checked: 2027-01-01
+checked: 2027-01-02
 contents: true
 confidence: draft
 drops:
+  - { slug: the-fallen-formation, group: "Warlords", note: "Eldra, rare", flag: chase, priced: false }
   - { slug: seviras-first-signet, group: "Warlords", note: "Eldra" }
   - { slug: seviras-second-signet, group: "Warlords", note: "Rithva" }
   - { slug: seviras-third-signet, group: "Warlords", note: "Laukoto" }
@@ -24,6 +25,8 @@ drops:
   - { slug: sanguar-resin, group: "Quest rewards", priced: false, note: "poe2db quest reward" }
   - { slug: waystone-tier-15, label: "Tier 5 Waystone", group: "Quest rewards", priced: false, note: "reward from The Sovereign of Silas, per poe2db. The icon shows a higher tier waystone" }
 sources:
+  - { title: "Written guide: low-army castle farm (Mobalytics)", url: "https://mobalytics.gg/poe-2/profile/lazy-exile/guides/lazy-s-endgame-farm-strategy", note: "31 Dec 2026, with reader comments; read 2 Jan 2027" }
+  - { title: "poe2db: The Fallen Formation", url: "https://poe2db.tw/us/The_Fallen_Formation", note: "dropped by Eldra" }
   - { title: "poe2db: patch 1.0.1 and its hotfixes", url: "https://poe2db.tw/us/Version_1.0.1", note: "read 1 Jan 2027, up to Hotfix 9" }
   - { title: "Video: Sevira, 50 kills (YouTube)", url: "https://youtu.be/OyD3MLsXclY" }
   - { title: "poe2db: Sevira, Sovereign of Silas", url: "https://poe2db.tw/us/Sevira%2C_Sovereign_of_Silas", note: "drop list and attacks (game data; no drop chances)" }
@@ -46,6 +49,7 @@ import Currency from "../../components/Currency.astro";
 import Worth from "../../components/Worth.astro";
 import PriceAge from "../../components/PriceAge.astro";
 import Res from "../../components/Res.astro";
+import NodeList from "../../components/NodeList.astro";
 
 <Callout>Since patch 1.0.1, **warlords can only be beckoned in Tier 15 or higher maps.** Use Tier 15 Waystones for every battle you want a warlord from.</Callout>
 
@@ -150,7 +154,7 @@ Each battle shows the enemy <Res k="Power" /> and your **required** <Res k="Powe
 | 30,000 <Res k="Power" /> or more | Enemies scale up fast and drain your troops |
 
 - **Shift-click** a stack to split it.
-- Keep two armies ready: one trimmed for ordinary battles, one for the higher requirement at warlord castles.
+- Keep two armies ready: one trimmed for ordinary battles, one for the higher requirement at warlord castles. Or lock one army for everything: see [Low-army setup](#low-army-setup).
 
 ## Which troops
 
@@ -226,9 +230,59 @@ Signet and vial together, today: Laukoto <Worth items={{ "seviras-third-signet":
 | Rithva | Lazarin | <Currency slug="seviras-second-signet" price /> | <Currency slug="bloodvial-of-rithva" price /> |
 | Laukoto | Morukoa | <Currency slug="seviras-third-signet" price /> | <Currency slug="bloodvial-of-komaki" price /> |
 
+**Eldra's jackpot:** <Currency slug="the-fallen-formation" />, a unique body armour worth <Worth unique="the-fallen-formation" /> in its normal version. It is rare and has no published drop chance, so count it as a bonus on top of the signet and vial.
+
 <Callout>Do not die to a warlord: you get no signet, even if you reload. You can still take the key and the Bloodvial.</Callout>
 
-**Waystones and tablets.** Any Tier 15 Waystone will do: modifiers, tablets and Atlas passives made no clear difference to chest or warlord loot. Use two to four modifiers while your build is weak. Irradiated Tablets with <Res k="Gold" /> found help pay for troops. [Trade search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22PwQqDMAyGX2XkLGIVFXyD3XcbUqqNI6CttOnYkL776mS7bKdAvj_5kg08Kw4eug3symQNdOBxDE4NM0LM3jzh6wb8XDFRZTRkMNHM6A5AOrVXj0Hb_CjShGVAJ-0kg0cvHS6KDJlbmryrOeDuWyjJRBFjH7Pv9tEGw7-p-MeIj3WmkTjfT5SibJuibkRRw77uT6ISbS2aqilToo999lGenVOaFKM-XfavGeILgqMNFhcBAAA).
+**Waystones and tablets.** Any Tier 15 Waystone will do: in one test, modifiers, tablets and Atlas passives made no clear difference to chest or warlord loot. Use two to four modifiers while your build is weak. Irradiated Tablets with <Res k="Gold" /> found help pay for troops. [Trade search](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22PwQqDMAyGX2XkLGIVFXyD3XcbUqqNI6CttOnYkL776mS7bKdAvj_5kg08Kw4eug3symQNdOBxDE4NM0LM3jzh6wb8XDFRZTRkMNHM6A5AOrVXj0Hb_CjShGVAJ-0kg0cvHS6KDJlbmryrOeDuWyjJRBFjH7Pv9tEGw7-p-MeIj3WmkTjfT5SibJuibkRRw77uT6ISbS2aqilToo999lGenVOaFKM-XfavGeILgqMNFhcBAAA).
+
+## Low-army setup
+
+A cheaper way to run the same [warlord loop](#warlord-loop): push the required <Res k="Power" /> to its lowest once, then never change your army again.
+
+<CraftFlow>
+<Step title="Leave spare troops at home" icon="sovereign-iron">
+
+Put everything you will not use in your Last Bastion.
+
+</Step>
+<Step title="Buy Execratus Poleaxes" art="factions/troops/SmallPortraitSpearwoman.webp">
+
+About **515** of them (about 3,600 <Res k="Power" />, 7 each) from Recruitment Outposts as you map. That is twice what you bring, so you have spares. Until you have them, use Seraphs or Ezomyte Champions, Gargoyle Demons, or one or two cheap high-Life troops in a corner while you kill the enemy army yourself.
+
+</Step>
+<Step title="Lower the enemy once" icon="waystone-tier-15">
+
+Run 5 to 9 **Tier 1** maps with ordinary (not burning) crossed swords, each time bringing just over the required <Res k="Power" /> and less than the enemy. Stop when ordinary swords ask about **1,200** and burning swords about **1,800**. Skip this if you are already there.
+
+</Step>
+<Step title="Lock your army at 1,800" icon="seviras-first-signet">
+
+Bring about 1,800 <Res k="Power" /> every time. Going over about 1,850 risks raising the enemy again.
+
+</Step>
+<Step title="Farm one story castle" icon="bloodvial-of-eldra">
+
+Open all three, run only one and leave the other two alone. **Rathmire** for the <Currency slug="the-fallen-formation" name="" /> chance, **Morukoa** for the steadier signet and vial.
+
+</Step>
+</CraftFlow>
+
+<Callout>**Test this before you rely on it.** Players report that a very weak army gets fewer Beckon Warlord offers and much poorer end chests, and one only got Beckon Warlord back by going above 1,850. If either happens, bring more.</Callout>
+
+Poleaxes now revive only 80% of the time, so top them up now and then.
+
+**Tablets (optional).** Three Rare **Irradiated Tablets** with 4 modifiers, any mix of extra Rare Chests, Item Rarity and Waystone quantity. Burning swords do not take tablets.
+
+**Jado picks:**
+
+<NodeList nodes={[
+ { art: "missions", name: "Unexpected Missions", from: "Jado", effect: "Corrupted waystones open a random map with 1 additional random modifier." },
+ { art: "trove", name: "Trove Seekers", from: "Jado", effect: "100% increased amount of Rare Chests." },
+ { art: "partial", name: "Partial Translations", from: "Jado", effect: "0 to 40% increased effect of tablet modifiers." },
+ { art: "wronghands", name: "In The Wrong Hands", from: "Fourth pick for Rathmire", effect: "Powerful map bosses drop an additional unique. Not shown to raise the Fallen Formation chance." },
+ { art: "appraisal", name: "Keen Appraisal", from: "Fourth pick for the other castles", effect: "50% increased Exceptional Items found." },
+]} />
 
 ## What it makes
 
@@ -374,6 +428,7 @@ Overkill. Factions with fewer castles or members defend and siege more easily. K
 </details>
 
 ## References
+- Written guide: [low-army castle farm](https://mobalytics.gg/poe-2/profile/lazy-exile/guides/lazy-s-endgame-farm-strategy): the low-army setup, its troops, Jado picks, tablets and reader warnings. [The Fallen Formation on poe2db](https://poe2db.tw/us/The_Fallen_Formation).
 - Video: [Sevira, 50 kills](https://youtu.be/OyD3MLsXclY): signet cost, drops, identified diamonds and the final count.
 - [poe2db: Sevira](https://poe2db.tw/us/Sevira%2C_Sovereign_of_Silas), [drop log](https://timesaver.gg/blog/poe2-sevira-drops-signets), [ConquestCapped](https://conquestcapped.com/guides/path-of-exile-2/sevira/).
 - [1.0.1 patch notes](https://poe2db.tw/us/Version_1.0.1): warlord beacons, Commander changes, the Sevira fight (level fix in Hotfix 8), and Hotfix 9 (Poleaxe and Bloodbound Archer).

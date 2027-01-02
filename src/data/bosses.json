@@ -1755,6 +1755,12 @@
    "key": "sable-edge-covetous-blade",
    "fallback": 0.2554
   },
+  "the-fallen-formation": {
+   "name": "The Fallen Formation",
+   "kind": "u",
+   "key": "the-fallen-formation-lamellar-mail",
+   "fallback": 29
+  },
   "belmunds-bane": {
    "name": "Belmund's Bane",
    "kind": "u",
