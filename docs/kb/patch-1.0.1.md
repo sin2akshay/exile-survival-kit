@@ -1,4 +1,4 @@
-# Patch 1.0.1 (23 Dec 2026) and hotfixes 1 to 9
+# Patch 1.0.1 (23 Dec 2026) and hotfixes 1 to 10
 
 Full notes: https://poe2db.tw/us/Version_1.0.1 (hotfix list also at https://vaal.tools/patch-notes). Read 2026-12-24; hotfixes 4 to 9 read 2027-01-01, hotfix 10 read 2027-01-02.
 
